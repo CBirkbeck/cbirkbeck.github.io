@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page not found</title>
+<meta name="robots" content="noindex">
+<script>
+// Old addresses under /tauceti-reviewed-by-test/ (Tau Ceti Review, moved on 2026-11-20): its data files went to
+// the new repository's site, and everything else to the public address. Other project sites of this account are
+// served by their own repositories and never reach this page.
+(function () {
+  var old = "/tauceti-reviewed-by-test/", p = location.pathname;
+  if (p.indexOf(old) !== 0) return;
+  var rest = p.slice(old.length);
+  var to = rest.indexOf("data/") === 0
+    ? "https://taucetiproject.github.io/TauCetiReviewSite/" + rest
+    : "https://taucetiproject.org/review/";
+  location.replace(to + location.search + location.hash);
+})();
+</script>
+</head>
+<body>
+<p>There is no page at this address.</p>
+<p>Tau Ceti Review is at <a href="https://taucetiproject.org/review/">taucetiproject.org/review</a>.</p>
+</body>
+</html>
