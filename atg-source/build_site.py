@@ -102,6 +102,16 @@ class Builder:
         self.bibnums = {key: i + 1 for i, key in enumerate(self.bibkeys)}
         self.macros = "\n".join(line for line in (ROOT / "preamble.tex").read_text().splitlines()
                                  if line.startswith((r"\newcommand", r"\DeclareMathOperator")))
+        # Pandoc expands macros before MathJax reads accents. Preserve each
+        # shorthand as one grouped atom: \overline\Q must become
+        # \overline{\mathbb{Q}}, not \overline\mathbb Q.
+        for name, font, letter in [("Q", "mathbb", "Q"), ("Z", "mathbb", "Z"),
+                ("R", "mathbb", "R"), ("C", "mathbb", "C"), ("F", "mathbb", "F"),
+                ("N", "mathbb", "N"), ("OO", "mathcal", "O"), ("PP", "mathbb", "P")]:
+            slash = chr(92)
+            old = slash + "newcommand{" + slash + name + "}{" + slash + font + " " + letter + "}"
+            new = slash + "newcommand{" + slash + name + "}{{" + slash + font + "{" + letter + "}}}"
+            self.macros = self.macros.replace(old, new)
         self.chapters = []
         part = ""
         main = (ROOT / "ATG_Lecture_Notes.tex").read_text()
