@@ -71,7 +71,7 @@
 <li><a href="geometric-functionals.html"><span class="nav-number">03</span><span>A geometric invariant of a placed tensor</span></a></li>
 <li><a href="arithmetic-stability.html"><span class="nav-number">04</span><span>Arithmetic stability: two kinds of error</span></a></li>
 <li><a href="adelic-comparison.html"><span class="nav-number">05</span><span>Local norms and a global tensor comparison</span></a></li>
-<li><a href="constructing-functionals.html"><span class="nav-number">06</span><span>How the tensor measurements are constructed</span></a></li>
+<li><a href="constructing-functionals.html"><span class="nav-number">06</span><span>Construction of the tensor functionals</span></a></li>
 <li><a href="spectral-construction.html"><span class="nav-number">07</span><span>Constructing spectral assignments from tensor operations</span></a></li>
 <li><a href="euclidean-construction.html"><span class="nav-number">08</span><span>From spectral points to Euclidean tensor functionals</span></a></li>
 <li><a href="arithmetic-construction.html"><span class="nav-number">09</span><span>Constructing the arithmetic comparison</span></a></li>
@@ -91,6 +91,7 @@
 </ol></section>
 <section class="nav-group"><h2>Reference and teaching</h2><ol>
 <li><a href="about.html">How to use the notes</a></li>
+<li><a href="definitions.html">Definitions</a></li>
 <li><a href="notation.html">Notation</a></li>
 <li><a href="solutions.html">Exercise solutions</a></li>
 <li><a href="teaching.html">Teaching guide</a></li>
@@ -113,8 +114,8 @@
 </details>
 <details class="solution">
 <summary class="env-heading"><strong>Exercise 6.2.</strong></summary>
-<p class="solution-backlink"><a href="constructing-functionals.html#ex:l13_overhead">Read the exercise statement</a></p><p>Monotonicity, product multiplicativity, and direct-sum additivity give <span class="math display">\[\varphi(T)^n\le k_n\varphi(U)^n.\]</span> The values are positive because the tensors are nonzero. Take logarithms and divide by <span class="math inline">\(n\)</span> to obtain the required inequality. When <span class="math inline">\(k_n=7n^4\)</span>, its extra term is <span class="math inline">\((\log7+4\log n)/n\)</span>, which tends to zero. Hence <span class="math inline">\(\varphi(T)\le\varphi(U)\)</span>.</p>
-<p>For <span class="math inline">\(k_n=\lceil e^{0.1n}\rceil\)</span>, we have <span class="math inline">\(\log k_n/n\to0.1\)</span>. The conclusion is only <span class="math inline">\(\log\varphi(T)\le\log\varphi(U)+0.1\)</span>. Multiplying by the fixed structural scale <span class="math inline">\(w\)</span> gives <span class="math inline">\(\Phi(T)\le\Phi(U)+0.1w\)</span>. Exponentially many alternatives can therefore contribute a nonvanishing cost per copy.</p>
+<p class="solution-backlink"><a href="constructing-functionals.html#ex:l13_overhead">Read the exercise statement</a></p><p>The spectral-point axioms in <a href="constructing-functionals.html#def:l13_spectral">Definition 6.5</a> give <span class="math display">\[\varphi(T)^n\le k_n\varphi(U)^n.\]</span> The values are positive because the tensors are nonzero. Take logarithms and divide by <span class="math inline">\(n\)</span> to obtain the required inequality. When <span class="math inline">\(k_n=7n^4\)</span>, its extra term is <span class="math inline">\((\log7+4\log n)/n\)</span>, which tends to zero. Hence <span class="math inline">\(\varphi(T)\le\varphi(U)\)</span>.</p>
+<p>For <span class="math inline">\(k_n=\lceil e^{0.1n}\rceil\)</span>, we have <span class="math inline">\(\log k_n/n\to0.1\)</span>. The conclusion is only <span class="math inline">\(\log\varphi(T)\le\log\varphi(U)+0.1\)</span>. Multiplying by the fixed structural scale <span class="math inline">\(w\)</span> gives <span class="math inline">\(\Phi(T)\le\Phi(U)+0.1w\)</span>. An exponential number of direct summands can therefore contribute a nonzero term to the bound per copy.</p>
 </details>
 <details class="solution">
 <summary class="env-heading"><strong>Exercise 6.3.</strong></summary>
@@ -138,12 +139,12 @@
  &amp;=\lambda\sum_v n_v\log F_v(T)
    -\sum_vn_v\bigl(\mathbb E P_v(T)-\Phi(T)\bigr)\\
  &amp;\le\lambda h(T).
- \end{split}\]</span> It is important to group the differences as displayed; one should not separately sum the constant <span class="math inline">\(\Phi(T)\)</span> over infinitely many places.</p>
+ \end{split}\]</span> The convergent sum groups the differences as displayed; one should not separately sum the constant <span class="math inline">\(\Phi(T)\)</span> over infinitely many places.</p>
 <p>For a nonzero scalar <span class="math inline">\(a\)</span>, the structural value is zero, <span class="math inline">\(F_v(a)=|a|_v\)</span>, and the local scalar rule is <span class="math inline">\(P_v(a)=\lambda\log|a|_v\)</span>. Thus every gap is zero. The product formula gives <span class="math inline">\(h(a)=\sum_vn_v\log|a|_v=0\)</span>, so both sides of the gap inequality equal zero. The lower global comparison itself becomes exactly the product formula multiplied by <span class="math inline">\(\lambda\)</span>.</p>
 </details>
 
         </article>
-        
+
         <footer class="site-footer">
           <p>Arithmetic Tensor Geometry · Lecture notes<br><span>Updated 16 December 2026</span></p>
           <div><button class="theme-system" type="button" data-theme-system hidden>Use system theme</button><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source repository</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>

@@ -1,5 +1,5 @@
 \chapter{Local norms and a global tensor comparison}\label{chap:l05}
-The previous lecture compared divisibility at one prime with ordinary absolute size. We now study one fixed tensor using the usual absolute value and all the \(p\)-adic absolute values together. A \emph{place} specifies one such way of measuring its coefficients. A \emph{local} statement uses one place; a \emph{global} statement combines the places in a product-formula sum. The word \emph{adelic} refers to this use of all places together. These arithmetic places are unrelated to the points in the plane where tensor factors are placed.
+The previous lecture compared divisibility at one prime with ordinary absolute size. We now study one fixed tensor using the usual absolute value and all the \(p\)-adic absolute values together. The places of \(\Q\) are defined in \cref{def:l01_places}. A \emph{local} statement uses one place; a \emph{global} statement combines the places in a product-formula sum. The word \emph{adelic} refers to this use of all places together. These arithmetic places are unrelated to the points in the plane where tensor factors are placed.
 
 The aim is concrete: if different approximations are useful at different primes, what connects them strongly enough to yield one global obstruction? We first define coefficient norms and height. An imported theorem supplies additional numerical rules, which we then calculate on matrices. We will prove two consequences that explain why a negative sum of chosen error norms becomes useful only when the corrections also satisfy structural and size bounds.
 
@@ -7,55 +7,119 @@ The aim is concrete: if different approximations are useful at different primes,
 
 \section{Local fields, coefficient norms, and height}
 
-For \(\Q\), the places are \(\infty\) and the primes \(p\). At \(\infty\) use the ordinary absolute value; at \(p\) use \(|x|_p=p^{-v_p(x)}\) for \(x\ne0\), where \(v_p(x)\) is the exponent of \(p\) in the rational number \(x\), and set \(|0|_p=0\). Thus a high power of \(p\) is small at \(p\). The words \emph{finite place} mean a place associated with a prime; \emph{infinite} or \emph{archimedean place} means one associated with the ordinary real or complex absolute value.
+The places and normalized absolute values of \(\Q\) are those of \cref{def:l01_places,def:l01_padic}: the usual absolute value at \(\infty\), and \(|p|_p=p^{-1}\) at a prime \(p\).
 
-The completion \(\Q_p\) is obtained from \(\Q\) by allowing limits for the distance \(|x-y|_p\), just as \(\R\) is obtained using the usual distance. Its unit ball
-\(\Z_p=\{x:|x|_p\le1\}\) is a ring. Every nonzero element is \(p^a u\), where \(a\in\Z\) and \(u\) is a unit of \(\Z_p\). In particular, ideals of \(\Z_p\) are controlled by powers of \(p\).
-
-For a tensor in specified bases, put
+\begin{definition}[Completion and the ring of \(p\)-adic integers]\label{def:l05_completion}
+The field \(\Q_p\) is the \emph{completion} of \(\Q\) for the distance \(|x-y|_p\): its elements are equivalence classes of Cauchy sequences, with two sequences equivalent when their difference tends to zero. The absolute value extends by continuity. Its closed unit ball
 \[
- F_p(T)=\max_I|T_I|_p,\qquad
- F_\infty(T)=\left(\sum_I|T_I|^2\right)^{1/2}.
+                   \Z_p=\{x\in\Q_p:|x|_p\le1\}
 \]
-Here \(I\) runs over the coefficient positions in the specified bases. Both norms multiply under tensor products. A linear map is a \emph{contraction} if it does not increase the chosen norm: \(F_v(Ax)\le F_v(x)\) for every \(x\). Its operator norm is the least \(C\) such that \(F_v(Ax)\le C F_v(x)\) for all \(x\), so contractions are precisely the maps with operator norm at most one. At a finite place the operator norm is the maximum entry norm of its matrix: the inequality \(|x+y|_p\le\max(|x|_p,|y|_p)\) gives the upper bound, and a coordinate vector attains it. Thus a matrix with entries in \(\Z_p\) is a contraction. A matrix in \(\GL_d(\Z_p)\) has an inverse with entries in \(\Z_p\), so both directions are contractions.
+is the ring of \emph{\(p\)-adic integers}. Its units are the elements with \(|x|_p=1\).
+\end{definition}
 
-For a first reading, keep the coefficients rational: the places are \(\infty,2,3,5,\ldots\), and all weights in the sums below are \(1\). The next two paragraphs explain the extra notation needed to state the theorem for algebraic coefficients. The matrix examples remain over \(\Q\).
+Every nonzero element of \(\Q_p\) is \(p^a u\), with \(a\in\Z\) and \(u\in\Z_p^\times\). Every nonzero ideal of \(\Z_p\) is \((p^a)\) for some \(a\ge0\). These facts will give a matrix normal form below.
 
-A number field \(K\) is a finite extension of \(\Q\), such as \(\Q(i)\). It allows us to consider tensors with algebraic coefficients. A place \(v\) of \(K\) specifies an absolute value extending one of those on \(\Q\); \(K_v\) denotes the corresponding completion. Several places of \(K\) may lie above the same rational prime. At a place \(v\) above \(v_0\), normalize the absolute value to extend the usual one on \(\Q_{v_0}\), and set
+\begin{definition}[Number fields, places, and local weights]\label{def:l05_number_field_places}
+A \emph{number field} \(K\) is a finite extension of \(\Q\). A \emph{place} \(v\) of \(K\) is an equivalence class of nontrivial absolute values, where two absolute values are equivalent if they define the same topology. We use the representative extending the normalized absolute value at a place \(v_0\) of \(\Q\). The completion is denoted \(K_v\), and
 \[
-                    n_v=\frac{[K_v:\Q_{v_0}]}{[K:\Q]}.
+              n_v=\frac{[K_v:\Q_{v_0}]}{[K:\Q]}
 \]
-The brackets denote dimensions as vector spaces over the indicated fields. The factors \(n_v\) prevent the sum from changing when we pass to a larger number field: for each fixed \(v_0\), the weights above it sum to one. The weighted product formula is
-\(\sum_v n_v\log|a|_v=0\) for \(a\in K^\times\). The field norm
-\(N_{K/\Q}(a)\) is the determinant of multiplication by \(a\), considered as a \(\Q\)-linear map on \(K\). The number-field product formula follows by applying the rational formula to this norm: the archimedean factors give its ordinary absolute value, and the factors from prime ideals give its finite valuations.
+is its \emph{local weight}. At \(v_0=\infty\), \(\Q_{v_0}=\R\), and \(K_v\) is \(\R\) or \(\C\). A number field is \emph{totally imaginary} if it has no embedding into \(\R\).
+\end{definition}
 
-The theorem below is formulated for a totally imaginary field, meaning that it has no embedding into \(\R\). We can replace \(K\) by \(K(i)\). At a finite place of \(K\), use \(F_v(T)=\max_I|T_I|_v\). At a complex place use one embedding and the Euclidean coefficient norm; its weight includes the factor \(2=[\C:\R]\). In particular \(\sum_{v\mid\infty}n_v=1\). For arrays of rational numbers, grouping the places of \(K(i)\) above each rational place recovers the same norm sums as over \(\Q\).
-
-For a nonzero based tensor define its Euclidean coefficient height by
+Several places can lie above the same place of \(\Q\), but their weights sum to one. The weighted product formula is
 \[
-                               h(T)=\sum_v n_v\log F_v(T).
+                    \sum_v n_v\log|a|_v=0
+                    \qquad(a\in K^\times).
 \]
-This display is a definition. Only finitely many terms are nonzero. The product formula makes the definition invariant under nonzero scalar multiplication: multiplying by \(a\) adds \(\sum_v n_v\log|a|_v=0\). Choosing any one nonzero coefficient shows \(h(T)\ge0\). The word \emph{projective} refers to this invariance under common scaling. This is the height of the coefficient array, with Euclidean rather than maximum norm at infinity. No previous theory of number-field heights is needed for the calculations below.
+For completeness, the field norm \(N_{K/\Q}(a)\) is the determinant of multiplication by \(a\) on the \(\Q\)-vector space \(K\). Applying the rational product formula to this norm, and factoring it over the places of \(K\), gives the displayed formula. These are standard facts about number fields; the arguments below use this formula and the stated local normalizations.
 
-For example, the rational vector \(x=(1,N)\), \(N\in\Z\), has \(F_p(x)=1\) at every prime, so
+The theorem will use a totally imaginary field. We may replace \(K\) by \(K(i)\). At a complex place choose one of the conjugate embeddings; the weight includes the factor \(2=[\C:\R]\). In particular \(\sum_{v\mid\infty}n_v=1\). For rational coefficients, grouping the places above each rational place recovers the norm sums over \(\Q\), where every weight is \(1\). These conventions agree with the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L326-L335}{normalizations in the companion paper}.
+
+\begin{definition}[Local coefficient norms and integrality]\label{def:l05_local_norms}
+Let \(I\) be a finite nonempty index set, and let \(T=(T_\alpha)_{\alpha\in I}\) be a family over \(K_v\). Define
+\[
+ F_v(T)=
+ \begin{cases}
+ \max_{\alpha\in I}|T_\alpha|_v,&v\text{ finite},\\[2mm]
+ \left(\sum_{\alpha\in I}|T_\alpha|_v^2\right)^{1/2},
+       &v\text{ archimedean}.
+ \end{cases}
+\]
+For a vector, matrix, or tensor this means its coefficients in specified bases, as in \cref{def:l01_coefficients}. At a finite place, \(T\) is \emph{integral} if \(F_v(T)\le1\). Both norms vanish exactly at zero; logarithms below refer to nonzero tensors unless \(\log F_v(0)=-\infty\) is explicitly used.
+\end{definition}
+
+These norms multiply under the grouped tensor products of \cref{def:l02_grouped_product}, by the calculation in \cref{prop:norm-tensor-product}.
+
+\begin{definition}[Operator norm and norm contraction]\label{def:l05_contraction}
+For a \(K_v\)-linear map \(A:K_v^n\to K_v^m\), with \(n,m\ge1\), define
+\[
+                  \lVert A\rVert_v
+                  =\sup_{x\ne0}\frac{F_v(Ax)}{F_v(x)}.
+\]
+The map is a \emph{contraction} if \(\lVert A\rVert_v\le1\). Equivalently, \(F_v(Ax)\le F_v(x)\) for all \(x\).
+\end{definition}
+
+This use of contraction is a norm condition. The tensor contraction of \cref{def:l02_contraction} means applying a covector, and need not have operator norm at most one.
+
+At a finite place \(\lVert A\rVert_v\) is the maximum absolute value of its entries. The inequality \(|x+y|_v\le\max(|x|_v,|y|_v)\) proves the upper bound, and a coordinate vector attains it. Thus matrices over \(\Z_p\) are contractions. If \(A\in\GL_d(\Z_p)\), then \(A\) and \(A^{-1}\) are contractions.
+
+\begin{definition}[Euclidean coefficient height over a number field]\label{def:l05_height}
+For a nonzero tensor \(T\) with coefficients in \(K\) in specified bases, its \emph{Euclidean coefficient height} is
+\[
+                          h(T)=\sum_v n_v\log F_v(T).
+\]
+Only finitely many terms are nonzero. We use the Euclidean norm at every archimedean place and the maximum norm at every finite place.
+\end{definition}
+
+This extends \cref{def:l01_coefficient_height}. The product formula gives \(h(aT)=h(T)\) for \(a\in K^\times\); comparison with any one nonzero coefficient gives \(h(T)\ge0\). Thus this is a projective height, in the sense that it is invariant under common scalar multiplication. It is not invariant under arbitrary changes of the specified bases.
+
+For example, \(x=(1,N)\) with \(N\in\Z\) has \(F_p(x)=1\) for every prime, so
 \[
                          h(x)=\tfrac12\log(1+N^2).
 \]
-As a tensor with only one factor, every nonzero \(x\) has structural value \(\Phi(x)=0\). Thus coefficient height and structural value answer different questions even in this elementary example. Scaling \(x\) leaves both unchanged, but an arbitrary invertible change of coordinates can change \(h(x)\). A tensor is called \emph{integral at a finite place \(v\)} if all its coefficients have absolute value at most one there, equivalently \(F_v(T)\le1\).
+The structural value of any nonzero one-factor tensor is \(\Phi(x)=0\), by \cref{prop:l03_basic}. Coefficient height and structural value therefore already differ on vectors.
 
 \section{The imported local and global theorem}
 
-For the fixed finite set \(S\) of tensor-factor positions, write \(w=\Delta(S)\) for half the perimeter of its convex hull. A \emph{functional} here is a numerical rule on tensors, not necessarily a linear map. The structural rule \(\Phi(T)\) from \cref{chap:l03} is unchanged by arbitrary invertible maps at the separate factor positions. We now need rules \(P_v(T)\) that also respond to the sizes of coefficients at the place \(v\). A positive real parameter \(\lambda\) specifies the scale of that response: on a scalar \(a\), the required value is \(\lambda\log|a|_v\). The existence of compatible rules \(P_v\) for general tensors is part of the theorem below; that scalar formula alone does not define them.
+Fix the finite set \(S\) of tensor-factor positions and write \(w=\Delta(S)\), as in \cref{def:l03_half_perimeter}. The structural functional \(\Phi\) of \cref{def:l03_structural} is unchanged by arbitrary invertible maps at the separate points. We now introduce functions that also depend on local coefficient norms.
+
+\begin{definition}[Local arithmetic functional]\label{def:l05_local_functional}
+Fix a place \(v\) and a real number \(\lambda>0\). A \emph{local arithmetic functional} assigns a value \(P_v(T)\) to each tensor over \(K_v\) in specified bases at each finite planar placement. It has value \(-\infty\) at zero, finite real values elsewhere, and \(P_v(1)=0\). It is compatible with insertion of trivial factors and satisfies
+\[
+ P_v(T\otimes U)=P_v(T)+P_v(U),\qquad
+ P_v(aT)=P_v(T)+\lambda\log|a|_v\quad(a\ne0).
+\]
+Applying a norm contraction at one point, in the sense of \cref{def:l05_contraction}, cannot increase its value.
+\end{definition}
+
+This definition specifies the domain and the elementary arithmetic rules. The next theorem supplies functionals with an additional exact direct sum formula and a global comparison. The scalar rule alone does not determine a function on general tensors.
 
 Keep \(I_2\) and \(\diag(1,p^m)\), with \(m>0\), in mind. At unit separation both have \(\Phi=\log2\). The row operation relating them is invertible over \(\Q\), but its inverse divides a row by \(p^m\). The structural rule alone does not measure the arithmetic size of that inverse. Local rules record the effect of such sizes, and the global theorem relates their contributions at the different places.
 
-The theorem may supply several local rules and take a weighted average of their values. An \emph{expectation} is precisely such an average. For example, if the possible rules at \(v\) are \(P_{v,1},\ldots,P_{v,r}\), chosen with probabilities \(\theta_j\ge0\) satisfying \(\sum_j\theta_j=1\), then
+\begin{definition}[Radon probability distributions on functionals]\label{def:l05_expectation}
+Let \(\mathcal F_v\) be a space of local functionals, with the topology of pointwise convergence: a basic neighbourhood of \(P\) bounds \(|Q(T_j)-P(T_j)|\) for finitely many specified nonzero tensors \(T_1,\ldots,T_m\).
+A \emph{Borel probability distribution} \(\mu_v\) is a nonnegative, countably additive measure of total mass one on the sets generated from open sets by countable unions and complements. It is \emph{Radon} if, for every Borel set \(A\),
+\[
+                \mu_v(A)=
+                \sup_{\substack{C\subseteq A\\ C\text{ compact}}}
+                         \mu_v(C).
+\]
+Its \emph{expectation} at a fixed tensor \(T\) is
+\[
+             \mathbb E_{\mu_v}P_v(T)=
+                     \int_{\mathcal F_v}P(T)\,d\mu_v(P),
+\]
+when the integral is defined. Its \emph{support} consists of those \(P\) for which every neighbourhood has positive measure.
+\end{definition}
+
+For a distribution concentrated on \(P_{v,1},\ldots,P_{v,r}\), with probabilities \(\theta_j\ge0\) and \(\sum_j\theta_j=1\), this is the finite weighted sum
 \[
                 \mathbb E P_v(T)=\sum_{j=1}^r\theta_j P_{v,j}(T).
 \]
-More general probability distributions have the same averaging interpretation. The proofs below need only that averaging preserves sums and preserves any bound valid for every allowed rule. The tensor \(T\) itself is fixed; it is the rule that is being averaged. A rule \emph{in the support} means one of the rules allowed by the supplied distribution.
+The theorem uses Radon distributions on compact spaces of functionals. Their supports have full measure: a compact subset of the complement of the support has a finite cover by open sets of measure zero, and the Radon property then gives measure zero to the whole complement. Thus an inequality valid throughout the support also holds almost surely and may be averaged. A point in the support need not itself have positive probability. The tensor \(T\) is fixed while the functional varies; \cref{def:l19_probability} discusses these measure conventions further.
 
-Recall also the notation for combining direct-sum values:
+Recall the scaled logarithmic sum from \cref{def:l03_soft}:
 \[
  \operatorname{soft}_c(a,b)=c\log(e^{a/c}+e^{b/c})\quad(c>0),
  \qquad \operatorname{soft}_0(a,b)=\max(a,b).
@@ -63,7 +127,7 @@ Recall also the notation for combining direct-sum values:
 It lies between \(\max(a,b)\) and \(\max(a,b)+c\log2\). Thus the direct-sum rule in the next theorem has an explicit numerical meaning.
 
 \begin{deepinput}[Adelic comparison]\label{deep:l05_adelic}
-For a totally imaginary number field \(K\), there is a structural functional \(\Phi\) over \(K\) with the rules of \cref{chap:l03}. The same \(\Phi\) has the following property for every \(\lambda>0\). At each place \(v\) there is a probability distribution on local functionals \(P_v\) such that:
+For a totally imaginary number field \(K\), there is a compatible structural family \(\Phi\) over \(K\), with the axioms of \cref{def:l03_structural}. The same \(\Phi\) has the following property for every \(\lambda>0\). At each place \(v\) there is a Radon probability distribution on a compact space of local functionals over \(K_v\), as in \cref{def:l05_local_functional,def:l05_expectation}, such that:
 \begin{enumerate}
 \item Every supported \(P_v\) is additive under grouped tensor products, assigns the scalar \(a\) the value \(\lambda\log|a|_v\), and cannot increase under a linear contraction at one point.
 \item On a direct sum at \(S\), \(P_v\) combines values by
@@ -78,6 +142,9 @@ The first inequality holds throughout each support, and the sum in the second co
 \end{enumerate}
 Both kinds of functional have value \(-\infty\) at zero and finite values elsewhere.
 \end{deepinput}
+
+The \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L386-L423}{source statement and support convention} specify the quantifiers, local sum widths, and convergent global sum.
+The \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L1787-L1810}{selection argument in Section A8} constructs the distributions as Radon probabilities.
 
 This is the part of \cite[Theorem A.1]{adelic} used here. It is an imported existence and comparison theorem, not a definition or a result proved in these notes. The first inequality bounds each local value using the same global structural value and the local coefficient norm. The second first averages the allowed rules at each place, then requires the weighted sum of the resulting differences \(\mathbb E P_v(T)-\Phi(T)\) over all places to be nonnegative. Individual places may contribute negatively. The probability average at a fixed place and the product-formula sum over places are two different operations.
 
@@ -99,19 +166,23 @@ For a scalar, \(\Phi(a)=0\) and \(P_v(a)=\lambda\log|a|_v\); the global comparis
 
 \section{Matrices and Smith exponents}
 
-For a matrix over \(\Q_p\), integral row and column operations reduce it to
+\begin{definition}[Smith exponents]\label{def:l05_smith}
+Let \(M\in\Mat_{m\times n}(\Q_p)\) have rank \(r\). Its \emph{Smith exponents} are the ordered integers \(a_1\le\cdots\le a_r\) such that there are \(U\in\GL_m(\Z_p)\) and \(V\in\GL_n(\Z_p)\) for which \(UMV\) is the rectangular diagonal matrix
 \[
                          \diag(p^{a_1},\ldots,p^{a_r},0,\ldots,0),
              \qquad a_1\le\cdots\le a_r,\quad a_j\in\Z.
 \]
-Here \(r\) is its rank, and the integers \(a_j\) are its \emph{Smith exponents}. They record powers of \(p\) along independent matrix directions. To see existence, first multiply by a power of \(p\) to make the matrix integral. Choose a nonzero entry with least valuation, move it to the top left, and multiply its row by a unit so that it is a pure power of \(p\). Every other entry is divisible by this pivot. Subtract integral multiples of its row and column to clear the first column and row, and repeat on the remaining submatrix. Subtraction does not reduce the minimum valuation, so the exponents occur in increasing order. Undo the initial power of \(p\).
+The zero matrix has an empty list of exponents. The existence and uniqueness of these integers are justified below.
+\end{definition}
+
+For existence, first multiply by a power of \(p\) to make the matrix integral. Choose a nonzero entry with least valuation, move it to the top left, and multiply its row by a unit so that it is a pure power of \(p\). Every other entry is divisible by this pivot. Subtract integral multiples of its row and column to clear the first column and row, and repeat on the remaining submatrix. Subtraction does not reduce the minimum valuation, so the exponents occur in increasing order. Undo the initial power of \(p\).
 
 These operations and their inverses belong to general linear groups over \(\Z_p\). Thus all supported local functionals have unchanged value under them, also when \(\Q_p\) is contained in the completion \(K_v\). For a nonzero rational matrix at two points a unit distance apart, write \(P_p\) for these common local values. The direct sum and scalar rules give the exact formula
 \[
                 \Phi(M)=\log r,\qquad
                 P_p(M)=\log\left(\sum_{j=1}^r p^{-\lambda a_j}\right).
 \]
-The first sees rank. The second also sees how each independent direction is divisible by \(p\).
+The first depends only on rank. The second depends on all the Smith exponents, and therefore on the divisibility of the diagonal entries in the integral normal form.
 
 For example, the separate invertible map taking \(I_2\) to
 \(\diag(1,p^m)\), with \(m>0\), preserves \(\Phi=\log2\).
@@ -119,7 +190,11 @@ It is a contraction at \(p\), so it can decrease \(P_p\).
 Its inverse involves \(p^{-m}\) and is not a contraction there.
 At infinity the first map enlarges one direction. Thus the structural equivalence of two matrices does not erase the arithmetic size of a change of basis. The distinction lies in which maps are permitted without a norm cost, not in a different definition of matrix rank.
 
-For \(1\le k\le r\), the ideal generated by the \(k\)-by-\(k\) minors is
+\begin{definition}[Determinantal ideal]\label{def:l05_determinantal_ideal}
+For a matrix \(M\) over a commutative ring \(A\), its \emph{\(k\)th determinantal ideal} is the ideal of \(A\) generated by all \(k\)-by-\(k\) minors. When \(M\) has entries in \(\Q_p\), we instead use the fractional \(\Z_p\)-ideal generated by those minors: their \(\Z_p\)-linear combinations inside \(\Q_p\). The ideal is zero when all the minors vanish.
+\end{definition}
+
+For the Smith normal form and \(1\le k\le r\), this fractional ideal is
 \((p^{a_1+\cdots+a_k})\). Here \((p^a)\) means \(p^a\Z_p\); negative \(a\) are allowed, giving a fractional ideal inside \(\Q_p\). Cauchy--Binet expresses each transformed minor as an integral combination of the old minors; inverse operations give the reverse containment. For the diagonal, the first \(k\) entries supply the least valuation. This proves uniqueness. All \(k\)-minors vanish if \(k>r\).
 
 \begin{example}
@@ -134,7 +209,11 @@ subtract row one from row two and then column one from column two. The result is
 The local functional detects a relation between the columns modulo \(p\), not just the smallest valuation among the individual entries.
 \end{example}
 
-At infinity, unitary row and column operations reduce a matrix to its nonzero singular values \(\sigma_1,\ldots,\sigma_r\), the positive square roots of the nonzero eigenvalues of \(M^*M\), where \(M^*\) is the conjugate transpose. These operations preserve the Euclidean norm in both directions. At unit separation the analogous formula is
+\begin{definition}[Singular values]\label{def:l05_singular_values}
+For \(M\in\Mat_{m\times n}(\C)\), write \(M^*\) for its conjugate transpose. The \emph{singular values} are the nonnegative square roots of the eigenvalues of \(M^*M\). If \(M\) has rank \(r\), denote the positive ones, with multiplicities, by \(\sigma_1,\ldots,\sigma_r\).
+\end{definition}
+
+The singular value decomposition gives unitary row and column operations reducing \(M\) to a rectangular diagonal matrix with entries \(\sigma_1,\ldots,\sigma_r\). These maps and their inverses are norm contractions, so they preserve every supported \(P_\infty\). At unit separation the direct sum and scalar rules give
 \[
  P_\infty(M)=
  \left(1+\frac\lambda2\right)
@@ -145,15 +224,17 @@ For \(I_r\) this is \((1+\lambda/2)\log r\), whereas the finite-place value is \
 
 \section{A height obstruction for large powers}
 
-The following consequence is the bridge to applications. At each of finitely many places, we approximate the same power \(X^{\otimes m}\) by a tensor \(Z_v\) whose structural value has decreased by at least \(m\delta\). The remainder \(E_v\) is the local error. Its bound \(F_v(E_v)\le e^{ma_v}\) specifies an exponential rate: a negative \(a_v\) means decay at that place. Some rates may be positive, but their weighted sum is required to be negative. The proposition says that these conditions cannot all persist for arbitrarily large \(m\).
+The following consequence will be used in the applications. At each of finitely many places, we approximate the same power \(X^{\otimes m}\) by a tensor \(Z_v\) whose structural value has decreased by at least \(m\delta\). The remainder \(E_v\) is the local error. Its bound \(F_v(E_v)\le e^{ma_v}\) specifies an exponential rate: a negative \(a_v\) means decay at that place. Some rates may be positive, but their weighted sum is required to be negative. The proposition says that these conditions cannot all persist for arbitrarily large \(m\).
 
 For a matrix \(X\) of rank \(r\) at unit separation, the structural bound has a familiar meaning. The matrix \(X^{\otimes m}\) has rank \(r^m\), and the required inequality for the approximation is
 \[
  \rank Z_v\le r^m e^{-m\delta}.
 \]
-Its rank is therefore an exponentially decreasing fraction of the target rank. Meanwhile, over \(\Q\), multiplying the error bounds gives \(\prod_{v\in\Sigma}F_v(E_v)\le e^{m\sum_v a_v}\), which tends to zero when \(\sum_v a_v<0\). The proposition forbids these two improvements from persisting together. For general tensors, \(\Phi\) takes the role played here by logarithmic rank.
+Its rank is therefore an exponentially decreasing fraction of \(\rank(X^{\otimes m})\). Meanwhile, over \(\Q\), multiplying the error bounds gives \(\prod_{v\in\Sigma}F_v(E_v)\le e^{m\sum_v a_v}\), which tends to zero when \(\sum_v a_v<0\). The proposition forbids these two improvements from persisting together. For general tensors, \(\Phi\) takes the role played here by logarithmic rank.
 
-Only finitely many finite places see a denominator in the coefficients of \(X\). Include them and the infinite places in a set \(\Sigma\). The thresholds in the next statement depend on the fixed \(X,\Sigma,\delta,a_v\); the decompositions themselves may depend on both \(v\) and \(m\).
+The tensor \(X\) is integral, in the sense of \cref{def:l05_local_norms}, outside finitely many finite places. Include them and the infinite places in a set \(\Sigma\). The thresholds in the next statement depend on the fixed \(X,\Sigma,\delta,a_v\); the decompositions themselves may depend on both \(v\) and \(m\).
+
+The hypotheses below are those of the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L3605-L3624}{height estimate in Section 9.1 of the \(abc\) paper}.
 
 \begin{proposition}[Height obstruction]\label{prop:l05_height}
 Fix \(X\ne0\) over \(K\). Let \(\Sigma\) be a finite set containing the infinite places and all places where \(X\) is nonintegral. Suppose \(\delta>0\) and real numbers \(a_v\) satisfy
@@ -189,7 +270,7 @@ The constants are independent of \(m\); zero summands can be discarded.
 At a finite place, folding the two blocks of a direct sum by \((u,w)\mapsto u+w\) is a contraction at every point, by the maximum form of the triangle inequality, so
 \(P_v(E_v+Z_v)\le\max(P_v(E_v),P_v(Z_v))+w\log2\).
 At infinity the direct sum contributes at most
-\((w+\lambda/2)\log2\) beyond the maximum. Each folding map has norm \(\sqrt2\): dividing it by \(\sqrt2\) makes it a contraction, and restoring that scalar costs \(\lambda\log\sqrt2\). There are a fixed number of points. Hence at every place in \(\Sigma\),
+\((w+\lambda/2)\log2\) beyond the maximum. Each folding map has norm \(\sqrt2\): dividing it by \(\sqrt2\) makes it a contraction, and restoring that scalar adds \(\lambda\log\sqrt2\). There are a fixed number of points. Hence at every place in \(\Sigma\),
 \[
                   mP_v(X)\le m(\Phi(X)+\lambda a_v)+O(1).
 \]
@@ -201,7 +282,7 @@ Take expectations, sum using the global comparison, and divide by \(m\):
 This is impossible for unbounded \(m\), since the fixed sum is negative.
 \end{proof}
 
-The conclusion genuinely concerns sufficiently large powers. For \(M=\diag(2,3)\), at \(2\) use \(E_2=\diag(2,0)\), at \(3\) use \(E_3=\diag(0,3)\), and at every other place use \(E_v=M\). Put \(Z_v=M-E_v\). The corrections have smaller rank, and
+The qualification concerning sufficiently large powers is necessary. For \(M=\diag(2,3)\), at \(2\) use \(E_2=\diag(2,0)\), at \(3\) use \(E_3=\diag(0,3)\), and at every other place use \(E_v=M\). Put \(Z_v=M-E_v\). The corrections have smaller rank, and
 \[
                            \prod_v F_v(E_v)=\frac{\sqrt{13}}6<1.
 \]
@@ -212,7 +293,9 @@ Thus a negative norm sum and a rank decrease at a single power are possible. The
 We now give a statement for decompositions of \(X\) itself. Start with a finite list of pairs \((E_j,Y_j)\), each satisfying \(X=E_j+Y_j\). Every place may choose a different pair from this one list. The conclusion will say that at least one of the chosen corrections \(Y_v\) retains almost the structural value of \(X\).
 
 Two kinds of norm estimate are needed. A negative total log norm of the chosen errors expresses their combined smallness. An additional upper bound controls large coefficients in both the errors and corrections, so that smallness somewhere cannot conceal uncontrolled growth elsewhere. Write
-\(\log^+t=\max(0,\log t)\) for \(t>0\), and set \(\log^+0=0\); this counts only the positive contributions to logarithmic size. In the statement, \(B\) is a size budget and \(\sigma\) measures the negative error sum relative to that budget.
+\(\log^+t=\max(0,\log t)\) for \(t>0\), and set \(\log^+0=0\); this counts only the positive contributions to logarithmic size. The parameter \(B\) bounds the positive norm sums, and \(\sigma B\) is the required decrease in the error norm sum.
+
+The following is the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L3661-L3678}{placewise-choice proposition of the \(abc\) paper}, with its parameter \(h\) renamed \(B\) to distinguish it from the height \(h(T)\).
 
 \begin{proposition}[Placewise choice with size bounds]\label{prop:l05_choice}
 Let \(X\ne0\) be placed on \(S\) with \(w=\Delta(S)>0\). At each place choose \(X=E_v+Y_v\), \(E_v\ne0\), from a finite list of decompositions over \(K\). Suppose \(\sigma>0\), \(B>2\log2/\sigma\), and

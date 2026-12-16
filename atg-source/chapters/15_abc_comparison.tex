@@ -2,11 +2,11 @@
 
 The preceding lecture produced three integer matrices whose smallest local norms have a negative global sum. That alone is possible. This lecture states the additional simultaneous polynomial conditions that the preprint rules out, proves how this obstruction implies \(abc\), and explains the tensor that detects the contradiction. The full obstruction is a deep imported theorem. Its statement, the elementary deductions, and the distinction between the exact model and its controlled errors are kept separate.
 
-\learningaims{Read the order of quantifiers in the finite obstruction; understand why one polynomial matrix must work at every label; explain the choice of a target by small increments; calculate an ideal position test and identify the estimates needed to survive errors.}
+\learningaims{Read the order of quantifiers in the finite obstruction; understand why one polynomial matrix must work at every specified integer tuple; explain how a small increment determines the distinguished index; calculate the exact tensor contraction used in the proof and identify its error estimates.}
 
 \section{The finite obstruction, with its hypotheses}
 
-Recall the length-\(s\) Witt scheme \(W_s\) from Lecture~\ref{chap:witt}. Its coordinates \(Z_0,\ldots,Z_{s-1}\) have weights \(1,p,\ldots,p^{s-1}\). Put \(P=p^{s-1}\). For a scalar polynomial \(g\), its jet at \(z\) through weight \(D\) is the class of \(g(z+\Delta)\), using Witt addition, after discarding all increment monomials of weight greater than \(D\). This is a polynomial identity in a quotient ring, stronger than equality of values on a finite set.
+Recall the \hyperref[def:witt-vectors]{scalar coordinates on length-$s$ Witt vectors} and the \hyperref[def:witt-jet]{weighted Witt jet algebra}. The coordinates \(Z_0,\ldots,Z_{s-1}\) have weights \(1,p,\ldots,p^{s-1}\). Put \(P=p^{s-1}\). For a scalar polynomial \(g\), its jet at \(z\) through weight \(D\) is the class of \(g(z+_W\Delta)\) modulo increment monomials of weight greater than \(D\). Equality of jets is a polynomial identity in that quotient ring, stronger than equality of values on a finite set.
 
 For example, \(X^p-X\) vanishes at every element of \(\F_p\), but its expansion at \(a\in\F_p\) is
 \[
@@ -18,7 +18,18 @@ At a place \(v\) of a number field \(K\), normalize the absolute value to extend
 \[
  n_v=\frac{[K_v:\Q_{v_0}]}{[K:\Q]}.
 \]
-These weights make the product formula and heights independent of the chosen field. A \emph{totally imaginary} number field has no embedding into \(\R\); \(\Q(\sqrt{-1})\) suffices in the application below.
+These weights make the product formula and heights independent of the chosen field. A number field is \emph{totally imaginary} if it has no embedding into \(\R\); \(\Q(\sqrt{-1})\) suffices below.
+
+\begin{definition}[Row support and simultaneous matrix identities]\label{def:abc-simultaneous-identities}
+The \emph{row support} of a matrix is the set of row indices for which the row is nonzero. A family has \emph{disjoint row supports} if these sets are pairwise disjoint.
+Suppose matrices $S_{i,\nu}\in\Mat_{r\times d}(\F_p)$ and centers $z_i\in W_s(\F_p)^f$ are specified. Fix a distinguished index $i_*$. A \emph{simultaneous polynomial certificate through weight $D$} is a matrix of scalar polynomials $G\in\Mat_{d\times r}(\F_p[W_s^f])$ satisfying
+\[
+ G(S_{i,1}-S_{i,\nu})=0\text{ in the jet algebra at }z_i,
+ \qquad GS_{i_*,1}=I_d\text{ in the jet algebra at }z_{i_*}.
+\]
+The first identity is required for every $i,\nu$. All jet algebras are truncated through weight $D$ as in Definition~\ref{def:witt-jet}.
+\end{definition}
+Thus $i_*$ specifies where $G$ gives the identity; at every other center the requirement is equality of the products $GS_{i,\nu}$. The source calls $i_*$ the \emph{target}. The following theorem also imposes a degree bound on $G$, fixed before the number of centers is chosen.
 
 \begin{deepinput}[Finite obstruction, \cite{abc}, Theorem~2.1]\label{deep:abc-finite-obstruction}
 Fix integers \(s,b_0\ge2\), \(T_0\ge1\), and real constants
@@ -38,20 +49,20 @@ such that the following three requirements cannot hold simultaneously.
  \lVert z_i\rVert_\infty\le e^{2H_i/k}.
 \]
 \item For every sufficiently large multiple \(T\) of \(T_0\), there are matrices
-\(S_{i,\ell}\in\Mat_{r\times d}(\OO_K)\), \(1\le\ell\le b_0\).
+\(S_{i,\nu}\in\Mat_{r\times d}(\OO_K)\), \(1\le\nu\le b_0\).
 The common dimensions may depend on \(T\), but
 \[
  d\ge1,\qquad r/d\le A_0,
 \]
-and \(r\) is bounded by a polynomial in \(T\) for the fixed list. Each matrix has rank \(d\). At each label \(i\), the \(b_0\) matrices have disjoint row supports, and
+and \(r\) is bounded by a polynomial in \(T\) for the fixed list. Each matrix has rank \(d\). At each index \(i\), the \(b_0\) matrices have disjoint row supports, and
 \[
- \log\max_\ell\lVert S_{i,\ell}\rVert_v\le3TH_i
+ \log\max_\nu\lVert S_{i,\nu}\rVert_v\le3TH_i
  \quad(v\mid\infty),\qquad
- \sum_v n_v\min_\ell\log\lVert S_{i,\ell}\rVert_v
+ \sum_v n_v\min_\nu\log\lVert S_{i,\nu}\rVert_v
  \le-\zeta TH_i.
 \]
 Here the matrix norm is the maximum entry norm, including at infinity.
-\item For these fixed matrices and arbitrarily large primes \(p\), there is an unramified place of \(K\) with residue field \(\F_p\) such that every target \(i_*\) admits a matrix
+\item For these fixed matrices and arbitrarily large primes \(p\), there is an unramified place of \(K\) with residue field \(\F_p\) such that every distinguished index \(i_*\) admits a matrix
 \[
  G\in\Mat_{d\times r}\bigl(\F_p[W_s^f]\bigr),
  \qquad \deg G\le C_*TP,
@@ -59,47 +70,49 @@ Here the matrix norm is the maximum entry norm, including at infinity.
 with
 \[
  \begin{aligned}
- G(S_{i,1}-S_{i,\ell})&\equiv0
-       &&(1\le i\le N,\ 1\le\ell\le b_0),\\
+ G(S_{i,1}-S_{i,\nu})&\equiv0
+       &&(1\le i\le N,\ 1\le\nu\le b_0),\\
  GS_{i_*,1}&\equiv I_d
-       &&\text{at the target}.
+       &&\text{at }z_{i_*}.
  \end{aligned}
 \]
 The first congruence is at \(z_i\); all congruences are Witt jets through weight \(\rho TP\). Reduce the matrices at the indicated place and interpret the integer centers through
-\(\Z/p^s\Z\simeq W_s(\F_p)\). The matrix \(G\) may depend on \(T,p,i_*\), but for that choice must work at every label.
+\(\Z/p^s\Z\simeq W_s(\F_p)\). The matrix \(G\) may depend on \(T,p,i_*\), but for that choice must work at every center.
 \end{enumerate}
 \end{deepinput}
+
+The \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L769-L815}{original obstruction theorem} gives exactly these three groups of hypotheses.
 
 In particular, \(C_*\) and \(\rho\) are fixed \emph{before} \(k\). The bounds \(F,A_0\) may then grow with \(k\). The forbidden list length and height thresholds are independent of \(K\). Later thresholds on \(T\) and \(p\) may depend on the list and field. These dependencies are part of the theorem, rather than disposable bookkeeping: allowing the certificate degree to grow freely with the list would remove its force.
 
 \begin{example}[Why simultaneity matters]
-At one label, full column rank and disjoint row supports permit a constant \(G\): put a left inverse of each \(S_{i,\ell}\) into its corresponding column block. There is no contradiction even on jets of every order.
+At one center, full column rank and disjoint row supports permit a constant \(G\): put a left inverse of each \(S_{i,\nu}\) into its corresponding column block. There is no contradiction even on jets of every order.
 
-For a small ordinary polynomial example, use \(S_{1,1}=S_{2,1}=(1,0)^{\mathsf t}\), \(S_{1,2}=(0,2)^{\mathsf t}\), \(S_{2,2}=(0,3)^{\mathsf t}\), with centers \(0,1\). Over characteristic different from \(2,3\), no constant row can make the products agree at both labels and be \(1\) at the first. But
+For a small ordinary polynomial example, use \(S_{1,1}=S_{2,1}=(1,0)^{\mathsf t}\), \(S_{1,2}=(0,2)^{\mathsf t}\), \(S_{2,2}=(0,3)^{\mathsf t}\), with centers \(0,1\). Over characteristic different from \(2,3\), no constant row can make the products agree at both centers and be \(1\) at the first. But
 \[
  G(t)=\left(1,\frac{3-t}{6}\right)
 \]
 does so at order zero. Increasing the allowed degree changes the problem. This example illustrates simultaneous interpolation; it does not satisfy or disprove the full obstruction's quantitative hypotheses.
 \end{example}
 
-\section{From exceptional triples to forbidden data}
+\section{Deduction of abc from the finite obstruction}
 
 Fix \(0<\eta<1\). The construction of Lecture~\ref{chap:abc-arithmetic} uses \(\epsilon=\eta/1000\), \(E=\lceil3/\epsilon\rceil\), and \(U_0=E(E+1)/2\). Its missing polynomial ingredient is the following consequence of the preprint's simultaneous vanishing theorem.
 
 \begin{deepinput}[Simultaneous certificates from triples]\label{deep:abc-certificates}
-The construction in \cite[Section~3, Nonvanishing at the target, and Section~4]{abc} supplies fixed integers \(s\ge2,T_0\ge1\), a constant \(\rho>0\), and an exclusion bound \(Z_{\rm bad}\). After choosing \(k\) sufficiently large, the probes have
+The construction in \cite[Section~3, Nonvanishing at the distinguished center, and Section~4]{abc} supplies fixed integers \(s\ge2,T_0\ge1\), a constant \(\rho>0\), and an exclusion bound \(Z_{\rm bad}\). After choosing \(k\) sufficiently large, the matrices have
 \[
  b_0=3,\quad C_*=s+4,\quad \zeta=\eta/4,\quad
  F=1+3E(k+1),\quad
  A_0=3\left(\frac{k+U_0+3}{\rho}\right)^F.
 \]
-From \(N+Z_{\rm bad}\) exceptional triples with a common array of digit counts, one can retain \(N\) labels and an infinite set of primes \(p\equiv1\pmod4\) for which every retained target has the certificates in Deep Input~\ref{deep:abc-finite-obstruction}, for all sufficiently large multiples \(T\) of \(T_0\).
+From \(N+Z_{\rm bad}\) exceptional triples with a common tuple of digit counts, one can retain \(N\) indices and an infinite set of primes \(p\equiv1\pmod4\) for which every retained index has the certificates in Deep Input~\ref{deep:abc-finite-obstruction}, for all sufficiently large multiples \(T\) of \(T_0\).
 \end{deepinput}
 
-The choice of one fixed sublist is significant. At each sufficiently large allowed prime at most \(Z_{\rm bad}\) targets are lost. There are finitely many \(N\)-element subsets, so one subset works for infinitely many primes. The auxiliary field \(K=\Q(\sqrt{-1})\) has a degree-one unramified place above these primes. Passing from rational matrices to this field leaves the normalized sums of local norms unchanged.
+The choice of one fixed sublist is significant. At each sufficiently large allowed prime at most \(Z_{\rm bad}\) indices are excluded. There are finitely many \(N\)-element subsets, so one subset works for infinitely many primes. The auxiliary field \(K=\Q(\sqrt{-1})\) has a degree-one unramified place above these primes. Passing from rational matrices to this field leaves the normalized sums of local norms unchanged.
 
 \begin{theorem}[Deduction of classical \(abc\)]\label{thm:abc-deduction}
-Deep Inputs~\ref{deep:abc-finite-obstruction} and \ref{deep:abc-certificates}, together with the probe estimates of the preceding lecture, imply Definition~\ref{def:abc-statement}.
+Deep Inputs~\ref{deep:abc-finite-obstruction} and \ref{deep:abc-certificates}, together with the matrix estimates of the preceding lecture, imply Definition~\ref{def:abc-statement}.
 \end{theorem}
 \begin{proof}
 If the assertion fails, Proposition~\ref{prop:abc-finite-exceptions} gives some \(\eta\) with unbounded exceptional heights. Make the parameter choices above, and obtain \(N,\Lambda,H_{\min}\) from the obstruction. Choose a separated list of
@@ -108,24 +121,24 @@ If the assertion fails, Proposition~\ref{prop:abc-finite-exceptions} gives some 
 \]
 exceptional triples, increasing \(H_{\min}\) to meet the earlier elementary estimates.
 
-Each of the \(3E\) digit counts lies between \(1\) and \(k+1\). By the pigeonhole principle, \(N+Z_{\rm bad}\) triples share one array. Passing to this sublist preserves the height separation. Deep Input~\ref{deep:abc-certificates} supplies a fixed \(N\)-element sublist and certificates.
+Each of the \(3E\) digit counts lies between \(1\) and \(k+1\). By the pigeonhole principle, \(N+Z_{\rm bad}\) triples share one tuple of digit counts. Passing to this sublist preserves the height separation. Deep Input~\ref{deep:abc-certificates} supplies a fixed \(N\)-element sublist and certificates.
 
 Its integer coordinates satisfy the size bound. The Taylor matrices are integral and have full column rank. Their row number is a polynomial in \(T\), their aspect ratio is bounded by \(A_0\), and the previous lecture proves the required negative local sum and archimedean bounds. All three forbidden requirements therefore hold, a contradiction.
 \end{proof}
 
 This argument establishes a finite exceptional set for each tolerance. Its bound on separated lists alone does not locate the greatest exceptional height. The explicit threshold stated in \cite[Theorem~A]{abc} uses the additional effective Vojta argument, rather than this deduction alone.
 
-\section{How a polynomial becomes a common matrix}
+\section{Simultaneous polynomial identities and matrix normalization}
 
-The certificate is not obtained by merely reducing the three probes. It uses their Taylor coefficient structure. If \(B_\ell(t)\) is a polynomial of degree at most \(L_\ell\), then
+The certificate is not obtained by merely reducing the three Taylor matrices. It uses their Taylor coefficient structure. If \(B_\nu(t)\) is a polynomial of degree at most \(L_\nu\), then
 \[
- \sum_I[t^I]B_\ell(t)\, S_{i,\ell}[(\ell,I),J]
- =[u^J]\bigl(B_\ell(z_i+u)h_\ell(z_i+u)\bigr).
+ \sum_I[t^I]B_\nu(t)\, S_{i,\nu}[(\nu,I),J]
+ =[u^J]\bigl(B_\nu(z_i+u)h_\nu(z_i+u)\bigr).
 \]
-Thus a row acting on a probe is an ordinary Taylor expansion. Allowing the coefficients of \(B_\ell\) to depend on Witt variables makes it possible to impose the same expansion at many Witt centers.
+Thus a row acting on a Taylor matrix is an ordinary Taylor expansion. Allowing the coefficients of \(B_\nu\) to depend on Witt variables makes it possible to impose the same expansion at many Witt centers.
 
 The deep vanishing construction produces three polynomial multiples
-\(\Psi_\ell(Z,t)=h_\ell(t)B_\ell(Z,t)\) that have the same product of Witt and ordinary jets at every label. It reserves \(J_0\) ordinary degrees by requiring \(\deg_t B_\ell\le L_\ell-J_0\). Their common value \(\Omega_*\) at the target has nonzero constant term. For each ordinary multi-index \(J\), choose
+\(\Psi_\nu(Z,t)=h_\nu(t)B_\nu(Z,t)\) that have the same product of Witt and ordinary jets at every center. It reserves \(J_0\) ordinary degrees by requiring \(\deg_t B_\nu\le L_\nu-J_0\). Their common value \(\Omega_*\) at the distinguished center has nonzero constant term. For each ordinary multi-index \(J\), choose
 \[
  V_J=\frac{u^J}{\Omega_*}
 \]
@@ -133,11 +146,11 @@ in that finite jet ring. This division is elementary: if \(\Omega_*=c+n\), \(c\n
 \[
  c^{-1}\sum_{a=0}^{q-1}(-n/c)^a.
 \]
-Translate \(V_J\) back to a polynomial in \(Z,t\). Its ordinary degree is at most \(J_0\), so \(V_JB_\ell\) still has degree at most \(L_\ell\) and its full coefficient list fits the probe's rows. Use these coefficients as row \(J\) of \(G\). The displayed pairing gives equal products at every label and, at the target,
+Translate \(V_J\) back to a polynomial in \(Z,t\). Its ordinary degree is at most \(J_0\), so \(V_JB_\nu\) still has degree at most \(L_\nu\) and its full coefficient list is indexed by the matrix's rows. Use these coefficients as row \(J\) of \(G\). The displayed pairing gives equal products at every center and, at the distinguished center,
 \[
- (GS_{i_*,\ell})_{J,K}=[u^K]u^J=\mathbf1_{J=K}.
+ (GS_{i_*,\nu})_{J,K}=[u^K]u^J=\mathbf1_{J=K}.
 \]
-This proves the normalization mechanism. For example, modulo \(u^2\), multiplication by \(1-u\) normalizes a common value \(1+u\) to \(1\).
+This proves the matrix normalization. For example, modulo \(u^2\), multiplication by \(1-u\) normalizes a common value \(1+u\) to \(1\).
 
 The initial polynomial construction may use coefficients in \(\overline{\F}_p\). The certificate equations with the specified degree bound are a finite linear system over \(\F_p\) in the coefficients of \(G\). Solvability is determined by the ranks of its coefficient and augmented matrices, and these ranks do not change on extending the field. Thus a solution over \(\overline{\F}_p\) descends to a solution over \(\F_p\), as required by the obstruction.
 
@@ -148,20 +161,20 @@ There is an elementary identity at the center of that separation. Put \(U=Z_0^P\
  Z_0=\bar z_i+\xi_0,\qquad t=\bar z_i+u,\qquad
  U-t=\xi_0^P-u.
 \]
-This uses the characteristic-\(p\) identity \((x+y)^P=x^P+y^P\) and \(\bar z_i^P=\bar z_i\). A power of \(\xi_0^P\) spends \(P\) units of Witt weight, whereas a power of \(u\) spends one unit of ordinary degree. The two allowed budgets are \(\rho TP\) and \(J_0=\lfloor\rho T\rfloor\). In any expansion of a monomial in \(U-t\) of total degree greater than \(2J_0\), either more than \(J_0\) factors supply Frobenius powers or more than \(J_0\) supply ordinary increments. Every term is therefore zero on the product of jets.
+This uses the characteristic-\(p\) identity \((x+y)^P=x^P+y^P\) and \(\bar z_i^P=\bar z_i\). A power of \(\xi_0^P\) has Witt weight \(P\), whereas a power of \(u\) has ordinary degree one. The two truncation bounds are \(\rho TP\) and \(J_0=\lfloor\rho T\rfloor\). In any expansion of a monomial in \(U-t\) of total degree greater than \(2J_0\), either more than \(J_0\) factors supply Frobenius powers or more than \(J_0\) supply ordinary increments. Every term is therefore zero on the product of jets.
 
-One may consequently replace \(Q(U)\) by its Taylor expansion about \(t\), truncated at total degree \(2J_0\), without changing those product jets. The high ordinary powers remain in \(Q\)'s coefficients in \(t\); only the bounded discrepancy powers remain in \(Z\). Give slot \(j\) the second weight \(jp^j\), called its energy, and add these weights on products. Every positive slot has energy at least its weighted degree, while slot zero has energy zero. The energy bound from the simultaneous construction confines all the uncontrolled degree growth to these base powers. This explains the different jobs of the two gradings and of the two independent sets of Taylor variables.
+One may consequently replace \(Q(U)\) by its Taylor expansion about \(t\), truncated at total degree \(2J_0\), without changing those product jets. The high ordinary powers remain in \(Q\)'s coefficients in \(t\); only the bounded discrepancy powers remain in \(Z\). Use the \hyperref[def:witt-weighted-degree]{auxiliary weight} \(jp^j\) on coordinate \(j\). For \(j>0\) it is at least the weight \(p^j\), while coordinate zero has auxiliary weight zero. The auxiliary degree bound from the simultaneous construction confines all the uncontrolled degree growth to these base powers. This explains the different jobs of the two gradings and of the two independent sets of Taylor variables.
 
-\section{The tensor whose position can be detected}
+\section{Selecting an index and constructing a tensor}
 
 We now explain the proof of the obstruction itself. The geometric functional is denoted by \(\Phi\); the source calls it \(H\). It is scalar invariant, additive on tensor products, and nonincreasing under separate linear maps at the placed factor locations. Its adelic comparison may use distributions of local functionals \(P_v\). No canonical local choice is assumed.
 
 Rational interpolation transports put the jet coefficient spaces at the different centers into a common linear-algebra construction. One retains auxiliary basis indices needed to specify translations. The paper calls these indices masks and calls the transported subspaces packets. The polynomial matrix \(G\) becomes a linear map on these subspaces. Constructing transports of controlled height and small rank error is imported from \cite[Sections~5--8]{abc}.
 
-For each label let \(W_i\) be its transported tensor. Attach the differences \(S_{i,1}-S_{i,\ell}\), and combine all blocks up to label \(j\) into \(U_j\). Crucially, record the block choice at one point \(M\) only. This is not a direct sum at all the factor locations.
+For each index $i$, let \(W_i\) be its transported tensor. Attach the differences \(S_{i,1}-S_{i,\ell}\), and combine all blocks with indices at most \(j\) into \(U_j\). Crucially, record the block choice at one point \(M\) only. This is not a direct sum at all the factor locations.
 
 Projection to earlier blocks gives
-\(\Phi(U_1)\le\cdots\le\Phi(U_N)\). The construction bounds the total increase by a quantity independent of the number of labels. If this bound is \(B_{\rm range}\), telescoping proves that some \(2\le i_*\le N\) satisfies
+\(\Phi(U_1)\le\cdots\le\Phi(U_N)\). The construction bounds the total increase by a quantity independent of the number of indices. If this bound is \(B_{\rm range}\), telescoping proves that some \(2\le i_*\le N\) satisfies
 \[
  \Phi(U_{i_*})-\Phi(U_{i_*-1})
  \le\frac{B_{\rm range}}{N-1}.
@@ -171,53 +184,55 @@ Choose the list long enough that this is at most \(1/m_*\), where \(m_*\) is the
  U=U_{i_*-1},\quad U'=U_{i_*},\quad
  C=W_{i_*}\otimes S_{i_*,1}.
 \]
-The certificates were required for \emph{every} target so that this later choice is legitimate.
+The \hyperref[def:abc-simultaneous-identities]{simultaneous polynomial certificates} were required for \emph{every} distinguished index so that this later choice is legitimate.
 
-Insert \(C\) in every possible position among \(m-1\) copies of \(U\):
+\begin{definition}[A tensor recording one distinguished position]\label{def:abc-position-tensor}
+Suppose $U,C\in\bigotimes_{x\in S}V_x$ have the same \hyperref[def:l03_placed_tensor]{placed factor spaces}, with $M\in S$, and let $m\ge1$. In $\bigotimes_{x\in S}V_x^{\otimes m}$, group together the $m$ factors at each point $x$. Add a factor $K^m$ at $M$, with its standard basis $e_1,\ldots,e_m$, and define
 \[
  X_m=\sum_{k=1}^m e_k^{(M)}\otimes
  U^{\otimes(k-1)}\otimes C\otimes U^{\otimes(m-k)}.
 \]
-The new basis index \(k\) occurs initially only at \(M\).
+The superscript $(M)$ records the placement of this additional factor. Its index $k$ specifies the unique tensor-product position occupied by $C$.
+\end{definition}
 
-This tensor \(X_m\) is fixed before an arithmetic place is chosen. At different places we will decompose this same tensor in different ways. The polynomial certificate supplies maps that test the distinguished position, while the arithmetic estimates control the resulting remainders. Merely displaying the coefficient array for \(X_m\) would supply neither estimate.
+This tensor \(X_m\) is fixed before an arithmetic place is chosen. At different places we will decompose this same tensor in different ways. The polynomial certificate supplies maps that test the distinguished position, while the arithmetic estimates control the resulting remainders. Merely displaying the coefficient family of \(X_m\) would supply neither estimate.
 
 \begin{example}[An exact algebraic model of the test]\label{exm:abc-ideal-test}
 Let \(u,c\) be a basis of a two-dimensional space, and let
-\(\delta(u)=0,\ \delta(c)=1\). For \(m=3\), the three words are
+\(\delta(u)=0,\ \delta(c)=1\). For \(m=3\), the three pure tensors are
 \[
  c\otimes u\otimes u,\quad
  u\otimes c\otimes u,\quad
  u\otimes u\otimes c.
 \]
-Apply \(\delta\) to factor \(j\), preserving the other factors in order. On the word with distinguished position \(k\), the result is
+Apply \(\delta\) to factor \(j\), preserving the other factors in order. On the tensor with distinguished position \(k\), the result is
 \(\mathbf1_{j=k}u\otimes u\). If two testing locations both carry \(j\) and the original location carries \(k\), the surviving tensor is
 \[
  \left(\sum_{j=1}^3e_j\otimes e_j\otimes e_j\right)
        \otimes u\otimes u.
 \]
-This is a literal calculation. In the actual argument, the decoder replaces \(\delta\): it kills transported probe differences and returns identities from the target probe, with errors that must be estimated.
+In the actual argument, the linear map constructed from $G$ replaces $\delta$. The identities in Definition~\ref{def:abc-simultaneous-identities} make it annihilate the transported matrix differences and send the distinguished matrix to an identity matrix. Rational transport and reduction introduce errors; the source gives quantitative bounds for those errors.
 \end{example}
 
 \section{The arithmetic upper bound and geometric lower bound}
 
-At every place choose the smallest target probe, and substitute
+At every place $v$ choose $a(v)$ minimizing $\lVert S_{i_*,a(v)}\rVert_v$, and substitute
 \[
  S_{i_*,1}=S_{i_*,a(v)}+
               (S_{i_*,1}-S_{i_*,a(v)})
 \]
-in all positions of \(X_m\), obtaining \(X_m=E_v+Y_v\). A single linear map at \(M\) extracts \(Y_v\) from \((U')^{\otimes m}\): keep words with one new difference block and all other blocks from \(U\), and record that block's position. Consequently
+in all positions of \(X_m\), obtaining \(X_m=E_v+Y_v\). A single linear map at \(M\) extracts \(Y_v\) from \((U')^{\otimes m}\): retain summands with one new difference block and all other blocks from \(U\), and record that block's position. Consequently
 \[
  \Phi(Y_v)\le m\Phi(U')\le m\Phi(U)+1
  \quad(1\le m\le m_*).
 \]
 Handling all positions by one map avoids a separate \(\log m\) loss.
 
-The target saving makes the sum of log norms of \(E_v\) negative. The previous heights contribute only
+The local norm bound for $S_{i_*,a(v)}$ makes the sum of log norms of \(E_v\) negative. The previous heights contribute only
 \[
  \sum_{i<i_*}H_i\le\frac{H_{i_*}}{\Lambda-1},
 \]
-so choosing \(\Lambda\) large relative to \(m_*\) makes even \(m_*-1\) earlier factors affordable.
+so choosing \(\Lambda\) large relative to \(m_*\) bounds the total logarithmic norm contribution of the \(m_*-1\) earlier factors.
 
 \begin{deepinput}[Upper comparison in the assembled construction]\label{deep:abc-upper}
 The adelic comparison of \cite[Theorem~A.1]{adelic}, in the form of \cite[Section~9, Placewise choice; Section~11, A single distinguished probe]{abc}, gives
@@ -233,7 +248,7 @@ where, writing \(w\) for the placement's half-perimeter,
 This applies to the controlled transports above once their height and dimension thresholds are met. In particular \(L_c\) is independent of \(m\).
 \end{deepinput}
 
-More explicitly, the placewise estimate applies when \(X=E_v+Y_v\) is chosen from finitely many decompositions over the number field, every \(E_v\ne0\), and
+The \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L3661-L3676}{placewise-choice proposition} states the estimate used here. More explicitly, it applies when \(X=E_v+Y_v\) is chosen from finitely many decompositions over the number field, every \(E_v\ne0\), and
 \[
  \begin{split}
  \sum_v n_v\log F_v(E_v)&\le-\sigma h,\\
@@ -242,13 +257,13 @@ More explicitly, the placewise estimate applies when \(X=E_v+Y_v\) is chosen fro
  \qquad h>2\log2/\sigma .
  \end{split}
 \]
-Here \(F_v\) is the maximum norm at finite places and the Euclidean coefficient norm at infinity, and \(\log^+x=\max(0,\log x)\), with \(\log^+0=0\). Its conclusion is
+Here \(F_v\) is the \hyperref[def:l05_local_norms]{local coefficient norm}: the maximum norm at finite places and the Euclidean norm at infinity, and \(\log^+x=\max(0,\log x)\), with \(\log^+0=0\). Its conclusion is
 \[
  \Phi(X)\le\max_v\Phi(Y_v)
        +w\log\frac{3}{2^\alpha-1},
  \qquad \alpha=\frac{\sigma}{2(\sigma+20)}.
 \]
-The positive-part bounds prevent one decomposition from hiding an uncontrolled large term. Passing from maximum to Euclidean norms at infinity costs at most half the logarithm of the number of entries. The polynomial dimension bounds in the obstruction make that cost negligible compared with the target height. Thus the local minimum calculation is used together with size, dimension, and structural bounds, not as a stand-alone product formula.
+The positive-part bounds prevent one decomposition from hiding an uncontrolled large term. Passing from maximum to Euclidean norms at infinity costs at most half the logarithm of the number of entries. The polynomial dimension bounds in the obstruction make that cost negligible compared with the distinguished height $H_{i_*}$. Thus the local minimum calculation is used together with size, dimension, and structural bounds, not as a stand-alone product formula.
 
 For the geometry, rename the fourth point \(Q\) to avoid confusing it with the integer parameter \(T\). Use
 \[
@@ -265,7 +280,7 @@ Copying an index already shared at \(A,M\) to \(L\) costs at most
 \]
 The construction makes this at most \((e/10)\log m\). A positive fraction of \(e\log m\) therefore survives the costs of choosing and copying the test position.
 
-The real test is not exactly the ideal test. The source bounds each single-factor decoding error below the ideal reference by \(c_0nB\), using two matrix flattenings of the same error tensor. Here \(n\) counts parallel factors and \(B\) is a fixed large accuracy parameter. At a fixed test position \(j\), all mismatches group into
+Write $\operatorname{Act}$ for the linear map obtained from $G$ after the rational transport and residue-field comparison, and $C_{\rm id}$ for the identity tensor which the exact polynomial identities would produce. The source bounds the structural functional of each single-factor error below that of the ideal reference by \(c_0nB\), using two matrix flattenings of the same error tensor. Here \(n\) counts parallel factors and \(B\) is a fixed large accuracy parameter. At a fixed position \(j\), all mismatches group into
 \[
  X_{m-1}\otimes\operatorname{Act}(U),
 \]
@@ -283,17 +298,17 @@ For the same construction, \cite[Section~12, Testing the distinguished position]
  85enB\le L_c+n\bigl(|MQ|+s_A\log C_{\rm dim}\bigr)
              +(2w+e)\log2+o_{p\to\infty}(1).
 \]
-Here \(C_{\rm dim}\) bounds a ratio of packet-space dimensions. The geometry, \(e>0\), \(L_c\), and \(C_{\rm dim}\) are fixed before \(B\). The characteristic-zero construction, including \(m,n,B\), is fixed before taking \(p\) to infinity.
+Here \(C_{\rm dim}\) bounds a ratio of dimensions of the transported coefficient spaces. The geometry, \(e>0\), \(L_c\), and \(C_{\rm dim}\) are fixed before \(B\). The characteristic-zero construction, including \(m,n,B\), is fixed before taking \(p\) to infinity.
 \end{deepinput}
 
 Divide by \(n\ge1\), let \(p\to\infty\), and choose \(B\) so large that \(85eB\) exceeds the resulting constant. This is the contradiction. The difficult transport and rank estimates ensure that the ideal calculation's \(\log m\) gain remains available; drawing the diagonal index alone would not prove the theorem.
 
-\sourceboundary{The finite obstruction is quoted with its material bounds from \cite[Theorem~2.1]{abc}. The deduction of \(abc\), the coefficient normalization, the increment selection, and the small decoder model were proved here. Simultaneous Witt vanishing, rational transport, adelic and residue comparison, and the quantitative decoding-error estimates are imported from \cite[Sections~3--12]{abc}, using \cite{atg,adelic}. These notes explain their roles and do not independently verify those research arguments or their formalizations.}
+\sourceboundary{The finite obstruction is quoted with its material bounds from \cite[Theorem~2.1]{abc}. The deduction of \(abc\), the coefficient normalization, the increment selection, and the exact contraction example were proved here. Simultaneous Witt vanishing, rational transport, adelic and residue comparison, and the quantitative decoding-error estimates are imported from \cite[Sections~3--12]{abc}, using \cite{atg,adelic}. These notes explain their roles and do not independently verify those research arguments or their formalizations.}
 
 \section*{Exercises}
 
 \begin{exercise}\label{ex:abc8-two-labels}
-Verify every assertion in the two-label ordinary polynomial example. Show that after normalizing the first label, no constant \(G\) works at both labels, while the stated linear \(G(t)\) does.
+Verify every assertion in the two-label ordinary polynomial example. Show that after normalizing the first label, no constant \(G\) works at both centers, while the stated linear \(G(t)\) does.
 \end{exercise}
 
 \begin{exercise}\label{ex:abc8-unit-jets}
@@ -301,11 +316,11 @@ In \(A=\F_p[u,v]/(u,v)^3\), invert \(\Omega=2+u+v^2\) when \(p\ne2\). Explain ho
 \end{exercise}
 
 \begin{exercise}\label{ex:abc8-increments}
-Suppose \(a_1\le\cdots\le a_N\) and \(a_N-a_1\le B_0\). Prove that if \(N-1\ge m_*B_0\), some increment is at most \(1/m_*\). Explain why this target must be chosen before selecting its polynomial certificate, but need not be chosen before proving that every target admits one.
+Suppose \(a_1\le\cdots\le a_N\) and \(a_N-a_1\le B_0\). Prove that if \(N-1\ge m_*B_0\), some increment is at most \(1/m_*\). Explain why this distinguished index must be chosen before selecting its polynomial certificate, but need not be chosen before proving that every index admits one.
 \end{exercise}
 
 \begin{exercise}\label{ex:abc8-position}
-Generalize Example~\ref{exm:abc-ideal-test} to arbitrary \(m\). For \(m=4\) and test position \(j=2\), list the three mismatched words after removing the tested factor, and identify \(X_3\).
+Generalize Example~\ref{exm:abc-ideal-test} to arbitrary \(m\). For \(m=4\) and test position \(j=2\), list the three mismatched tensor products after removing the tested factor, and identify \(X_3\).
 \end{exercise}
 
 \begin{exercise}\label{ex:abc8-separation}

@@ -71,7 +71,7 @@
 <li><a href="geometric-functionals.html"><span class="nav-number">03</span><span>A geometric invariant of a placed tensor</span></a></li>
 <li><a href="arithmetic-stability.html"><span class="nav-number">04</span><span>Arithmetic stability: two kinds of error</span></a></li>
 <li><a href="adelic-comparison.html"><span class="nav-number">05</span><span>Local norms and a global tensor comparison</span></a></li>
-<li><a href="constructing-functionals.html"><span class="nav-number">06</span><span>How the tensor measurements are constructed</span></a></li>
+<li><a href="constructing-functionals.html"><span class="nav-number">06</span><span>Construction of the tensor functionals</span></a></li>
 <li><a href="spectral-construction.html"><span class="nav-number">07</span><span>Constructing spectral assignments from tensor operations</span></a></li>
 <li><a href="euclidean-construction.html"><span class="nav-number">08</span><span>From spectral points to Euclidean tensor functionals</span></a></li>
 <li><a href="arithmetic-construction.html"><span class="nav-number">09</span><span>Constructing the arithmetic comparison</span></a></li>
@@ -91,6 +91,7 @@
 </ol></section>
 <section class="nav-group"><h2>Reference and teaching</h2><ol>
 <li><a href="about.html">How to use the notes</a></li>
+<li><a href="definitions.html">Definitions</a></li>
 <li><a href="notation.html" class="current" aria-current="page">Notation</a></li>
 <li><a href="solutions.html">Exercise solutions</a></li>
 <li><a href="teaching.html">Teaching guide</a></li>
@@ -106,7 +107,7 @@
         </header>
         <article class="content" id="lecture-content">
           <span id="app:notation" class="chapter-anchor"></span>
-<nav class="toc" aria-label="On this page"><p><strong>On this page</strong></p><ol><li><a href="#a.1-arithmetic-and-heights">A.1 Arithmetic and heights</a></li><li><a href="#a.2-tensors-and-structural-size">A.2 Tensors and structural size</a></li><li><a href="#a.3-the-construction-sequence">A.3 The construction sequence</a></li><li><a href="#a.4-witt-coordinates-and-jets">A.4 Witt coordinates and jets</a></li><li><a href="#a.5-application-specific-quantities">A.5 Application-specific quantities</a></li><li><a href="#a.6-transcendence-and-field-differentials">A.6 Transcendence and field differentials</a></li></ol></nav><p>The same letter can have different local roles in different application chapters. The entries below give the persistent conventions. A definition made inside an application takes precedence over a generic use of the symbol.</p>
+<nav class="toc" aria-label="On this page"><p><strong>On this page</strong></p><ol><li><a href="#a.1-arithmetic-and-heights">A.1 Arithmetic and heights</a></li><li><a href="#a.2-tensors-and-structural-size">A.2 Tensors and structural size</a></li><li><a href="#a.3-the-construction-sequence">A.3 The construction sequence</a></li><li><a href="#a.4-witt-coordinates-and-jets">A.4 Witt coordinates and jets</a></li><li><a href="#a.5-application-specific-quantities">A.5 Application-specific quantities</a></li><li><a href="#a.6-transcendence-and-field-differentials">A.6 Transcendence and field differentials</a></li></ol></nav><p>This appendix recalls notation defined in the lectures. It is a reference, not a list of prerequisites. The same letter can have different roles in different applications; the definition in the relevant lecture specifies its meaning.</p>
 <h2 id="a.1-arithmetic-and-heights">A.1 Arithmetic and heights</h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -117,42 +118,46 @@
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(v_p(x)\)</span></td>
-<td style="text-align: left;">Exponent of the prime <span class="math inline">\(p\)</span> in a nonzero rational number; <span class="math inline">\(v_p(0)=+\infty\)</span>.</td>
+<td style="text-align: left;"><span class="math inline">\(A=(a_\alpha)_{\alpha\in I}\)</span></td>
+<td style="text-align: left;">A finite indexed family of coefficients. For a polynomial these are its monomial coefficients; for a tensor they are its coordinates in specified bases. See Definition <a href="arithmetic-size.html#def:l01_coefficients">1.13</a>.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><span class="math inline">\(|x|_p=p^{-v_p(x)}\)</span></td>
-<td style="text-align: left;">The normalized <span class="math inline">\(p\)</span>-adic absolute value.</td>
+<td style="text-align: left;"><span class="math inline">\(v_p(x)\)</span></td>
+<td style="text-align: left;">The <a href="arithmetic-size.html#def:l01_padic"><span class="math inline">\(p\)</span>-adic valuation</a>: the exponent of <span class="math inline">\(p\)</span> in a nonzero rational number; <span class="math inline">\(v_p(0)=+\infty\)</span>.</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(|x|_p=p^{-v_p(x)}\)</span></td>
+<td style="text-align: left;">The normalized <a href="arithmetic-size.html#def:l01_padic"><span class="math inline">\(p\)</span>-adic absolute value</a>.</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;"><span class="math inline">\({\mathbb{Q}}_p,{\mathbb{Z}}_p\)</span></td>
 <td style="text-align: left;">The completion of <span class="math inline">\({\mathbb{Q}}\)</span> for <span class="math inline">\(|\cdot|_p\)</span>, and its subring <span class="math inline">\(|x|_p\le1\)</span>. Equivalently <span class="math inline">\({\mathbb{Z}}_p=\varprojlim_s{\mathbb{Z}}/p^s{\mathbb{Z}}\)</span>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(v\mid p,\quad v\mid\infty\)</span></td>
 <td style="text-align: left;">A finite place above <span class="math inline">\(p\)</span>, or an archimedean place, of a number field. These are arithmetic places, not the points in a tensor placement.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><span class="math inline">\(n_v\)</span></td>
-<td style="text-align: left;">The local weight <span class="math inline">\([K_v:{\mathbb{Q}}_{v_0}]/[K:{\mathbb{Q}}]\)</span>, with compatible absolute values.</td>
+<td style="text-align: left;">The <a href="adelic-comparison.html#def:l05_number_field_places">local weight</a> <span class="math inline">\([K_v:{\mathbb{Q}}_{v_0}]/[K:{\mathbb{Q}}]\)</span>, with compatible absolute values.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(F_v(T)\)</span></td>
-<td style="text-align: left;">Maximum coefficient norm at a finite place; Euclidean coefficient norm at an archimedean place, in the specified bases.</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(h(P)\)</span></td>
-<td style="text-align: left;">Absolute logarithmic projective height. Over <span class="math inline">\({\mathbb{Q}}\)</span>, for primitive integral coordinates, <span class="math inline">\(h(P)=\log\max_i|x_i|\)</span>.</td>
+<td style="text-align: left;">The <a href="adelic-comparison.html#def:l05_local_norms">local coefficient norm</a>: maximum at a finite place, Euclidean at an archimedean place, in the specified bases.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><span class="math inline">\(h(T)=\sum_v n_v\log F_v(T)\)</span></td>
-<td style="text-align: left;">The coefficient height using Euclidean archimedean norms. It differs from the maximum-norm projective height by a dimension-dependent bounded amount.</td>
+<td style="text-align: left;"><span class="math inline">\(h(P)\)</span></td>
+<td style="text-align: left;">Absolute logarithmic projective height. Over <span class="math inline">\({\mathbb{Q}}\)</span>, the <a href="arithmetic-size.html#def:l01_projective_height">definition</a> uses primitive integral coordinates: <span class="math inline">\(h(P)=\log\max_i|x_i|\)</span>.</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(h(T)=\sum_v n_v\log F_v(T)\)</span></td>
+<td style="text-align: left;">The <a href="adelic-comparison.html#def:l05_height">coefficient height</a>, using Euclidean archimedean norms. It differs from the maximum-norm projective height by a dimension-dependent bounded amount.</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\mathop{\mathrm{rad}}(n)\)</span></td>
 <td style="text-align: left;">Product of the distinct prime divisors of a positive integer <span class="math inline">\(n\)</span>, with <span class="math inline">\(\mathop{\mathrm{rad}}(1)=1\)</span>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(O(1),\ o(H)\)</span></td>
 <td style="text-align: left;">A bounded quantity, or a quantity divided by <span class="math inline">\(H\)</span> tending to zero. Always check which data are fixed in the surrounding statement.</td>
 </tr>
@@ -172,27 +177,27 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(T\in\bigotimes_{i=1}^r V_i\)</span></td>
-<td style="text-align: left;">A tensor with specified factors. After choosing bases it is an array with one index for each factor.</td>
+<td style="text-align: left;">A tensor with specified factors. Choosing bases gives coordinates <span class="math inline">\(t_{i_1,\ldots,i_r}\)</span>, with one index for each factor.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(T\rightsquigarrow S\)</span></td>
-<td style="text-align: left;">A restriction: separate linear maps on the specified groups of factors send <span class="math inline">\(T\)</span> to <span class="math inline">\(S\)</span>.</td>
+<td style="text-align: left;">A <a href="matrices-and-tensors.html#def:l02_restriction">restriction</a>: separate linear maps on the specified groups of factors send <span class="math inline">\(T\)</span> to <span class="math inline">\(S\)</span>.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Flattening</td>
+<td style="text-align: left;"><a href="matrices-and-tensors.html#def:l02_flattening">Flattening</a></td>
 <td style="text-align: left;">Group a subset of the factors on one side and the remaining factors on the other, and view the tensor as a matrix.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Tensor rank</td>
+<td style="text-align: left;"><a href="matrices-and-tensors.html#def:l02_tensor_rank">Tensor rank</a></td>
 <td style="text-align: left;">Least number of pure tensors whose sum is <span class="math inline">\(T\)</span>. It is not the geometric functional <span class="math inline">\(\Phi\)</span>.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\widetilde R_F(T)\)</span></td>
-<td style="text-align: left;">Asymptotic tensor rank: the limit of <span class="math inline">\(R_F(T^{\otimes n})^{1/n}\)</span>, where <span class="math inline">\(R_F\)</span> denotes tensor rank over <span class="math inline">\(F\)</span>.</td>
+<td style="text-align: left;"><a href="constructing-functionals.html#def:l13_asymptotic_rank">Asymptotic tensor rank</a>: the limit of <span class="math inline">\(R_F(T^{\otimes n})^{1/n}\)</span>, where <span class="math inline">\(R_F\)</span> denotes tensor rank over <span class="math inline">\(F\)</span>.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\varphi(T)\)</span></td>
-<td style="text-align: left;">A spectral point: a nonnegative assignment, monotone under restriction, additive under direct sums, and multiplicative under tensor products, with <span class="math inline">\(\varphi(\mathbf1)=1\)</span>.</td>
+<td style="text-align: left;">A <a href="spectral-construction.html#def:l15_spectral">spectral point</a>: a nonnegative real-valued function, monotone under restriction, additive under direct sums, and multiplicative under tensor products, with <span class="math inline">\(\varphi(\mathbf1)=1\)</span>.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(T\otimes S\)</span></td>
@@ -200,19 +205,19 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(T\oplus S\)</span></td>
-<td style="text-align: left;">Block direct sum at every factor. A label added at only one factor is a different construction.</td>
+<td style="text-align: left;"><a href="matrices-and-tensors.html#def:l02_direct_sum">Block direct sum</a> at every factor. A label added at only one factor is a different construction.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(D_I(d)\)</span></td>
-<td style="text-align: left;">The shared-index tensor <span class="math inline">\(\sum_{j=1}^d\bigotimes_{x\in I} e_j\)</span>, with factors at the points of <span class="math inline">\(I\)</span>.</td>
+<td style="text-align: left;">The <a href="matrices-and-tensors.html#def:l02_partial_diagonal">diagonal tensor</a> <span class="math inline">\(\sum_{j=1}^d\bigotimes_{x\in I} e_j\)</span>, with factors at the points of <span class="math inline">\(I\)</span>.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\Delta(I)\)</span></td>
-<td style="text-align: left;">Half the perimeter of the convex hull of <span class="math inline">\(I\)</span>; for two points this is their distance.</td>
+<td style="text-align: left;"><a href="geometric-functionals.html#def:l03_half_perimeter">Half the perimeter</a> of the convex hull of <span class="math inline">\(I\)</span>; for two points this is their distance.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\Phi(T)\)</span></td>
-<td style="text-align: left;">A chosen structural tensor functional compatible with the stated operations and comparisons. On <span class="math inline">\(D_I(d)\)</span> it is <span class="math inline">\(\Delta(I)\log d\)</span>.</td>
+<td style="text-align: left;">A chosen <a href="geometric-functionals.html#def:l03_structural">structural tensor functional</a> compatible with the stated operations and comparisons. On <span class="math inline">\(D_I(d)\)</span> it is <span class="math inline">\(\Delta(I)\log d\)</span>.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(W\)</span></td>
@@ -220,7 +225,7 @@
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(P_{v,\lambda}(T)\)</span></td>
-<td style="text-align: left;">A local arithmetic refinement, with scalar rule <span class="math inline">\(P_{v,\lambda}(cT)=P_{v,\lambda}(T)+\lambda\log|c|_v\)</span>. A distribution of such refinements may be required.</td>
+<td style="text-align: left;">A <a href="adelic-comparison.html#def:l05_local_functional">local arithmetic functional</a> with the stated tensor-product and comparison properties, including <span class="math inline">\(P_{v,\lambda}(cT)=P_{v,\lambda}(T)+\lambda\log|c|_v\)</span> for <span class="math inline">\(c\ne0\)</span>. The global inequality can require averaging over such functions.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(p_v(T)\)</span></td>
@@ -228,10 +233,10 @@
 </tr>
 </tbody>
 </table>
-</div><p>The three schematic identities worth remembering are <span class="math display">\[\Phi(M)=\log\mathop{\mathrm{rank}}(M)
- \quad\text{for a matrix at distance one},\]</span> <span class="math display">\[\Phi(T\otimes S)=\Phi(T)+\Phi(S),
+</div><p>For a fixed compatible functional and nonzero tensors, the matrix identity is <span class="math display">\[\Phi(M)=\log\mathop{\mathrm{rank}}(M)
+ \quad\text{for a matrix at distance one},\]</span> For tensors <span class="math inline">\(T,U\)</span> on a fixed placement of width <span class="math inline">\(W&gt;0\)</span>, <span class="math display">\[\Phi(T\otimes U)=\Phi(T)+\Phi(U),
  \qquad
- \Phi(T\oplus S)=W\log\left(e^{\Phi(T)/W}+e^{\Phi(S)/W}\right).\]</span> They refer to a compatible chosen functional and the prescribed placement; they are not statements about arbitrary functions of a tensor. In particular, taking a supremum of additive functions need not preserve additivity.</p>
+ \Phi(T\oplus U)=W\log\left(e^{\Phi(T)/W}+e^{\Phi(U)/W}\right).\]</span> When <span class="math inline">\(W=0\)</span>, the direct-sum rule is interpreted as <span class="math inline">\(\Phi(T\oplus U)=\max\{\Phi(T),\Phi(U)\}\)</span>. They refer to a compatible chosen functional and the prescribed placement; they are not statements about arbitrary functions of a tensor. In particular, taking a supremum of additive functions need not preserve additivity.</p>
 <h2 id="a.3-the-construction-sequence">A.3 The construction sequence</h2>
 <p>Lectures 7–11 introduce some temporary notation for the successive construction steps. These symbols are not additional inputs to the application theorems.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
@@ -264,7 +269,7 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\mu_v,\ \mathbb E_{\mu_v}\)</span></td>
-<td style="text-align: left;">A distribution on admissible local functionals and averaging with respect to that distribution. Lecture 11 explains why distributions at all places must be selected together.</td>
+<td style="text-align: left;">A <a href="adelic-comparison.html#def:l05_expectation">probability distribution</a> on admissible local functionals and averaging with respect to that distribution. Lecture 11 explains why distributions at all places must be selected together.</td>
 </tr>
 </tbody>
 </table>
@@ -279,11 +284,11 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(W_s(A)\)</span></td>
-<td style="text-align: left;">The ring of length-<span class="math inline">\(s\)</span>, <span class="math inline">\(p\)</span>-typical Witt vectors over a ring <span class="math inline">\(A\)</span>. Its underlying set is <span class="math inline">\(A^s\)</span>, with the Witt addition and multiplication laws.</td>
+<td style="text-align: left;">The ring of length-<span class="math inline">\(s\)</span>, <span class="math inline">\(p\)</span>-typical <a href="witt-and-jets.html#def:witt-vectors">Witt vectors</a> over a ring <span class="math inline">\(A\)</span>. Its underlying set is <span class="math inline">\(A^s\)</span>, with the Witt addition and multiplication laws.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(w_j\)</span></td>
-<td style="text-align: left;">The ghost polynomial <span class="math inline">\(x_0^{p^j}+p x_1^{p^{j-1}}+\cdots+p^j x_j\)</span>.</td>
+<td style="text-align: left;">The <a href="witt-and-jets.html#def:witt-ghost">ghost polynomial</a> <span class="math inline">\(x_0^{p^j}+p x_1^{p^{j-1}}+\cdots+p^j x_j\)</span>.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\([a]\)</span></td>
@@ -295,15 +300,15 @@
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\operatorname{wt}(x_j)=p^j\)</span></td>
-<td style="text-align: left;">A polynomial bookkeeping weight. It does not assert that the scalar <span class="math inline">\(x_j\in A\)</span> has valuation <span class="math inline">\(j\)</span>.</td>
+<td style="text-align: left;">The weight assigned to the variable <span class="math inline">\(x_j\)</span> in a polynomial grading. It does not assert that an element substituted for <span class="math inline">\(x_j\)</span> has valuation <span class="math inline">\(j\)</span>.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\([u^J]f(u)\)</span></td>
 <td style="text-align: left;">The coefficient of the monomial <span class="math inline">\(u^J\)</span>. Taylor coefficients are extracted formally; analytic convergence is not required.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Jet of order <span class="math inline">\(r\)</span></td>
-<td style="text-align: left;">The image of a polynomial or formal series modulo monomials of total degree at least <span class="math inline">\(r\)</span>, or the specified weighted analogue.</td>
+<td style="text-align: left;"><a href="witt-and-jets.html#def:ordinary-jet">Jet through order <span class="math inline">\(J\)</span></a></td>
+<td style="text-align: left;">The class of the polynomial expansion <span class="math inline">\(f(z+u)\)</span> modulo monomials of total degree greater than <span class="math inline">\(J\)</span>. In one variable this means modulo <span class="math inline">\(u^{J+1}\)</span>. <a href="witt-and-jets.html#def:witt-jet">Weighted jets</a> use the specified monomial weights.</td>
 </tr>
 </tbody>
 </table>
@@ -323,15 +328,15 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\operatorname{trdeg}_{{\mathbb{Q}}}K\)</span></td>
-<td style="text-align: left;">The transcendence degree: the size of a maximal set of elements of <span class="math inline">\(K\)</span> satisfying no nonzero polynomial relation with rational coefficients.</td>
+<td style="text-align: left;">The <a href="schanuel.html#def:sch-algebraic-independence">transcendence degree</a>: the size of a maximal set of elements of <span class="math inline">\(K\)</span> satisfying no nonzero polynomial relation with rational coefficients.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\Omega^1_{K/{\mathbb{Q}}}\)</span></td>
-<td style="text-align: left;">The <span class="math inline">\(K\)</span>-vector space generated by symbols <span class="math inline">\(da\)</span>, subject to additivity, the product rule, and <span class="math inline">\(dq=0\)</span> for rational <span class="math inline">\(q\)</span>.</td>
+<td style="text-align: left;">The <a href="schanuel.html#def:sch-kahler">space of field differentials</a>: the <span class="math inline">\(K\)</span>-vector space generated by symbols <span class="math inline">\(da\)</span>, subject to additivity, the product rule, and <span class="math inline">\(dq=0\)</span> for rational <span class="math inline">\(q\)</span>.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(w(z)=dz-d(e^z)/e^z\)</span></td>
-<td style="text-align: left;">A field differential in <span class="math inline">\(\Omega^1_{{\mathbb{C}}/{\mathbb{Q}}}\)</span>. The exponential chain rule is not imposed in this vector space.</td>
+<td style="text-align: left;">The <a href="schanuel.html#def:sch-exponential-differential">exponential differential</a> in <span class="math inline">\(\Omega^1_{{\mathbb{C}}/{\mathbb{Q}}}\)</span>. The exponential chain rule is not imposed in this vector space.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\theta=2\pi i\)</span></td>
@@ -341,7 +346,7 @@
 </table>
 </div>
         </article>
-        
+
         <footer class="site-footer">
           <p>Arithmetic Tensor Geometry · Lecture notes<br><span>Updated 16 December 2026</span></p>
           <div><button class="theme-system" type="button" data-theme-system hidden>Use system theme</button><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source repository</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>

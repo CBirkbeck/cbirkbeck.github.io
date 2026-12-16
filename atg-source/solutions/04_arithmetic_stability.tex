@@ -3,7 +3,7 @@
 \begin{solution}[Exercise~\ref{ex:l04_exact}]
 The equality gives \(Z=I_r-G\), so all its entries are integers. Reduction modulo \(2\) gives \(Z\equiv I_r\), hence
 \(\det Z\equiv1\pmod2\). In particular its determinant is nonzero and \(R=r\).
-The bound \(R\ge qr/(q+b)\) is at most \(r\), and can be strictly smaller when \(b>0\). In this exact setting the advertised denominators do not occur; a nonzero ordinary error is needed to allow them in the identity.
+The bound \(R\ge qr/(q+b)\) is at most \(r\), and can be strictly smaller when \(b>0\). In this exact setting the allowed denominators do not occur; a nonzero ordinary error is needed to allow them in the identity.
 \end{solution}
 
 \begin{solution}[Exercise~\ref{ex:l04_minor}]
@@ -26,7 +26,7 @@ Taking natural logarithms and rearranging proves the bound. A negative right sid
 \begin{solution}[Exercise~\ref{ex:l04_example}]
 The displayed outer product equals \(Z\), so \(Z\) has rank one. Entrywise addition cancels the off-diagonal entries and leaves the identity. Its denominator \(M^{-1}=2^{-q}\) requires \(b=q\); the nonzero entry of \(G\) is divisible by \(2^q\).
 
-Since each error has exactly one nonzero entry,
+Using the Frobenius norm of \cref{def:l04_frobenius}, each error has exactly one nonzero entry, so
 \[
  \lVert G\rVert_F=2^q,\qquad \lVert L\rVert_F=2^{-q}.
 \]
@@ -65,9 +65,9 @@ For a binary string \(\eta=(\eta_1,\ldots,\eta_n)\in\{0,1\}^n\), let
                   D_S(2)^{\otimes n}
                    =\sum_{\eta\in\{0,1\}^n}\bigotimes_{x\in S}e_\eta.
 \]
-There are \(2^n\) summands, each simple and hence of value zero. Their penalty is
-\(\Delta(S)\log(2^n)=n\Delta(S)\log2\), equal to the calibrated value of the left side.
+There are \(2^n\) summands, each simple and hence of value zero. The additional term in the sum bound is
+\(\Delta(S)\log(2^n)=n\Delta(S)\log2\), equal to the prescribed diagonal value of the left side.
 
-For \(m_n\le n^{100}\), the penalty divided by \(n\) is at most
-\(100\Delta(S)\log n/n\), which tends to zero. A polynomial number of summands therefore cannot explain away a fixed positive structural value per copy.
+For \(m_n\le n^{100}\), this additional term divided by \(n\) is at most
+\(100\Delta(S)\log n/n\), which tends to zero. A polynomial number of summands therefore contributes zero to the limiting bound per copy.
 \end{solution}

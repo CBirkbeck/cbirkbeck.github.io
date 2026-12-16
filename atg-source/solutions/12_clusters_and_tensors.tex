@@ -17,7 +17,7 @@ Suppose a polynomial \(F\) in five variables vanishes identically when evaluated
 \[
  F(a,b,c,d,x)=0.
 \]
-The five symbols are independent indeterminates, so this forces \(F\) to be the zero polynomial. The five minor functions are therefore algebraically independent. The argument concerns the minors with their common scale retained, as functions on the affine cone, rather than five independent functions on the four-dimensional projective Grassmannian.
+The five symbols are independent indeterminates, so this forces \(F\) to be the zero polynomial. The five minor functions are therefore algebraically independent. The argument concerns actual minors with their common scale retained. Passing to the projective Pl\"ucker coordinates of Definition~\ref{def:l20_grassmannian} would identify tuples differing by a common nonzero scalar.
 
 The displayed vectors use \(x^{-1}\), so this chart requires \(x\ne0\). Solving back from \(x'\) by \(x=(ac+bd)/x'\) requires \(x'\ne0\). The two coordinate descriptions give inverse maps on the open set where both denominators are nonzero. The polynomial identity
 \[
@@ -81,13 +81,13 @@ Then for every basis,
  &=\sum_{i\in B}t_i-\alpha v(\det C_B).
 \end{split}
 \]
-Zero determinants remain zero because all \(u_i\) are nonzero. Thus the entire score system, and its maximum, is unchanged. Without the compensating change of weights, row scaling would in general change the maximum.
+Zero determinants remain zero because all \(u_i\) are nonzero. Thus the entire weight system, and its maximum, is unchanged. Without the compensating change of weights, row scaling would in general change the maximum.
 
 For a right multiplication by \(G\), row selection commutes with the multiplication: \((CG)_B=C_BG\). Hence
 \[
  v(\det(CG)_B)=v(\det C_B)+v(\det G)
 \]
-for every basis, and the set of bases is unchanged. Every score shifts by the same amount, giving
+for every basis, and the set of bases is unchanged. Every weight shifts by the same amount, giving
 \[
  \boxed{M_{CG}(t)=M_C(t)-\alpha v(\det G).}
 \]
@@ -95,7 +95,7 @@ If \(v(\det G)=0\), the maximum is unchanged. In particular, a change of coordin
 \end{solution}
 
 \begin{solution}[Exercise~\ref{ex:l20_chambers}]
-The determinant of the last pair is \(p^m\), while the determinants of all five other pairs are units. The pair scores are
+The determinant of the last pair is \(p^m\), while the determinants of all five other pairs are units. The pair weights are
 \[
 \begin{array}{c|c}
  B&s_t(B)\\ \hline
@@ -114,11 +114,11 @@ The last pair attains this maximum exactly when
  a+b-\alpha m\ge a,\qquad
  a+b-\alpha m\ge b,
 \]
-or equivalently \(a\ge\alpha m\) and \(b\ge\alpha m\). If both inequalities are strict, its score strictly exceeds every other score, so it is the unique maximizing pair.
+or equivalently \(a\ge\alpha m\) and \(b\ge\alpha m\). If both inequalities are strict, its weight strictly exceeds every other weight, so it is the unique maximizing pair.
 
-On the boundary \(a=\alpha m\), \(b>\alpha m\), the last pair has score \(b\). It ties with the two mixed pairs containing row \(4\), while the two mixed pairs containing row \(3\) have the smaller score \(a\). On the other boundary, \(b=\alpha m\), \(a>\alpha m\), the analogous tie is with the two mixed pairs containing row \(3\). At the corner \(a=b=\alpha m\), all four mixed pairs and the last pair tie at score \(\alpha m\); the coordinate pair has score zero.
+On the boundary \(a=\alpha m\), \(b>\alpha m\), the last pair has weight \(b\). It ties with the two mixed pairs containing row \(4\), while the two mixed pairs containing row \(3\) have the smaller weight \(a\). On the other boundary, \(b=\alpha m\), \(a>\alpha m\), the analogous tie is with the two mixed pairs containing row \(3\). At the corner \(a=b=\alpha m\), all four mixed pairs and the last pair tie at weight \(\alpha m\); the coordinate pair has weight zero.
 
-Outside the region \(a,b\ge\alpha m\), the last score is smaller than \(\max\{a,b\}\). The maximum there is \(a\) when \(a>b\), \(b\) when \(b>a\), and is attained by all four mixed pairs when \(a=b<\alpha m\). At \(a=b=0\), the coordinate pair also attains the maximum zero. This describes every boundary tie.
+Outside the region \(a,b\ge\alpha m\), the last weight is smaller than \(\max\{a,b\}\). The maximum there is \(a\) when \(a>b\), \(b\) when \(b>a\), and is attained by all four mixed pairs when \(a=b<\alpha m\). At \(a=b=0\), the coordinate pair also attains the maximum zero. This describes every boundary tie.
 \end{solution}
 
 \begin{solution}[Exercise~\ref{ex:l20_sixroots}]

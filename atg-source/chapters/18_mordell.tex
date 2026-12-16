@@ -6,20 +6,35 @@ We now connect the tensor arguments to a classical theorem about rational points
 
 \section{Curves, divisors, and positive degree}
 
-A projective point \((x_0:\cdots:x_n)\) is a nonzero tuple modulo common nonzero scaling. A projective curve is a one-dimensional algebraic set in projective space, defined by homogeneous equations. We work with a \emph{smooth projective geometrically integral curve} \(C/K\): after extension to an algebraic closure it is irreducible and reduced, and its local rings at points are regular of dimension one. Smoothness means that at a geometric point there is a local parameter \(u\), with functions having well-defined orders of vanishing in \(u\).
+\begin{definition}[Projective points and smooth projective curves]\label{def:mordell-curve}
+For a field $K$, a point of $\PP^n(K)$ is a nonzero tuple $(x_0,\ldots,x_n)\in K^{n+1}$ modulo common multiplication by $K^\times$, written $(x_0:\cdots:x_n)$. A \emph{projective curve over $K$} is a one-dimensional closed algebraic subset of some $\PP^n$, given by homogeneous equations over $K$.
+For a number field $K$, a curve is \emph{geometrically integral} if it remains irreducible and reduced over $\overline K$, and \emph{smooth} if the local rings at its geometric closed points are regular. On a curve these local rings are discrete valuation rings; their maximal ideals have a single local parameter.
+\end{definition}
+We work throughout with a smooth projective geometrically integral curve $C/K$. Orders of rational functions are those of Definition~\ref{def:prime-order}.
 
-A divisor is a finite formal sum \(D=\sum_P n_P[P]\), with integral coefficients. Over \(K\) this sum must be invariant under the Galois action. Its degree is \(\sum_P n_P\), counting geometric points; equivalently a closed point contributes its residue-field degree. A divisor is effective if all coefficients are nonnegative and reduced if its nonzero coefficients are one.
+\begin{definition}[Divisors, degree, and linear equivalence]\label{def:mordell-divisor}
+A \emph{divisor} on $C$ is a finite sum $D=\sum_P n_P[P]$ over closed points, with $n_P\in\Z$. Its \emph{degree} is $\deg D=\sum_P n_P[K(P):K]$ and its \emph{support} is $\{P:n_P\ne0\}$. It is \emph{effective} if $n_P\ge0$ for all $P$, and \emph{reduced} if every nonzero $n_P$ is $1$.
+For $f\in K(C)^\times$, its \emph{principal divisor} is $\operatorname{div}(f)=\sum_P\ord_P(f)[P]$. Two divisors are \emph{linearly equivalent} if their difference is principal.
+\end{definition}
+Equivalently, a divisor over $K$ is a Galois-invariant finite sum of geometric points; after base extension, its degree is the sum of those coefficients.
 
-A meromorphic differential has a local expression \(a(u)\,du\). Its divisor counts the zeros and poles of \(a\), and is a \emph{canonical divisor} \(K_C\). Different nonzero meromorphic differentials differ by a rational function and give linearly equivalent canonical divisors. The genus is
+\begin{definition}[Differentials, the canonical divisor, and genus]\label{def:mordell-canonical}
+A \emph{meromorphic differential} on $C$ is a rational differential: locally at a geometric smooth point it has the form $a(u)\,du$, with $a(u)$ a Laurent series in a local parameter. It is \emph{regular} at that point when $a(u)$ has no negative powers. The divisor of a nonzero meromorphic differential records the orders of these local coefficients and is called a \emph{canonical divisor}, denoted $K_C$. The \emph{genus} is
 \[
  g=\dim_K H^0(C,\Omega^1_{C/K}),
 \]
-the dimension of the space of differentials regular everywhere.
+where $H^0(C,\Omega^1_{C/K})$ denotes the $K$-vector space of differentials regular everywhere.
+\end{definition}
+Two nonzero rational differentials differ by multiplication by an element of $K(C)^\times$, so their divisors are linearly equivalent.
+
+\begin{definition}[Ample divisors]\label{def:mordell-ample}
+A divisor $A$ on a projective variety is \emph{ample} if some positive multiple $mA$ has global sections whose associated map is a closed embedding into projective space. Equivalently, the line bundle $\mathcal O(mA)$ is very ample for some $m\ge1$.
+\end{definition}
 
 \begin{deepinput}[Basic geometry and heights of curves]\label{deep:curve-height-facts}
 We use the following standard facts, including the canonical-degree consequence of Riemann--Roch and the height machine; see \cite[Chapters~1--2]{BombieriGubler}.
 \begin{enumerate}
-\item A canonical divisor has degree \(2g-2\). A divisor on a projective curve is ample exactly when its degree is positive. Ample means that some positive multiple defines a projective embedding.
+\item A canonical divisor has degree \(2g-2\). A divisor on a projective curve is \hyperref[def:mordell-ample]{ample} exactly when its degree is positive.
 \item A divisor \(D\) has an associated absolute logarithmic height \(h_D\), defined up to a bounded function. Heights add under addition of divisors and satisfy \(h_{f^*D}=h_D\circ f+O(1)\).
 \item An ample height is bounded below and, for an embedding defined by a multiple \(mD\), satisfies \(h_D=m^{-1}h_{\rm projective}+O(1)\). An effective divisor has a height bounded below away from its support.
 \end{enumerate}
@@ -37,12 +52,15 @@ Thus \(K_{\PP^1}\) has degree \(-2\). Adding the three reduced marks \(0,1,\inft
 
 \section{Bounded height becomes finiteness}
 
-For \(P=(x_0:\cdots:x_n)\in\PP^n(F)\), the absolute logarithmic projective height is
+\begin{definition}[Projective height and field of definition]\label{def:mordell-projective-height}
+For a number field $F$ and \(P=(x_0:\cdots:x_n)\in\PP^n(F)\), its \emph{absolute logarithmic projective height} is
 \[
  h(P)=\sum_{v\text{ of }F}
  \frac{[F_v:\Q_{v_0}]}{[F:\Q]}
        \log\max_i|x_i|_v.
 \]
+The absolute values extend those of $\Q$. The \emph{field of definition} $\Q(P)$ is the field generated by all ratios $x_i/x_j$ for one index $j$ with $x_j\ne0$. For a curve over $K$, write $K(P)=K\Q(P)$ in a fixed projective embedding over $K$.
+\end{definition}
 The product formula makes this independent of common scaling; extension of \(F\) does not change it. For primitive integral coordinates over \(\Q\), it equals \(\log\max_i|x_i|\). Consequently bounded height gives only finitely many rational points in projective space.
 
 For use over number fields we need a slightly stronger result, due to Northcott \cite{Northcott}.
@@ -55,7 +73,7 @@ Fix \(n\), a degree bound \(D\), and a real number \(B\). There are only finitel
 The same is true for a fixed projective variety equipped with an ample height.
 \end{theorem}
 \begin{proof}
-Heights are nonnegative, so \(B<0\) gives no points. Assume \(B\ge0\). First consider an algebraic number \(\alpha\) of degree \(e\le D\), with primitive minimal polynomial
+Projective heights are nonnegative, so \(B<0\) gives no points. Assume \(B\ge0\). First consider an algebraic number \(\alpha\) of degree \(e\le D\), with primitive minimal polynomial
 \[
  f(X)=a_0\prod_{j=1}^e(X-\alpha_j)\in\Z[X],\qquad a_0>0.
 \]
@@ -80,11 +98,17 @@ For \(C(K)\), the degree condition is automatic:
 
 \section{The Vojta inequality used in the repository}
 
-Let \(D\) be a reduced divisor on \(C\), and take \(P\notin D\). Put \(F=K(P)\). The logarithmic root discriminant is
+\begin{definition}[Discriminant and logarithmic root discriminant]\label{def:mordell-discriminant}
+For a number field $F$, its \emph{discriminant} is
+$\operatorname{Disc}(F)=\det(\Tr_{F/\Q}(\omega_i\omega_j))$ for an integral basis $(\omega_i)$ of $\OO_F$. Its \emph{logarithmic root discriminant} is
 \[
  d(F)=\frac{\log|\operatorname{Disc}(F)|}{[F:\Q]}.
 \]
-It measures ramification in the point's field of definition. Independently, after fixing an integral model outside finitely many primes \(S_0\), define the truncated contact count
+\end{definition}
+Its absolute value is independent of the integral basis. The term $d(F)$ measures ramification in the field of definition.
+
+\begin{definition}[Truncated contact count]\label{def:mordell-contact}
+Let $D$ be a reduced divisor on $C$, $P\in(C\setminus D)(\overline K)$, and $F=K(P)$. Fix a proper integral model of $C$ and the closure of $D$ outside a finite set $S_0$ of primes of $K$. The \emph{truncated contact count} is
 \[
  N^{(1)}(D,P)=
  \frac1{[F:\Q]}
@@ -92,9 +116,11 @@ It measures ramification in the point's field of definition. Independently, afte
                   P\bmod\mathfrak p\in D}}
        \log N\mathfrak p.
 \]
-Every prime ideal is counted once, however large its order of contact. Changing the fixed model or excluded primes changes this count by \(O(1)\).
+The sum is over prime ideals of $\OO_F$ not above $S_0$ at which the reduction of $P$ meets the closure of $D$; $N\mathfrak p=|\OO_F/\mathfrak p|$. Each prime ideal is counted once, regardless of its contact order.
+\end{definition}
+Changing the fixed model or excluded primes changes this count by $O(1)$, with the absolute normalization shown in the definition; see \cite[Section~1.1]{vojta}.
 
-For completeness, the field discriminant is the determinant of the trace-pairing matrix \(\bigl(\Tr_{F/\Q}(\omega_i\omega_j)\bigr)\) for an integral basis \(\omega_i\) of \(\OO_F\). Its absolute value is a positive integer independent of that basis. A bound on the degree of \(F\) does not bound its discriminant: for a rational prime \(\ell\), the quadratic field \(\Q(\sqrt\ell)\) has discriminant \(\ell\) or \(4\ell\), according to the usual congruence condition modulo \(4\). This is why the discriminant term must remain when the field of the point varies.
+A bound on the degree of \(F\) does not bound its discriminant: for a rational prime \(\ell\), the quadratic field \(\Q(\sqrt\ell)\) has discriminant \(\ell\) or \(4\ell\), according to the usual congruence condition modulo \(4\). This is why the discriminant term must remain when the field of the point varies.
 
 The contact count describes a different phenomenon. A rational point can reduce to a marked point at a prime even though its field has no ramification there. Conversely, a prime can ramify in its point field without the point meeting the boundary. When \(D\) is empty the second phenomenon remains and the first count disappears; when the point field is fixed, its discriminant is a fixed additive constant.
 
@@ -124,6 +150,8 @@ for all \(P\in(C\setminus Z)(\overline K)\) with \([K(P):K]\le r\).
 For rational \(\eps>0\), finite presentations of the heights and model as specified in that theorem, and data satisfying its geometric assumptions, the preprint asserts an algorithm computing equations for \(Z\) and such a constant. No running-time bound is asserted. We import both the inequality and this stronger effectivity statement rather than deriving them from the elementary arguments here.
 \end{deepinput}
 
+The \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L253-L285}{original Theorem~A and its presentation requirements} allow a big line bundle; the specialization above uses an ample divisor. The source states the effective result for rational $\eps>0$. The inequality for real $\eps>0$ follows by choosing a smaller positive rational value and adjusting the constant, since an ample height is bounded below.
+
 On a smooth curve a reduced divisor already has normal crossings: distinct marked points do not intersect. The divisor \(K_C+D\) is represented locally by differentials allowed a simple pole at each mark. For example \(du/u\) is permitted near a marked point \(u=0\).
 
 \begin{theorem}[Mordell from the imported inequality]\label{thm:mordell-vojta}
@@ -147,22 +175,24 @@ The exceptional set cannot simply be ignored. In higher dimension a proper close
 
 \section{Where ATG enters before the height inequality}
 
-The proof above contains no tensor calculation because its entire research input is already packaged in the height inequality. The source's route to that input is more specific than a general analogy with heights.
+The proof above uses the height inequality as an imported theorem. We now describe where the tensor comparison enters its proof.
 
-In \cite[Sections~3--5]{vojta}, a single target produces two integer matrices \(S_1,S_2\) with disjoint row supports. One has small archimedean entries and the other has a large common divisor. Auxiliary integer tuples and matrices are constructed so that, at many simulation primes \(\ell\),
+In \cite[Sections~3--5]{vojta}, a specified point violating the required height inequality determines an integer tuple $z_*$ and two integer matrices \(S_1,S_2\) with \hyperref[def:abc-simultaneous-identities]{disjoint row supports}. One has a small archimedean norm and the other has a large common divisor. Auxiliary integer tuples $z_i$ and matrices $D_i$ are constructed so that, at a prescribed set of primes \(\ell\),
 \[
  z_i\equiv z_*\pmod{\ell^s},\qquad
  S_1-S_2\equiv\sum_{i\in I_\ell}D_i
                        \pmod{\ell^{b_{\rm sim}}}.
 \]
-The target is the only point required to violate the desired height inequality. The helpers are obtained by congruences and need not themselves be violations.
+Only the specified point is required to violate the desired height inequality. The auxiliary tuples are obtained from congruences and need not represent further violations.
 
 After these integer data are fixed, at arbitrarily large certificate primes \(p\equiv1\pmod4\), a single bounded-degree polynomial matrix is required to satisfy
 \[
  GS_1\equiv I\text{ at }z_*,
- \qquad GD_i\equiv0\text{ at every helper }z_i
+ \qquad GD_i\equiv0\text{ at every auxiliary tuple }z_i
 \]
-on prescribed Witt jets. The obstruction of \cite[Theorem~3.1]{vojta} excludes the full quantitative package. Its proof uses the adelic tensor comparison \cite[Theorem~A.1]{adelic} and the same distinguished-position construction explained in Lecture~\ref{chap:abc-comparison}. The local representations may vary with \(\ell\); the shared characteristic-zero tensor is what permits their comparison.
+on prescribed \hyperref[def:witt-jet]{Witt jets}. The obstruction of \cite[Theorem~3.1]{vojta} excludes these identities together with the required bounds on heights, degrees, and divisibility. Its proof uses the adelic tensor comparison \cite[Theorem~A.1]{adelic} and the \hyperref[def:abc-position-tensor]{distinguished-position tensor} of Lecture~\ref{chap:abc-comparison}. The local representations may vary with \(\ell\), while the tensor over the number field remains fixed.
+
+The \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L1345-L1418}{single-point obstruction} gives the full order of parameter choices and the bounds omitted from this summary.
 
 The passage from marked coordinates to the canonical divisor then uses short logarithmic tangent vectors and a determinant estimate, in \cite[Sections~8--11]{vojta}. The top exterior power of the logarithmic cotangent bundle is \(K_X+D\). At a good prime the permitted denominator lies in one distinguished tangent direction. A determinant term using this direction twice is zero, so the local contribution is charged once rather than once per dimension. The local lengths are bounded by the different of the point field and one truncated contact contribution. This produces
 \[
@@ -175,6 +205,10 @@ There is also a direct reference within the \(abc\) paper: its Theorem~C gives a
 \section{The classical route through a Belyi map}
 
 We give a second deduction, due to Elkies \cite{Elkies}. It shows directly why the coefficient one in \(abc\) is decisive.
+
+\begin{definition}[Ramification and Belyi maps]\label{def:mordell-belyi}
+Let $f:C\to C'$ be a nonconstant morphism of smooth projective curves over a field of characteristic zero. Its \emph{degree} is $[K(C):f^*K(C')]$. At a geometric point $P$ with image $Q$, the \emph{ramification index} $e_P$ is the order at $P$ of the pullback of a local parameter at $Q$. The point is ramified if $e_P>1$; its image is a branch point. A \emph{Belyi map} is a nonconstant morphism $f:C\to\PP^1$ whose branch points are contained in $\{0,1,\infty\}$.
+\end{definition}
 
 \begin{deepinput}[Belyi's theorem]\label{deep:belyi-course}
 A smooth projective curve over \(\overline\Q\) admits a nonconstant finite morphism \(f:C\to\PP^1\) branched only over \(0,1,\infty\) \cite{Belyi}. The curve and morphism are defined over a number field. For a given \(C/K\), one may work over a finite extension \(L/K\) containing all needed coefficients.

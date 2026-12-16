@@ -1,11 +1,11 @@
 \section{Lecture~\ref{chap:l17}: Constructing the arithmetic comparison}
 
 \begin{solution}[Exercise~\ref{ex:l17_precision}]
-At input rate \(c\), the divisibility exponent after applying the map is at least \((c-3)n\), and the low error is at most \(2^{-(c-2-4)n}=2^{-(c-6)n}\). Thus both requirements hold when
+At input rate \(c\), the divisibility exponent after applying the map is at least \((c-3)n\), and the archimedean error is at most \(2^{-(c-2-4)n}=2^{-(c-6)n}\). Thus both requirements hold when
 \[
  c\ge7+3=10,\qquad c\ge7+6=13.
 \]
-The rate \(c=13\) suffices: it gives divisibility by \(2^{10n}\) and low error at most \(2^{-7n}\). At rate fourteen these become \(2^{11n}\) and \(2^{-8n}\), leaving four additional powers per copy in the high exponent and one in the low exponent relative to the target rates.
+The rate \(c=13\) suffices: it gives divisibility by \(2^{10n}\) and archimedean error at most \(2^{-7n}\). At rate fourteen these become \(2^{11n}\) and \(2^{-8n}\), leaving four additional powers per copy in the divisibility exponent and one in the archimedean precision exponent relative to the requested rates.
 \end{solution}
 
 \begin{solution}[Exercise~\ref{ex:l17_blocks}]
@@ -13,7 +13,7 @@ In a common coarsening, the first partition forces \(1,2\) into the same block. 
 
 On an even cycle, alternate the adjacent pairs between the two partitions. Their union contains every edge of the cycle and is connected. Any common coarsening must put the endpoints of each such edge together, hence all \(2k\) positions together. The resulting block size is unbounded as \(k\) grows.
 
-Blocked comparison does not compose independently chosen partitions in this way. Once the outer maps have chosen their bounded blocks, those blocks become the prescribed seeds of the inner comparison. The inner comparison is required to exist for that particular seed partition and to use unions of whole seeds. Its own block-size bound is uniform in the total number of copies. Consequently the composed maps act within those bounded inner blocks.
+Blocked comparison does not compose independently chosen partitions in this way. Once the outer maps have chosen their bounded blocks, those blocks become the prescribed initial blocks of the inner comparison. The inner comparison is required to exist for that particular initial partition and to use unions of whole initial blocks. Its own block-size bound is uniform in the total number of copies. Consequently the composed maps act within those bounded inner blocks.
 \end{solution}
 
 \begin{solution}[Exercise~\ref{ex:l17_minimal}]

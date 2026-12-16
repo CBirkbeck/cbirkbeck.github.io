@@ -13,33 +13,46 @@ follow exterior-algebra interpolation; identify the hard existence
 theorem for large Euclidean flats; and see how random nearly isometric
 maps produce one invariant system.}
 
-All logarithms here are natural. The source's binary-logarithm price
-\(H\) corresponds to \(\Phi=(\log2)H\). Thus a binary shared index
-between sites at distance \(d\) has value \(d\log2\).
-Sites are locations for tensor factors, not places of a number field.
+All logarithms here are natural. The source defines its logarithmic
+functional \(H\) using \(\log_2\); our convention is
+\(\Phi=(\log2)H\). Thus the rank-two identity tensor with its two
+factors at distance \(d\) has value \(d\log2\).
+A site means a point at which a tensor factor is placed. It is unrelated
+to a place of a number field.
 
 \section{How a spectral evaluation supplies distances}
 
-Fix a field \(k\) and a finite set \(J\) of at least two sites.
-A spectral point \(\varphi\) is a nonnegative assignment to tensors
-that preserves zero and one, is monotone under separate linear maps,
-multiplies on grouped tensor products, and adds on direct sums.
-Initially set \(\Phi(T)=\log\varphi(T)\) for \(T\ne0\).
-Set \(\Phi(0)=-\infty\), so \(e^{\Phi(0)}=0\).
-Positive multiples of this assignment are also allowed.
-For a nonempty \(S\subseteq J\), write
+Fix a field \(k\) and a finite label set \(J\) with at least two
+elements. Use the definition of a \hyperref[def:l15_spectral]{spectral
+point} from Lecture~\ref{chap:l15}, with \(k\) in place of \(\Q\).
+At this stage no distances on \(J\) have been prescribed.
+
+\begin{definition}[Diagonal tensors and induced distances]
+\label{def:l16_distances}
+Let \(\varphi\) be a spectral point on tensors whose factors are
+labelled by \(J\). Put \(\Phi(T)=\log\varphi(T)\) for \(T\ne0\)
+and \(\Phi(0)=-\infty\).
+For a nonempty subset \(S\subseteq J\) and integer \(q\ge1\), define
 \[
  D_S(q)=\sum_{j=1}^q\bigotimes_{s\in S}e_j,
  \qquad E_{ab}(q)=D_{\{a,b\}}(q),
 \]
-with a one-dimensional factor at every unused site.
-The two-factor tensor \(E_{ab}(q)\) is called a \emph{wire}: the
-name denotes this specific identity matrix, used to transfer an index.
-Define
+where each displayed factor is \(k^q\) with its standard basis,
+and a one-dimensional factor is inserted at each point outside \(S\).
+The coefficients of \(E_{ab}(q)\) form the identity matrix of size
+\(q\). Define
 \[
  \delta(S)=\frac{\Phi(D_S(2))}{\log2},
  \qquad d(a,b)=\frac{\Phi(E_{ab}(2))}{\log2},\qquad d(a,a)=0.
 \]
+Multiplying \(\Phi\) by a positive real number multiplies
+\(\delta\) and \(d\) by the same number; we also allow this rescaling.
+\end{definition}
+
+The source calls \(E_{ab}(q)\) a \emph{wire}. We will usually call it
+an identity tensor and specify its two placements. The definitions
+and normalization are in the source's
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L8-L85}{spectral-point and placement sections}.
 
 \begin{lemma}[Changing the size of a shared index]\label{lem:l16-size}
 For \(q\ge1\), \(\Phi(D_S(q))=\delta(S)\log q\).
@@ -56,6 +69,13 @@ Apply \(\Phi\), divide by \(n\), and use
 \(r_n/n\to\log q/\log2\). The case \(q=1\) is immediate.
 \end{proof}
 
+\begin{definition}[Pseudometric]\label{def:l16_pseudometric}
+A pseudometric on a set \(X\) is a function
+\(d:X\times X\to\R_{\ge0}\) satisfying \(d(x,x)=0\),
+\(d(x,y)=d(y,x)\), and \(d(x,z)\le d(x,y)+d(y,z)\).
+It is a metric if \(d(x,y)=0\) also implies \(x=y\).
+\end{definition}
+
 Here is the contraction that produces the triangle inequality.
 The product \(E_{ab}(q)\otimes E_{bc}(q)\) has two indices at \(b\).
 Apply there the linear functional
@@ -66,13 +86,12 @@ Apply there the linear functional
 \]
 Monotonicity and product additivity give \(d(a,c)\le d(a,b)+d(b,c)\).
 Symmetry and nonnegativity are immediate. Thus \(d\) is a
-\emph{pseudometric}: it satisfies the metric axioms except that distinct
-sites can have distance zero.
+\hyperref[def:l16_pseudometric]{pseudometric}.
 
 The same calculation explains transport. Suppose factor \(V_i\) of
 \(T\) has dimension \(q_i\). To move it from \(x_i\) to \(y_i\),
 tensor with \(E_{x_i y_i}(q_i)\), then pair the old factor with the
-wire's factor at \(x_i\). If \(T=\sum_jT_j\otimes e_j\), the result is
+identity tensor's factor at \(x_i\). If \(T=\sum_jT_j\otimes e_j\), the result is
 \(\sum_jT_j\otimes e_j\), with that last factor now at \(y_i\).
 Moving all factors and then reversing the procedure proves
 \[
@@ -155,14 +174,22 @@ The binomial theorem also gives
 Take \(n\)th roots and let \(n\to\infty\).
 \end{proof}
 
-A \emph{spectral space} is a metric space with values on all finite
-tensor placements, unchanged when unused sites are inserted, such that
-on each finite \(S\) of positive diameter
+\begin{definition}[Spectral space]\label{def:l16_spectral_space}
+A spectral space over \(k\) consists of a metric space \((X,d)\)
+and an assignment \(\Phi(T;x)\) to every finite tensor placement
+over \(k\) in \(X\). Coincident factors are grouped, and inserting
+or deleting one-dimensional factors does not change the value.
+For every finite subset \(S\subset X\) of positive diameter, there
+is a spectral point \(\varphi_S\) such that
 \[
  \Phi(T;x)=\delta(S)\log\varphi_S(T)
 \]
-for one spectral point \(\varphi_S\). Binary shared indices recover
-the metric. Nonzero tensors at a single site have value zero.
+where \(\delta(S)=\Phi(D_S(2))/\log2>0\). The identity tensors
+satisfy \(\Phi(E_{ab}(2))=d(a,b)\log2\). Nonzero tensors supported
+at one point, and nonzero scalars, have value zero. The zero tensor
+has value \(-\infty\).
+\end{definition}
+
 The proposition shows that a finite spectral point supplies such a
 system after identifying zero-distance sites.
 Grouping coincident factors preserves the normalization: extra
@@ -232,22 +259,36 @@ Its old logarithmic value is bounded by
        \le (u\lambda_a+v\lambda_b)\log2.
 \]
 Balanced multiplicities attain this bound using an identity matrix.
-If no extending spectral point matched the targets simultaneously,
+If no extending spectral point had all the prescribed values,
 compactness would give finitely many offending evaluations.
 Strict spectral comparison then turns those finitely many
 inequalities into a restriction between tensor powers.
 Contracting its new factor contradicts the preceding sharp bound.
-The source supplies this separation argument in the proof of
-Theorem 3.1; it is the imported part of the extension.
+The source supplies this separation argument in the
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L289-L407}{proof of Theorem 3.1};
+it is the imported part of the extension.
 
 The next calculation explains why values interpolate along the new
-segments. The space \(\bigwedge^b k^Q\) has a basis
-\(e_{i_1}\wedge\cdots\wedge e_{i_b}\), one for each increasing
-\(b\)-element subset. Interchanging two entries changes the sign,
-and a repeated entry gives zero. The direct sum over \(b\) is the
-\emph{exterior algebra}. On this algebra let
-\(L_i(v)=e_i\wedge v\), and let \(D_j\) remove \(e_j\), with the
-sign given by its position in an ordered wedge.
+segments. We first specify the linear maps that it uses.
+
+\begin{definition}[Exterior multiplication and contraction]
+\label{def:l16_exterior}
+Let \(V=k^Q\), with basis \(e_1,\ldots,e_Q\). Its exterior algebra
+is \(\bigwedge V=\bigoplus_{b=0}^Q\bigwedge^bV\), where
+\(\bigwedge^bV\) has basis \(e_{i_1}\wedge\cdots\wedge e_{i_b}\)
+for \(i_1<\cdots<i_b\). Wedge multiplication is alternating:
+a repeated factor gives zero, and interchanging adjacent factors
+changes the sign. Define linear maps on this algebra by
+\[
+ L_i(v)=e_i\wedge v,\qquad
+ D_j(e_{i_1}\wedge\cdots\wedge e_{i_b})
+ =\sum_{r=1}^b(-1)^{r-1}\mathbf1_{i_r=j}
+ e_{i_1}\wedge\cdots\wedge\widehat{e_{i_r}}\wedge\cdots\wedge e_{i_b}.
+\]
+The hat means that the indicated factor is omitted; \(D_j(1)=0\).
+Thus \(L_i\) raises exterior degree by one and \(D_j\) lowers it.
+\end{definition}
+
 Expanding a wedge gives
 \[
  D_j(e_i\wedge v)=\mathbf1_{i=j}v-e_i\wedge D_jv,\qquad
@@ -275,7 +316,8 @@ On exterior degree \(b\), put
  R=\binom Qb,\qquad R_+=\binom Q{b+1},\qquad R_-=\binom Q{b-1}.
 \]
 Write \(t_{\mathbf r j}\) for the coefficients of \(T^{\otimes n}\),
-with \(j\) the marked index. Define two arrays by
+with \(j\) the marked index. Define tensors \(X,Y\) by their
+coefficients in the indicated bases:
 \[
  X_{\mathbf r i\beta\alpha}
     =\sum_j(D_jL_i)_{\beta\alpha}t_{\mathbf r j},
@@ -322,9 +364,24 @@ For example, both ends of an identity matrix moving together remain
 coincident and have value zero. Independent endpoint choices
 would introduce positive terms with separated ends.
 
+\begin{definition}[Geodesics and completeness]\label{def:l16_geodesic}
+In a metric space \((X,d)\), a constant-speed geodesic from \(x\)
+to \(y\) is a map \(\gamma:[0,1]\to X\) such that
+\(\gamma(0)=x\), \(\gamma(1)=y\), and
+\(d(\gamma(s),\gamma(t))=|s-t|d(x,y)\).
+The space is geodesic if every pair is joined by such a map, and
+uniquely geodesic if that map is unique. In the latter case write
+\([x,y]_t=\gamma(t)\).
+A sequence \((x_n)\) is Cauchy if for every \(\eps>0\),
+\(d(x_m,x_n)<\eps\) for all sufficiently large \(m,n\).
+The space is complete if every Cauchy sequence converges in \(X\).
+\end{definition}
+
 \begin{deepinput}[Joint convexity and geodesic extension]
 \label{deep:l16-joint}
-If all indices move at the same fraction \(t\) along their segments,
+Let \(0\le t\le1\), and suppose the positions \(z_i\) satisfy
+\(d(x_i,z_i)=t\,d(x_i,y_i)\) and
+\(d(z_i,y_i)=(1-t)d(x_i,y_i)\) for every index \(i\). Then
 \[
  \Phi(T;z)\le(1-t)\Phi(T;x)+t\Phi(T;y).
 \]
@@ -333,9 +390,12 @@ in a complete uniquely geodesic spectral space
 \cite[Proposition 3.3 and Corollary 3.4]{geometry}.
 \end{deepinput}
 
-A \emph{geodesic} is a path whose distances are proportional to
-parameter differences; completeness means that every Cauchy sequence
-converges. The proof uses the exterior identity
+The \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L502-L514}{source's joint-convexity proposition}
+allows different fractions for different indices and a probability
+distribution of endpoint choices. The displayed case uses the same
+endpoint choice for every index.
+
+The proof uses the exterior identity
 repeatedly to split endpoint tables into almost additively separable
 tables; synchronized endpoint choices then have the required average.
 This stronger argument is imported.
@@ -374,7 +434,8 @@ Their coefficients and factorizations can be chosen over \(\Z\),
 so the construction works over every field.
 \end{deepinput}
 
-The statement has been converted from binary to natural logarithms.
+The \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex#L21-L38}{source statement}
+has been converted from binary to natural logarithms.
 A rank-\(r\) matrix factorization is implemented by an identity matrix
 of size \(r\) joining its two factors. Thus each summand has a
 placement cost controlled by its cut rank and distances to two
@@ -386,6 +447,16 @@ identity matrices. The ordinary-sum penalty
 This is the norm-rigidity argument of \cite[Lemma 4.2]{geometry}.
 The crossing identity itself is a substantial algebraic input.
 
+\begin{definition}[The CAT(0) comparison condition]\label{def:l16_cat0}
+A geodesic metric space is \(\operatorname{CAT}(0)\) if the following
+holds for every geodesic triangle. Form a triangle in \(\R^2\)
+with the same three side lengths. Choose two points on the geodesic
+triangle's sides, and choose the points at the same fractions along
+the corresponding Euclidean sides. The distance between the first
+two points is at most the Euclidean distance between the latter two.
+Degenerate triangles are included.
+\end{definition}
+
 \begin{deepinput}[Squared midpoint inequality]
 \label{deep:l16-midpoint}
 In a complete geodesic spectral space, if \(m=[x,y]_{1/2}\), then
@@ -393,9 +464,8 @@ In a complete geodesic spectral space, if \(m=[x,y]_{1/2}\), then
  d(z,m)^2\le
  \frac{d(z,x)^2+d(z,y)^2}{2}-\frac{d(x,y)^2}{4}.
 \]
-The space is \(\operatorname{CAT}(0)\): distances inside a geodesic
-triangle are at most the corresponding distances in a Euclidean
-triangle with the same side lengths
+The space satisfies the \hyperref[def:l16_cat0]{CAT(0) comparison
+condition}
 \cite[Theorem 4.3 and Lemma 4.4]{geometry}.
 \end{deepinput}
 
@@ -405,9 +475,14 @@ the resulting sectors Euclidean. This yields the midpoint inequality.
 Neither this inequality nor its name asserts the presence of an
 entire Euclidean plane: a line already satisfies it.
 
-A \emph{spectral flat} is a whole \(\R^N\) with its Euclidean
-distances and compatible tensor values. A bounded Euclidean-looking
-configuration alone is not a flat.
+\begin{definition}[Spectral flat]\label{def:l16_flat}
+A spectral flat of dimension \(N\) over \(k\) is a
+\hyperref[def:l16_spectral_space]{spectral space} whose metric space
+is the whole Euclidean space \(\R^N\) with its usual distance.
+\end{definition}
+
+The word ``whole'' matters: tensor values on one bounded configuration
+do not yet constitute a spectral flat.
 
 \begin{deepinput}[Existence of flats, \cite{geometry}, Theorem 1.2]
 \label{deep:l16-flats}
@@ -415,8 +490,9 @@ Over every field, spectral flats exist in every positive finite
 dimension.
 \end{deepinput}
 
-This is the major existence theorem in the construction, proved
-in Parts II--III of the source. Its argument is more specific than
+This is the major existence theorem in the construction, stated
+in the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex#L174-L178}{source's Theorem 1.2}
+and proved in its Parts II--III. Its argument is more specific than
 a general appeal to compactness:
 
 \begin{enumerate}
@@ -481,7 +557,8 @@ available flats; it does not create them from their desired properties.
 
 \section{Translation invariance and homogeneity on a flat}
 
-On a spectral flat, joint convexity makes the value of a fixed tensor
+On a \hyperref[def:l16_flat]{spectral flat}, joint convexity makes
+the value of a fixed tensor
 under translation along a line a convex function of that translation
 parameter. Moving every factor to the first one bounds it above by
 \(\sum_i\|x_i-x_1\|\log q_i\), independently of the translation.
@@ -523,21 +600,31 @@ For the vertices of a \(3\)--\(4\)--\(5\) triangle, one common
 \(q\)-valued index costs \(6\log q\). Three independent such indices,
 one on each edge, cost \(12\log q\) by tensor-product additivity.
 The full mean-width law is imported from
-\cite[Theorem 5.3]{geometry}.
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/ew.tex#L161-L166}{Theorem 5.3}
+of \cite{geometry}.
 
 \section{Finite Gaussian feasibility before compactness}
 
-Fix a real Hilbert space \(K\): an inner-product space complete for
-its associated distance. Choose on each \(\R^N\) a homogeneous
+\begin{definition}[Hilbert space and congruent placements]
+\label{def:l16_hilbert}
+A real Hilbert space is a real inner-product space complete for
+the distance \(d(x,y)=\sqrt{\langle x-y,x-y\rangle}\).
+Two labelled placements \((x_i)_{i\in I}\) and \((y_i)_{i\in I}\)
+in such a space are congruent if
+\(\|x_i-x_j\|=\|y_i-y_j\|\) for every \(i,j\in I\).
+\end{definition}
+
+Fix a real Hilbert space \(K\). Choose on each \(\R^N\) a homogeneous
 spectral system \(\Phi_N\) as above.
 Translation invariance does not yet say that general tensor values
 are rotation invariant. We must produce one system satisfying all
 congruence requirements. The following is the construction in
-\cite[Theorem 6.1]{geometry}.
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex#L12-L110}{Theorem 6.1}
+of \cite{geometry}.
 
 First fix \emph{finitely many} triples \((T,x,y)\), where \(x,y\)
 are labelled congruent placements of the same nonzero tensor:
-their corresponding pairwise distances agree.
+as in Definition~\ref{def:l16_hilbert}.
 All their points lie in some finite-dimensional subspace
 \(E\subset K\), of dimension \(m\).
 We will find one isometric embedding \(J:E\to\R^N\) such that
@@ -548,8 +635,24 @@ We will find one isometric embedding \(J:E\to\R^N\) such that
 \]
 
 Choose an \(N\times m\) matrix \(G\) with independent standard
-Gaussian entries, each having density
-\((2\pi)^{-1/2}e^{-t^2/2}\), and put \(A=G/\sqrt N\).
+Gaussian entries, as defined below, and put \(A=G/\sqrt N\).
+
+\begin{definition}[Gaussian averages and Lipschitz functions]
+\label{def:l16_gaussian}
+A standard Gaussian vector \(g\in\R^D\) is sampled with density
+\((2\pi)^{-D/2}e^{-\|g\|^2/2}\) relative to ordinary volume.
+This product density means that its coordinates are independent
+standard Gaussian variables. For an integrable real function \(f\),
+its expectation and, when finite, variance are
+\[
+ \mathbb Ef(g)=(2\pi)^{-D/2}\int_{\R^D}
+ f(u)e^{-\|u\|^2/2}\,du,\qquad
+ \operatorname{Var}f(g)=\mathbb E(f(g)-\mathbb Ef(g))^2.
+\]
+A function \(f\) on a metric space is \(L\)-Lipschitz if
+\(|f(x)-f(y)|\le Ld(x,y)\) for every \(x,y\).
+\end{definition}
+
 For a fixed placement, define the random variable
 \(f_x(G)=\Phi_N(T;Ax)\).
 Writing \(b_i=\log q_i\), transport gives
@@ -559,8 +662,8 @@ Writing \(b_i=\log q_i\), transport gives
                           \|G-G'\|_{\mathrm{Fr}},
 \]
 where the Frobenius norm is the square root of the sum of squared
-matrix entries. Thus \(f_x\) is Lipschitz, meaning its changes are
-bounded by a constant times distance, with constant \(O(N^{-1/2})\).
+matrix entries. Thus \(f_x\) is Lipschitz in the sense of
+Definition~\ref{def:l16_gaussian}, with constant \(O(N^{-1/2})\).
 The implied constant depends only on this fixed tensor and placement.
 
 Congruence gives \(y_i=Qx_i+v\) for an orthogonal map \(Q\) of \(E\)
@@ -573,8 +676,8 @@ and that change has Jacobian of absolute value one. Consequently
 \[
  \mathbb E f_x=\mathbb E f_y.
 \]
-Here \(\mathbb E\) means average with respect to the indicated
-probability density. Equal averages alone are insufficient;
+Here \(\mathbb E\) is the Gaussian expectation in
+Definition~\ref{def:l16_gaussian}. Equal averages alone are insufficient;
 we need concentration around those averages.
 
 \begin{lemma}[A dimension-independent variance bound]\label{lem:l16-var}
@@ -633,7 +736,7 @@ On this event its inverse square root exists, and
 This \emph{polar correction} is an exact isometry, and
 \(\|J-A\|\to0\) in probability: for every fixed \(r>0\), the
 probability that \(J\) is undefined or \(\|J-A\|>r\) tends to zero.
-Transport changes each price by at most
+Transport changes each functional value by at most
 \(\|J-A\|\sum_i b_i\|x_i\|\).
 There is therefore a positive-probability choice satisfying
 \eqref{eq:l16-finite} for the whole finite list.

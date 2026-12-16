@@ -1,13 +1,23 @@
 \chapter{A geometric invariant of a placed tensor}\label{chap:l03}
 The matrices \(I_2\) and \(\diag(1,100)\) both have rank two, although their entries have different sizes. Rank records a property unchanged by invertible row and column operations. We now seek a number with a similar role for tensors with several factors. It will also depend on positions chosen for the factors in a plane.
 
-We denote this number by \(\Phi(T)\). A \emph{functional} here means simply a rule assigning a real number to each nonzero placed tensor. It need not be a linear function. We call it \emph{structural} because its rules concern the separate linear maps of Lecture~\ref{chap:l02}; in particular, invertible changes of basis leave its value unchanged. We will state those rules precisely and calculate the number on concrete examples before using it in arithmetic arguments.
+We denote this number by \(\Phi(T)\). It is a real-valued function on nonzero placed tensors, subject to the axioms in \cref{def:l03_structural}. In particular, invertible changes of basis at the separate factors leave its value unchanged. We will state the axioms and calculate their consequences before using them in arithmetic arguments.
 
 \learningaims{Understand the rules required of \(\Phi\); distinguish a direct sum from a choice recorded at one factor; compute \(\Phi\) on products of diagonal tensors; and recognize which existence assertion is imported from the paper.}
 
 \section{What a placement specifies}
 
-We use complex vector spaces in this lecture; tensors with rational coefficients are included by regarding those coefficients as complex numbers. A placed tensor consists of a tensor \(T\in V_1\otimes\cdots\otimes V_r\) and a point \(x_i\in\R^2\) for each factor. If several factors have the same point, group them into one tensor factor. A permitted map at that point may act jointly on all of them. Thus the placement determines which indices can be manipulated together.
+We use complex vector spaces in this lecture; tensors with rational coefficients are included by extending scalars from \(\Q\) to \(\C\).
+
+\begin{definition}[Placed tensor]\label{def:l03_placed_tensor}
+Let \(r\ge1\), let \(V_1,\ldots,V_r\) be nonzero finite-dimensional complex vector spaces, and let \(x_1,\ldots,x_r\in\R^2\). A \emph{placed tensor} is a tensor \(T\in\bigotimes_{i=1}^r V_i\) together with these points. Write \(S=\{x_1,\ldots,x_r\}\), and group the factors at each point:
+\[
+             W_x=\bigotimes_{\{i:x_i=x\}}V_i,\qquad
+             T\in\bigotimes_{x\in S}W_x.
+\]
+A \emph{restriction at this placement} has the form
+\((\bigotimes_{x\in S}A_x)T\), where each \(A_x:W_x\to W'_x\) is linear. Thus it is the restriction of \cref{def:l02_restriction} after grouping coincident factors. Factors of dimension one carrying \(1\) may be inserted or removed.
+\end{definition}
 
 For example, place the three factors of \(T_{ijk}\) at \((0,0),(1,0),(2,0)\). A permitted operation uses separate matrices on \(i,j,k\). If instead the last two points coincide, an arbitrary linear map on \(V_2\otimes V_3\) is allowed there; it may mix the pair \((j,k)\) as one index. This is the grouping distinction from the preceding lecture.
 
@@ -15,37 +25,47 @@ The plane also supplies distances. Its points are chosen as additional data; the
 
 For example, placing a matrix's factors one unit apart or ten units apart permits exactly the same separate row and column maps. Its value is respectively \(\log\rank M\) or \(10\log\rank M\), as proved below. Coincidence changes which factors may be treated jointly; distance weights the comparison. Once a placement is chosen, all tensors and maps in a comparison must use compatible placements.
 
-For a finite nonempty set \(S\subset\R^2\), its convex hull \(\operatorname{conv}S\) is the set of weighted averages \(\sum_i t_ix_i\), where \(x_i\in S\), \(t_i\ge0\), and \(\sum_i t_i=1\). It is a polygon, a segment, or a point. Define
+\begin{definition}[Convex hull and half-perimeter]\label{def:l03_half_perimeter}
+For a finite nonempty set \(S\subset\R^2\), its \emph{convex hull} \(\operatorname{conv}S\) is the set of weighted averages \(\sum_i t_ix_i\), where \(x_i\in S\), \(t_i\ge0\), and \(\sum_i t_i=1\). Define
 \[
  \Delta(S)=\frac12\operatorname{perimeter}(\operatorname{conv}S).
 \]
-For a segment, count its boundary as twice its length, so \(\Delta(\{x,y\})=\lVert x-y\rVert\). For a singleton put \(\Delta(S)=0\). These conventions make the formula continuous when a triangle becomes a segment.
+For a segment, count its boundary as twice its length, so \(\Delta(\{x,y\})=\lVert x-y\rVert\). For a singleton put \(\Delta(S)=0\).
+\end{definition}
 
-The diagonal \(D_I(d)\) from \cref{chap:l02} can now be placed at a subset \(I\subseteq S\). At other points its factors are copies of \(\C\) carrying the vector \(1\), so they can be removed using \(V\otimes\C\simeq V\). These are the trivial factors defined in the preceding lecture. We use natural logarithms throughout these notes. Values in the original ATG paper written with binary logarithms must be multiplied by \(\log2\) to obtain our values.
+The convex hull is a polygon, a segment, or a point. These conventions make \(\Delta\) continuous when a triangle becomes a segment.
+
+The partial diagonal \(D_I(d)\) of \cref{def:l02_partial_diagonal}, for a nonempty \(I\subseteq S\) and \(d\ge1\), now has its nontrivial factors at the points of \(I\). At every other point it has the factor \(\C\) carrying \(1\). We use natural logarithms throughout these notes. Values in the original ATG paper written with binary logarithms must be multiplied by \(\log2\) to obtain our values.
 
 \section{The structural rules}
 
 For nonzero matrices at unit separation, the number we want is \(\log\rank M\). Its product rule is familiar:
 \(\log\rank(M\otimes N)=\log\rank M+\log\rank N\).
-For a direct sum, ranks add before taking the logarithm. If the two ranks are \(2,3\), the result is \(\log5\), rather than \(\log2+\log3\). This motivates the following notation. For \(w>0\), put
+For a direct sum, ranks add before taking the logarithm. If the two ranks are \(2,3\), the result is \(\log5\). This motivates the following notation.
+
+\begin{definition}[Scaled logarithmic sum]\label{def:l03_soft}
+Let \(m\ge1\), \(w\ge0\), and \(a_1,\ldots,a_m\in\R\cup\{-\infty\}\). Set
 \[
  \operatorname{soft}_w(a_1,\ldots,a_m)
        =w\log\left(\sum_{j=1}^m e^{a_j/w}\right),
  \qquad
  \operatorname{soft}_0(a_1,\ldots,a_m)=\max_j a_j.
 \]
-Allow \(a_j=-\infty\), interpreted by \(e^{-\infty}=0\). Assigning \(-\infty\) to a zero tensor will therefore make a zero summand contribute nothing inside this exponential sum. The function is a smooth version of the maximum when \(w>0\):
+The first formula applies when \(w>0\). Here \(e^{-\infty}=0\) and \(\log0=-\infty\); the value is \(-\infty\) if every \(a_j=-\infty\).
+\end{definition}
+
+Assigning \(-\infty\) to a zero tensor makes a zero direct summand contribute nothing inside the exponential sum. For finite arguments and \(w>0\) this is a smooth function, with the bounds
 \[
  \max_j a_j\le\operatorname{soft}_w(a_1,\ldots,a_m)
                      \le\max_j a_j+w\log m.
 \]
 
-We are asking for numerical assignments satisfying the following rules. The rules are requirements, not a recipe for calculating a number for every tensor. The theorem asserts that assignments satisfying all the requirements exist.
+The following axioms are requirements on a family of functions. They do not give a formula for evaluating every tensor.
 
 The theorem chooses assignments for all finite placements at once. Such a collection is called a \emph{system}. \emph{Compatible} means that these assignments agree when the same tensor is viewed in a larger set of points by inserting trivial factors. For example, a matrix at \(x,y\) has the same value if an extra point \(z\) is added with factor \(\C\) and vector \(1\). Factors already at the same point are always grouped before evaluating the tensor. Compatibility does not say that moving a nontrivial factor to a different point leaves the value unchanged.
 
-\begin{deepinput}[Compatible structural functionals]\label{deep:l03_existence}
-There exist compatible functions \(\Phi\) on complex tensors placed at all finite subsets of the plane with the following properties.
+\begin{definition}[Compatible family of structural functionals]\label{def:l03_structural}
+A \emph{compatible family of structural functionals} consists of a function \(\Phi_S\) on complex placed tensors for every finite nonempty \(S\subset\R^2\). Its value is finite and real on a nonzero tensor. We write \(\Phi(T)\) when the placement is understood, and require the following axioms.
 \begin{enumerate}
 \item \(\Phi(0)=-\infty\), and every nonzero simple tensor has value zero.
 \item A tensor restriction cannot increase \(\Phi\).
@@ -60,22 +80,36 @@ There exist compatible functions \(\Phi\) on complex tensors placed at all finit
 \]
 \item Inserting or deleting trivial factors does not change the value.
 \end{enumerate}
-In particular,
+The tensor product and direct sum are those of \cref{def:l02_grouped_product,def:l02_direct_sum}, and \(\operatorname{soft}\) is defined in \cref{def:l03_soft}. The last axiom is \emph{compatibility}. The source calls such a family a \emph{system}. A functional here is a function satisfying these axioms, not a linear map.
+
+A compatible family is \emph{homogeneous under dilation} if, for every \(t>0\),
+\(\Phi(T;tx_1,\ldots,tx_r)=t\Phi(T;x_1,\ldots,x_r)\).
+We do not include this extra property in the axioms above.
+\end{definition}
+
+\begin{deepinput}[Existence of compatible structural functionals]\label{deep:l03_existence}
+Compatible families as in \cref{def:l03_structural} exist. One can choose a family homogeneous under dilation. Every compatible family satisfies, for nonempty \(I\subseteq S\) and \(d\ge1\),
 \[
                          \Phi(D_I(d))=\Delta(I)\log d.
 \]
-One can choose systems that are homogeneous under positive dilation of the placement:
-\(\Phi(T;tx_1,\ldots,tx_r)=t\Phi(T;x_1,\ldots,x_r)\).
 \end{deepinput}
 
-The hard assertion is that one can choose such assignments simultaneously, satisfying all these rules. This is imported from \cite[Theorem 1.1 and Sections 3--4]{atg}. The final sentence means that a system can also be chosen so that doubling all positions, and hence all distances, doubles every value. This property is called homogeneity under dilation. No formula for \(\Phi\) on an arbitrary tensor is being supplied by the statement.
+The existence assertion is imported from \cite[Theorem 1.1 and Sections 3--4]{atg}; see the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L219-L268}{statement and normalization in the source}. The diagonal formula follows from the axioms: \(D_I(d)\) is the direct sum of \(d\) copies of a nonzero simple tensor at the points of \(I\), followed by insertion of trivial factors. Homogeneity means that doubling all positions doubles every value.
 
-\paragraph{Terminology used in the source.}
-At a fixed \(S\) with \(\Delta(S)>0\), exponentiating gives
+\begin{definition}[Spectral point at a fixed placement]\label{def:l03_spectral}
+Fix a set \(S\) of at least two tensor factors. A \emph{spectral point} is a nonnegative real-valued function \(\varphi\) on complex tensors with these factor indices, in arbitrary finite-dimensional spaces, such that \(\varphi(0)=0\), \(\varphi(T)=1\) for every nonzero simple tensor, and
+\[
+ \varphi(T\otimes U)=\varphi(T)\varphi(U),\qquad
+ \varphi(T\oplus U)=\varphi(T)+\varphi(U).
+\]
+It must also satisfy \(\varphi(T)\le\varphi(U)\) whenever \(T\) is a restriction of \(U\).
+\end{definition}
+
+At a fixed \(S\) with \(\Delta(S)>0\), a compatible structural family gives a spectral point by
 \[
                         \varphi_S(T)=e^{\Phi(T)/\Delta(S)}.
 \]
-The product rule says that \(\varphi_S\) is multiplicative, and the direct sum rule says that it is additive. A function with these rules, which cannot increase under tensor restrictions, is called a \emph{spectral point}. Here this term names a function of tensors, not a point in the placement. Its values need not be integers. For example, on an equilateral triangle of side one, a size-\(d\) diagonal on just two vertices has \(\varphi_S\)-value \(d^{2/3}\).
+The product and direct sum axioms give the two equalities in \cref{def:l03_spectral}. Here a spectral point is a function of tensors; its values need not be integers. For example, on an equilateral triangle of side one, a size-\(d\) diagonal on just two vertices has \(\varphi_S\)-value \(d^{2/3}\).
 
 The theorem does not select a unique function on every tensor. We fix one assignment satisfying all the rules when doing a calculation. Every permitted system agrees on products of diagonal tensors, but we do not assume agreement on arbitrary tensors. In the next lecture we will sometimes take, for each fixed tensor, the least upper bound of its values over all permitted systems. This is the pointwise supremum. Taking that upper bound need not preserve every equality satisfied by an individual system.
 
@@ -94,7 +128,7 @@ Multiplication of \(T\) by a nonzero scalar leaves \(\Phi(T)\) unchanged. For a 
 Apply a coordinate functional at every factor to select one nonzero coefficient of \(T\). This produces a nonzero scalar, of value zero. Conversely, a decomposition into \(R_\C(T)\) simple tensors makes \(T\) a restriction of \(D_S(R_\C(T))\). These give the lower and upper bounds. Scaling at one point, and scaling back, give mutual restriction for \(T\) and \(aT\). Finally, matrix normal form makes \(M\) mutually restricted with an identity of size \(\rank M\); apply the diagonal formula.
 \end{proof}
 
-For example, at unit separation both \(I_2\) and \(10^{100}I_2\) have value \(\log2\). Enlarging every coefficient has not changed \(\Phi\). In \cref{chap:l05} we will introduce different assignments that also see the ordinary size or prime divisibility of coefficients. Keeping these assignments distinct is essential: \(\Phi\) alone does not measure coefficient size.
+For example, at unit separation both \(I_2\) and \(10^{100}I_2\) have value \(\log2\). Enlarging every coefficient has not changed \(\Phi\). In \cref{chap:l05} we will introduce local functionals depending on ordinary size and prime divisibility of coefficients. Keeping these assignments distinct is essential: \(\Phi\) alone does not measure coefficient size.
 
 \section{The half-perimeter and diagonal examples}
 
@@ -125,15 +159,19 @@ A size-\(d\) identity between two vertices has value \(\log d\). Three independe
 \paragraph{Optional: an integral formula for the same perimeter.}
 The source also expresses the half-perimeter using an average over directions. This paragraph explains its notation; the half-perimeter definition above suffices for the rest of the lecture.
 
-Let \(g=(g_1,g_2)\) be a standard Gaussian vector. This means that an average \(\mathbb E f(g)\) is the weighted integral
+\begin{definition}[Gaussian average]\label{def:l03_gaussian}
+A \emph{standard Gaussian vector} \(g=(g_1,g_2)\) has probability density \((2\pi)^{-1}e^{-(u^2+v^2)/2}\). For a function \(f\) for which the following integral is absolutely convergent, its \emph{expectation} is
 \[
  \mathbb E f(g)=\frac1{2\pi}\int_{\R^2}
                   f(u,v)e^{-(u^2+v^2)/2}\,du\,dv.
 \]
-The weight has total integral one. It is symmetric under changing signs and rotating the plane. Write \(g\cdot x=g_1x_1+g_2x_2\), and define
+For a finite nonempty \(S\subset\R^2\), write \(g\cdot x=g_1x_1+g_2x_2\) and define
 \[
                        W(S)=\sqrt{2\pi}\,\mathbb E\max_{x\in S}g\cdot x.
 \]
+\end{definition}
+
+The density has total integral one and is symmetric under sign changes and rotations. The integral defining \(W(S)\) converges because the finite maximum grows at most linearly in \(\lVert g\rVert\).
 Adding a fixed vector \(a\) to every point of \(S\) does not change \(W(S)\), because the added term \(g\cdot a\) has average zero by symmetry. The same symmetry under \(g\mapsto-g\) gives
 \[
  2\,\mathbb E\max_{x\in S}g\cdot x
@@ -152,17 +190,20 @@ This calculation explains the geometric number. It does not prove that there is 
 
 \section{Products and ordinary sums}
 
-For
+\begin{definition}[Weight of a product of diagonal tensors]\label{def:l03_diagonal_weight}
+Let \(S\subset\R^2\) be finite and nonempty. For nonempty subsets \(I_\nu\subseteq S\) and integers \(d_\nu\ge1\), put
 \[
                       Y=\bigotimes_\nu D_{I_\nu}(d_\nu),
 \]
-the product rule gives the exact value
+with the factors grouped at each point, and define
 \[
-              w(Y):=\Phi(Y)=\sum_\nu\Delta(I_\nu)\log d_\nu.
+              w(Y)=\sum_\nu\Delta(I_\nu)\log d_\nu.
 \]
-Here \(w(Y)\) is notation for this explicit weighted sum, independent of the choice of \(\Phi\). For a product of pairwise diagonals it is the sum of distance times logarithmic dimension; we call this sum the cost of that particular product.
+\end{definition}
 
-This is a lower-bound quantity. If separate maps transform a product \(Y\) into \(T\), then \(\Phi(T)\le w(Y)\). It does not automatically describe the minimum cost of a finite construction, and it does not count the number of scalar arithmetic operations used inside a map at one point.
+The product rule gives \(\Phi(Y)=w(Y)\) for every compatible family. Thus this number is independent of that choice. For pairwise diagonals it is the sum of distance times logarithmic dimension.
+
+If separate maps transform a product \(Y\) into \(T\), then \(\Phi(T)\le w(Y)\). Consequently \(\Phi(T)\) is a lower bound for the weight of any such product admitting a restriction to \(T\). It need not equal the minimum of these weights, and it does not count scalar arithmetic operations.
 
 \begin{example}[An explicit construction and its structural lower bound]
 At the three vertices of the unit equilateral triangle, begin with two independent pairwise diagonals:
@@ -179,12 +220,12 @@ Leave the other two factors unchanged. The output is
 \(\sum_i e_i\otimes e_i\otimes e_i=D_{\{1,2,3\}}(d)\).
 Thus two independent pairwise indices can be made into one common three-factor index by an entirely explicit separate linear map.
 
-The input has value \(2\log d\), and the output has value
-\(\tfrac32\log d\), consistent with monotonicity. We have exhibited a finite construction of cost \(2\log d\), while the invariant gives a lower bound \(\tfrac32\log d\) for every construction of this specified kind. These two numbers are different. The existence of the lower bound does not assert that a finite construction attaining it has been found.
+The first tensor has value \(2\log d\), and its restriction has value
+\(\tfrac32\log d\), consistent with monotonicity. The displayed restriction starts from a product of weight \(2\log d\), while \(\Phi\) gives the lower bound \(\tfrac32\log d\) for every product of pairwise diagonals restricting to \(D_{\{1,2,3\}}(d)\). No restriction attaining the lower bound has been exhibited.
 
 The map at point two is the linear map on \(\C^d\otimes\C^d\) coming from coordinatewise multiplication:
 \((u_1,\ldots,u_d)(v_1,\ldots,v_d)=(u_1v_1,\ldots,u_dv_d)\).
-It combines the two factors already at that point, while it has no access to the factors at the other points.
+It acts on the two factors grouped at that point and as the identity at the other points.
 \end{example}
 
 \begin{proposition}[The sum bound]\label{prop:l03_sum}
@@ -197,7 +238,7 @@ For tensors \(T_1,\ldots,T_m\) in the same spaces at \(S\),
 \end{proposition}
 
 \begin{proof}
-The folding maps of \cref{chap:l02} give a restriction from the direct sum to the ordinary sum. Apply monotonicity and then the exact direct sum rule. The last estimate follows by bounding each exponential by the largest exponential.
+The folding maps following \cref{def:l02_direct_sum} give a restriction from the direct sum to the ordinary sum. Apply monotonicity and then the exact direct sum rule. The last estimate follows by bounding each exponential by the largest exponential.
 \end{proof}
 
 Suppose each \(T_j\) is a restriction of a product \(Y_j\) of pairwise diagonals. Then
@@ -205,15 +246,21 @@ Suppose each \(T_j\) is a restriction of a product \(Y_j\) of pairwise diagonals
                 \Phi\left(\sum_jT_j\right)
                   \le\max_j w(Y_j)+\Delta(S)\log m.
 \]
-The largest construction cost controls the whole sum, apart from a logarithmic term. This form, rather than a bound by the sum of all costs, will be essential in arithmetic applications.
+The bound involves the largest weight \(w(Y_j)\), together with the logarithmic term \(\Delta(S)\log m\). This estimate will be used in arithmetic applications.
 
-\section{A direct sum is different from a stack}
+\section{An auxiliary factor at one point}
 
-A choice can be recorded at just one factor:
+\begin{definition}[Stack at one point]\label{def:l03_stack}
+Let \(T_1,\ldots,T_m\in\bigotimes_{x\in S}V_x\), with \(m\ge1\), and choose \(x_0\in S\). Their \emph{stack at \(x_0\)} is the tensor
 \[
-                     \sum_{j=1}^m e_j\otimes T_j,
+ \sum_{j=1}^m e_j\otimes T_j
+ \in(\C^m\otimes V_{x_0})\otimes
+                         \bigotimes_{x\ne x_0}V_x,
 \]
-where the new \(e_j\) belongs to the space at one point. The source paper calls this a stack at that point. The other points have no new block label, so this is not the direct sum in the axioms.
+where \((e_j)\) is the standard basis and \(\C^m\) is grouped with the factor at \(x_0\).
+\end{definition}
+
+This is the source's term for a familiar construction with an auxiliary factor. The other points retain their original spaces, whereas the tensor direct sum in \cref{def:l02_direct_sum} enlarges every factor.
 
 For identical tensors \(T_j=T\), the stack is
 \((\sum_j e_j)\otimes T\), with the first factor attached at the chosen point. It is mutually restricted with \(T\): a map at that point creates the nonzero vector \(\sum_j e_j\), and projection onto one coordinate removes it. Therefore its value is exactly \(\Phi(T)\).
@@ -227,7 +274,7 @@ At unit separation their values are \(\log(2d)\) and \(\log d\). The first const
 
 \section{Why averaging flattening ranks fails}
 
-Place three factors at \(0,1,2\) on a line. A threshold \(0<t<1\) gives the cut \(0\mid\{1,2\}\); a threshold \(1<t<2\) gives \(\{0,1\}\mid2\). Consider integrating the logarithm of the corresponding flattening rank over \(0<t<2\). Here this just adds the values for the two cuts, since each interval has length one.
+Use the flattenings of \cref{def:l02_flattening}. Place three factors at \(0,1,2\) on a line. A threshold \(0<t<1\) gives the cut \(0\mid\{1,2\}\); a threshold \(1<t<2\) gives \(\{0,1\}\mid2\). Consider integrating the logarithm of the corresponding flattening rank over \(0<t<2\). Here this just adds the values for the two cuts, since each interval has length one.
 
 Let \(A\) be a size-\(d\) diagonal between \(0,1\), and \(B\) one between \(1,2\), with trivial factors elsewhere. Their integrated logarithmic ranks are both \(\log d\). For \(A\oplus B\), however, the rank is \(d+1\) in each of the two intervals. Its integrated value is
 \[
@@ -254,7 +301,7 @@ and
        e_j\otimes e_1\otimes e_j+
        e_j\otimes e_j\otimes e_1\right).
 \]
-Both have rank \(d\) across every nontrivial partition. For \(U_d\), flatten at the first factor. Row one's nonzero entries occur at pairs \((j,j)\), \(j\ge2\); row \(j\ge2\) has its nonzero entries at \((1,j),(j,1)\). These sets of nonzero positions, called supports, are nonempty and pairwise disjoint, so the \(d\) rows are independent. Symmetry handles the other partitions.
+Both have rank \(d\) across every nontrivial partition. For \(U_d\), flatten at the first factor. Row one's nonzero entries occur at pairs \((j,j)\), \(j\ge2\); row \(j\ge2\) has its nonzero entries at \((1,j),(j,1)\). These supports, in the sense of \cref{def:l01_coefficients}, are nonempty and pairwise disjoint, so the \(d\) rows are independent. Symmetry handles the other partitions.
 
 Each of the three displayed groups in \(U_d\) is a pairwise diagonal of size \(d-1\), with a fixed vector at the third point. The sum bound therefore gives
 \[
@@ -266,7 +313,7 @@ For \(d=64\), the right sides are \(\log(63\sqrt{27})\) and \(\log512\), and \(6
 
 Thus \(\Phi\) cannot be recovered from the list of flattening ranks. Nor is it ordinary tensor rank: the same rank-\(d\) diagonal has value \(L\log d\) at two points a distance \(L\) apart, and value \(\tfrac32\log d\) at the unit triangle. The invariant is constrained by its product and sum laws across a compatible family of placements. Those conditions retain distinctions that the list of matrix ranks omits.
 
-\sourceboundary{The existence of compatible functionals and their values on diagonal tensors are imported from \cite[Theorem 1.1; Sections 3--4]{atg}. The spectral framework originates in earlier tensor theory; the November preprint \cite{geometry} supplies the compatible Euclidean geometry. The December arithmetic papers establish the simultaneous arithmetic comparisons used later. Lecture~\ref{chap:l13} explains these distinct construction stages. The optional Gaussian calculation, the consequences of the rules, and the rank calculations above were proved here. The line and triangle counterexamples follow \cite[Sections 1.2 and 2]{atg}. No claim of uniqueness, algorithmic computability, or exact finite construction cost is being made.}
+\sourceboundary{The existence of compatible functionals and their values on diagonal tensors are imported from \cite[Theorem 1.1; Sections 3--4]{atg}. The spectral framework originates in earlier tensor theory; the November preprint \cite{geometry} supplies the compatible Euclidean geometry. The December arithmetic papers establish the simultaneous arithmetic comparisons used later. Lecture~\ref{chap:l13} explains these distinct construction stages. The optional Gaussian calculation, the consequences of the rules, and the rank calculations above were proved here. The line and triangle counterexamples follow \cite[Sections 1.2 and 2]{atg}. No claim of uniqueness, algorithmic computability, or minimum weight of an exact restriction is being made.}
 
 \clearpage
 \section*{Exercises}

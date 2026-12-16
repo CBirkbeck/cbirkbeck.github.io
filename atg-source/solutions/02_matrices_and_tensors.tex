@@ -1,11 +1,11 @@
 \section{Lecture~\ref{chap:l02}: Matrices, tensors, and separate linear maps}
 
 \begin{solution}[Exercise~\ref{ex:l02_normal}]
-A restriction is obtained by left and right multiplication, so its rank cannot exceed the source rank. Mutual restriction therefore forces equality. Conversely, matrices of rank \(s\) are both mutually restricted with \(I_s\), by \cref{prop:l02_matrix_normal}; transitivity supplies the maps between them. The only tensors obtainable from the zero matrix by linear maps are zero matrices. Zero matrices of any dimensions are mutually restricted, and they form the rank-zero case.
+By \cref{def:l02_restriction}, a matrix restriction is obtained by left and right multiplication, so its rank cannot exceed the source rank. Mutual restriction therefore forces equality. Conversely, matrices of rank \(s\) are both mutually restricted with \(I_s\), by \cref{prop:l02_matrix_normal}; transitivity supplies the maps between them. The only tensors obtainable from the zero matrix by linear maps are zero matrices. Zero matrices of any dimensions are mutually restricted, and they form the rank-zero case.
 \end{solution}
 
 \begin{solution}[Exercise~\ref{ex:l02_diagonal}]
-There are three partitions up to interchanging the two sides. For \(D_{\{1,2,3\}}(d)\), each separates at least one occurrence of the index from another, so every rank is \(d\). For \(D_{\{1,2\}}(d)\), the ranks at \(1\mid23\) and \(2\mid13\) are \(d\), while the rank at \(3\mid12\) is one. To remove the third copy, use the identity maps in the first two factors and the covector \(\lambda(e_j)=1\) in the third:
+Use the flattenings of \cref{def:l02_flattening}. There are three partitions up to interchanging the two sides. For \(D_{\{1,2,3\}}(d)\), each separates at least one occurrence of the index from another, so every rank is \(d\). For \(D_{\{1,2\}}(d)\), the ranks at \(1\mid23\) and \(2\mid13\) are \(d\), while the rank at \(3\mid12\) is one. To remove the third copy, use the identity maps in the first two factors and the covector \(\lambda(e_j)=1\) in the third:
 \[
  (\id\otimes\id\otimes\lambda)
        \sum_{j=1}^d e_j\otimes e_j\otimes e_j
@@ -48,7 +48,7 @@ Suppose a decomposition with at most two terms existed:
 \]
 for real linear forms and fixed output vectors. Choose a nonzero \(z\) in the kernel of \(\alpha_1\); such a vector exists in the two-dimensional real input space, including when \(\alpha_1=0\). The resulting map \(w\mapsto\mu(z,w)\) has image in the one-dimensional space \(\R c_2\). But multiplication by a nonzero complex number is invertible on \(\R^2\), a contradiction. The real rank is therefore three.
 
-After extending scalars,
+After the scalar extension of \cref{def:l02_scalar_extension},
 \[
  \C\otimes_\R\C
  \cong \C[X]/(X^2+1)

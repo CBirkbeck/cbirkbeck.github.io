@@ -1,6 +1,6 @@
 \chapter{Notation and a reference sheet}\label{app:notation}
 
-The same letter can have different local roles in different application chapters. The entries below give the persistent conventions. A definition made inside an application takes precedence over a generic use of the symbol.
+This appendix recalls notation defined in the lectures. It is a reference, not a list of prerequisites. The same letter can have different roles in different applications; the definition in the relevant lecture specifies its meaning.
 
 \section{Arithmetic and heights}
 
@@ -9,14 +9,15 @@ The same letter can have different local roles in different application chapters
 Notation & Meaning\\
 \midrule
 \endhead
-\(v_p(x)\) & Exponent of the prime \(p\) in a nonzero rational number; \(v_p(0)=+\infty\).\\
-\(|x|_p=p^{-v_p(x)}\) & The normalized \(p\)-adic absolute value.\\
+\(A=(a_\alpha)_{\alpha\in I}\) & A finite indexed family of coefficients. For a polynomial these are its monomial coefficients; for a tensor they are its coordinates in specified bases. See Definition~\ref{def:l01_coefficients}.\\
+\(v_p(x)\) & The \hyperref[def:l01_padic]{\(p\)-adic valuation}: the exponent of \(p\) in a nonzero rational number; \(v_p(0)=+\infty\).\\
+\(|x|_p=p^{-v_p(x)}\) & The normalized \hyperref[def:l01_padic]{\(p\)-adic absolute value}.\\
 \(\Q_p,\Z_p\) & The completion of \(\Q\) for \(|\cdot|_p\), and its subring \(|x|_p\le1\). Equivalently \(\Z_p=\varprojlim_s\Z/p^s\Z\).\\
 \(v\mid p,\quad v\mid\infty\) & A finite place above \(p\), or an archimedean place, of a number field. These are arithmetic places, not the points in a tensor placement.\\
-\(n_v\) & The local weight \([K_v:\Q_{v_0}]/[K:\Q]\), with compatible absolute values.\\
-\(F_v(T)\) & Maximum coefficient norm at a finite place; Euclidean coefficient norm at an archimedean place, in the specified bases.\\
-\(h(P)\) & Absolute logarithmic projective height. Over \(\Q\), for primitive integral coordinates, \(h(P)=\log\max_i|x_i|\).\\
-\(h(T)=\sum_v n_v\log F_v(T)\) & The coefficient height using Euclidean archimedean norms. It differs from the maximum-norm projective height by a dimension-dependent bounded amount.\\
+\(n_v\) & The \hyperref[def:l05_number_field_places]{local weight} \([K_v:\Q_{v_0}]/[K:\Q]\), with compatible absolute values.\\
+\(F_v(T)\) & The \hyperref[def:l05_local_norms]{local coefficient norm}: maximum at a finite place, Euclidean at an archimedean place, in the specified bases.\\
+\(h(P)\) & Absolute logarithmic projective height. Over \(\Q\), the \hyperref[def:l01_projective_height]{definition} uses primitive integral coordinates: \(h(P)=\log\max_i|x_i|\).\\
+\(h(T)=\sum_v n_v\log F_v(T)\) & The \hyperref[def:l05_height]{coefficient height}, using Euclidean archimedean norms. It differs from the maximum-norm projective height by a dimension-dependent bounded amount.\\
 \(\rad(n)\) & Product of the distinct prime divisors of a positive integer \(n\), with \(\rad(1)=1\).\\
 \(O(1),\ o(H)\) & A bounded quantity, or a quantity divided by \(H\) tending to zero. Always check which data are fixed in the surrounding statement.\\
 \bottomrule
@@ -37,33 +38,36 @@ The field weights ensure that this formula survives extension of the number fiel
 Notation & Meaning\\
 \midrule
 \endhead
-\(T\in\bigotimes_{i=1}^r V_i\) & A tensor with specified factors. After choosing bases it is an array with one index for each factor.\\
-\(T\rightsquigarrow S\) & A restriction: separate linear maps on the specified groups of factors send \(T\) to \(S\).\\
-Flattening & Group a subset of the factors on one side and the remaining factors on the other, and view the tensor as a matrix.\\
-Tensor rank & Least number of pure tensors whose sum is \(T\). It is not the geometric functional \(\Phi\).\\
-\(\widetilde R_F(T)\) & Asymptotic tensor rank: the limit of \(R_F(T^{\otimes n})^{1/n}\), where \(R_F\) denotes tensor rank over \(F\).\\
-\(\varphi(T)\) & A spectral point: a nonnegative assignment, monotone under restriction, additive under direct sums, and multiplicative under tensor products, with \(\varphi(\mathbf1)=1\).\\
+\(T\in\bigotimes_{i=1}^r V_i\) & A tensor with specified factors. Choosing bases gives coordinates \(t_{i_1,\ldots,i_r}\), with one index for each factor.\\
+\(T\rightsquigarrow S\) & A \hyperref[def:l02_restriction]{restriction}: separate linear maps on the specified groups of factors send \(T\) to \(S\).\\
+\hyperref[def:l02_flattening]{Flattening} & Group a subset of the factors on one side and the remaining factors on the other, and view the tensor as a matrix.\\
+\hyperref[def:l02_tensor_rank]{Tensor rank} & Least number of pure tensors whose sum is \(T\). It is not the geometric functional \(\Phi\).\\
+\(\widetilde R_F(T)\) & \hyperref[def:l13_asymptotic_rank]{Asymptotic tensor rank}: the limit of \(R_F(T^{\otimes n})^{1/n}\), where \(R_F\) denotes tensor rank over \(F\).\\
+\(\varphi(T)\) & A \hyperref[def:l15_spectral]{spectral point}: a nonnegative real-valued function, monotone under restriction, additive under direct sums, and multiplicative under tensor products, with \(\varphi(\mathbf1)=1\).\\
 \(T\otimes S\) & Tensor product, with corresponding groups combined at each placement point.\\
-\(T\oplus S\) & Block direct sum at every factor. A label added at only one factor is a different construction.\\
-\(D_I(d)\) & The shared-index tensor \(\sum_{j=1}^d\bigotimes_{x\in I} e_j\), with factors at the points of \(I\).\\
-\(\Delta(I)\) & Half the perimeter of the convex hull of \(I\); for two points this is their distance.\\
-\(\Phi(T)\) & A chosen structural tensor functional compatible with the stated operations and comparisons. On \(D_I(d)\) it is \(\Delta(I)\log d\).\\
+\(T\oplus S\) & \hyperref[def:l02_direct_sum]{Block direct sum} at every factor. A label added at only one factor is a different construction.\\
+\(D_I(d)\) & The \hyperref[def:l02_partial_diagonal]{diagonal tensor} \(\sum_{j=1}^d\bigotimes_{x\in I} e_j\), with factors at the points of \(I\).\\
+\(\Delta(I)\) & \hyperref[def:l03_half_perimeter]{Half the perimeter} of the convex hull of \(I\); for two points this is their distance.\\
+\(\Phi(T)\) & A chosen \hyperref[def:l03_structural]{structural tensor functional} compatible with the stated operations and comparisons. On \(D_I(d)\) it is \(\Delta(I)\log d\).\\
 \(W\) & The width in the direct-sum rule for the fixed placement. It is a geometric constant, not a valuation or a number of coefficients.\\
-\(P_{v,\lambda}(T)\) & A local arithmetic refinement, with scalar rule \(P_{v,\lambda}(cT)=P_{v,\lambda}(T)+\lambda\log|c|_v\). A distribution of such refinements may be required.\\
+\(P_{v,\lambda}(T)\) & A \hyperref[def:l05_local_functional]{local arithmetic functional} with the stated tensor-product and comparison properties, including \(P_{v,\lambda}(cT)=P_{v,\lambda}(T)+\lambda\log|c|_v\) for \(c\ne0\). The global inequality can require averaging over such functions.\\
 \(p_v(T)\) & The regularized upper bound introduced in Lecture 6 and constructed in detail in Lecture 10. It is an envelope of additive local functionals and need only be subadditive on mixed tensor products.\\
 \bottomrule
 \end{longtable}
 
-The three schematic identities worth remembering are
+For a fixed compatible functional and nonzero tensors, the matrix identity is
 \[
  \Phi(M)=\log\rank(M)
  \quad\text{for a matrix at distance one},
 \]
+For tensors \(T,U\) on a fixed placement of width \(W>0\),
 \[
- \Phi(T\otimes S)=\Phi(T)+\Phi(S),
+ \Phi(T\otimes U)=\Phi(T)+\Phi(U),
  \qquad
- \Phi(T\oplus S)=W\log\left(e^{\Phi(T)/W}+e^{\Phi(S)/W}\right).
+ \Phi(T\oplus U)=W\log\left(e^{\Phi(T)/W}+e^{\Phi(U)/W}\right).
 \]
+When \(W=0\), the direct-sum rule is interpreted as
+\(\Phi(T\oplus U)=\max\{\Phi(T),\Phi(U)\}\).
 They refer to a compatible chosen functional and the prescribed placement; they are not statements about arbitrary functions of a tensor. In particular, taking a supremum of additive functions need not preserve additivity.
 
 \section{The construction sequence}
@@ -80,7 +84,7 @@ Minimal system & An admissible system \(\Phi\) with no distinct admissible \(\Ps
 \(c_v(T)\) & The initial upper bound \(\Phi(T)+\lambda\log F_v(T)\) before allowing decompositions or regularizing.\\
 \(r_v(T)\) & The infimum of the logarithmic cost of ordinary-sum decompositions of \(T\), with the width specified in Lecture 10.\\
 \(q(x)\) & A convex, positively homogeneous function recording regularized values of products with varying exponents. Supporting linear functions lead to additive local functionals.\\
-\(\mu_v,\ \mathbb E_{\mu_v}\) & A distribution on admissible local functionals and averaging with respect to that distribution. Lecture 11 explains why distributions at all places must be selected together.\\
+\(\mu_v,\ \mathbb E_{\mu_v}\) & A \hyperref[def:l05_expectation]{probability distribution} on admissible local functionals and averaging with respect to that distribution. Lecture 11 explains why distributions at all places must be selected together.\\
 \bottomrule
 \end{longtable}
 
@@ -92,13 +96,13 @@ Minimal system & An admissible system \(\Phi\) with no distinct admissible \(\Ps
 Notation & Meaning\\
 \midrule
 \endhead
-\(W_s(A)\) & The ring of length-\(s\), \(p\)-typical Witt vectors over a ring \(A\). Its underlying set is \(A^s\), with the Witt addition and multiplication laws.\\
-\(w_j\) & The ghost polynomial \(x_0^{p^j}+p x_1^{p^{j-1}}+\cdots+p^j x_j\).\\
+\(W_s(A)\) & The ring of length-\(s\), \(p\)-typical \hyperref[def:witt-vectors]{Witt vectors} over a ring \(A\). Its underlying set is \(A^s\), with the Witt addition and multiplication laws.\\
+\(w_j\) & The \hyperref[def:witt-ghost]{ghost polynomial} \(x_0^{p^j}+p x_1^{p^{j-1}}+\cdots+p^j x_j\).\\
 \([a]\) & The Teichm\"uller representative \((a,0,\ldots)\). This notation is unrelated to the divisor of a point in Lecture 18.\\
 \(V\) & Verschiebung, the coordinate shift \((a_0,a_1,\ldots)\mapsto(0,a_0,a_1,\ldots)\).\\
-\(\operatorname{wt}(x_j)=p^j\) & A polynomial bookkeeping weight. It does not assert that the scalar \(x_j\in A\) has valuation \(j\).\\
+\(\operatorname{wt}(x_j)=p^j\) & The weight assigned to the variable \(x_j\) in a polynomial grading. It does not assert that an element substituted for \(x_j\) has valuation \(j\).\\
 \([u^J]f(u)\) & The coefficient of the monomial \(u^J\). Taylor coefficients are extracted formally; analytic convergence is not required.\\
-Jet of order \(r\) & The image of a polynomial or formal series modulo monomials of total degree at least \(r\), or the specified weighted analogue.\\
+\hyperref[def:ordinary-jet]{Jet through order \(J\)} & The class of the polynomial expansion \(f(z+u)\) modulo monomials of total degree greater than \(J\). In one variable this means modulo \(u^{J+1}\). \hyperref[def:witt-jet]{Weighted jets} use the specified monomial weights.\\
 \bottomrule
 \end{longtable}
 
@@ -124,9 +128,9 @@ These symbols are introduced with examples in Lecture 19. The letter \(d\) in a 
 Notation & Meaning\\
 \midrule
 \endhead
-\(\operatorname{trdeg}_{\Q}K\) & The transcendence degree: the size of a maximal set of elements of \(K\) satisfying no nonzero polynomial relation with rational coefficients.\\
-\(\Omega^1_{K/\Q}\) & The \(K\)-vector space generated by symbols \(da\), subject to additivity, the product rule, and \(dq=0\) for rational \(q\).\\
-\(w(z)=dz-d(e^z)/e^z\) & A field differential in \(\Omega^1_{\C/\Q}\). The exponential chain rule is not imposed in this vector space.\\
+\(\operatorname{trdeg}_{\Q}K\) & The \hyperref[def:sch-algebraic-independence]{transcendence degree}: the size of a maximal set of elements of \(K\) satisfying no nonzero polynomial relation with rational coefficients.\\
+\(\Omega^1_{K/\Q}\) & The \hyperref[def:sch-kahler]{space of field differentials}: the \(K\)-vector space generated by symbols \(da\), subject to additivity, the product rule, and \(dq=0\) for rational \(q\).\\
+\(w(z)=dz-d(e^z)/e^z\) & The \hyperref[def:sch-exponential-differential]{exponential differential} in \(\Omega^1_{\C/\Q}\). The exponential chain rule is not imposed in this vector space.\\
 \(\theta=2\pi i\) & The integral of \(du/u\) around one positive loop about zero; the basic loop period used in the Schanuel argument.\\
 \bottomrule
 \end{longtable}

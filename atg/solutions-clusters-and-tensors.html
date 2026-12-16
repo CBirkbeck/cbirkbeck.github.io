@@ -71,7 +71,7 @@
 <li><a href="geometric-functionals.html"><span class="nav-number">03</span><span>A geometric invariant of a placed tensor</span></a></li>
 <li><a href="arithmetic-stability.html"><span class="nav-number">04</span><span>Arithmetic stability: two kinds of error</span></a></li>
 <li><a href="adelic-comparison.html"><span class="nav-number">05</span><span>Local norms and a global tensor comparison</span></a></li>
-<li><a href="constructing-functionals.html"><span class="nav-number">06</span><span>How the tensor measurements are constructed</span></a></li>
+<li><a href="constructing-functionals.html"><span class="nav-number">06</span><span>Construction of the tensor functionals</span></a></li>
 <li><a href="spectral-construction.html"><span class="nav-number">07</span><span>Constructing spectral assignments from tensor operations</span></a></li>
 <li><a href="euclidean-construction.html"><span class="nav-number">08</span><span>From spectral points to Euclidean tensor functionals</span></a></li>
 <li><a href="arithmetic-construction.html"><span class="nav-number">09</span><span>Constructing the arithmetic comparison</span></a></li>
@@ -91,6 +91,7 @@
 </ol></section>
 <section class="nav-group"><h2>Reference and teaching</h2><ol>
 <li><a href="about.html">How to use the notes</a></li>
+<li><a href="definitions.html">Definitions</a></li>
 <li><a href="notation.html">Notation</a></li>
 <li><a href="solutions.html">Exercise solutions</a></li>
 <li><a href="teaching.html">Teaching guide</a></li>
@@ -111,7 +112,7 @@
  ij&amp;12&amp;23&amp;34&amp;14&amp;13&amp;24\\ \hline
  p_{ij}&amp;a&amp;b&amp;c&amp;d&amp;x&amp;(ac+bd)/x .
  \end{array}\]</span> For example, <span class="math display">\[\det(v_2,v_4)=\frac{b}{x}d-a\frac{-c}{x}
-              =\frac{ac+bd}{x}.\]</span> Suppose a polynomial <span class="math inline">\(F\)</span> in five variables vanishes identically when evaluated at the five indicated minor functions of a general <span class="math inline">\(2\)</span>-by-<span class="math inline">\(4\)</span> matrix. Substituting these four vectors, whose entries lie in the rational function field <span class="math inline">\({\mathbb{Q}}(a,b,c,d,x)\)</span>, gives <span class="math display">\[F(a,b,c,d,x)=0.\]</span> The five symbols are independent indeterminates, so this forces <span class="math inline">\(F\)</span> to be the zero polynomial. The five minor functions are therefore algebraically independent. The argument concerns the minors with their common scale retained, as functions on the affine cone, rather than five independent functions on the four-dimensional projective Grassmannian.</p>
+              =\frac{ac+bd}{x}.\]</span> Suppose a polynomial <span class="math inline">\(F\)</span> in five variables vanishes identically when evaluated at the five indicated minor functions of a general <span class="math inline">\(2\)</span>-by-<span class="math inline">\(4\)</span> matrix. Substituting these four vectors, whose entries lie in the rational function field <span class="math inline">\({\mathbb{Q}}(a,b,c,d,x)\)</span>, gives <span class="math display">\[F(a,b,c,d,x)=0.\]</span> The five symbols are independent indeterminates, so this forces <span class="math inline">\(F\)</span> to be the zero polynomial. The five minor functions are therefore algebraically independent. The argument concerns actual minors with their common scale retained. Passing to the projective Plücker coordinates of Definition <a href="clusters-and-tensors.html#def:l20_grassmannian">12.2</a> would identify tuples differing by a common nonzero scalar.</p>
 <p>The displayed vectors use <span class="math inline">\(x^{-1}\)</span>, so this chart requires <span class="math inline">\(x\ne0\)</span>. Solving back from <span class="math inline">\(x'\)</span> by <span class="math inline">\(x=(ac+bd)/x'\)</span> requires <span class="math inline">\(x'\ne0\)</span>. The two coordinate descriptions give inverse maps on the open set where both denominators are nonzero. The polynomial identity <span class="math display">\[p_{13}p_{24}-p_{12}p_{34}-p_{14}p_{23}=0\]</span> has no denominator, and its direct proof did not use nonvanishing. It continues to hold for matrices outside either chart.</p>
 </details>
 <details class="solution">
@@ -133,21 +134,21 @@
  \sum_{i\in B}\bigl(t_i+\alpha v(u_i)\bigr)
  -\alpha\left(\sum_{i\in B}v(u_i)+v(\det C_B)\right)\\
  &amp;=\sum_{i\in B}t_i-\alpha v(\det C_B).
-\end{split}\]</span> Zero determinants remain zero because all <span class="math inline">\(u_i\)</span> are nonzero. Thus the entire score system, and its maximum, is unchanged. Without the compensating change of weights, row scaling would in general change the maximum.</p>
-<p>For a right multiplication by <span class="math inline">\(G\)</span>, row selection commutes with the multiplication: <span class="math inline">\((CG)_B=C_BG\)</span>. Hence <span class="math display">\[v(\det(CG)_B)=v(\det C_B)+v(\det G)\]</span> for every basis, and the set of bases is unchanged. Every score shifts by the same amount, giving <span class="math display">\[\boxed{M_{CG}(t)=M_C(t)-\alpha v(\det G).}\]</span> If <span class="math inline">\(v(\det G)=0\)</span>, the maximum is unchanged. In particular, a change of coordinates whose matrix and inverse both have entries in the valuation ring has determinant a valuation unit. General changes of coordinates can carry a nonzero arithmetic scale, which the last term records.</p>
+\end{split}\]</span> Zero determinants remain zero because all <span class="math inline">\(u_i\)</span> are nonzero. Thus the entire weight system, and its maximum, is unchanged. Without the compensating change of weights, row scaling would in general change the maximum.</p>
+<p>For a right multiplication by <span class="math inline">\(G\)</span>, row selection commutes with the multiplication: <span class="math inline">\((CG)_B=C_BG\)</span>. Hence <span class="math display">\[v(\det(CG)_B)=v(\det C_B)+v(\det G)\]</span> for every basis, and the set of bases is unchanged. Every weight shifts by the same amount, giving <span class="math display">\[\boxed{M_{CG}(t)=M_C(t)-\alpha v(\det G).}\]</span> If <span class="math inline">\(v(\det G)=0\)</span>, the maximum is unchanged. In particular, a change of coordinates whose matrix and inverse both have entries in the valuation ring has determinant a valuation unit. General changes of coordinates can carry a nonzero arithmetic scale, which the last term records.</p>
 </details>
 <details class="solution">
 <summary class="env-heading"><strong>Exercise 12.4.</strong></summary>
-<p class="solution-backlink"><a href="clusters-and-tensors.html#ex:l20_chambers">Read the exercise statement</a></p><p>The determinant of the last pair is <span class="math inline">\(p^m\)</span>, while the determinants of all five other pairs are units. The pair scores are <span class="math display">\[\begin{array}{c|c}
+<p class="solution-backlink"><a href="clusters-and-tensors.html#ex:l20_chambers">Read the exercise statement</a></p><p>The determinant of the last pair is <span class="math inline">\(p^m\)</span>, while the determinants of all five other pairs are units. The pair weights are <span class="math display">\[\begin{array}{c|c}
  B&amp;s_t(B)\\ \hline
  \{1,2\}&amp;0\\
  \{1,3\},\{2,3\}&amp;a\\
  \{1,4\},\{2,4\}&amp;b\\
  \{3,4\}&amp;a+b-\alpha m .
 \end{array}\]</span> Since <span class="math inline">\(a,b\ge0\)</span>, the maximum is <span class="math display">\[\boxed{M_C(0,0,a,b)=\max\{a,b,a+b-\alpha m\}.}\]</span> The last pair attains this maximum exactly when <span class="math display">\[a+b-\alpha m\ge a,\qquad
- a+b-\alpha m\ge b,\]</span> or equivalently <span class="math inline">\(a\ge\alpha m\)</span> and <span class="math inline">\(b\ge\alpha m\)</span>. If both inequalities are strict, its score strictly exceeds every other score, so it is the unique maximizing pair.</p>
-<p>On the boundary <span class="math inline">\(a=\alpha m\)</span>, <span class="math inline">\(b&gt;\alpha m\)</span>, the last pair has score <span class="math inline">\(b\)</span>. It ties with the two mixed pairs containing row <span class="math inline">\(4\)</span>, while the two mixed pairs containing row <span class="math inline">\(3\)</span> have the smaller score <span class="math inline">\(a\)</span>. On the other boundary, <span class="math inline">\(b=\alpha m\)</span>, <span class="math inline">\(a&gt;\alpha m\)</span>, the analogous tie is with the two mixed pairs containing row <span class="math inline">\(3\)</span>. At the corner <span class="math inline">\(a=b=\alpha m\)</span>, all four mixed pairs and the last pair tie at score <span class="math inline">\(\alpha m\)</span>; the coordinate pair has score zero.</p>
-<p>Outside the region <span class="math inline">\(a,b\ge\alpha m\)</span>, the last score is smaller than <span class="math inline">\(\max\{a,b\}\)</span>. The maximum there is <span class="math inline">\(a\)</span> when <span class="math inline">\(a&gt;b\)</span>, <span class="math inline">\(b\)</span> when <span class="math inline">\(b&gt;a\)</span>, and is attained by all four mixed pairs when <span class="math inline">\(a=b&lt;\alpha m\)</span>. At <span class="math inline">\(a=b=0\)</span>, the coordinate pair also attains the maximum zero. This describes every boundary tie.</p>
+ a+b-\alpha m\ge b,\]</span> or equivalently <span class="math inline">\(a\ge\alpha m\)</span> and <span class="math inline">\(b\ge\alpha m\)</span>. If both inequalities are strict, its weight strictly exceeds every other weight, so it is the unique maximizing pair.</p>
+<p>On the boundary <span class="math inline">\(a=\alpha m\)</span>, <span class="math inline">\(b&gt;\alpha m\)</span>, the last pair has weight <span class="math inline">\(b\)</span>. It ties with the two mixed pairs containing row <span class="math inline">\(4\)</span>, while the two mixed pairs containing row <span class="math inline">\(3\)</span> have the smaller weight <span class="math inline">\(a\)</span>. On the other boundary, <span class="math inline">\(b=\alpha m\)</span>, <span class="math inline">\(a&gt;\alpha m\)</span>, the analogous tie is with the two mixed pairs containing row <span class="math inline">\(3\)</span>. At the corner <span class="math inline">\(a=b=\alpha m\)</span>, all four mixed pairs and the last pair tie at weight <span class="math inline">\(\alpha m\)</span>; the coordinate pair has weight zero.</p>
+<p>Outside the region <span class="math inline">\(a,b\ge\alpha m\)</span>, the last weight is smaller than <span class="math inline">\(\max\{a,b\}\)</span>. The maximum there is <span class="math inline">\(a\)</span> when <span class="math inline">\(a&gt;b\)</span>, <span class="math inline">\(b\)</span> when <span class="math inline">\(b&gt;a\)</span>, and is attained by all four mixed pairs when <span class="math inline">\(a=b&lt;\alpha m\)</span>. At <span class="math inline">\(a=b=0\)</span>, the coordinate pair also attains the maximum zero. This describes every boundary tie.</p>
 </details>
 <details class="solution">
 <summary class="env-heading"><strong>Exercise 12.5.</strong></summary>
@@ -183,7 +184,7 @@
 </details>
 
         </article>
-        
+
         <footer class="site-footer">
           <p>Arithmetic Tensor Geometry · Lecture notes<br><span>Updated 16 December 2026</span></p>
           <div><button class="theme-system" type="button" data-theme-system hidden>Use system theme</button><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source repository</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>

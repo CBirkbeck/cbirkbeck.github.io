@@ -6,17 +6,21 @@ This lecture identifies the arithmetic quantity that the tensor argument must de
 
 \section{Radicals, height, and the quantifiers}
 
-For a positive integer \(n=\prod_\ell\ell^{e_\ell}\), define
+\begin{definition}[Radical of an integer]\label{def:abc-radical}
+For a positive integer \(n=\prod_\ell\ell^{e_\ell}\), its \emph{radical} is
 \[
  \rad(n)=\prod_{e_\ell>0}\ell,\qquad \rad(1)=1.
 \]
+\end{definition}
 The radical remembers the prime divisors and forgets their multiplicities. Throughout this lecture \(\ell\) denotes a prime dividing an integer under study; \(p\) will later denote an independently chosen prime used for a polynomial certificate. All logarithms are natural.
 
-A positive triple \(a+b=c\) is \emph{primitive} if \(\gcd(a,b,c)=1\). In this situation the three entries are pairwise coprime: a prime dividing any two divides their sum or difference and therefore all three. Write
+\begin{definition}[Primitive triples and their heights]\label{def:abc-triple}
+A triple of positive integers \((a,b,c)\) with \(a+b=c\) is \emph{primitive} if \(\gcd(a,b,c)=1\). For such a triple write
 \[
  H=\log c,\qquad R=\log\rad(abc).
 \]
-Here \(H\) is an ordinary arithmetic size, not the geometric tensor functional \(\Phi\).
+\end{definition}
+The entries of a primitive triple are pairwise coprime: a prime dividing any two divides their sum or difference and therefore all three. We order the first two entries so that $a\le b$; hence $c/2\le b<c$. The quantity \(H\) is the \hyperref[def:l01_projective_height]{logarithmic projective height} of $[a:b:c]$; it is distinct from the geometric tensor functional \(\Phi\).
 
 \begin{definition}[The classical \(abc\) assertion]\label{def:abc-statement}
 For every real \(\eps>0\), there exists a constant \(K_\eps>0\) such that every primitive positive triple \(a+b=c\) satisfies
@@ -66,7 +70,10 @@ Notice the distinction between controlling the set of primes and controlling its
 
 \section{A complete polynomial model}
 
-Let \(k\) be a field of characteristic zero. For a nonzero polynomial \(F\in k[t]\), its radical is the product of its distinct monic irreducible factors. After passing to an algebraic closure, \(\deg\rad(F)\) counts its distinct roots.
+\begin{definition}[Radical of a polynomial]\label{def:abc-polynomial-radical}
+Let $k$ be a field. For a nonzero polynomial \(F\in k[t]\), its \emph{radical} is the product of its distinct monic irreducible factors; the radical of a nonzero constant is $1$.
+\end{definition}
+For the rest of this section $k$ has characteristic zero. After extending $k$ to an algebraic closure, \(\deg\rad(F)\) counts the distinct roots of $F$.
 
 \begin{theorem}[Mason--Stothers]\label{thm:mason-course}
 Suppose \(f,g,h\in k[t]\) are nonzero, \(f+g=h\), \(\gcd(f,g)=1\), and at least one is nonconstant. Then
@@ -164,7 +171,16 @@ Repeated squaring gives \(\ord_2(3^{2^j}-1)=j+2\): the initial valuation is \(3\
 \]
 No absolute multiplier works at exponent one. The actual proof allows small errors proportional to \(H\), fixes a positive \(\eta\), and excludes a sufficiently long separated list of violations. It does not exclude every small exceptional triple.
 
-The preprint realizes the scalar model's estimates on \emph{different matrices}. For a matrix \(S\), let \(\lVert S\rVert_v\) be its largest entry norm. At each place one chooses the most useful matrix. The resulting sum can be negative without violating any product formula.
+The preprint realizes the scalar model's estimates on \emph{different matrices}.
+
+\begin{definition}[Local coefficient norm of a matrix]\label{def:abc-matrix-norm}
+For $S=(S_{ij})\in\Mat_{r\times d}(\Q)$ and a place $v$ of $\Q$, set
+\[
+ \lVert S\rVert_v=\max_{i,j}|S_{ij}|_v.
+\]
+This is the maximum norm of its \hyperref[def:l01_coefficients]{coefficient family} in the specified row and column bases. In logarithmic expressions we assume $S\ne0$.
+\end{definition}
+The norm depends on those bases. At each place one chooses the matrix with the smallest norm. The resulting sum can be negative without violating any product formula.
 
 \begin{example}\label{exm:local-minimum-compatible}
 For \(M>1\), take \(S_1=(1,0)^{\mathsf t}\) and \(S_2=(0,M)^{\mathsf t}\). Each matrix has rank one and its own sum of logarithmic norms is zero. However,
@@ -188,7 +204,9 @@ This is the exact logical gap that the tensor comparison will address. It must u
 
 \section{Taylor coefficients retain prime powers}
 
-For \(f\) variables, a multi-index is \(I=(i_1,\ldots,i_f)\in\N^f\); write \(t^I=\prod t_\nu^{i_\nu}\) and \(|I|=\sum i_\nu\). The notation \([u^J]F\) means the coefficient of \(u^J\) in a polynomial \(F\).
+\begin{definition}[Multi-indices and coefficient extraction]\label{def:abc-multi-index}
+For \(f\) variables, a \emph{multi-index} is \(I=(i_1,\ldots,i_f)\in\Z_{\ge0}^f\). Write \(t^I=\prod_{\nu=1}^f t_\nu^{i_\nu}\) and \(|I|=\sum_{\nu=1}^f i_\nu\). If $F=\sum_J c_Ju^J$, the notation \([u^J]F\) means the coefficient $c_J$.
+\end{definition}
 
 \begin{lemma}[Undifferentiated factors]\label{lem:abc-taylor-divisibility}
 Let \(g_e\in\Z[t_1,\ldots,t_f]\), \(b_e\ge0\), and
@@ -205,12 +223,21 @@ is divisible by
 Expand the product one factor at a time, treating the \(b_e\) copies of \(g_e\) separately. A copy contributing a nonconstant term uses at least one unit of total \(u\)-degree. In a contribution to a coefficient of degree at most \(J_0\), at most \(J_0\) copies can do so. For each \(e\), at least \(\max(b_e-J_0,0)\) copies therefore contribute the constant \(g_e(z)\). Every summand has the asserted divisor, so their sum does too. This argument does not require the integers \(g_e(z)\) to be coprime.
 \end{proof}
 
-Choose \(L\ge J_0\) and form the integer matrix
+\begin{definition}[Taylor coefficient matrices in several variables]\label{def:abc-taylor-matrix}
+Fix $h\in\Z[t_1,\ldots,t_f]$, $z\in\Z^f$, and nonnegative integers $L,J_0$. The \emph{Taylor coefficient matrix} $S=S(h,z;L,J_0)$ has rows indexed by $|I|\le L$, columns indexed by $|J|\le J_0$, and entries
 \[
  S[I,J]=[u^J]\bigl(h(z+u)(z+u)^I\bigr),
  \quad |I|\le L,\quad |J|\le J_0.
 \]
-It has \(d=\binom{J_0+f}{f}\) columns and rank \(d\) over \(\Q\). To prove this, work in the finite-dimensional algebra
+Its transpose is the matrix of
+\[
+ \Z[t_1,\ldots,t_f]_{\le L}\longrightarrow
+ \Z[u_1,\ldots,u_f]/(u_1,\ldots,u_f)^{J_0+1},
+ \qquad B\longmapsto h(z+u)B(z+u),
+\]
+in the monomial bases. This generalizes Definition~\ref{def:taylor-matrix-one-variable}.
+\end{definition}
+If $h(z)\ne0$ and $L\ge J_0$, it has \(d=\binom{J_0+f}{f}\) columns and rank \(d\) over \(\Q\). To prove this, work in the finite-dimensional algebra
 \(\Q[u]/(u^J:|J|>J_0)\). The translates \((z+u)^I\), \(|I|\le J_0\), form a basis because translation is invertible. Multiplication by \(h(z+u)\) is invertible because its constant term \(h(z)\) is nonzero. Indeed its inverse is a finite geometric series after factoring out that constant. Hence the rows span the full Taylor coefficient space.
 
 \begin{example}\label{exm:abc-taylor-matrix}
@@ -225,7 +252,7 @@ With one variable, \(h(t)=t^3\), \(z=2\), and \(L=J_0=1\),
 Its determinant is \(64\), and the gcd of its entries is \(4=2^{3-1}\). Full rank and a substantial common divisor coexist.
 \end{example}
 
-Taylor coefficients are preferable here to ordinary derivative values divided afterward by factorials. The coefficient \([u^J]F(z+u)\) is integral from its definition, including at primes dividing \(J!\). Over \(\Q\) it equals \(\partial^JF(z)/J!\), but no division in a residue field is needed to construct it. The same array can therefore be reduced at every prime.
+The \hyperref[def:ordinary-jet]{Taylor coefficient} \([u^J]F(z+u)\) is integral from its definition, including at primes dividing \(J!\). Over \(\Q\) it equals \(\partial^JF(z)/J!\), where $J!=\prod_\nu J_\nu!$, but no division in a residue field is needed to construct it. The same integer matrix can therefore be reduced at every prime.
 
 The inverse used in the rank proof is also explicit. In the truncated algebra write \(h(z+u)=h(z)(1+q(u))\), where \(q\) has zero constant term. Since \(q^{J_0+1}=0\), its inverse is
 \[
@@ -235,29 +262,29 @@ This is a rational inverse, not necessarily an integral inverse at a prime divid
 
 \section{The three matrices attached to a triple}
 
-Here are the actual formulas from \cite[Section~4, Integral probes and the balance of norms]{abc}. Fix \(0<\eta<1\), put \(\epsilon=\eta/1000\), and choose \(E=\lceil3/\epsilon\rceil\). Factor each \(A_\ell\in\{a,b,c\}\) as
+Here are the formulas from \cite[Section~4, Integral probes and the balance of norms]{abc}; the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L1504-L1646}{digit construction, Taylor matrices, and norm estimates} can be read together in the original source. The source calls these matrices \emph{integral probes}. Fix \(0<\eta<1\), put \(\epsilon=\eta/1000\), and choose \(E=\lceil3/\epsilon\rceil\). Factor each \(A_\nu\in\{a,b,c\}\) as
 \[
- A_\ell=\prod_{e=1}^E G_{\ell e}^{\,e},
+ A_\nu=\prod_{e=1}^E G_{\nu e}^{\,e},
  \qquad
- R\le\sum_{\ell,e}\log G_{\ell e}\le R+3H/E.
+ R\le\sum_{\nu,e}\log G_{\nu e}\le R+3H/E.
 \]
-To construct these factors, write each prime exponent as \(qE+r\), \(0\le r<E\), place its \(q\)-th power in \(G_{\ell E}\), and, when \(r>0\), one copy in \(G_{\ell r}\). The excess contribution beyond one copy of the prime is at most its original exponent divided by \(E\), proving the upper bound.
+To construct these factors, write each prime exponent as \(qE+r\), \(0\le r<E\), place its \(q\)-th power in \(G_{\nu E}\), and, when \(r>0\), one copy in \(G_{\nu r}\). The excess contribution beyond one copy of the prime is at most its original exponent divided by \(E\), proving the upper bound.
 
-Choose a large integer \(k\), and write every \(G_{\ell e}\) in base \(B=\lceil e^{H/k}\rceil\). Collect the base and digits in \(z\). Each coordinate is at most \(2e^{H/k}\). On a collection with fixed digit counts, the same polynomials
+Choose a large integer \(k\), and write every \(G_{\nu e}\) in base \(B=\lceil e^{H/k}\rceil\). Collect the base and digits in \(z\). Each coordinate is at most \(2e^{H/k}\). On a collection with fixed digit counts, the same polynomials
 \[
- g_{\ell e}(t)=\sum_{j=0}^{n_{\ell e}-1}t_{\ell e j}t_B^j,\qquad
- a_\ell(t)=\prod_e g_{\ell e}(t)^e
+ g_{\nu e}(t)=\sum_{j=0}^{n_{\nu e}-1}t_{\nu e j}t_B^j,\qquad
+ a_\nu(t)=\prod_e g_{\nu e}(t)^e
 \]
 recover all the entries. If \(U_0=E(E+1)/2\), their degrees satisfy
 \[
- k_\ell:=\deg a_\ell\le k\frac{\log A_\ell}{H}+U_0,\qquad
- k_*:=\max_\ell k_\ell\le k+U_0.
+ k_\nu:=\deg a_\nu\le k\frac{\log A_\nu}{H}+U_0,\qquad
+ k_*:=\max_\nu k_\nu\le k+U_0.
 \]
-The inequality follows from \(n_{\ell e}\le1+\log G_{\ell e}/\log B\). In particular, a small \(a\) has a smaller degree cost.
+The inequality follows from \(n_{\nu e}\le1+\log G_{\nu e}/\log B\). In particular, a smaller value of \(a\) gives a smaller upper bound for $\deg a_1$.
 
-The two encoding choices solve different problems. The fixed bound \(E\) prevents the list of factor types from growing with the largest prime exponent. The growing base \(B\) prevents the number of digits from growing with \(H\). The result is a bounded number of integer coordinates, each with logarithmic size about \(H/k\). Making \(k\) large makes each coordinate cheap to use in the subsequent rational interpolation, although the permitted number of coordinates grows with \(k\).
+The fixed bound \(E\) bounds the number of factor types independently of the prime exponents. The choice of base \(B\) bounds the number of digits independently of \(H\). Thus the integer tuples have bounded length, and each coordinate has logarithmic size at most $H/k+\log2$. Increasing $k$ decreases the coefficient of $H$ in this bound, while increasing the permitted number of coordinates. Both bounds enter the later rational interpolation estimates.
 
-The digit polynomials have another useful property. Over any field, \(g_{\ell e}\) is monic linear in its own units-digit variable \(t_{\ell e0}\), which does not occur in any other \(g\). Quotienting the polynomial ring by \(g_{\ell e}\) simply substitutes a polynomial for this variable and leaves a polynomial ring in the remaining variables. The quotient is a domain, so \(g_{\ell e}\) is prime. Two different such factors cannot be associates, because one depends on its own units-digit variable and the other does not. Their formal polynomial divisibilities can therefore be combined even when some integer values \(G_{\ell e}\) share prime factors.
+The digit polynomials have another useful property. Over any field, \(g_{\nu e}\) is monic linear in its own units-digit variable \(t_{\nu e0}\), which does not occur in any other \(g\). Quotienting the polynomial ring by \(g_{\nu e}\) simply substitutes a polynomial for this variable and leaves a polynomial ring in the remaining variables. The quotient is a domain, so \(g_{\nu e}\) is prime. Two different such factors cannot be associates, because one depends on its own units-digit variable and the other does not. Their formal polynomial divisibilities can therefore be combined even when some integer values \(G_{\nu e}\) share prime factors.
 
 The polynomials \(a_1,a_2,a_3\) need not satisfy \(a_1+a_2=a_3\) identically. They satisfy it only at the encoded triples \(z_i\). This distinction is why the later construction expands in the discrepancy \(a_1+a_2-a_3\) and works on formal jets at those centers. Replacing an identity at selected integer points by a global polynomial identity would introduce a false hypothesis.
 
@@ -267,20 +294,25 @@ The simultaneous Witt construction, imported in the next lecture, supplies a sma
  J_0&=\lfloor\rho T\rfloor,\\
  b_e&=\left\lfloor T\max\left(0,\frac{e-1}{2}-2\epsilon e\right)\right\rfloor,
  \qquad b'_e=\max(0,b_e-2J_0),\\
- h_\ell(t)&=\prod_e g_{\ell e}(t)^{b'_e}.
+ h_\nu(t)&=\prod_e g_{\nu e}(t)^{b'_e}.
  \end{split}
 \]
 Use \(\mu_1=k_*-(k_*-k_1)(1/2-\epsilon)\) and \(\mu_2=\mu_3=k_*\), and set
 \[
- L_\ell=\lceil\mu_\ell T\rceil+T-\deg h_\ell.
+ L_\nu=\lceil\mu_\nu T\rceil+T-\deg h_\nu.
 \]
-The three probes have a common column set \(|J|\le J_0\), disjoint row blocks, and entries
+\begin{definition}[The three matrices of an $abc$ triple]\label{def:abc-three-matrices}
+With the preceding polynomials and bounds fixed, let
+$\mathcal R=\coprod_{\nu=1}^3\{(\nu,I):|I|\le L_\nu\}$ and
+$\mathcal C=\{J:|J|\le J_0\}$. For each tuple $z_i$, define the integer matrix $S_{i,\nu}$, with row set $\mathcal R$ and column set $\mathcal C$, by
 \[
- S_{i,\ell}[(\ell,I),J]
- =[u^J]\bigl(h_\ell(z_i+u)(z_i+u)^I\bigr),
- \qquad |I|\le L_\ell;
+ S_{i,\nu}[(\nu,I),J]
+ =[u^J]\bigl(h_\nu(z_i+u)(z_i+u)^I\bigr),
+ \qquad |I|\le L_\nu;
 \]
-entries outside block \(\ell\) are zero. The preceding rank proof applies.
+entries outside block \(\nu\) are zero. Thus all three matrices belong to the same space $\Hom_{\Z}(\Z^{\mathcal C},\Z^{\mathcal R})$, in the indicated bases, and their nonzero rows lie in disjoint blocks.
+\end{definition}
+The preceding rank proof applies: $L_\nu\ge T\ge J_0$ for the parameters in the construction, and $h_\nu(z_i)\ne0$.
 
 The lemma leaves exponents
 \[
@@ -289,41 +321,41 @@ The lemma leaves exponents
 \]
 when \(3\rho+1/T\le\epsilon\). Thus the sum of finite-place savings is at least
 \[
- -\frac1T\sum_{\ell'\ {\rm prime}}\min_\ell
-       \log\lVert S_{i,\ell}\rVert_{\ell'}
+ -\frac1T\sum_{\ell\ {\rm prime}}\min_\nu
+       \log\lVert S_{i,\nu}\rVert_{\ell}
  \ge\frac{\log a+\log b+\log c-R}{2}-10\epsilon H.
 \]
 The prime sets for \(a,b,c\) are disjoint, so their contributions add.
 
-At infinity the sum of absolute coefficients of \(h_\ell t^I\) is at most
+At infinity the sum of absolute coefficients of \(h_\nu t^I\) is at most
 \((k+1)^{U_0T}\). Substituting \(t=z_i+u\) multiplies this bound by at most
-\((3e^{H/k})^{\deg(h_\ell t^I)}\). The choice of \(\mu_1\) therefore gives, after choosing \(k\) and the initial height large enough,
+\((3e^{H/k})^{\deg(h_\nu t^I)}\). The choice of \(\mu_1\) therefore gives, after choosing \(k\) and the initial height large enough,
 \[
  \frac1T\log\lVert S_{i,1}\rVert_\infty
  \le\frac{H+\log a}{2}+3\epsilon H,
  \qquad
- \frac1T\log\max_\ell\lVert S_{i,\ell}\rVert_\infty\le3H.
+ \frac1T\log\max_\nu\lVert S_{i,\nu}\rVert_\infty\le3H.
 \]
 Subtracting the finite-place saving cancels \(\log a/2\) exactly:
 \[
- \frac1T\sum_v\min_\ell\log\lVert S_{i,\ell}\rVert_v
+ \frac1T\sum_v\min_\nu\log\lVert S_{i,\nu}\rVert_v
  \le\frac{R-H}{2}+13\epsilon H+\frac{\log2}{2}
  \le-\frac{\eta H}{4}
 \]
 for exceptional triples of sufficiently large height. This is the required negative local sum. Example~\ref{exm:local-minimum-compatible} explains why it is not yet a contradiction.
 
-The three probe matrices are already two-factor tensors. Different matrices provide the favourable estimate at different primes. What is still missing is a relation strong enough to compare those estimates on one constructed object. The next lecture supplies a polynomial matrix satisfying simultaneous identities and uses those identities to build and test a larger tensor. The force of the argument comes from those identities and their quantitative bounds.
+The three matrices are already tensors in $\Q^{\mathcal R}\otimes(\Q^{\mathcal C})^*$. Different matrices provide the smaller norm at different primes. To combine these estimates, the next lecture constructs a polynomial matrix satisfying identities with all three Taylor matrices simultaneously. These identities yield linear maps on a larger placed tensor, to which the ATG comparison theorem applies.
 
-\begin{example}[The arithmetic budget for \(3+125=128\)]
+\begin{example}[Divisibility and size for \(3+125=128\)]
 If \(E\ge7\), the nontrivial grouped factors can be chosen as \(G_{1,1}=3\), \(G_{2,3}=5\), and \(G_{3,7}=2\). Their logarithms sum to \(R=\log30\), with no grouping loss. The total excess multiplicity is
 \[
- \sum_{\ell,e}(e-1)\log G_{\ell e}
+ \sum_{\nu,e}(e-1)\log G_{\nu e}
  =2\log5+6\log2=\log1600.
 \]
 The scalar model's archimedean allowance per unit of \(T\) would be \(\frac12\log384\), whereas its finite saving would be \(\frac12\log1600\). Their difference is \(\frac12\log(30/125)<0\). This calculation exhibits the intended cancellation numerically. It does not construct the hypothetical integer \(N\), nor does it put this small triple beyond the height threshold for the actual finite-list argument.
 \end{example}
 
-\sourceboundary{The Wronskian proof and Taylor divisibility and rank arguments above are complete. The probe formulas and estimates follow \cite[Introduction and Section~4]{abc}. The simultaneous Witt vanishing theorem that justifies the degree allocations, and the ATG obstruction that relates the probes, remain deep inputs. A certificate prime \(p\) is chosen after the integer data; it can avoid every prime dividing the finitely many relevant nonzero entries and determinants. It is distinct in role from the primes \(\ell\mid abc\) whose valuations supply the saving.}
+\sourceboundary{The Wronskian proof and Taylor divisibility and rank arguments above are complete. The matrix formulas and estimates follow \cite[Introduction and Section~4]{abc}. The simultaneous Witt vanishing theorem that justifies the degree allocations, and the ATG obstruction that relates the matrices, remain deep inputs. A certificate prime \(p\) is chosen after the integer data; it can avoid every prime dividing the finitely many relevant nonzero entries and determinants. It is distinct in role from the primes \(\ell\mid abc\) whose valuations supply the saving.}
 
 \section*{Exercises}
 
@@ -348,5 +380,5 @@ Apply the grouped-exponent construction with \(E=3\) to \(x=2^8 3^4 5\). Compute
 \end{exercise}
 
 \begin{exercise}\label{ex:abc-three-probes}
-Let \(S_1=(1,0,0)^{\mathsf t}\), \(S_2=(0,M,0)^{\mathsf t}\), and \(S_3=(0,0,1)^{\mathsf t}\), where \(M>1\). Compute the sum of local minimum log norms. For \(p\nmid M\), find a constant row \(G\) over \(\F_p\) with \(GS_1=GS_2=GS_3=1\). Explain why one label cannot supply the obstruction needed for \(abc\).
+Let \(S_1=(1,0,0)^{\mathsf t}\), \(S_2=(0,M,0)^{\mathsf t}\), and \(S_3=(0,0,1)^{\mathsf t}\), where \(M>1\). Compute the sum of local minimum log norms. For \(p\nmid M\), find a constant row \(G\) over \(\F_p\) with \(GS_1=GS_2=GS_3=1\). Explain why a single tuple cannot supply the obstruction needed for \(abc\).
 \end{exercise}

@@ -6,11 +6,13 @@ This lecture builds the number-theoretic input to the tensor argument for the ex
 
 \section{What the zeta functions say}
 
-Write a complex number as $s=\sigma+it$, where $\sigma=\Re s$ and $t=\Im s$ are real. For $n\ge1$, the expression $n^{-s}$ means $\exp(-s\log n)$, using the ordinary real logarithm of $n$. The Riemann zeta function is initially
+\begin{definition}[Riemann zeta function]\label{def:prime-zeta}
+For $s\in\C$ and $n\ge1$, write $n^{-s}=\exp(-s\log n)$, using the real logarithm of $n$. The \emph{Riemann zeta function} on $\Re s>1$ is
 \[
  \zeta(s)=\sum_{n=1}^{\infty}n^{-s}\qquad(\Re s>1).
 \]
-This series converges absolutely because $|n^{-s}|=n^{-\sigma}$ and the real series $\sum n^{-\sigma}$ converges when $\sigma>1$.
+\end{definition}
+Write $s=\sigma+it$, with $\sigma,t\in\R$. The series converges absolutely because $|n^{-s}|=n^{-\sigma}$ and $\sum n^{-\sigma}$ converges when $\sigma>1$.
 
 \begin{proposition}[Euler product]\label{prop:l09_euler}
 For $\Re s>1$,
@@ -30,34 +32,49 @@ converges absolutely: its absolute value is bounded by
 $(1-2^{-\sigma})^{-1}\sum_{n\ge2}n^{-\sigma}$. The usual power-series identity $-\log(1-z)=\sum_{a\ge1}z^a/a$, first on finite products, gives $\zeta(s)=\exp F(s)$. An exponential is never zero.
 \end{proof}
 
-The half-plane $\Re s>1$ contains no zeros, so RH concerns values beyond the domain of the defining series. A function is \emph{holomorphic} on an open set if it is complex differentiable there; equivalently, it has a convergent power-series expansion near each point. A \emph{meromorphic} function is holomorphic except at isolated poles. A continuation extends a function while agreeing with its old values wherever both definitions apply.
+The half-plane $\Re s>1$ contains no zeros, so RH concerns values beyond the domain of the defining series.
+
+\begin{definition}[Holomorphic functions and meromorphic continuation]\label{def:prime-continuation}
+A function on an open subset of $\C$ is \emph{holomorphic} if it is complex differentiable at every point; equivalently, it has a convergent power-series expansion near every point. It is \emph{meromorphic} if it is holomorphic except for isolated poles. A \emph{meromorphic continuation} to a larger connected open set is a meromorphic function agreeing with the original function on its original domain.
+\end{definition}
 
 \begin{deepinput}[Analytic continuation and symmetry]\label{input:l09_continuation}
 The function $\zeta$ continues meromorphically to $\C$, with just one pole, a simple pole at $1$. Its functional equation and conjugation symmetry imply that if $\rho$ is a zero with $0<\Re\rho<1$, then $1-\rho$ and $\overline\rho$ are zeros too. The corresponding continuation and functional equations exist for primitive Dirichlet $L$-functions and Dedekind zeta functions. We import these analytic facts; see the analytic background used in \cite[Sections~1 and~3.2]{erh}.
 \end{deepinput}
 
-The \emph{open critical strip} is $0<\Re s<1$ and the \emph{critical line} is $\Re s=1/2$. RH asserts that every zero of $\zeta$ in this strip lies on that line. The familiar zeros at negative even integers are outside the strip. By the symmetry above, a failure of RH supplies a strip zero $\rho=\beta+i\gamma$ with $\beta>1/2$.
+\begin{definition}[Critical strip and the Riemann hypothesis]\label{def:prime-rh}
+The \emph{open critical strip} is $\{s\in\C:0<\Re s<1\}$ and the \emph{critical line} is $\{s\in\C:\Re s=1/2\}$. The \emph{Riemann hypothesis} (RH) asserts that every zero of the meromorphic continuation of $\zeta$ in this strip lies on this line.
+\end{definition}
+The familiar zeros at negative even integers are outside the strip. By the symmetry above, failure of RH supplies a strip zero $\rho=\beta+i\gamma$ with $\beta>1/2$.
 
-A \emph{Dirichlet character modulo $N$} is a homomorphism $(\Z/N\Z)^\times\to\C^\times$, extended periodically to integers and assigned the value zero on integers not coprime to $N$. It is \emph{primitive} if it is not induced from a smaller modulus. Its function is
+\begin{definition}[Dirichlet characters, $L$-functions, and Dirichlet GRH]\label{def:prime-dirichlet}
+For $N\ge1$, a \emph{Dirichlet character modulo $N$} is a homomorphism $(\Z/N\Z)^\times\to\C^\times$, extended periodically to integers and assigned the value zero on integers not coprime to $N$. It is \emph{primitive} if its homomorphism on units does not factor through reduction modulo a proper divisor of $N$. Its \emph{$L$-function} is
 \[
  L(s,\chi)=\sum_{n\ge1}\frac{\chi(n)}{n^s}
           =\prod_p(1-\chi(p)p^{-s})^{-1}\qquad(\Re s>1).
 \]
-\emph{Dirichlet GRH} asserts the critical-line statement for every primitive Dirichlet character. The qualifier specifies the class of $L$-functions: the phrase ``generalized Riemann hypothesis'' is also used for larger classes.
+\emph{Dirichlet GRH} asserts that every zero in the open critical strip of the continued $L(s,\chi)$ lies on the critical line, for every primitive Dirichlet character $\chi$.
+\end{definition}
+The qualifier specifies the class of $L$-functions: the phrase ``generalized Riemann hypothesis'' is also used for larger classes.
 
-For a number field $K$, let $\OO_K$ be its ring of algebraic integers. The norm of a nonzero ideal is $N\mathfrak a=|\OO_K/\mathfrak a|$. The Dedekind zeta function is
+\begin{definition}[Ideal norm, Dedekind zeta function, and ERH]\label{def:prime-dedekind}
+For a number field $K$, let $\OO_K$ be its ring of algebraic integers. The \emph{norm} of a nonzero integral ideal is $N\mathfrak a=|\OO_K/\mathfrak a|$. The \emph{Dedekind zeta function} is
 \[
  \zeta_K(s)=\sum_{\mathfrak a\ne0}(N\mathfrak a)^{-s}
           =\prod_{\mathfrak p}(1-(N\mathfrak p)^{-s})^{-1}
           \qquad(\Re s>1).
 \]
-Here $\mathfrak p$ ranges over nonzero prime ideals. The ideal factorization and convergence behind this formula are standard algebraic number theory, which we import. The \emph{extended Riemann hypothesis}, or ERH in \cite{erh}, asserts the critical-line statement for every $\zeta_K$. Taking $K=\Q$ gives RH. The deduction of Dirichlet GRH from ERH will be explained in the next lecture.
+The sum ranges over nonzero integral ideals and the product over nonzero prime ideals. The \emph{extended Riemann hypothesis} (ERH) asserts that every zero of the continued $\zeta_K$ in the open critical strip lies on the critical line, for every number field $K$.
+\end{definition}
+The ideal factorization and convergence behind this formula are standard algebraic number theory, which we import. Taking $K=\Q$ gives RH. The deduction of Dirichlet GRH from ERH will be explained in the next lecture.
 
-\section{The auxiliary-object strategy}
+\section{Zeros, poles, and arithmetic divisibility}
 
 Stepanov's method counts points by making one nonzero function vanish at all the points being counted. For a polynomial $f\ne0$, the sum of the multiplicities of its distinct roots is at most $\deg f$: each root contributes a linear factor, and degrees add under multiplication.
 
-The analogous fact on a smooth projective algebraic curve uses orders of zeros and poles. Locally, an order $r$ zero means $f=t^r u$, where $t$ is a local parameter and $u$ is invertible; a pole has a negative order. A closed point has degree equal to the degree of its residue field over the ground field.
+\begin{definition}[Order of a rational function at a curve point]\label{def:prime-order}
+Let $C$ be a smooth curve over a field $k$ and $P$ a closed point. Its local ring is a discrete valuation ring. A generator $t$ of its maximal ideal is a \emph{local parameter}. For $f\in k(C)^\times$, write $f=t^r u$ with $u$ a unit in that ring; the integer $r$ is $\ord_P(f)$. Positive orders are zeros and negative orders are poles. The \emph{degree} of $P$ is $[k(P):k]$, where $k(P)$ is its residue field.
+\end{definition}
 
 \begin{deepinput}[Degree balance on a curve]\label{input:l09_divisors}
 For a nonzero rational function on a smooth projective curve, the total degree of its zeros equals the total degree of its poles, with orders and residue-field degrees included. Consequently, if $f$ vanishes to order at least $r$ at $N$ rational points and has total pole degree at most $D$, then $rN\le D$. This is the curve input in the Stepanov--Bombieri discussion of \cite[Section~1.3.1]{erh}.
@@ -78,12 +95,14 @@ The congruence $b^p-b\equiv0\pmod p$ is a tempting source of auxiliary integers.
 
 \section{One determinant, many local bases}
 
-Fix $M\ge2$ and distinct integers $y_0,\ldots,y_M$ in $[0,H]$. Define
+\begin{definition}[Vandermonde matrix]\label{def:prime-vandermonde}
+Given $y_0,\ldots,y_M$ in a commutative ring, their \emph{Vandermonde matrix} is $V=(y_i^j)_{0\le i,j\le M}$, with the convention $y_i^0=1$ even when $y_i=0$.
+\end{definition}
+Fix $M\ge2$ and distinct integers $y_0,\ldots,y_M$ in $[0,H]$. Set
 \[
  V=(y_i^j)_{0\le i,j\le M},\qquad
  A=\det V,\qquad D_M=1+2+\cdots+M=\frac{M(M+1)}2.
 \]
-The convention $y_i^0=1$ includes $y_i=0$.
 
 \begin{lemma}[Vandermonde determinant]\label{lem:l09_vandermonde}
 We have $A=\prod_{i<j}(y_j-y_i)\ne0$ and $|A|\le H^{D_M}$.
@@ -129,7 +148,9 @@ For $y_i=i$ and $M=3$, the determinant is $1!\,2!\,3!=12$. At $2$ the new basis 
 
 \section{An elementary weighted prime bound}
 
-For real $x\ge1$, put $\vartheta(x)=\sum_{p\le x}\log p$. We write $f(x)=O(g(x))$ if $|f(x)|\le Cg(x)$ eventually for a constant $C$, and $f(x)=o(g(x))$ if $f(x)/g(x)\to0$. The notation $f\asymp g$ means positive upper and lower constant bounds for $f/g$.
+\begin{definition}[Chebyshev function and asymptotic notation]\label{def:prime-asymptotic}
+For real $x\ge1$, the \emph{Chebyshev function} is $\vartheta(x)=\sum_{p\le x}\log p$, where the sum is over primes. If $g(x)>0$ eventually, write $f(x)=O(g(x))$, or $f\ll g$, when $|f(x)|\le Cg(x)$ for all sufficiently large $x$ and a constant $C$ independent of $x$. Write $f(x)=o(g(x))$ when $f(x)/g(x)\to0$. For eventually positive $f,g$, the notation $f\asymp g$ means $cg\le f\le Cg$ eventually for constants $c,C>0$.
+\end{definition}
 
 \begin{lemma}[A sufficient Chebyshev bound]\label{lem:l09_chebyshev}
 For $x\ge2$, $\vartheta(x)\le4x\log2$.
@@ -172,11 +193,15 @@ The two boundary main terms cancel. The integral of $1/t$ is the logarithmic len
 
 \section{From zeros to a persistent excess}
 
-The analytic bridge is an \emph{explicit formula}. To explain its variables, for a smooth weight $W$ on the real line define
+The analytic relation between zeros and primes is an \emph{explicit formula}; the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L1831-L1851}{source gives the formula and the remainder estimate} with the same normalization used below.
+
+\begin{definition}[Test functions and their bilateral Laplace transforms]\label{def:prime-test-function}
+A \emph{smooth compactly supported test function} is a function $W:\R\to\C$ with derivatives of every order that vanishes outside a bounded interval. Write $W\in C_c^\infty(\R)$. Its \emph{bilateral Laplace transform} is
 \[
  \widehat W(z)=\int_{\R}W(u)e^{zu}\,du.
 \]
-Here smooth means possessing derivatives of every order. Compact support means $W$ is zero outside a bounded interval. Such a function selects a smoothed interval on the logarithmic scale.
+\end{definition}
+The function $W(\log p-t)$ weights primes in a translated interval on the logarithmic scale.
 
 There is a short calculation explaining why zeros can appear in a formula about primes. Differentiating the logarithmic Euler product gives
 \[
@@ -212,11 +237,17 @@ If $t=\log X$ and $\rho=\beta+i\gamma$, its exponential factor has absolute valu
 
 The formula initially counts prime powers, not just primes. On $[X,cX]$, with $c>1$ fixed, its terms with $\nu\ge2$ can be bounded elementarily. We have $p\le\sqrt{cX}$ and $\nu\le\log(cX)/\log2$, so there are at most $O(\sqrt X\log X)$ pairs $(p,\nu)$, even counting all integers instead of primes. Each term $(\log p)/p^\nu$ is $O((\log X)/X)$. Their total is $O(X^{-1/2}\log^2X)$, which is $o(X^{\beta-1})$ when $\beta>1/2$. The paper also controls this removal on the wider, varying bands used below; that uniform estimate is part of the imported theorem.
 
-For a measurable set $E\subset\R_{>0}$, its logarithmic measure is $|E|_{\log}=\int_E dt/t$. Put
+\begin{definition}[Logarithmic measure and weighted prime sums]\label{def:prime-weighted-sum}
+For a measurable set $E\subset\R_{>0}$, its \emph{logarithmic measure} is $|E|_{\log}=\int_E dt/t$. For $X,s>0$ and compact $E\subset\R_{>0}$, put
 \[
  d_p=\frac{p-1}{p^2},\qquad
  S(X,s;E)=\sum_{sp/X\in E}d_p\log p.
 \]
+The sum ranges over rational primes $p$ and is finite.
+\end{definition}
+\begin{definition}[Multiplicative fundamental domain]\label{def:prime-fundamental-domain}
+For $q>1$, a set $L\subset\R_{>0}$ is a \emph{fundamental domain for multiplication by $q^\Z$}, up to endpoints, if every orbit $\{q^jx:j\in\Z\}$ meets $L$ exactly once, except for allowed endpoint identifications. For finite unions of intervals this implies $|L|_{\log}=\log q$.
+\end{definition}
 The difference between $d_p$ and $1/p$ is $1/p^2$; it contributes a vanishing error on intervals tending to infinity. The precise weight $d_p$ is dictated by the local algebra in the next lecture.
 
 \begin{deepinput}[Persistent prime excess: the rational case]\label{input:l09_excess}
@@ -243,6 +274,8 @@ $\mathcal H\subset[m^{-\xi},m^\xi]$ such that:
 \end{enumerate}
 All constants are independent of $X$ after the fixed data have been chosen. The bands may change with $X$.
 \end{deepinput}
+
+The \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L1619-L1650}{regularity conditions} and the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L1686-L1703}{prime-excess lemma} are stated separately in the source. Here both have been specialized to $K=\Q$.
 
 To see the rescaling, the primes in this sum lie in $(X/s)L^\circ$. Changing $s$ moves all component intervals together. The set itself is fixed during this movement. For example, $[1,\sqrt2]\cup[2\sqrt2,4]$ is a fundamental domain for multiplication by $2^{\Z}$, up to endpoints: it is obtained from $[1,2]$ by multiplying its upper half by $2$. Its logarithmic measure remains $\log2$.
 

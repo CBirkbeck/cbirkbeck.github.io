@@ -71,7 +71,7 @@
 <li><a href="geometric-functionals.html"><span class="nav-number">03</span><span>A geometric invariant of a placed tensor</span></a></li>
 <li><a href="arithmetic-stability.html"><span class="nav-number">04</span><span>Arithmetic stability: two kinds of error</span></a></li>
 <li><a href="adelic-comparison.html"><span class="nav-number">05</span><span>Local norms and a global tensor comparison</span></a></li>
-<li><a href="constructing-functionals.html"><span class="nav-number">06</span><span>How the tensor measurements are constructed</span></a></li>
+<li><a href="constructing-functionals.html"><span class="nav-number">06</span><span>Construction of the tensor functionals</span></a></li>
 <li><a href="spectral-construction.html"><span class="nav-number">07</span><span>Constructing spectral assignments from tensor operations</span></a></li>
 <li><a href="euclidean-construction.html"><span class="nav-number">08</span><span>From spectral points to Euclidean tensor functionals</span></a></li>
 <li><a href="arithmetic-construction.html"><span class="nav-number">09</span><span>Constructing the arithmetic comparison</span></a></li>
@@ -91,6 +91,7 @@
 </ol></section>
 <section class="nav-group"><h2>Reference and teaching</h2><ol>
 <li><a href="about.html">How to use the notes</a></li>
+<li><a href="definitions.html">Definitions</a></li>
 <li><a href="notation.html">Notation</a></li>
 <li><a href="solutions.html">Exercise solutions</a></li>
 <li><a href="teaching.html">Teaching guide</a></li>
@@ -107,7 +108,7 @@
         <article class="content" id="lecture-content">
           <p>Try the <a href="arithmetic-stability.html">exercises in Lecture 4</a> before opening a solution.</p><details class="solution">
 <summary class="env-heading"><strong>Exercise 4.1.</strong></summary>
-<p class="solution-backlink"><a href="arithmetic-stability.html#ex:l04_exact">Read the exercise statement</a></p><p>The equality gives <span class="math inline">\(Z=I_r-G\)</span>, so all its entries are integers. Reduction modulo <span class="math inline">\(2\)</span> gives <span class="math inline">\(Z\equiv I_r\)</span>, hence <span class="math inline">\(\det Z\equiv1\pmod2\)</span>. In particular its determinant is nonzero and <span class="math inline">\(R=r\)</span>. The bound <span class="math inline">\(R\ge qr/(q+b)\)</span> is at most <span class="math inline">\(r\)</span>, and can be strictly smaller when <span class="math inline">\(b&gt;0\)</span>. In this exact setting the advertised denominators do not occur; a nonzero ordinary error is needed to allow them in the identity.</p>
+<p class="solution-backlink"><a href="arithmetic-stability.html#ex:l04_exact">Read the exercise statement</a></p><p>The equality gives <span class="math inline">\(Z=I_r-G\)</span>, so all its entries are integers. Reduction modulo <span class="math inline">\(2\)</span> gives <span class="math inline">\(Z\equiv I_r\)</span>, hence <span class="math inline">\(\det Z\equiv1\pmod2\)</span>. In particular its determinant is nonzero and <span class="math inline">\(R=r\)</span>. The bound <span class="math inline">\(R\ge qr/(q+b)\)</span> is at most <span class="math inline">\(r\)</span>, and can be strictly smaller when <span class="math inline">\(b&gt;0\)</span>. In this exact setting the allowed denominators do not occur; a nonzero ordinary error is needed to allow them in the identity.</p>
 </details>
 <details class="solution">
 <summary class="env-heading"><strong>Exercise 4.2.</strong></summary>
@@ -119,7 +120,7 @@
 <details class="solution">
 <summary class="env-heading"><strong>Exercise 4.3.</strong></summary>
 <p class="solution-backlink"><a href="arithmetic-stability.html#ex:l04_example">Read the exercise statement</a></p><p>The displayed outer product equals <span class="math inline">\(Z\)</span>, so <span class="math inline">\(Z\)</span> has rank one. Entrywise addition cancels the off-diagonal entries and leaves the identity. Its denominator <span class="math inline">\(M^{-1}=2^{-q}\)</span> requires <span class="math inline">\(b=q\)</span>; the nonzero entry of <span class="math inline">\(G\)</span> is divisible by <span class="math inline">\(2^q\)</span>.</p>
-<p>Since each error has exactly one nonzero entry, <span class="math display">\[\lVert G\rVert_F=2^q,\qquad \lVert L\rVert_F=2^{-q}.\]</span> At the prime <span class="math inline">\(2\)</span>, the entrywise maximum norms are instead <span class="math display">\[F_2(G)=2^{-q},\qquad F_2(L)=2^q.\]</span> Thus the two errors exchange their size behavior at the two places. Relative to <span class="math inline">\(\lVert I_2\rVert_F=\sqrt2\)</span>, the ordinary error is <span class="math inline">\(\varepsilon=2^{-q}/\sqrt2\)</span>.</p>
+<p>Using the Frobenius norm of <a href="arithmetic-stability.html#def:l04_frobenius">Definition 4.1</a>, each error has exactly one nonzero entry, so <span class="math display">\[\lVert G\rVert_F=2^q,\qquad \lVert L\rVert_F=2^{-q}.\]</span> At the prime <span class="math inline">\(2\)</span>, the entrywise maximum norms are instead <span class="math display">\[F_2(G)=2^{-q},\qquad F_2(L)=2^q.\]</span> Thus the two errors exchange their size behavior at the two places. Relative to <span class="math inline">\(\lVert I_2\rVert_F=\sqrt2\)</span>, the ordinary error is <span class="math inline">\(\varepsilon=2^{-q}/\sqrt2\)</span>.</p>
 </details>
 <details class="solution">
 <summary class="env-heading"><strong>Exercise 4.4.</strong></summary>
@@ -137,12 +138,12 @@
 <details class="solution">
 <summary class="env-heading"><strong>Exercise 4.6.</strong></summary>
 <p class="solution-backlink"><a href="arithmetic-stability.html#ex:l04_many">Read the exercise statement</a></p><p>For a binary string <span class="math inline">\(\eta=(\eta_1,\ldots,\eta_n)\in\{0,1\}^n\)</span>, let <span class="math inline">\(e_\eta=e_{\eta_1}\otimes\cdots\otimes e_{\eta_n}\)</span> in the factor at each point. After grouping factors at each point, <span class="math display">\[D_S(2)^{\otimes n}
-                   =\sum_{\eta\in\{0,1\}^n}\bigotimes_{x\in S}e_\eta.\]</span> There are <span class="math inline">\(2^n\)</span> summands, each simple and hence of value zero. Their penalty is <span class="math inline">\(\Delta(S)\log(2^n)=n\Delta(S)\log2\)</span>, equal to the calibrated value of the left side.</p>
-<p>For <span class="math inline">\(m_n\le n^{100}\)</span>, the penalty divided by <span class="math inline">\(n\)</span> is at most <span class="math inline">\(100\Delta(S)\log n/n\)</span>, which tends to zero. A polynomial number of summands therefore cannot explain away a fixed positive structural value per copy.</p>
+                   =\sum_{\eta\in\{0,1\}^n}\bigotimes_{x\in S}e_\eta.\]</span> There are <span class="math inline">\(2^n\)</span> summands, each simple and hence of value zero. The additional term in the sum bound is <span class="math inline">\(\Delta(S)\log(2^n)=n\Delta(S)\log2\)</span>, equal to the prescribed diagonal value of the left side.</p>
+<p>For <span class="math inline">\(m_n\le n^{100}\)</span>, this additional term divided by <span class="math inline">\(n\)</span> is at most <span class="math inline">\(100\Delta(S)\log n/n\)</span>, which tends to zero. A polynomial number of summands therefore contributes zero to the limiting bound per copy.</p>
 </details>
 
         </article>
-        
+
         <footer class="site-footer">
           <p>Arithmetic Tensor Geometry · Lecture notes<br><span>Updated 16 December 2026</span></p>
           <div><button class="theme-system" type="button" data-theme-system hidden>Use system theme</button><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source repository</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>

@@ -71,7 +71,7 @@
 <li><a href="geometric-functionals.html"><span class="nav-number">03</span><span>A geometric invariant of a placed tensor</span></a></li>
 <li><a href="arithmetic-stability.html"><span class="nav-number">04</span><span>Arithmetic stability: two kinds of error</span></a></li>
 <li><a href="adelic-comparison.html"><span class="nav-number">05</span><span>Local norms and a global tensor comparison</span></a></li>
-<li><a href="constructing-functionals.html"><span class="nav-number">06</span><span>How the tensor measurements are constructed</span></a></li>
+<li><a href="constructing-functionals.html"><span class="nav-number">06</span><span>Construction of the tensor functionals</span></a></li>
 <li><a href="spectral-construction.html"><span class="nav-number">07</span><span>Constructing spectral assignments from tensor operations</span></a></li>
 <li><a href="euclidean-construction.html"><span class="nav-number">08</span><span>From spectral points to Euclidean tensor functionals</span></a></li>
 <li><a href="arithmetic-construction.html"><span class="nav-number">09</span><span>Constructing the arithmetic comparison</span></a></li>
@@ -91,6 +91,7 @@
 </ol></section>
 <section class="nav-group"><h2>Reference and teaching</h2><ol>
 <li><a href="about.html">How to use the notes</a></li>
+<li><a href="definitions.html">Definitions</a></li>
 <li><a href="notation.html">Notation</a></li>
 <li><a href="solutions.html">Exercise solutions</a></li>
 <li><a href="teaching.html">Teaching guide</a></li>
@@ -107,13 +108,13 @@
         <article class="content" id="lecture-content">
           <p>Try the <a href="arithmetic-construction.html">exercises in Lecture 9</a> before opening a solution.</p><details class="solution">
 <summary class="env-heading"><strong>Exercise 9.1.</strong></summary>
-<p class="solution-backlink"><a href="arithmetic-construction.html#ex:l17_precision">Read the exercise statement</a></p><p>At input rate <span class="math inline">\(c\)</span>, the divisibility exponent after applying the map is at least <span class="math inline">\((c-3)n\)</span>, and the low error is at most <span class="math inline">\(2^{-(c-2-4)n}=2^{-(c-6)n}\)</span>. Thus both requirements hold when <span class="math display">\[c\ge7+3=10,\qquad c\ge7+6=13.\]</span> The rate <span class="math inline">\(c=13\)</span> suffices: it gives divisibility by <span class="math inline">\(2^{10n}\)</span> and low error at most <span class="math inline">\(2^{-7n}\)</span>. At rate fourteen these become <span class="math inline">\(2^{11n}\)</span> and <span class="math inline">\(2^{-8n}\)</span>, leaving four additional powers per copy in the high exponent and one in the low exponent relative to the target rates.</p>
+<p class="solution-backlink"><a href="arithmetic-construction.html#ex:l17_precision">Read the exercise statement</a></p><p>At input rate <span class="math inline">\(c\)</span>, the divisibility exponent after applying the map is at least <span class="math inline">\((c-3)n\)</span>, and the archimedean error is at most <span class="math inline">\(2^{-(c-2-4)n}=2^{-(c-6)n}\)</span>. Thus both requirements hold when <span class="math display">\[c\ge7+3=10,\qquad c\ge7+6=13.\]</span> The rate <span class="math inline">\(c=13\)</span> suffices: it gives divisibility by <span class="math inline">\(2^{10n}\)</span> and archimedean error at most <span class="math inline">\(2^{-7n}\)</span>. At rate fourteen these become <span class="math inline">\(2^{11n}\)</span> and <span class="math inline">\(2^{-8n}\)</span>, leaving four additional powers per copy in the divisibility exponent and one in the archimedean precision exponent relative to the requested rates.</p>
 </details>
 <details class="solution">
 <summary class="env-heading"><strong>Exercise 9.2.</strong></summary>
 <p class="solution-backlink"><a href="arithmetic-construction.html#ex:l17_blocks">Read the exercise statement</a></p><p>In a common coarsening, the first partition forces <span class="math inline">\(1,2\)</span> into the same block. The second forces <span class="math inline">\(2,3\)</span> together, hence <span class="math inline">\(1,2,3\)</span> are together. The first then adjoins <span class="math inline">\(4\)</span>, the second adjoins <span class="math inline">\(5\)</span>, and the first adjoins <span class="math inline">\(6\)</span>. Thus every position lies in one block.</p>
 <p>On an even cycle, alternate the adjacent pairs between the two partitions. Their union contains every edge of the cycle and is connected. Any common coarsening must put the endpoints of each such edge together, hence all <span class="math inline">\(2k\)</span> positions together. The resulting block size is unbounded as <span class="math inline">\(k\)</span> grows.</p>
-<p>Blocked comparison does not compose independently chosen partitions in this way. Once the outer maps have chosen their bounded blocks, those blocks become the prescribed seeds of the inner comparison. The inner comparison is required to exist for that particular seed partition and to use unions of whole seeds. Its own block-size bound is uniform in the total number of copies. Consequently the composed maps act within those bounded inner blocks.</p>
+<p>Blocked comparison does not compose independently chosen partitions in this way. Once the outer maps have chosen their bounded blocks, those blocks become the prescribed initial blocks of the inner comparison. The inner comparison is required to exist for that particular initial partition and to use unions of whole initial blocks. Its own block-size bound is uniform in the total number of copies. Consequently the composed maps act within those bounded inner blocks.</p>
 </details>
 <details class="solution">
 <summary class="env-heading"><strong>Exercise 9.3.</strong></summary>
@@ -144,7 +145,7 @@
 </details>
 
         </article>
-        
+
         <footer class="site-footer">
           <p>Arithmetic Tensor Geometry · Lecture notes<br><span>Updated 16 December 2026</span></p>
           <div><button class="theme-system" type="button" data-theme-system hidden>Use system theme</button><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source repository</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>

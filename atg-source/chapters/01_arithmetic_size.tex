@@ -6,18 +6,31 @@ We begin with an elementary fact: a nonzero integer divisible by a large positiv
 
 \section{Prime exponents as absolute values}
 
-For a prime $p$ and $x\in\Q^\times$, write $x=p^a u/v$, where $a\in\Z$ and neither integer $u$ nor $v$ is divisible by $p$. Define
+\begin{definition}[$p$-adic valuation and absolute value]\label{def:l01_padic}
+Let $p$ be a prime. For $x\in\Q^\times$, write $x=p^a u/v$, where $a\in\Z$ and neither integer $u$ nor $v$ is divisible by $p$. The \emph{$p$-adic valuation} and \emph{$p$-adic absolute value} are
 \[
  v_p(x)=a,\qquad |x|_p=p^{-a}.
 \]
-The exponent $v_p(x)$ is called the \emph{$p$-adic valuation} of $x$. It counts factors of $p$ in the numerator minus those in the denominator, so it can be negative. Set $v_p(0)=+\infty$ and $|0|_p=0$. A number divisible by a large power of $p$ is therefore small for $|\cdot|_p$. For instance,
+We also set $v_p(0)=+\infty$ and $|0|_p=0$.
+\end{definition}
+
+The valuation counts factors of $p$ in the numerator minus those in the denominator, so it can be negative. A number divisible by a large power of $p$ is therefore small for $|\cdot|_p$. For instance,
 \[
  |72|_2=2^{-3},\quad |72|_3=3^{-2},\quad
  |72|_5=1,\quad |1/72|_2=2^3.
 \]
-We also use the usual real absolute value, denoted $|\cdot|_\infty$. A \emph{place of $\Q$} in these notes means one of $\infty,2,3,5,\ldots$: it tells us which absolute value to use. The letter $v$ will often range over this list. A statement \emph{at infinity}, or at the \emph{archimedean place}, concerns the ordinary absolute value. A \emph{finite place} means one of the primes. A \emph{local} calculation concerns one chosen place; a \emph{global} comparison combines information from the places.
+\begin{definition}[Places of $\Q$]\label{def:l01_places}
+We index the normalized absolute values on $\Q$ by
+$M_\Q=\{\infty\}\cup\{p:p\text{ is prime}\}$. At $v=\infty$ use the usual real absolute value $|\cdot|_\infty$; at $v=p$ use \cref{def:l01_padic}. An element of $M_\Q$ is called a \emph{place}. The place $\infty$ is \emph{archimedean}; the primes are the \emph{finite places}.
+\end{definition}
 
-A rational number is \emph{$p$-integral} if its reduced denominator is not divisible by $p$, equivalently if $|x|_p\le1$. It is a \emph{unit at $p$} if neither its numerator nor its denominator is divisible by $p$, equivalently if $|x|_p=1$. For example, $6/5$ is $2$-integral but is not a unit at $2$, while $3/5$ is a unit at $2$. These terms concern one chosen prime; $6/5$ is not an integer.
+The letter $v$ will range over $M_\Q$. A \emph{local} calculation uses one fixed place; a \emph{global} comparison sums or multiplies quantities over the places.
+
+\begin{definition}[Integrality and units at a prime]\label{def:l01_integrality}
+A rational number $x$ is \emph{$p$-integral} if $|x|_p\le1$, and is a \emph{unit at $p$} if $|x|_p=1$. Equivalently, $x$ is $p$-integral when its reduced denominator is prime to $p$, and it is a unit when its reduced numerator and denominator are both prime to $p$.
+\end{definition}
+
+For example, $6/5$ is $2$-integral but is not a unit at $2$, while $3/5$ is a unit at $2$. These terms concern one chosen prime; $6/5$ is not an integer.
 
 \begin{proposition}\label{prop:padic-basic}
 For rational numbers $x,y$,
@@ -66,7 +79,7 @@ Suppose an integer $N$ satisfies $2^5\mid N$, $3^3\mid N$, and $|N|<864$. Since 
 
 The ordinary absolute value makes $1/10^6$ look small, but writing this fraction requires a large denominator. In arguments about rational solutions of equations, we often need to bound both the numerator and the denominator. The following definition measures exactly that.
 
-\begin{definition}
+\begin{definition}[Logarithmic height of a rational number]\label{def:l01_rational_height}
 Write $x=a/b$ in lowest terms, with $a,b\in\Z$ and $b>0$. Its \emph{logarithmic height} is
 \[
  h(x)=\log\max(|a|,b).
@@ -82,21 +95,33 @@ Already this definition has a useful consequence. If $h(a/b)\le B$, then both $|
 
 \subsection*{Several coordinates}
 
-For equations with several variables we also need tuples of coordinates. A \emph{projective point} over $\Q$ is a nonzero tuple $(x_0,\ldots,x_n)$ of rational numbers, where tuples obtained from one another by multiplying every coordinate by the same nonzero rational number are regarded as equivalent. We write the point as $[x_0:\cdots:x_n]$, or $[x]$ for short. For example, $[1:2]=[3:6]$. The set of these points is denoted $\PP^n(\Q)$.
+For equations with several variables we also need tuples of coordinates.
+
+\begin{definition}[Rational projective space]\label{def:l01_projective_space}
+For $n\ge0$, the set $\PP^n(\Q)$ is the quotient of
+$\Q^{n+1}\setminus\{0\}$ by the equivalence relation
+$x\sim y$ if $y=cx$ for some $c\in\Q^\times$.
+The class of $(x_0,\ldots,x_n)$ is written $[x_0:\cdots:x_n]$, or $[x]$.
+\end{definition}
+
+For example, $[1:2]=[3:6]$.
 
 This convention is useful for homogeneous equations: if every monomial in a polynomial has degree $d$, scaling all coordinates by $c$ scales its value by $c^d$, so it preserves the condition that the value is zero.
 
-Clear the denominators of the coordinates and then divide by their greatest common divisor. This gives a \emph{primitive integer representative} $(a_0,\ldots,a_n)$: its coordinates are integers with greatest common divisor $1$. It is unique up to multiplying all coordinates by $-1$. Define
+\begin{definition}[Projective height over $\Q$]\label{def:l01_projective_height}
+A nonzero integer vector is \emph{primitive} if the greatest common divisor of its coordinates is $1$.
+Every point $[x]\in\PP^n(\Q)$ has a primitive integer representative
+$a=(a_0,\ldots,a_n)$, unique up to sign. Its \emph{logarithmic projective height} is
 \[
  h([x_0:\cdots:x_n])=\log\max_i|a_i|.
 \]
-For a fraction in lowest terms this gives $h(a/b)=h([a:b])$.
-
-For a nonzero vector $x=(x_0,\ldots,x_n)\in\Q^{n+1}$ put
+For a rational coordinate vector $x$, its maximum norm at a place $v$ is
 \[
- \lVert x\rVert_v=\max_i|x_i|_v.
+ \lVert x\rVert_v=\max_{0\le i\le n}|x_i|_v.
 \]
-There is a second way to calculate the height, using these absolute values.
+\end{definition}
+
+To obtain a primitive representative, clear the denominators and divide the resulting integer vector by its greatest common divisor. This also proves uniqueness up to sign. For a fraction in lowest terms, \cref{def:l01_rational_height,def:l01_projective_height} give $h(a/b)=h([a:b])$. There is a second way to calculate projective height, using the local maximum norms.
 
 \begin{proposition}\label{prop:height-primitive}
 For any nonzero rational coordinate vector $x$,
@@ -122,25 +147,54 @@ Every such point has a primitive integer representative with $|a_i|\le e^B$. The
 
 This is the elementary principle behind the Mordell chapter: a height bound becomes a finiteness theorem. Lecture~\ref{chap:mordell} explains the corresponding result when coordinates lie in a number field, meaning a field extension of $\Q$ of finite degree.
 
-\section{Norms on coefficient arrays}
+\section{Coefficients in specified bases and their norms}
 
-A matrix or tensor has a finite list of coefficients $T_I$. Here $I$ denotes the tuple of indices: for a matrix it is a pair $(i,j)$, and for a three-factor tensor it is a triple $(i,j,k)$. At a prime $p$ use the largest $p$-adic absolute value of a coefficient:
+\begin{definition}[Finite families of coefficients]\label{def:l01_coefficients}
+Let $F$ be a field and $I$ a finite nonempty set. A \emph{finite indexed family of scalars} is an element
+$a=(a_\alpha)_{\alpha\in I}\in F^I$. The term \emph{coefficient array} means such a family when its entries are coefficients of a polynomial, a vector, or a tensor in specified bases. The family is nonzero if at least one $a_\alpha$ is nonzero; its \emph{support} is
+$\{\alpha\in I:a_\alpha\ne0\}$.
+
+For a polynomial $f=\sum_{\alpha\in I}a_\alpha X^\alpha$, the indices are exponent tuples
+$\alpha=(\alpha_1,\ldots,\alpha_m)\in\Z_{\ge0}^m$ and
+$X^\alpha=X_1^{\alpha_1}\cdots X_m^{\alpha_m}$.
+For a tensor $T\in V_1\otimes_F\cdots\otimes_F V_r$, choose a basis
+$e_{j,1},\ldots,e_{j,d_j}$ of each nonzero finite-dimensional $V_j$. Its coefficients are the unique scalars in
 \[
- \lVert T\rVert_p=\max_I|T_I|_p.
+ T=\sum_{i_1=1}^{d_1}\cdots\sum_{i_r=1}^{d_r}
+ T_{i_1,\ldots,i_r}\,
+ e_{1,i_1}\otimes\cdots\otimes e_{r,i_r}.
 \]
-For ordinary absolute values we can use either the largest coefficient or the Euclidean length of the whole list,
+Here the index set is $\prod_{j=1}^r\{1,\ldots,d_j\}$.
+\end{definition}
+
+For example, $f(X,Y)=2X^2-3XY+5$ has coefficient family $(2,-3,5)$ indexed by
+$(2,0),(1,1),(0,0)$. We may enlarge the index set by inserting zero coefficients.
+For $r=2$, tensor coefficients form a matrix. For $r=3$, they are indexed by triples.
+The tensor is independent of a choice of bases; its coefficient family is not.
+
+\begin{definition}[Norms of a finite family of rational coefficients]\label{def:l01_coefficient_norms}
+For $a=(a_\alpha)_{\alpha\in I}\in\Q^I$, with $I$ finite and nonempty, define
 \[
- \lVert T\rVert_{\mathrm{Euc}}=\left(\sum_I|T_I|^2\right)^{1/2}.
+ \lVert a\rVert_v=\max_{\alpha\in I}|a_\alpha|_v
+ \quad(v\in M_\Q),\qquad
+ \lVert a\rVert_{\mathrm{Euc}}
+   =\left(\sum_{\alpha\in I}|a_\alpha|^2\right)^{1/2}.
 \]
-For example, the matrix $\diag(3,4)$ has largest ordinary coefficient $4$, Euclidean coefficient length $5$, and $2$-adic coefficient norm $1$. These are different measurements of the same matrix. For $s$ coefficients,
+For a matrix or tensor in specified bases, these expressions mean the norms of its coefficient family from \cref{def:l01_coefficients}.
+Every such norm is zero exactly when the family is zero. We take its logarithm only for a nonzero family, unless the convention $\log0=-\infty$ is explicitly stated.
+\end{definition}
+
+For example, the matrix $\diag(3,4)$ has $\lVert T\rVert_\infty=4$,
+$\lVert T\rVert_{\mathrm{Euc}}=5$, and $\lVert T\rVert_2=1$.
+For $s=|I|$ coefficients,
 \begin{equation}\label{eq:norm-comparison}
- \max_I|T_I|\le\lVert T\rVert_{\mathrm{Euc}}
- \le\sqrt{s}\max_I|T_I|.
+ \max_{\alpha\in I}|a_\alpha|\le\lVert a\rVert_{\mathrm{Euc}}
+ \le\sqrt{s}\max_{\alpha\in I}|a_\alpha|.
 \end{equation}
 Indeed, the sum of squares contains the largest square and is at most $s$ times that square. Thus the two logarithmic sizes differ by at most $\frac12\log s$. We will say which norm is being used at infinity. The notation $\mathrm{Euc}$ keeps Euclidean length distinct from the absolute value at the prime $2$.
 
 \begin{proposition}\label{prop:array-product-inequality}
-For every nonzero rational coefficient array $T$,
+For every nonzero finite family $T$ of rational coefficients,
 \[
  \sum_v\log\lVert T\rVert_v\ge0,
 \]
@@ -150,14 +204,38 @@ using either the maximum or Euclidean norm at infinity and the maximum norm at f
 Choose one nonzero coefficient $t$. At every place $\lVert T\rVert_v\ge|t|_v$. Sum the inequalities and apply the scalar product formula to $t$.
 \end{proof}
 
-We call $\sum_v\log\lVert T\rVert_v$ the \emph{logarithmic coefficient height} of the array, with the chosen norm at infinity understood. With the maximum norm it is exactly the projective height of the coefficient list defined above. Notice that the inequality applies to any list of numbers; it does not use the way the coefficients are arranged into a tensor. ATG will also use the separate groups of indices.
+\begin{definition}[Logarithmic coefficient height]\label{def:l01_coefficient_height}
+Let $T$ be a nonzero finite family of rational coefficients. Fix an archimedean norm $\lVert\cdot\rVert_\star$, equal to either the maximum norm or the Euclidean norm of \cref{def:l01_coefficient_norms}. Its \emph{logarithmic coefficient height}, for this choice, is
+\[
+ h_{\mathrm{coeff}}(T)=\log\lVert T\rVert_\star+
+                  \sum_{p\ {\rm prime}}\log\lVert T\rVert_p.
+\]
+Only finitely many summands are nonzero. We also write this as a sum over all places, with the chosen norm at infinity understood.
+\end{definition}
+
+With the maximum norm at infinity, this is exactly the projective height from
+\cref{def:l01_projective_height}. In either convention the product formula makes
+it invariant under multiplying all coefficients by one nonzero rational scalar.
+For a tensor, however, an arbitrary change of basis can change its coefficient height.
+For example, $e_1+e_2$ has coefficient vector $(1,1)$ in the basis $(e_1,e_2)$,
+and $(1,N)$ in the basis $(e_1,e_2/N)$, for a positive integer $N$.
+Their heights with the maximum norm are $0$ and $\log N$.
+The structural tensor functional introduced in Lecture~\ref{chap:l03} will be invariant under all invertible changes of basis at the separate factors.
+
+\begin{definition}[Product of coefficient families]\label{def:l01_coefficient_product}
+For $T=(T_\alpha)_{\alpha\in I}$ and $U=(U_\beta)_{\beta\in J}$ over the same field, set
+\[
+ T\otimes U=(T_\alpha U_\beta)_{(\alpha,\beta)\in I\times J}.
+\]
+This is the coefficient family of their tensor product in the product bases.
+\end{definition}
 
 \begin{proposition}\label{prop:norm-tensor-product}
-For coefficient arrays $T,U$, with the norms just specified,
+For finite coefficient families $T,U$, with the norms of \cref{def:l01_coefficient_norms},
 \[
  \lVert T\otimes U\rVert_v=\lVert T\rVert_v\lVert U\rVert_v.
 \]
-Consequently logarithmic coefficient heights add under tensor products.
+Consequently, if $T,U$ are nonzero, their logarithmic coefficient heights add under tensor products.
 \end{proposition}
 \begin{proof}
 Every coefficient is a product $T_IU_J$. A maximum of these absolute values is the product of the maxima. At infinity,
@@ -202,11 +280,17 @@ where $q_p\ge0$ is an integer and $Y_p,E_p$ are rational matrices whose entries 
  v_p(\det M)\ge q_p(d-r_p).
 \end{equation}
 
-For a real matrix $A$, its \emph{operator norm} is the largest possible length of $Au$ when $u$ has Euclidean length $1$:
+\begin{definition}[Euclidean operator norm]\label{def:l01_operator_norm}
+For a real matrix $A\in\Mat_{m\times n}(\R)$ with $n\ge1$, its \emph{operator norm} is
 \[
- \lVert A\rVert_{\mathrm{op}}=\sup_{\lVert u\rVert=1}\lVert Au\rVert.
+ \lVert A\rVert_{\mathrm{op}}
+ =\sup_{u\in\R^n,\ \lVert u\rVert_{\mathrm{Euc}}=1}
+                  \lVert Au\rVert_{\mathrm{Euc}}.
 \]
-Thus an operator norm bound $\lVert A\rVert_{\mathrm{op}}\le B$ means that $\lVert Au\rVert\le B\lVert u\rVert$ for every vector $u$.
+\end{definition}
+
+Thus $\lVert A\rVert_{\mathrm{op}}\le B$ means that
+$\lVert Au\rVert_{\mathrm{Euc}}\le B\lVert u\rVert_{\mathrm{Euc}}$ for every vector $u$.
 
 At infinity suppose $M=Y_\infty+E_\infty$, where $\rank Y_\infty\le r_\infty\le d$, the operator norm of $E_\infty$ is at most $\epsilon$, and that of $M$ is at most $B$. Choose an orthonormal basis containing $d-r_\infty$ vectors in $\ker Y_\infty$. Their images under $M$ have length at most $\epsilon$, and all other images have length at most $B$. Changing the domain to an orthonormal basis preserves the absolute value of the determinant. Hadamard's inequality gives
 \begin{equation}\label{eq:adelic-determinant-model}

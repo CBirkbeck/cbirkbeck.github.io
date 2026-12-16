@@ -1,12 +1,12 @@
-\chapter{How the tensor measurements are constructed}\label{chap:l13}
-An existence theorem can conceal the main difficulty of a subject. Earlier lectures asked for a number \(\Phi(T)\) that respects separate linear maps, adds under tensor products, and gives prescribed values on diagonal tensors at specified points. Why should one assignment satisfy all these requirements? Why should there also be local assignments \(P_v\) that remember absolute values and fit a product-formula inequality? This lecture explains the construction in stages. Some elementary parts will be proved; the substantial existence arguments will be identified and outlined.
+\chapter{Construction of the tensor functionals}\label{chap:l13}
+An existence theorem can conceal the main difficulty of a subject. Earlier lectures asked for a number \(\Phi(T)\) that respects separate linear maps, adds under tensor products, and gives prescribed values on diagonal tensors at specified points. Why should one assignment satisfy all these requirements? Why should there also be local functionals \(P_v\) depending on local absolute values and fit a product-formula inequality? This lecture explains the construction in stages. Some elementary parts will be proved; the substantial existence arguments will be identified and outlined.
 
 There are three historical layers. Strassen's asymptotic spectrum supplies the general algebraic framework. The earlier paper \emph{Euclidean geometry in the asymptotic spectrum of tensors} constructs compatible systems with Euclidean geometry. ATG strengthens the comparison to allow two arithmetic errors, and the adelic companion constructs local functionals and their global comparison. The geometric existence theorem is therefore an input to the arithmetic development, with a further robustness problem still to solve.
 
 \learningaims{Distinguish exact from asymptotic tensor rank; understand what a spectral point records; identify the geometric compatibility problem; and explain the roles of amplification, field trace, regularization, and averaging in constructing the arithmetic functionals.}
 
-\paragraph{From this roadmap to detailed lectures.}
-This lecture gives the overall route. The next five lectures develop its construction steps separately:
+\paragraph{The subsequent construction lectures.}
+This lecture gives an overview. The next five lectures develop its construction steps separately:
 \begin{center}
 \begin{tabular}{@{}L{.13\textwidth}L{.76\textwidth}@{}}
 \toprule
@@ -15,25 +15,30 @@ Lecture & Construction developed in detail\\
 \ref{chap:l15} & Algebraic rules, explicit flattening examples, and the passage from finite feasibility to a global spectral point.\\
 \ref{chap:l16} & Compatible distances, geometric extension, Euclidean flats, and finite Gaussian constructions.\\
 \ref{chap:l17} & Arithmetic error bounds, minimality, the height obstruction, and integral lifts followed by field trace.\\
-\ref{chap:l18} & Decomposition costs, regularization on tensor powers, and additive local functionals.\\
+\ref{chap:l18} & Decomposition bounds, regularization on tensor powers, and additive local functionals.\\
 \ref{chap:l19} & Convex separation, simultaneous distributions, and the direct-sum normalization.\\
 \bottomrule
 \end{tabular}
 \end{center}
-In particular, a student who wants to understand an existence claim in this roadmap can turn to the corresponding lecture for the intermediate calculations and the exact remaining research input.
+In particular, a student who wants to understand an existence claim in this overview can turn to the corresponding lecture for the intermediate calculations and the exact remaining research input.
 
 \section{Why many copies enter the theory}
 
-For a tensor \(T\) over a field \(F\), its tensor rank \(R_F(T)\) is the least number of simple tensors whose sum is \(T\). Expanding two such decompositions shows
+Fix a field \(F\) and an integer \(r\ge2\). Tensors in this section have \(r\) finite-dimensional factors over \(F\). Recall tensor rank from \cref{def:l02_tensor_rank}. Expanding rank decompositions gives
 \[
  R_F(T\otimes U)\le R_F(T)R_F(U).
 \]
-Equality need not hold. Grouping many copies at each factor can permit a more efficient decomposition than repeating a decomposition of one copy. This suggests measuring the exponential growth rate
+Equality need not hold. Grouped powers, defined in \cref{def:l02_grouped_product}, can admit shorter rank decompositions than those obtained by expanding a decomposition of one copy.
+
+\begin{definition}[Asymptotic tensor rank]\label{def:l13_asymptotic_rank}
+For a nonzero tensor \(T\) over \(F\), its \emph{asymptotic rank} is
 \[
  \widetilde R_F(T)=\lim_{n\to\infty}R_F(T^{\otimes n})^{1/n}
  \qquad(T\ne0).
 \]
-The tilde indicates \emph{asymptotic rank}. The construction of every power and every decomposition in this definition is exact.
+\end{definition}
+
+The next proposition proves that this limit exists. Every rank decomposition in the definition is exact.
 
 \begin{proposition}\label{prop:l13_ranklimit}
 The displayed limit exists and equals
@@ -69,14 +74,19 @@ is a polynomial tensor of degree two, with constant term \(W\). For each nonzero
 Every one-versus-two flattening of \(W\) has matrix rank two, so the corresponding flattening of \(W^{\otimes n}\) has rank \(2^n\). This gives the reverse bound on the exponential rate. The polynomial factor \(2n+1\) disappears after taking \(n\)th roots.
 \end{example}
 
-This example explains a recurring operation in ATG: pass to large tensor powers and divide logarithmic estimates by the number of copies. A multiplicity \(k_n\) with \(\log k_n/n\to0\) then has no effect on the limiting value. Such a multiplicity is called \emph{subexponential}; every fixed polynomial in \(n\) is an example.
+\begin{definition}[Subexponential growth]\label{def:l13_subexponential}
+A sequence of positive real numbers \(k_n\) has \emph{subexponential growth} if
+\(\lim_{n\to\infty}\log k_n/n=0\), equivalently \(k_n^{1/n}\to1\).
+\end{definition}
+
+Every positive polynomial in \(n\) has subexponential growth. In the example, the factor \(2n+1\) therefore has no effect on the limiting \(n\)th root. Repeatedly in ATG one takes tensor powers and divides logarithmic estimates by the exponent.
 
 \section{Spectral points: assignments with exact algebraic rules}
 
-Fix a set of at least two factor positions. Write \(T\preceq U\) if separate linear maps send \(U\) to \(T\). Remember that direct sums put separate blocks at \emph{every} position, while tensor products group the two spaces at each position.
+Fix a set of at least two factor positions. Write \(T\preceq U\) if separate linear maps send \(U\) to \(T\). By \cref{def:l02_direct_sum,def:l02_grouped_product}, direct sums put separate blocks at \emph{every} position, while tensor products group the two spaces at each position.
 
-\begin{definition}\label{def:l13_spectral}
-A \emph{spectral point} is an assignment \(\varphi(T)\in\R_{\ge0}\) satisfying
+\begin{definition}[Spectral points and the asymptotic spectrum]\label{def:l13_spectral}
+For the fixed field \(F\) and number \(r\ge2\) of factors, a \emph{spectral point} is a function \(\varphi\) on tensors in arbitrary finite-dimensional \(F\)-vector spaces, with values in \(\R_{\ge0}\), satisfying
 \[
  \begin{gathered}
  \varphi(0)=0,\qquad \varphi(\mathbf1)=1,\qquad
@@ -85,10 +95,11 @@ A \emph{spectral point} is an assignment \(\varphi(T)\in\R_{\ge0}\) satisfying
  \varphi(T\otimes U)=\varphi(T)\varphi(U).
  \end{gathered}
 \]
-Here \(\mathbf1\) has one-dimensional factors and coefficient \(1\). The word ``point'' means one possible assignment of all these numbers. It is unrelated to a point in the placement plane.
+The \emph{asymptotic spectrum} is the set of all these functions. This is the general-field version of \cref{def:l03_spectral}.
+Here \(\mathbf1\) has one-dimensional factors and coefficient \(1\). A spectral point is a function on tensors, independently of their placement in a Euclidean space.
 \end{definition}
 
-Matrix rank after a fixed flattening is an example. The collection of all spectral points is the \emph{asymptotic spectrum}. The tensor operations form a \emph{semiring}: they obey the familiar addition and multiplication rules, but no subtraction operation on tensor classes is required.
+Matrix rank after a fixed flattening (\cref{def:l02_flattening}) is an example. After identifying mutually restricted tensors, direct sum and grouped product make their classes into a commutative semiring: addition and multiplication are associative and commutative, multiplication distributes over addition, and the zero tensor and \(\mathbf1\) are the two identities. There is no subtraction operation on these classes.
 
 Every nonzero tensor has a nonzero coefficient, which can be extracted and rescaled by separate maps. Also a rank decomposition gives \(T\preceq D(r)\) for \(r=R_F(T)\). Because \(D(r)\) is a direct sum of \(r\) units,
 \[
@@ -111,19 +122,18 @@ Moreover,
 \]
 \end{deepinput}
 
-These are consequences of Strassen's duality theory, not discoveries of the arithmetic papers; see \cite{Strassen} and \cite[Theorems 3.22 and 3.25]{WigdersonZuiddam}. The easy implication in the comparison follows by applying \(\varphi\) and taking \(n\)th roots. The converse is the substantial theorem. It does not turn inequalities of spectral values into a restriction of one copy without additional hypotheses.
+The \href{https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf#page=39}{asymptotic comparison theorem} and the \href{https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf#page=40}{asymptotic rank formula} appear in the cited survey. These are consequences of Strassen's duality theory, not discoveries of the arithmetic papers; see \cite{Strassen} and \cite[Theorems 3.22 and 3.25]{WigdersonZuiddam}. The easy implication in the comparison follows by applying \(\varphi\) and taking \(n\)th roots. The converse is the substantial theorem. It does not turn inequalities of spectral values into a restriction of one copy without additional hypotheses.
 
-\section{Why Euclidean calibration is an additional problem}
+\section{Prescribed diagonal values and compatibility}
 
-A spectral point at one fixed list of positions does not yet know distances. For a finite set \(S\subset\R^2\), write
-\(\Delta(S)\) for half the perimeter of its convex hull, counting a segment twice. A desired structural assignment has the form
+A spectral point on a fixed set of factors does not depend on distances between positions. For a finite set \(S\subset\R^2\), use the half-perimeter \(\Delta(S)\) from \cref{def:l03_half_perimeter}. A structural functional as in \cref{def:l03_structural} has the form
 \[
  \Phi(T)=\Delta(S)\log\varphi_S(T)
  \qquad(\Delta(S)>0).
 \]
-It must give a shared index of dimension \(d\) on \(I\subseteq S\) the value \(\Delta(I)\log d\). Furthermore, adding unused positions carrying one-dimensional factors must leave \(\Phi(T)\) unchanged. This is the meaning of \emph{compatibility}.
+It must give the partial diagonal \(D_I(d)\) of \cref{def:l02_partial_diagonal} the value \(\Delta(I)\log d\). Compatibility requires that insertion of trivial factors leave \(\Phi(T)\) unchanged.
 
-Distinct positions permit separate maps regardless of their distances. Co-locating two factors allows a joint map on their tensor product. Thus coincidence determines which operations are permitted, while distances calibrate the structural values.
+Distinct positions permit separate maps regardless of their distances. Co-locating two factors allows a joint map on their tensor product. Thus coincidence determines which operations are permitted, while distances determine the prescribed diagonal values.
 
 The normalized functions \(\varphi_S\) themselves therefore change when the ambient set changes. If \(T\) uses only \(I\subseteq S\), both of positive diameter, compatibility says
 \[
@@ -132,18 +142,38 @@ The normalized functions \(\varphi_S\) themselves therefore change when the ambi
 \]
 For a unit equilateral triangle, \(\Delta(S)=3/2\). An identity matrix \(I_d\) on two vertices has \(\Phi(I_d)=\log d\), so its normalized evaluation in the three-point system is \(d^{2/3}\). There is no contradiction with matrix rank: the normalization has changed.
 
-One tempting construction averages logarithms of flattening ranks over cuts. Such averages can recover Euclidean lengths on shared indices, but they generally fail the required direct-sum rule. On the four corners of a square, let \(U\) be a shared binary index along a horizontal side and \(V\) one along a vertical side, with trivial factors elsewhere. Their ranks across the vertical and horizontal midline cuts are respectively \((2,1)\) and \((1,2)\). The geometric mean of those ranks is \(\sqrt2\) on each tensor, whereas on \(U\oplus V\) it is \(3\), not \(2\sqrt2\). The requirements concern all tensors and all operations, not only the test tensors on which the desired answer is obvious.
+One tempting construction averages logarithms of flattening ranks over cuts. Such averages can recover Euclidean lengths on shared indices, but they generally fail the required direct-sum rule. On the four corners of a square, let \(U\) be a shared binary index along a horizontal side and \(V\) one along a vertical side, with trivial factors elsewhere. Their ranks across the vertical and horizontal midline cuts are respectively \((2,1)\) and \((1,2)\). The geometric mean of those ranks is \(\sqrt2\) on each tensor, whereas on \(U\oplus V\) it is \(3\), not \(2\sqrt2\). The requirements concern all tensors and all operations, including tensors other than the partial diagonals.
 
-\begin{samepage}
 \section{The geometric existence argument}
 
+\begin{definition}[Hilbert space and Gaussian mean width]\label{def:l13_hilbert}
+A \emph{real Hilbert space} is a real inner-product space complete for the distance induced by its norm. For a finite nonempty subset \(I\), choose \(x_0\in I\) and let \(E\) be the finite-dimensional span of \(I-x_0\). Define
+\[
+              W(I)=\sqrt{2\pi}\,
+              \mathbb E\max_{x\in I}\langle g,x-x_0\rangle,
+\]
+where the coordinates of \(g\in E\) in an orthonormal basis are independent standard real Gaussian variables. For a singleton set \(W(I)=0\). This is the \emph{Gaussian mean width}, normalized to equal length on a segment.
+\end{definition}
+
+The Gaussian integral in \cref{def:l03_gaussian} explains the two-dimensional case. Rotational symmetry makes the definition independent of the orthonormal basis; the mean of \(\langle g,a\rangle\) is zero, so it is also independent of \(x_0\). On the plane \(W(I)=\Delta(I)\), as proved in Lecture~\ref{chap:l03}.
+
+\begin{definition}[Euclidean spectral flat]\label{def:l13_spectral_flat}
+Over a field \(F\), a \emph{spectral flat} of dimension \(d\) is a copy of \(\R^d\) carrying compatible logarithmic spectral functionals. At each finite set \(S\) with at least two points these have the form
+\(\Phi_S=a_S\log\varphi_S\), with \(a_S>0\) and \(\varphi_S\) a spectral point. They agree under insertion of trivial factors, have value zero on nonzero tensors at one point, and satisfy
+\[
+           \Phi(D_{\{x,y\}}(2))=\lVert x-y\rVert\log2.
+\]
+The value at zero is \(-\infty\).
+\end{definition}
+
+\begin{samepage}
 \begin{deepinput}[Euclidean systems]\label{deep:l13_geometry}
 Over every field there are compatible structural functionals on every real Hilbert space, with
 \(\Phi(D_I(d))=W(I)\log d\). Here \(W(I)\) averages the lengths of one-dimensional projections of the convex hull, with a normalization making the value on a segment its length. On the plane \(W=\Delta\). One can choose a system depending only on the labelled distances between the factors and homogeneous under positive dilations.
 \end{deepinput}
 
 \end{samepage}
-This is \cite[Theorems 1.1, 5.3, and 6.1]{geometry}. For our purposes the plane suffices. A Hilbert space is a vector space with an inner product, complete for its associated distance; Euclidean spaces are the finite-dimensional examples. The following is a proof outline, not a replacement for that paper's argument.
+This is \cite[Theorems 1.1, 5.3, and 6.1]{geometry}; see the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex#L39-L58}{main theorem in the source}, with binary logarithms converted to natural logarithms. For our purposes the plane suffices. The following is a proof outline.
 
 First, start from spectral evaluations and define the distance between two factor positions by the value on their binary shared index, divided by \(\log2\). Contracting two such indices end to end gives the triangle inequality. A related contraction moves a factor of dimension \(d\) between two positions and proves the transport estimate
 \[
@@ -154,7 +184,7 @@ The factor spaces remain the same; \(x,y\) are two lists of positions.
 
 Second, the paper extends finite configurations by inserting midpoints, while preserving their old tensor values. Tensor identities involving exterior powers and crossing configurations yield convexity and a squared-distance inequality. These constrain the geometry strongly, but do not yet guarantee that a whole Euclidean plane occurs.
 
-Third comes the main existence argument. A \emph{spectral flat} is a Euclidean space carrying such compatible assignments. The proof assumes there is a largest possible dimension. Failure of the next dimension gives a uniform obstruction to realizing the corners of a larger Euclidean cube. The paper uses this obstruction to compress tensor contractions and implement the necessary permutations. A final diagonal argument programs a contraction whose error is a full identity tensor, although the constructed error bound says its value is strictly smaller. This contradiction establishes flats of every finite dimension. The contraction and permutation constructions are substantial parts of the proof.
+Third, the paper proves the existence of spectral flats (\cref{def:l13_spectral_flat}) of unbounded dimension. If a largest dimension existed, configurations approximating the corners of a larger Euclidean cube would be uniformly excluded. The proof uses that exclusion to represent certain tensor contractions and permutations with smaller structural bounds. A final construction gives two tensors whose difference is an identity tensor, although those bounds make the value of the difference strictly smaller than the identity's prescribed value. This contradiction proves existence in every finite dimension. The contraction and permutation estimates are substantial parts of the proof.
 
 Finally, a system on a flat need not initially give equal values to congruent placements of a general tensor. The paper embeds finitely many configurations into a sufficiently high-dimensional flat, using random nearly isometric linear maps. A concentration estimate makes the evaluations of congruent configurations nearly equal simultaneously. The transport estimate controls the correction to an actual isometry. Compactness then gives exact equality for all configurations in a limit. Here compactness means that bounded possible values satisfying closed conditions admit a simultaneous limiting assignment. Proving that each finite list of requirements can be met is essential before taking that limit.
 
@@ -164,27 +194,45 @@ This produces existence and useful rules. It does not supply a short formula for
 
 An ordinary restriction applies exact maps. ATG also needs comparisons stable under two errors: an entrywise multiple of a high power of two, and an entrywise number tiny in the ordinary absolute value. Neither condition implies the other.
 
-In the original ATG definition, take integral representatives of rational tensors \(X,Y\). For every \(\epsilon>0\) and every positive integer \(c\), all sufficiently large \(n\) must admit
+\begin{definition}[Dyadic modular comparison]\label{def:l13_modular_comparison}
+A \emph{dyadic rational} is an element of \(\Z[1/2]\). Let \(X,Y\) have dyadic coefficients in specified bases, with the same set of at least two factor indices. Write \(X\preceq_{\mathrm M}Y\) if, for every \(\epsilon>0\) and positive integer \(c\), there are constants \(C,N>0\) such that every integer \(n\ge N\) admits
 \[
- X^{\otimes n}=P_n+G_n+L_n,
- \qquad (G_n)_I\in2^{cn}\Z,
- \qquad |(L_n)_I|\le2^{-cn}.
+ X^{\otimes n}=P_n+G_n+L_n,\qquad
+ (G_n)_\alpha\in2^{cn}\Z,\qquad |(L_n)_\alpha|\le2^{-cn}.
 \]
-Here \(P_n\) is a restriction of at most \(e^{\epsilon n}\) direct copies of \(Y^{\otimes n}\). The maps have dyadic rational entries, meaning denominators are powers of two; their absolute sizes and denominators are bounded exponentially in \(n\), with constants allowed to depend on the fixed test parameters. Using \(e^{\epsilon n}\) instead of \(2^{\epsilon n}\) gives the same definition because every positive \(\epsilon\) is tested.
+Here \(P_n\) is a restriction of at most \(e^{\epsilon n}\) direct copies of \(Y^{\otimes n}\). Each restriction map has dyadic entries whose absolute values and reduced denominators are at most \(2^{Cn}\). The constants may depend on \(X,Y,c,\epsilon\), but not on \(n\).
+\end{definition}
 
-A \emph{modular spectral point} is an ordinary spectral point that is also monotone for this enlarged comparison. The word modular refers here to the congruence error. Requiring more comparisons to preserve inequalities leaves fewer possible spectral points. Their values still form a closed collection, but their ability to realize Euclidean distances must be established again.
+This is \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L926-L964}{ATG Definition 5.1 and its map bounds}. The source uses \(2^{\epsilon n}\); testing every \(\epsilon>0\) gives the same relation. Its bound on a dyadic entry is called a height bound there, but consists of the two explicit bounds above, not the projective coefficient height of \cref{def:l01_coefficient_height}. The source proves that clearing denominators extends the relation to rational tensors up to mutual restriction.
+
+\begin{definition}[Modular spectral point]\label{def:l13_modular_spectral}
+A \emph{modular spectral point} is a spectral point over \(\Q\), in the sense of \cref{def:l13_spectral}, that also satisfies
+\[
+                   X\preceq_{\mathrm M}Y
+                   \ \Longrightarrow\ \varphi(X)\le\varphi(Y).
+\]
+A \emph{modular spectral flat} is a spectral flat as in \cref{def:l13_spectral_flat} whose spectral points have this additional monotonicity.
+\end{definition}
+
+The word modular refers to the congruence condition on \(G_n\). Requiring monotonicity under more comparisons can only reduce the set of spectral points. The existence of Euclidean flats must therefore be proved for this smaller set.
 
 \begin{deepinput}[Arithmetic robustness of the geometry]\label{deep:l13_modular}
 For the preceding comparison, modular spectral flats exist in every finite Euclidean dimension.
 \end{deepinput}
 
-This is \cite[Theorem 5.8]{atg}. The proof adapts the earlier geometric induction, keeping denominator bounds and absolute-error bounds through every substitution. These estimates are essential: a map with a large denominator can destroy divisibility, while a map with large entries can enlarge the small real error. The arithmetic extension is a new requirement beyond the earlier geometric existence theorem.
+This is \cite[Theorem 5.8]{atg}; see the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L1274-L1290}{statement and proof outline in the source}. The proof adapts the earlier geometric induction, keeping denominator bounds and absolute-error bounds through every substitution. These estimates are essential: a map with a large denominator can destroy divisibility, while a map with large entries can enlarge the small real error. The arithmetic extension is a new requirement beyond the earlier geometric existence theorem.
 
-\section{The bridge to arithmetic: amplification and field trace}
+\section{Arithmetic amplification and field trace}
 
-The adelic companion first selects a suitable \(\Phi\) over a number field \(K\). As in Lecture~\ref{chap:l05}, take \(K\) to be totally imaginary, meaning that it has no embedding into \(\R\); adjoining \(i\) achieves this if necessary. The proof uses a version of modular comparison whose maps act on bounded groups of copies. It then chooses a pointwise minimal homogeneous modular functional: among systems with the same normalized Euclidean geometry, no distinct admissible modular functional is everywhere less than or equal to it. Thus the eventual comparison is proved for a specially selected structural system; it is not asserted for every possible system with the elementary geometric rules.
+The adelic companion first selects a structural family \(\Phi\) over a totally imaginary number field \(K\), as defined in \cref{def:l05_number_field_places}. It uses a version of modular comparison whose maps act on bounded groups of copies; Lecture~\ref{chap:l17} gives that definition.
 
-For clarity, recall that \(F_v\) is the Euclidean coefficient norm at an infinite place and the largest coefficient absolute value at a finite place. The weights \(n_v\) are those of the number-field product formula. The decisive intermediate result is the following.
+\begin{definition}[Pointwise minimality]\label{def:l13_minimal}
+For functions \(f,g\) on the same domain, write \(f\le g\) if \(f(T)\le g(T)\) for every \(T\). A member \(f\) of a specified class \(\mathcal C\) is \emph{pointwise minimal} if \(g\in\mathcal C\) and \(g\le f\) imply \(g=f\).
+\end{definition}
+
+The source chooses a homogeneous modular family \(\Phi\) on the plane such that every modular family dominated by \(\Phi\) equals it. This is the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L751-L757}{minimality assertion in Section A2}. Minimality does not assert that \(\Phi\) is less than every other family. The eventual arithmetic theorem concerns this selected \(\Phi\).
+
+Use the local coefficient norms of \cref{def:l05_local_norms} and the weights \(n_v\) of \cref{def:l05_number_field_places}. The decisive intermediate result is the following.
 
 \begin{deepinput}[The height obstruction used in the construction]\label{deep:l13_height}
 Fix a nonzero tensor \(T\) over \(K\). Let \(\Sigma\) be a finite set containing all infinite places, all places above two, and every place where \(T\) is not integral. If \(\delta>0\) and
@@ -197,26 +245,32 @@ Fix a nonzero tensor \(T\) over \(K\). Let \(\Sigma\) be a finite set containing
 The corrections \(Z_v\) may depend on the place.
 \end{deepinput}
 
-This is the Height estimate in \cite[Section A3]{adelic}, proved in Sections A3--A6. Lecture~\ref{chap:l05} deduced related consequences from the finished comparison theorem. In the source's construction, this obstruction comes first and helps build that theorem.
+This is the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L836-L863}{Height estimate in Section A3}, proved in Sections A3--A6 of \cite{adelic}. Lecture~\ref{chap:l05} deduced related consequences from the finished comparison theorem. In the source's construction, this obstruction comes first and helps build that theorem.
 
 The proof outline has two useful ideas. \emph{Amplification} means using many copies so that a strict saving grows faster than unavoidable losses. In a square construction with a scale parameter \(J\), the discarded errors have logarithmic size at most \(-10J^2n\), while the logarithm of the output dimension and the required precision grow like \(Jn\). Large \(J\) creates room to absorb later losses. Terms containing many of the structurally smaller corrections are treated by spectral comparison; terms containing few are small in norm.
 
 The resulting maps may nevertheless have large coefficients. To control them, the proof lifts their entries to algebraic integers in a finite extension \(L/K\). At one selected extension of each infinite embedding, a lifted entry approximates the desired entry. At the other extensions, the entries are chosen with mean zero and controlled second moments. Those second-moment estimates bound contractions by Euclidean coefficient norms and show that a simultaneous good choice exists.
 
-Then the proof takes the \emph{field trace}, entry by entry:
+\begin{definition}[Field trace]\label{def:l13_field_trace}
+For a finite extension \(L/K\) of number fields, the \emph{field trace} \(\Tr_{L/K}(a)\) is the trace of the \(K\)-linear multiplication map \(x\mapsto ax\) on \(L\). Equivalently, it is the sum of the images of \(a\) under all \(K\)-embeddings of \(L\) into an algebraic closure \(\overline K\). For a matrix or tensor \(A\) over \(L\), apply this map to each coefficient in the specified bases:
 \[
  \Tr_{L/K}(A)=\sum_{\sigma:L\hookrightarrow\overline K\,;\,\sigma|_K=\id}
                      \sigma(A).
 \]
-This is different from summing the diagonal of a matrix. It turns coefficients in \(L\) into coefficients in \(K\), and preserves integrality. The distinguished embedding contributes the desired tensor; the other contributions have controlled descriptions. The trace itself is not assumed nonzero. At finite places, the Chinese remainder theorem combines the prescribed approximations, producing the highly divisible error. Rounding the remaining scalars produces the small error at infinity. Together these would give a forbidden modular comparison and hence the contradiction. Controlling these operations is the arithmetic substance of Sections A3--A6.
+\end{definition}
 
-\section{From an upper bound to additive local measurements}
+This coefficientwise operation produces a matrix or tensor over \(K\), and sends algebraic integers to algebraic integers. The distinguished embedding contributes the desired tensor; the remaining terms satisfy the bounds obtained in the lifting argument. The trace itself need not be nonzero. At finite places the Chinese remainder theorem combines the prescribed approximations, producing the highly divisible error. Rounding the remaining scalars produces the small error at infinity. Together these would give a forbidden modular comparison. The \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L1302-L1440}{lifting and trace argument in Section A6} controls these operations.
 
-Fix a place \(v\) and \(\lambda>0\). An obvious candidate upper bound is
+\section{From local upper bounds to additive functionals}
+
+The local construction begins over \(K\); extension to the completions \(K_v\) is a later step in the source.
+
+\begin{definition}[Decomposition bound and regularization]\label{def:l13_local_envelope}
+Fix the selected structural family \(\Phi\), a finite planar placement \(S\), a place \(v\), and \(\lambda>0\). For a nonzero tensor \(T\) over \(K\) in specified bases, put
 \[
  c_v(T)=\Phi(T)+\lambda\log F_v(T).
 \]
-It does not have the sharp direct-sum rule required of \(P_v\). The construction therefore permits decompositions before measuring their cost, and then passes to powers. On a finite placement \(S\), put \(w=\Delta(S)+\lambda\) and define
+Set \(w=\Delta(S)+\lambda>0\) and define
 \[
  \begin{split}
  r_v(T)&=\inf_{T=\sum_jT_j}
@@ -224,7 +278,10 @@ It does not have the sharp direct-sum rule required of \(P_v\). The construction
  p_v(T)&=\lim_{n\to\infty}\frac{r_v(T^{\otimes n})}{n}.
  \end{split}
 \]
-The decompositions are ordinary sums in the same tensor spaces; zero terms can be omitted. The first operation is a relaxation over descriptions of \(T\). The second, called \emph{regularization}, keeps the value per copy.
+The infimum runs over all finite decompositions of \(T\) into nonzero tensors in the same spaces. The function \(r_v\) is the \emph{decomposition bound}; passing to \(p_v\) is called \emph{regularization on tensor powers}.
+\end{definition}
+
+The initial function \(c_v\) need not satisfy the exact direct sum rule in \cref{deep:l05_adelic}. The width in this preliminary construction is \(\Delta(S)+\lambda\). It includes both the structural increase and the norm increase when adding summands; it is not the width in the final direct sum formula.
 
 Multiplying two decompositions and using additivity of \(c_v\) on tensor products gives
 \(r_v(T\otimes U)\le r_v(T)+r_v(U)\). The argument of Proposition~\ref{prop:l13_ranklimit}, now with the lower bound supplied by the norm, gives existence of the limit. In fact
@@ -235,11 +292,22 @@ Multiplying two decompositions and using additivity of \(c_v\) on tensor product
 Equality holds on powers of a single tensor. Equality for two different tensors is a further issue.
 
 \begin{deepinput}[Additive functionals below the regularized bound]\label{deep:l13_envelope}
-On every finite placement, \(p_v(T)\) is the maximum of values \(P(T)\) over a compact family of admissible local functionals. Each such \(P\) is additive on \emph{all} tensor products, assigns a scalar \(a\ne0\) the value \(\lambda\log|a|_v\), obeys the local operator-norm bounds, and satisfies an ordinary-sum upper bound. The same family is used for every \(T\), although the maximizing member may depend on \(T\).
+On every finite placement, \(p_v(T)\) is the maximum of \(P(T)\) over a compact family of functions \(P\) on tensors over \(K\). Each \(P\le p_v\) is additive on \emph{all} tensor products, assigns a scalar \(a\ne0\) the value \(\lambda\log|a|_v\), obeys the inherited uniform operator-norm inequalities, and satisfies
+\[
+           P\left(\sum_{j=1}^m T_j\right)
+               \le\operatorname{soft}_{\Delta(S)+\lambda}
+                         \bigl(P(T_1),\ldots,P(T_m)\bigr).
+\]
+The precise inherited inequalities are given in \cref{def:l18_admissible}. The same compact family is used for every \(T\), although the maximizing member may depend on \(T\).
 \end{deepinput}
 
-The source is \cite[Section A7, ``Additive local functionals for mixed products'']{adelic}. Its argument varies the exponents of several tensors at once. For example, consider
-\(q(a,b)=p_v(T^{\otimes a}\otimes U^{\otimes b})\) for nonnegative integer exponents, then extend to rational and real exponents by homogeneity and continuity. Product subadditivity makes \(q\) convex. A supporting linear function has the form \(aA+bB\) and lies below \(q\), touching it at a chosen point. Where derivatives exist, \(A,B\) are the corresponding derivatives. They become the values assigned to \(T,U\).
+The source is \cite[Section A7]{adelic}; see its \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L1503-L1584}{decomposition bounds and additive-envelope lemma}. Its argument varies the exponents of several tensors at once. For example, set \(q(a,b)=p_v(T^{\otimes a}\otimes U^{\otimes b})\) for nonnegative integer exponents, then extend to rational and real arguments by homogeneity and continuity. Positive homogeneity and product subadditivity make this extension convex.
+
+\begin{definition}[Supporting linear form]\label{def:l13_supporting}
+Let \(q:\R_{\ge0}^m\to\R\) be convex and positively homogeneous, meaning \(q(tx)=tq(x)\) for \(t\ge0\). A linear form \(\ell:\R^m\to\R\) \emph{supports \(q\) at \(x\)} if \(\ell(y)\le q(y)\) for every \(y\in\R_{\ge0}^m\), with equality at \(y=x\).
+\end{definition}
+
+For two variables such a form is \(aA+bB\). At a differentiability point in the positive orthant, the two partial derivatives give \(A,B\); convexity and homogeneity give the supporting inequalities. These numbers become the values assigned to \(T,U\). Lecture~\ref{chap:l18} develops this step.
 
 To obtain one assignment on all tensors, the proof includes finite lists containing the relevant sums, products, and linear operations. Their identities impose relations on these derivatives. Multiplying once by \(T\otimes U\) is the same as multiplying once by \(T\) and once by \(U\); the corresponding derivatives therefore give \(P(T\otimes U)=P(T)+P(U)\). Compactness then meets all finite lists simultaneously. The source explicitly adapts a mixed-exponent argument from \cite[Section 5.2, proof of Theorem 5.1]{matrixexponent}. The lowercase \(p_v\) is an auxiliary bound; the capital \(P\)'s are the additive assignments obtained below that bound.
 
@@ -251,17 +319,17 @@ The height obstruction yields
 \]
 However, choosing a functional that maximizes \(P(T)\) separately for each tensor would not give one family of local rules usable on every tensor. Simultaneous selection addresses this problem.
 
-Here is an elementary model of the distinction. Suppose two permitted assignments give the following differences in two desired inequalities:
+The probability and support conventions are those of \cref{def:l05_expectation}. Here is an elementary model of the distinction. Suppose two permitted assignments give the following differences in two desired inequalities:
 \[
  \begin{array}{c|rr}
- &\text{first test}&\text{second test}\\ \hline
+ &\text{first inequality}&\text{second inequality}\\ \hline
  P_1&-1&2\\
  P_2&2&-1
  \end{array}
 \]
-Neither assignment passes both tests. Choosing each with probability \(1/2\) gives expected differences \((1/2,1/2)\), which do. This is only a model of the selection issue, not an example of the actual ATG functionals.
+Neither function makes both differences nonnegative. Choosing each with probability \(1/2\) gives expected differences \((1/2,1/2)\), which do. This is only a model of the selection issue, not an example of the actual ATG functionals.
 
-For a finite list of tensor tests, the source forms products of the tests with arbitrary nonnegative integer multiplicities. Product additivity converts these products into weighted sums of the tests. The preceding height inequality rules out a linear combination that would separate every permitted average from the region where all differences are nonnegative. A convex separation theorem therefore supplies a probability distribution passing the finite list. Compactness then supplies distributions passing every list. This explains both why products are crucial and why expectations occur in the conclusion.
+For a finite list of tensors, the source forms their products with arbitrary nonnegative integer multiplicities. Product additivity converts these products into weighted sums of their inequalities. The preceding height inequality rules out a linear combination that would separate every permitted average from the region where all differences are nonnegative. A convex separation theorem therefore supplies a probability distribution satisfying the finite list of inequalities. Compactness then supplies distributions satisfying every such inequality. This explains both why products are crucial and why expectations occur in the conclusion.
 
 The result, for the same selected \(\Phi\) and every \(\lambda>0\), is
 \[
@@ -270,7 +338,7 @@ The result, for the same selected \(\Phi\) and every \(\lambda>0\), is
  \sum_v n_v\bigl(\mathbb E P_v(T)-\Phi(T)\bigr)&\ge0.
  \end{split}
 \]
-The first bound holds for every local functional allowed by the distribution. The second is an averaged statement. The tensor is fixed; it is the functional that is averaged. Before selecting the distributions, the source strengthens the product inequality using shared binary labels. The distributions are chosen to satisfy these stronger tests as well. Testing a label alone then forces equality in its local upper bounds, including the additional \((\lambda/2)\log d\) at infinity. The coefficient norm of such a label is \(\sqrt d\), which explains this normalization, but forcing equality requires the additional argument. Grouping words of the same multiplicities in high powers of a direct sum then yields the exact direct-sum rules.
+The first bound holds for every local functional allowed by the distribution. The second is an averaged statement. The tensor is fixed; it is the functional that is averaged. Before selecting the distributions, the source strengthens the product inequality using the binary diagonals \(D_S(2)\) of \cref{def:l02_partial_diagonal}. The distributions are chosen to satisfy these stronger inequalities as well. Applying the comparison to a diagonal tensor alone then forces equality in its local upper bounds, including the additional \((\lambda/2)\log d\) at infinity. The archimedean coefficient norm of \(D_S(d)\) is \(\sqrt d\), which explains this normalization, but forcing equality requires the additional argument. Grouping words of the same multiplicities in high powers of a direct sum then yields the exact direct-sum rules.
 
 Consequently the nonnegative local gaps satisfy
 \[
@@ -279,11 +347,11 @@ Consequently the nonnegative local gaps satisfy
  \le\lambda h(T),
  \qquad h(T)=\sum_vn_v\log F_v(T).
 \]
-This is the usable arithmetic conclusion: ordinary coefficient height bounds the total expected failure of local measurements to reach their structural upper bounds. It retains the tensor's separate factors and their relations.
+This is the usable arithmetic conclusion: the coefficient height of \cref{def:l05_height} bounds the total expected gap between the local functionals and their structural upper bounds. It retains the tensor's separate factors and their relations.
 
 The hard achievements are therefore successive consistency theorems: spectral rules with prescribed Euclidean geometry; preservation under two simultaneous arithmetic errors; and local rules connected by one global comparison. The final inequalities are concise because the difficult construction has already been carried out. Applying them to \(abc\), ERH, or period problems still requires arithmetic tensors for which the norms, structural comparisons, and height bounds can be proved.
 
-\sourceboundary{The elementary rank limit, interpolation example, normalization calculations, and exercises are proved here. Strassen's duality is imported from \cite{Strassen}; \cite[Theorems 3.22 and 3.25]{WigdersonZuiddam} gives a modern formulation. Geometric existence and its outline follow \cite[Sections 1--6 and the concluding diagonal argument]{geometry}. Arithmetic robustness is \cite[Section 5 and Parts II--III]{atg}. The local construction follows \cite[Sections A2--A9]{adelic}: selection of \(\Phi\), the height estimate, the regularized envelope, and simultaneous distributions. The source also establishes continuity and complex analytic properties in A9; those further properties are not proved in this lecture. This account separates the proof's mechanisms and dependencies; it does not replace their full research proofs.}
+\sourceboundary{The elementary rank limit, interpolation example, normalization calculations, and exercises are proved here. Strassen's duality is imported from \cite{Strassen}; \cite[Theorems 3.22 and 3.25]{WigdersonZuiddam} gives a modern formulation. Geometric existence and its outline follow \cite[Sections 1--6 and the concluding diagonal argument]{geometry}. Arithmetic robustness is \cite[Section 5 and Parts II--III]{atg}. The local construction follows \cite[Sections A2--A9]{adelic}: selection of \(\Phi\), the height estimate, the regularized envelope, and simultaneous distributions. The source also establishes continuity and complex analytic properties in A9; those further properties are not proved in this lecture. The elementary arguments and imported research inputs have been identified separately.}
 
 \clearpage
 \section*{Exercises}

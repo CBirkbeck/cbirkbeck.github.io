@@ -1,0 +1,40 @@
+{
+  "abc-comparison.html": {
+    "from-exceptional-triples-to-forbidden-data": "deduction-of-abc-from-the-finite-obstruction",
+    "how-a-polynomial-becomes-a-common-matrix": "simultaneous-polynomial-identities-and-matrix-normalization",
+    "the-tensor-whose-position-can-be-detected": "selecting-an-index-and-constructing-a-tensor"
+  },
+  "arithmetic-size.html": {
+    "norms-on-coefficient-arrays": "coefficients-in-specified-bases-and-their-norms"
+  },
+  "arithmetic-stability.html": {
+    "a-determinant-as-a-nonzero-arithmetic-witness": "divisibility-of-a-nonzero-minor"
+  },
+  "consequences-and-synthesis.html": {
+    "a-common-proof-architecture": "the-common-comparison-argument",
+    "what-is-the-global-object": "a-tensor-over-one-number-field.",
+    "where-do-the-finite-place-contributions-come-from": "local-arithmetic-estimates.",
+    "what-pays-for-them-at-infinity": "archimedean-estimates.",
+    "what-prevents-the-construction-from-becoming-trivial": "a-structural-lower-bound.",
+    "which-theorem-permits-the-comparison": "the-comparison-theorem-and-its-hypotheses."
+  },
+  "constructing-functionals.html": {
+    "why-euclidean-calibration-is-an-additional-problem": "prescribed-diagonal-values-and-compatibility",
+    "the-bridge-to-arithmetic-amplification-and-field-trace": "arithmetic-amplification-and-field-trace",
+    "from-an-upper-bound-to-additive-local-measurements": "from-local-upper-bounds-to-additive-functionals",
+    "from-this-roadmap-to-detailed-lectures.": "the-subsequent-construction-lectures."
+  },
+  "erh.html": {
+    "the-integer-arrays-being-compared": "translation-matrices-and-their-homogeneous-components"
+  },
+  "geometric-functionals.html": {
+    "a-direct-sum-is-different-from-a-stack": "an-auxiliary-factor-at-one-point",
+    "terminology-used-in-the-source.": "def:l03_structural"
+  },
+  "matrices-and-tensors.html": {
+    "flattening-a-controlled-return-to-matrices": "flattening-a-tensor-to-a-matrix"
+  },
+  "prime-counting.html": {
+    "the-auxiliary-object-strategy": "zeros-poles-and-arithmetic-divisibility"
+  }
+}

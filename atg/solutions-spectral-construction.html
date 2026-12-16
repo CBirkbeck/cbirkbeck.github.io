@@ -71,7 +71,7 @@
 <li><a href="geometric-functionals.html"><span class="nav-number">03</span><span>A geometric invariant of a placed tensor</span></a></li>
 <li><a href="arithmetic-stability.html"><span class="nav-number">04</span><span>Arithmetic stability: two kinds of error</span></a></li>
 <li><a href="adelic-comparison.html"><span class="nav-number">05</span><span>Local norms and a global tensor comparison</span></a></li>
-<li><a href="constructing-functionals.html"><span class="nav-number">06</span><span>How the tensor measurements are constructed</span></a></li>
+<li><a href="constructing-functionals.html"><span class="nav-number">06</span><span>Construction of the tensor functionals</span></a></li>
 <li><a href="spectral-construction.html"><span class="nav-number">07</span><span>Constructing spectral assignments from tensor operations</span></a></li>
 <li><a href="euclidean-construction.html"><span class="nav-number">08</span><span>From spectral points to Euclidean tensor functionals</span></a></li>
 <li><a href="arithmetic-construction.html"><span class="nav-number">09</span><span>Constructing the arithmetic comparison</span></a></li>
@@ -91,6 +91,7 @@
 </ol></section>
 <section class="nav-group"><h2>Reference and teaching</h2><ol>
 <li><a href="about.html">How to use the notes</a></li>
+<li><a href="definitions.html">Definitions</a></li>
 <li><a href="notation.html">Notation</a></li>
 <li><a href="solutions.html">Exercise solutions</a></li>
 <li><a href="teaching.html">Teaching guide</a></li>
@@ -120,7 +121,7 @@
  14\mid23&amp;6&amp;4&amp;10&amp;24
  \end{array}\]</span> For <span class="math inline">\(A\)</span>, its two independent indices are shared by the pairs <span class="math inline">\(\{1,2\}\)</span> and <span class="math inline">\(\{3,4\}\)</span>, of dimensions two and three. Across <span class="math inline">\(12\mid34\)</span>, its coefficient matrix is an outer product of two nonzero vectors, so has rank one. Across <span class="math inline">\(13\mid24\)</span>, the row and column labels are both <span class="math inline">\((i,j)\)</span>, and the matrix is <span class="math inline">\(I_6\)</span>. Across <span class="math inline">\(14\mid23\)</span>, they are again the same pair <span class="math inline">\((i,j)\)</span>, up to a change of ordering, so the rank is six.</p>
 <p>For <span class="math inline">\(B\)</span>, the independent indices are shared by <span class="math inline">\(\{1,3\}\)</span> and <span class="math inline">\(\{2,4\}\)</span>, both of dimension two. Across <span class="math inline">\(13\mid24\)</span>, the two shared pairs stay on their respective sides, so the matrix is an outer product and has rank one. Across either other cut, both indices cross and the row and column pairs match. The resulting matrix is <span class="math inline">\(I_4\)</span>, possibly after permuting columns, so its rank is four.</p>
-<p>Direct-sum ranks add, and grouped-product ranks multiply, by Proposition <a href="spectral-construction.html#prop:l15_flattening">7.5</a>. This proves the last two columns. No claim about additivity of ordinary tensor rank was used.</p>
+<p>Direct-sum ranks add, and grouped-product ranks multiply, by Proposition <a href="spectral-construction.html#prop:l15_flattening">7.9</a>. This proves the last two columns. No claim about additivity of ordinary tensor rank was used.</p>
 </details>
 <details class="solution">
 <summary class="env-heading"><strong>Exercise 7.3.</strong></summary>
@@ -148,7 +149,7 @@
 </details>
 
         </article>
-        
+
         <footer class="site-footer">
           <p>Arithmetic Tensor Geometry · Lecture notes<br><span>Updated 16 December 2026</span></p>
           <div><button class="theme-system" type="button" data-theme-system hidden>Use system theme</button><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source repository</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>

@@ -71,7 +71,7 @@
 <li><a href="geometric-functionals.html"><span class="nav-number">03</span><span>A geometric invariant of a placed tensor</span></a></li>
 <li><a href="arithmetic-stability.html"><span class="nav-number">04</span><span>Arithmetic stability: two kinds of error</span></a></li>
 <li><a href="adelic-comparison.html"><span class="nav-number">05</span><span>Local norms and a global tensor comparison</span></a></li>
-<li><a href="constructing-functionals.html"><span class="nav-number">06</span><span>How the tensor measurements are constructed</span></a></li>
+<li><a href="constructing-functionals.html"><span class="nav-number">06</span><span>Construction of the tensor functionals</span></a></li>
 <li><a href="spectral-construction.html"><span class="nav-number">07</span><span>Constructing spectral assignments from tensor operations</span></a></li>
 <li><a href="euclidean-construction.html"><span class="nav-number">08</span><span>From spectral points to Euclidean tensor functionals</span></a></li>
 <li><a href="arithmetic-construction.html"><span class="nav-number">09</span><span>Constructing the arithmetic comparison</span></a></li>
@@ -91,6 +91,7 @@
 </ol></section>
 <section class="nav-group"><h2>Reference and teaching</h2><ol>
 <li><a href="about.html">How to use the notes</a></li>
+<li><a href="definitions.html">Definitions</a></li>
 <li><a href="notation.html">Notation</a></li>
 <li><a href="solutions.html">Exercise solutions</a></li>
 <li><a href="teaching.html">Teaching guide</a></li>
@@ -106,39 +107,62 @@
         </header>
         <article class="content" id="lecture-content">
           <span id="chap:prime-counting" class="chapter-anchor"></span>
-<nav class="toc" aria-label="On this page"><p><strong>In this lecture</strong></p><ol><li><a href="#what-the-zeta-functions-say">16.1 What the zeta functions say</a></li><li><a href="#the-auxiliary-object-strategy">16.2 The auxiliary-object strategy</a></li><li><a href="#one-determinant-many-local-bases">16.3 One determinant, many local bases</a></li><li><a href="#an-elementary-weighted-prime-bound">16.4 An elementary weighted prime bound</a></li><li><a href="#from-zeros-to-a-persistent-excess">16.5 From zeros to a persistent excess</a></li><li><a href="#exercises">Exercises</a></li></ol></nav><p>This lecture builds the number-theoretic input to the tensor argument for the extended Riemann hypothesis. We prove a useful prime-counting inequality from a Vandermonde determinant, including its divisibility at every prime. We then state precisely the analytic result that an off-critical-line zero would supply. The determinant calculation is a complete elementary argument. The conversion of a zero into a persistent prime excess is an imported analytic theorem.</p>
+<nav class="toc" aria-label="On this page"><p><strong>In this lecture</strong></p><ol><li><a href="#what-the-zeta-functions-say">16.1 What the zeta functions say</a></li><li><a href="#zeros-poles-and-arithmetic-divisibility">16.2 Zeros, poles, and arithmetic divisibility</a></li><li><a href="#one-determinant-many-local-bases">16.3 One determinant, many local bases</a></li><li><a href="#an-elementary-weighted-prime-bound">16.4 An elementary weighted prime bound</a></li><li><a href="#from-zeros-to-a-persistent-excess">16.5 From zeros to a persistent excess</a></li><li><a href="#exercises">Exercises</a></li></ol></nav><p>This lecture builds the number-theoretic input to the tensor argument for the extended Riemann hypothesis. We prove a useful prime-counting inequality from a Vandermonde determinant, including its divisibility at every prime. We then state precisely the analytic result that an off-critical-line zero would supply. The determinant calculation is a complete elementary argument. The conversion of a zero into a persistent prime excess is an imported analytic theorem.</p>
 <p id="learning-aims." class="paragraph-heading"><strong>Learning aims.</strong></p>
 <p>Distinguish RH, Dirichlet GRH, and ERH; explain why a zero affects a weighted prime count; prove the Vandermonde divisibility estimate; understand the need for multiplicity and for one set of intervals to work under many rescalings.</p>
 <h2 id="what-the-zeta-functions-say">16.1 What the zeta functions say</h2>
-<p>Write a complex number as <span class="math inline">\(s=\sigma+it\)</span>, where <span class="math inline">\(\sigma=\Re s\)</span> and <span class="math inline">\(t=\Im s\)</span> are real. For <span class="math inline">\(n\ge1\)</span>, the expression <span class="math inline">\(n^{-s}\)</span> means <span class="math inline">\(\exp(-s\log n)\)</span>, using the ordinary real logarithm of <span class="math inline">\(n\)</span>. The Riemann zeta function is initially <span class="math display">\[\zeta(s)=\sum_{n=1}^{\infty}n^{-s}\qquad(\Re s&gt;1).\]</span> This series converges absolutely because <span class="math inline">\(|n^{-s}|=n^{-\sigma}\)</span> and the real series <span class="math inline">\(\sum n^{-\sigma}\)</span> converges when <span class="math inline">\(\sigma&gt;1\)</span>.</p>
+<div class="definition">
+<p class="env-heading"><strong>Definition 16.1 (Riemann zeta function).</strong></p>
+<p><span id="def:prime-zeta" label="def:prime-zeta"></span> For <span class="math inline">\(s\in{\mathbb{C}}\)</span> and <span class="math inline">\(n\ge1\)</span>, write <span class="math inline">\(n^{-s}=\exp(-s\log n)\)</span>, using the real logarithm of <span class="math inline">\(n\)</span>. The <em>Riemann zeta function</em> on <span class="math inline">\(\Re s&gt;1\)</span> is <span class="math display">\[\zeta(s)=\sum_{n=1}^{\infty}n^{-s}\qquad(\Re s&gt;1).\]</span></p>
+</div>
+<p>Write <span class="math inline">\(s=\sigma+it\)</span>, with <span class="math inline">\(\sigma,t\in{\mathbb{R}}\)</span>. The series converges absolutely because <span class="math inline">\(|n^{-s}|=n^{-\sigma}\)</span> and <span class="math inline">\(\sum n^{-\sigma}\)</span> converges when <span class="math inline">\(\sigma&gt;1\)</span>.</p>
 <div class="proposition">
-<p class="env-heading"><strong>Proposition 16.1 (Euler product).</strong></p>
+<p class="env-heading"><strong>Proposition 16.2 (Euler product).</strong></p>
 <p><span id="prop:l09_euler" label="prop:l09_euler"></span> For <span class="math inline">\(\Re s&gt;1\)</span>, <span class="math display">\[\zeta(s)=\prod_{p\ \mathrm{prime}}(1-p^{-s})^{-1},\]</span> and <span class="math inline">\(\zeta(s)\ne0\)</span> in this half-plane.</p>
 </div>
 <div class="proof">
 <p><em>Proof.</em> For a finite set of primes, expand each factor as a convergent geometric series. Unique factorization makes their product the sum of <span class="math inline">\(n^{-s}\)</span> over positive integers whose prime factors belong to that set. On enlarging the set to all primes, the omitted terms have total absolute value tending to zero, since <span class="math inline">\(\sum n^{-\sigma}&lt;\infty\)</span>. This proves the product formula.</p>
 <p>For nonvanishing, the series <span class="math display">\[F(s)=\sum_p\sum_{a\ge1}\frac{p^{-as}}a\]</span> converges absolutely: its absolute value is bounded by <span class="math inline">\((1-2^{-\sigma})^{-1}\sum_{n\ge2}n^{-\sigma}\)</span>. The usual power-series identity <span class="math inline">\(-\log(1-z)=\sum_{a\ge1}z^a/a\)</span>, first on finite products, gives <span class="math inline">\(\zeta(s)=\exp F(s)\)</span>. An exponential is never zero. ◻</p>
 </div>
-<p>The half-plane <span class="math inline">\(\Re s&gt;1\)</span> contains no zeros, so RH concerns values beyond the domain of the defining series. A function is <em>holomorphic</em> on an open set if it is complex differentiable there; equivalently, it has a convergent power-series expansion near each point. A <em>meromorphic</em> function is holomorphic except at isolated poles. A continuation extends a function while agreeing with its old values wherever both definitions apply.</p>
+<p>The half-plane <span class="math inline">\(\Re s&gt;1\)</span> contains no zeros, so RH concerns values beyond the domain of the defining series.</p>
+<div class="definition">
+<p class="env-heading"><strong>Definition 16.3 (Holomorphic functions and meromorphic continuation).</strong></p>
+<p><span id="def:prime-continuation" label="def:prime-continuation"></span> A function on an open subset of <span class="math inline">\({\mathbb{C}}\)</span> is <em>holomorphic</em> if it is complex differentiable at every point; equivalently, it has a convergent power-series expansion near every point. It is <em>meromorphic</em> if it is holomorphic except for isolated poles. A <em>meromorphic continuation</em> to a larger connected open set is a meromorphic function agreeing with the original function on its original domain.</p>
+</div>
 <div class="deepinput">
-<p class="env-heading"><strong>Imported theorem 16.2 (Analytic continuation and symmetry).</strong></p>
+<p class="env-heading"><strong>Imported theorem 16.4 (Analytic continuation and symmetry).</strong></p>
 <p><span id="input:l09_continuation" label="input:l09_continuation"></span> The function <span class="math inline">\(\zeta\)</span> continues meromorphically to <span class="math inline">\({\mathbb{C}}\)</span>, with just one pole, a simple pole at <span class="math inline">\(1\)</span>. Its functional equation and conjugation symmetry imply that if <span class="math inline">\(\rho\)</span> is a zero with <span class="math inline">\(0&lt;\Re\rho&lt;1\)</span>, then <span class="math inline">\(1-\rho\)</span> and <span class="math inline">\(\overline\rho\)</span> are zeros too. The corresponding continuation and functional equations exist for primitive Dirichlet <span class="math inline">\(L\)</span>-functions and Dedekind zeta functions. We import these analytic facts; see the analytic background used in <a href="references.html#bib-erh">[5, Sections 1 and 3.2]</a>.</p>
 </div>
-<p>The <em>open critical strip</em> is <span class="math inline">\(0&lt;\Re s&lt;1\)</span> and the <em>critical line</em> is <span class="math inline">\(\Re s=1/2\)</span>. RH asserts that every zero of <span class="math inline">\(\zeta\)</span> in this strip lies on that line. The familiar zeros at negative even integers are outside the strip. By the symmetry above, a failure of RH supplies a strip zero <span class="math inline">\(\rho=\beta+i\gamma\)</span> with <span class="math inline">\(\beta&gt;1/2\)</span>.</p>
-<p>A <em>Dirichlet character modulo <span class="math inline">\(N\)</span></em> is a homomorphism <span class="math inline">\(({\mathbb{Z}}/N{\mathbb{Z}})^\times\to{\mathbb{C}}^\times\)</span>, extended periodically to integers and assigned the value zero on integers not coprime to <span class="math inline">\(N\)</span>. It is <em>primitive</em> if it is not induced from a smaller modulus. Its function is <span class="math display">\[L(s,\chi)=\sum_{n\ge1}\frac{\chi(n)}{n^s}
-          =\prod_p(1-\chi(p)p^{-s})^{-1}\qquad(\Re s&gt;1).\]</span> <em>Dirichlet GRH</em> asserts the critical-line statement for every primitive Dirichlet character. The qualifier specifies the class of <span class="math inline">\(L\)</span>-functions: the phrase “generalized Riemann hypothesis” is also used for larger classes.</p>
-<p>For a number field <span class="math inline">\(K\)</span>, let <span class="math inline">\({\mathcal{O}}_K\)</span> be its ring of algebraic integers. The norm of a nonzero ideal is <span class="math inline">\(N\mathfrak a=|{\mathcal{O}}_K/\mathfrak a|\)</span>. The Dedekind zeta function is <span class="math display">\[\zeta_K(s)=\sum_{\mathfrak a\ne0}(N\mathfrak a)^{-s}
+<div class="definition">
+<p class="env-heading"><strong>Definition 16.5 (Critical strip and the Riemann hypothesis).</strong></p>
+<p><span id="def:prime-rh" label="def:prime-rh"></span> The <em>open critical strip</em> is <span class="math inline">\(\{s\in{\mathbb{C}}:0&lt;\Re s&lt;1\}\)</span> and the <em>critical line</em> is <span class="math inline">\(\{s\in{\mathbb{C}}:\Re s=1/2\}\)</span>. The <em>Riemann hypothesis</em> (RH) asserts that every zero of the meromorphic continuation of <span class="math inline">\(\zeta\)</span> in this strip lies on this line.</p>
+</div>
+<p>The familiar zeros at negative even integers are outside the strip. By the symmetry above, failure of RH supplies a strip zero <span class="math inline">\(\rho=\beta+i\gamma\)</span> with <span class="math inline">\(\beta&gt;1/2\)</span>.</p>
+<div class="definition">
+<p class="env-heading"><strong>Definition 16.6 (Dirichlet characters, <span class="math inline">\(L\)</span>-functions, and Dirichlet GRH).</strong></p>
+<p><span id="def:prime-dirichlet" label="def:prime-dirichlet"></span> For <span class="math inline">\(N\ge1\)</span>, a <em>Dirichlet character modulo <span class="math inline">\(N\)</span></em> is a homomorphism <span class="math inline">\(({\mathbb{Z}}/N{\mathbb{Z}})^\times\to{\mathbb{C}}^\times\)</span>, extended periodically to integers and assigned the value zero on integers not coprime to <span class="math inline">\(N\)</span>. It is <em>primitive</em> if its homomorphism on units does not factor through reduction modulo a proper divisor of <span class="math inline">\(N\)</span>. Its <em><span class="math inline">\(L\)</span>-function</em> is <span class="math display">\[L(s,\chi)=\sum_{n\ge1}\frac{\chi(n)}{n^s}
+          =\prod_p(1-\chi(p)p^{-s})^{-1}\qquad(\Re s&gt;1).\]</span> <em>Dirichlet GRH</em> asserts that every zero in the open critical strip of the continued <span class="math inline">\(L(s,\chi)\)</span> lies on the critical line, for every primitive Dirichlet character <span class="math inline">\(\chi\)</span>.</p>
+</div>
+<p>The qualifier specifies the class of <span class="math inline">\(L\)</span>-functions: the phrase “generalized Riemann hypothesis” is also used for larger classes.</p>
+<div class="definition">
+<p class="env-heading"><strong>Definition 16.7 (Ideal norm, Dedekind zeta function, and ERH).</strong></p>
+<p><span id="def:prime-dedekind" label="def:prime-dedekind"></span> For a number field <span class="math inline">\(K\)</span>, let <span class="math inline">\({\mathcal{O}}_K\)</span> be its ring of algebraic integers. The <em>norm</em> of a nonzero integral ideal is <span class="math inline">\(N\mathfrak a=|{\mathcal{O}}_K/\mathfrak a|\)</span>. The <em>Dedekind zeta function</em> is <span class="math display">\[\zeta_K(s)=\sum_{\mathfrak a\ne0}(N\mathfrak a)^{-s}
           =\prod_{\mathfrak p}(1-(N\mathfrak p)^{-s})^{-1}
-          \qquad(\Re s&gt;1).\]</span> Here <span class="math inline">\(\mathfrak p\)</span> ranges over nonzero prime ideals. The ideal factorization and convergence behind this formula are standard algebraic number theory, which we import. The <em>extended Riemann hypothesis</em>, or ERH in <a href="references.html#bib-erh">[5]</a>, asserts the critical-line statement for every <span class="math inline">\(\zeta_K\)</span>. Taking <span class="math inline">\(K={\mathbb{Q}}\)</span> gives RH. The deduction of Dirichlet GRH from ERH will be explained in the next lecture.</p>
-<h2 id="the-auxiliary-object-strategy">16.2 The auxiliary-object strategy</h2>
+          \qquad(\Re s&gt;1).\]</span> The sum ranges over nonzero integral ideals and the product over nonzero prime ideals. The <em>extended Riemann hypothesis</em> (ERH) asserts that every zero of the continued <span class="math inline">\(\zeta_K\)</span> in the open critical strip lies on the critical line, for every number field <span class="math inline">\(K\)</span>.</p>
+</div>
+<p>The ideal factorization and convergence behind this formula are standard algebraic number theory, which we import. Taking <span class="math inline">\(K={\mathbb{Q}}\)</span> gives RH. The deduction of Dirichlet GRH from ERH will be explained in the next lecture.</p>
+<span id="the-auxiliary-object-strategy" class="equation-anchor" aria-hidden="true"></span><h2 id="zeros-poles-and-arithmetic-divisibility">16.2 Zeros, poles, and arithmetic divisibility</h2>
 <p>Stepanov’s method counts points by making one nonzero function vanish at all the points being counted. For a polynomial <span class="math inline">\(f\ne0\)</span>, the sum of the multiplicities of its distinct roots is at most <span class="math inline">\(\deg f\)</span>: each root contributes a linear factor, and degrees add under multiplication.</p>
-<p>The analogous fact on a smooth projective algebraic curve uses orders of zeros and poles. Locally, an order <span class="math inline">\(r\)</span> zero means <span class="math inline">\(f=t^r u\)</span>, where <span class="math inline">\(t\)</span> is a local parameter and <span class="math inline">\(u\)</span> is invertible; a pole has a negative order. A closed point has degree equal to the degree of its residue field over the ground field.</p>
+<div class="definition">
+<p class="env-heading"><strong>Definition 16.8 (Order of a rational function at a curve point).</strong></p>
+<p><span id="def:prime-order" label="def:prime-order"></span> Let <span class="math inline">\(C\)</span> be a smooth curve over a field <span class="math inline">\(k\)</span> and <span class="math inline">\(P\)</span> a closed point. Its local ring is a discrete valuation ring. A generator <span class="math inline">\(t\)</span> of its maximal ideal is a <em>local parameter</em>. For <span class="math inline">\(f\in k(C)^\times\)</span>, write <span class="math inline">\(f=t^r u\)</span> with <span class="math inline">\(u\)</span> a unit in that ring; the integer <span class="math inline">\(r\)</span> is <span class="math inline">\(\mathop{\mathrm{ord}}_P(f)\)</span>. Positive orders are zeros and negative orders are poles. The <em>degree</em> of <span class="math inline">\(P\)</span> is <span class="math inline">\([k(P):k]\)</span>, where <span class="math inline">\(k(P)\)</span> is its residue field.</p>
+</div>
 <div class="deepinput">
-<p class="env-heading"><strong>Imported theorem 16.3 (Degree balance on a curve).</strong></p>
+<p class="env-heading"><strong>Imported theorem 16.9 (Degree balance on a curve).</strong></p>
 <p><span id="input:l09_divisors" label="input:l09_divisors"></span> For a nonzero rational function on a smooth projective curve, the total degree of its zeros equals the total degree of its poles, with orders and residue-field degrees included. Consequently, if <span class="math inline">\(f\)</span> vanishes to order at least <span class="math inline">\(r\)</span> at <span class="math inline">\(N\)</span> rational points and has total pole degree at most <span class="math inline">\(D\)</span>, then <span class="math inline">\(rN\le D\)</span>. This is the curve input in the Stepanov–Bombieri discussion of <a href="references.html#bib-erh">[5, Section 1.3.1]</a>.</p>
 </div>
 <div class="example">
-<p class="env-heading"><strong>Example 16.4 (The projective line).</strong></p>
+<p class="env-heading"><strong>Example 16.10 (The projective line).</strong></p>
 <p>Over the finite field <span class="math inline">\({\mathbb{F}}_Q\)</span>, the polynomial <span class="math inline">\(t^Q-t\)</span> vanishes at every field element. Its derivative is <span class="math inline">\(-1\)</span>, so these <span class="math inline">\(Q\)</span> roots are simple. Thus <span class="math inline">\((t^Q-t)^r\)</span> has <span class="math inline">\(Q\)</span> roots of order <span class="math inline">\(r\)</span> and degree <span class="math inline">\(rQ\)</span>. Viewed on the projective line, its sole pole is at infinity, of order <span class="math inline">\(rQ\)</span>. The equality of the two degrees is visible directly.</p>
 </div>
 <p>For an integer <span class="math inline">\(a\ne0\)</span>, recall that <span class="math inline">\(v_p(a)\)</span> is the exponent of <span class="math inline">\(p\)</span> in its factorization. The product formula gives the arithmetic counterpart <span id="eq:l09_scalar" class="equation-anchor"></span><span class="math display">\[
@@ -147,17 +171,21 @@
 \tag{16.1}\]</span> if <span class="math inline">\(p^r\mid a\)</span> for every prime in a finite set <span class="math inline">\(\mathcal P\)</span>, and <span class="math inline">\(|a|\le e^D\)</span>. A prime contributes <span class="math inline">\(\log p\)</span> because divisibility by <span class="math inline">\(p\)</span> multiplies the minimum possible size of a nonzero integer by <span class="math inline">\(p\)</span>. The zero integer would satisfy every divisibility condition, so nonvanishing is indispensable.</p>
 <p>The congruence <span class="math inline">\(b^p-b\equiv0\pmod p\)</span> is a tempting source of auxiliary integers. Its difficulty is that the integer <span class="math inline">\(b^p-b\)</span> changes with <span class="math inline">\(p\)</span>. To sum local estimates we need the same object at all primes. A determinant solves this first difficulty.</p>
 <h2 id="one-determinant-many-local-bases">16.3 One determinant, many local bases</h2>
-<p>Fix <span class="math inline">\(M\ge2\)</span> and distinct integers <span class="math inline">\(y_0,\ldots,y_M\)</span> in <span class="math inline">\([0,H]\)</span>. Define <span class="math display">\[V=(y_i^j)_{0\le i,j\le M},\qquad
- A=\det V,\qquad D_M=1+2+\cdots+M=\frac{M(M+1)}2.\]</span> The convention <span class="math inline">\(y_i^0=1\)</span> includes <span class="math inline">\(y_i=0\)</span>.</p>
+<div class="definition">
+<p class="env-heading"><strong>Definition 16.11 (Vandermonde matrix).</strong></p>
+<p><span id="def:prime-vandermonde" label="def:prime-vandermonde"></span> Given <span class="math inline">\(y_0,\ldots,y_M\)</span> in a commutative ring, their <em>Vandermonde matrix</em> is <span class="math inline">\(V=(y_i^j)_{0\le i,j\le M}\)</span>, with the convention <span class="math inline">\(y_i^0=1\)</span> even when <span class="math inline">\(y_i=0\)</span>.</p>
+</div>
+<p>Fix <span class="math inline">\(M\ge2\)</span> and distinct integers <span class="math inline">\(y_0,\ldots,y_M\)</span> in <span class="math inline">\([0,H]\)</span>. Set <span class="math display">\[V=(y_i^j)_{0\le i,j\le M},\qquad
+ A=\det V,\qquad D_M=1+2+\cdots+M=\frac{M(M+1)}2.\]</span></p>
 <div class="lemma">
-<p class="env-heading"><strong>Lemma 16.5 (Vandermonde determinant).</strong></p>
+<p class="env-heading"><strong>Lemma 16.12 (Vandermonde determinant).</strong></p>
 <p><span id="lem:l09_vandermonde" label="lem:l09_vandermonde"></span> We have <span class="math inline">\(A=\prod_{i&lt;j}(y_j-y_i)\ne0\)</span> and <span class="math inline">\(|A|\le H^{D_M}\)</span>.</p>
 </div>
 <div class="proof">
 <p><em>Proof.</em> As a polynomial in the <span class="math inline">\(y_i\)</span>, the determinant changes sign when two variables are interchanged and vanishes when two are equal. Thus each <span class="math inline">\(y_j-y_i\)</span> divides it. These distinct linear polynomials are prime, so their product divides it. Both polynomials have total degree <span class="math inline">\(D_M\)</span>. Comparing the coefficient of <span class="math inline">\(y_0^0y_1^1\cdots y_M^M\)</span> shows that the constant quotient is one. Distinctness proves nonvanishing, and each difference has absolute value at most <span class="math inline">\(H\)</span>. ◻</p>
 </div>
 <div class="proposition">
-<p class="env-heading"><strong>Proposition 16.6 (Divisibility from a local polynomial basis).</strong></p>
+<p class="env-heading"><strong>Proposition 16.13 (Divisibility from a local polynomial basis).</strong></p>
 <p><span id="prop:l09_local_basis" label="prop:l09_local_basis"></span> For every prime <span class="math inline">\(p\)</span>, <span class="math display">\[v_p(A)\ge\sum_{j=1}^M\left\lfloor\frac jp\right\rfloor.\]</span></p>
 </div>
 <div class="proof">
@@ -174,13 +202,16 @@
 \tag{16.3}\]</span> This explains the weight <span class="math inline">\((\log p)/p\)</span>: it is the normalized multiplicity obtained from the columns of one determinant.</p>
 <p>The division by <span class="math inline">\(D_M\)</span> is essential. Column <span class="math inline">\(j\)</span> costs degree <span class="math inline">\(j\)</span> at infinity and supplies approximately <span class="math inline">\(j/p\)</span> factors of <span class="math inline">\(p\)</span>. Summing both quantities gives approximately <span class="math inline">\(D_M/p\)</span> local factors at total degree expense <span class="math inline">\(D_M\)</span>. Enlarging the matrix supplies more divisibility, but also more degree. The ratio remains approximately <span class="math inline">\(1/p\)</span>. Thus this argument gives a useful first estimate without automatically creating the additional factor <span class="math inline">\(m\)</span> needed later.</p>
 <div class="example">
-<p class="env-heading"><strong>Example 16.7 (Four evaluation points).</strong></p>
+<p class="env-heading"><strong>Example 16.14 (Four evaluation points).</strong></p>
 <p>For <span class="math inline">\(y_i=i\)</span> and <span class="math inline">\(M=3\)</span>, the determinant is <span class="math inline">\(1!\,2!\,3!=12\)</span>. At <span class="math inline">\(2\)</span> the new basis is <span class="math inline">\(1,t,t^2-t,t(t^2-t)\)</span>, giving two factors of <span class="math inline">\(2\)</span>. At <span class="math inline">\(3\)</span> the column <span class="math inline">\(t^3\)</span> is replaced by <span class="math inline">\(t^3-t\)</span>, giving one factor of <span class="math inline">\(3\)</span>. These local lower bounds recover <span class="math inline">\(12=2^2\cdot3\)</span>. The evaluation matrix itself has full rank over <span class="math inline">\({\mathbb{Q}}\)</span> throughout.</p>
 </div>
 <h2 id="an-elementary-weighted-prime-bound">16.4 An elementary weighted prime bound</h2>
-<p>For real <span class="math inline">\(x\ge1\)</span>, put <span class="math inline">\(\vartheta(x)=\sum_{p\le x}\log p\)</span>. We write <span class="math inline">\(f(x)=O(g(x))\)</span> if <span class="math inline">\(|f(x)|\le Cg(x)\)</span> eventually for a constant <span class="math inline">\(C\)</span>, and <span class="math inline">\(f(x)=o(g(x))\)</span> if <span class="math inline">\(f(x)/g(x)\to0\)</span>. The notation <span class="math inline">\(f\asymp g\)</span> means positive upper and lower constant bounds for <span class="math inline">\(f/g\)</span>.</p>
+<div class="definition">
+<p class="env-heading"><strong>Definition 16.15 (Chebyshev function and asymptotic notation).</strong></p>
+<p><span id="def:prime-asymptotic" label="def:prime-asymptotic"></span> For real <span class="math inline">\(x\ge1\)</span>, the <em>Chebyshev function</em> is <span class="math inline">\(\vartheta(x)=\sum_{p\le x}\log p\)</span>, where the sum is over primes. If <span class="math inline">\(g(x)&gt;0\)</span> eventually, write <span class="math inline">\(f(x)=O(g(x))\)</span>, or <span class="math inline">\(f\ll g\)</span>, when <span class="math inline">\(|f(x)|\le Cg(x)\)</span> for all sufficiently large <span class="math inline">\(x\)</span> and a constant <span class="math inline">\(C\)</span> independent of <span class="math inline">\(x\)</span>. Write <span class="math inline">\(f(x)=o(g(x))\)</span> when <span class="math inline">\(f(x)/g(x)\to0\)</span>. For eventually positive <span class="math inline">\(f,g\)</span>, the notation <span class="math inline">\(f\asymp g\)</span> means <span class="math inline">\(cg\le f\le Cg\)</span> eventually for constants <span class="math inline">\(c,C&gt;0\)</span>.</p>
+</div>
 <div class="lemma">
-<p class="env-heading"><strong>Lemma 16.8 (A sufficient Chebyshev bound).</strong></p>
+<p class="env-heading"><strong>Lemma 16.16 (A sufficient Chebyshev bound).</strong></p>
 <p><span id="lem:l09_chebyshev" label="lem:l09_chebyshev"></span> For <span class="math inline">\(x\ge2\)</span>, <span class="math inline">\(\vartheta(x)\le4x\log2\)</span>.</p>
 </div>
 <div class="proof">
@@ -189,7 +220,7 @@
  \le(2+4+\cdots+2^r)\log2&lt;4x\log2.\]</span> ◻</p>
 </div>
 <div class="corollary">
-<p class="env-heading"><strong>Corollary 16.9 (Mertens-type upper bound).</strong></p>
+<p class="env-heading"><strong>Corollary 16.17 (Mertens-type upper bound).</strong></p>
 <p><span id="cor:l09_mertens" label="cor:l09_mertens"></span> For every integer <span class="math inline">\(M\ge2\)</span>, <span class="math display">\[\sum_{p\le M}\frac{\log p}{p}\le\log M+8\log2.\]</span></p>
 </div>
 <div class="proof">
@@ -203,13 +234,18 @@
  &amp;=\log q+o(1).
 \end{aligned}\]</span> The two boundary main terms cancel. The integral of <span class="math inline">\(1/t\)</span> is the logarithmic length <span class="math inline">\(\log q\)</span>.</p>
 <h2 id="from-zeros-to-a-persistent-excess">16.5 From zeros to a persistent excess</h2>
-<p>The analytic bridge is an <em>explicit formula</em>. To explain its variables, for a smooth weight <span class="math inline">\(W\)</span> on the real line define <span class="math display">\[\widehat W(z)=\int_{{\mathbb{R}}}W(u)e^{zu}\,du.\]</span> Here smooth means possessing derivatives of every order. Compact support means <span class="math inline">\(W\)</span> is zero outside a bounded interval. Such a function selects a smoothed interval on the logarithmic scale.</p>
+<p>The analytic relation between zeros and primes is an <em>explicit formula</em>; the <a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L1831-L1851">source gives the formula and the remainder estimate</a> with the same normalization used below.</p>
+<div class="definition">
+<p class="env-heading"><strong>Definition 16.18 (Test functions and their bilateral Laplace transforms).</strong></p>
+<p><span id="def:prime-test-function" label="def:prime-test-function"></span> A <em>smooth compactly supported test function</em> is a function <span class="math inline">\(W:{\mathbb{R}}\to{\mathbb{C}}\)</span> with derivatives of every order that vanishes outside a bounded interval. Write <span class="math inline">\(W\in C_c^\infty({\mathbb{R}})\)</span>. Its <em>bilateral Laplace transform</em> is <span class="math display">\[\widehat W(z)=\int_{{\mathbb{R}}}W(u)e^{zu}\,du.\]</span></p>
+</div>
+<p>The function <span class="math inline">\(W(\log p-t)\)</span> weights primes in a translated interval on the logarithmic scale.</p>
 <p>There is a short calculation explaining why zeros can appear in a formula about primes. Differentiating the logarithmic Euler product gives <span class="math display">\[-\frac{\zeta'(s)}{\zeta(s)}
  =\sum_p\sum_{\nu\ge1}(\log p)p^{-\nu s}
  \qquad(\Re s&gt;1),\]</span> as proved in Exercise <a href="prime-counting.html#ex:l09_logderivative">16.1</a>. On the other hand, near a zero <span class="math inline">\(\rho\)</span> of multiplicity <span class="math inline">\(r\)</span>, write <span class="math inline">\(\zeta(s)=(s-\rho)^r g(s)\)</span> with <span class="math inline">\(g(\rho)\ne0\)</span>. The quotient rule gives <span class="math display">\[-\frac{\zeta'(s)}{\zeta(s)}
  =-\frac r{s-\rho}-\frac{g'(s)}{g(s)}.\]</span> Thus the same function has a prime-power series in one region and poles recording zeros after continuation. The pole of <span class="math inline">\(\zeta\)</span> at <span class="math inline">\(1\)</span> instead gives residue <span class="math inline">\(+1\)</span> for <span class="math inline">\(-\zeta'/\zeta\)</span>. Integrating this function with a suitable weight and shifting the line of integration relates these descriptions. That last analytic operation, including control of infinite sums, is the part being imported.</p>
 <div class="deepinput">
-<p class="env-heading"><strong>Imported theorem 16.10 (A smoothed explicit formula).</strong></p>
+<p class="env-heading"><strong>Imported theorem 16.19 (A smoothed explicit formula).</strong></p>
 <p><span id="input:l09_explicit" label="input:l09_explicit"></span> For smooth compactly supported <span class="math inline">\(W\)</span>, the formula used in <a href="references.html#bib-erh">[5, Section 3.2]</a>, specialized to <span class="math inline">\(K={\mathbb{Q}}\)</span>, is <span class="math display">\[\sum_p\sum_{\nu\ge1}\frac{\log p}{p^\nu}
  W(\nu\log p-t)
  =\widehat W(0)-\sum_\rho m(\rho)\widehat W(\rho-1)e^{(\rho-1)t}
@@ -219,10 +255,18 @@
 </div>
 <p>If <span class="math inline">\(t=\log X\)</span> and <span class="math inline">\(\rho=\beta+i\gamma\)</span>, its exponential factor has absolute value <span class="math inline">\(X^{\beta-1}\)</span>. A nonreal zero also produces oscillation through <span class="math inline">\(e^{i\gamma\log X}\)</span>. Thus the formula does not assert a positive error at every scale. Nor may one assume that there is a rightmost zero. The paper smooths with a Gaussian whose variance grows with <span class="math inline">\(\log X\)</span>, isolates a dominant contribution, and selects ranges of dilations on which its sign is favorable.</p>
 <p>The formula initially counts prime powers, not just primes. On <span class="math inline">\([X,cX]\)</span>, with <span class="math inline">\(c&gt;1\)</span> fixed, its terms with <span class="math inline">\(\nu\ge2\)</span> can be bounded elementarily. We have <span class="math inline">\(p\le\sqrt{cX}\)</span> and <span class="math inline">\(\nu\le\log(cX)/\log2\)</span>, so there are at most <span class="math inline">\(O(\sqrt X\log X)\)</span> pairs <span class="math inline">\((p,\nu)\)</span>, even counting all integers instead of primes. Each term <span class="math inline">\((\log p)/p^\nu\)</span> is <span class="math inline">\(O((\log X)/X)\)</span>. Their total is <span class="math inline">\(O(X^{-1/2}\log^2X)\)</span>, which is <span class="math inline">\(o(X^{\beta-1})\)</span> when <span class="math inline">\(\beta&gt;1/2\)</span>. The paper also controls this removal on the wider, varying bands used below; that uniform estimate is part of the imported theorem.</p>
-<p>For a measurable set <span class="math inline">\(E\subset{\mathbb{R}}_{&gt;0}\)</span>, its logarithmic measure is <span class="math inline">\(|E|_{\log}=\int_E dt/t\)</span>. Put <span class="math display">\[d_p=\frac{p-1}{p^2},\qquad
- S(X,s;E)=\sum_{sp/X\in E}d_p\log p.\]</span> The difference between <span class="math inline">\(d_p\)</span> and <span class="math inline">\(1/p\)</span> is <span class="math inline">\(1/p^2\)</span>; it contributes a vanishing error on intervals tending to infinity. The precise weight <span class="math inline">\(d_p\)</span> is dictated by the local algebra in the next lecture.</p>
+<div class="definition">
+<p class="env-heading"><strong>Definition 16.20 (Logarithmic measure and weighted prime sums).</strong></p>
+<p><span id="def:prime-weighted-sum" label="def:prime-weighted-sum"></span> For a measurable set <span class="math inline">\(E\subset{\mathbb{R}}_{&gt;0}\)</span>, its <em>logarithmic measure</em> is <span class="math inline">\(|E|_{\log}=\int_E dt/t\)</span>. For <span class="math inline">\(X,s&gt;0\)</span> and compact <span class="math inline">\(E\subset{\mathbb{R}}_{&gt;0}\)</span>, put <span class="math display">\[d_p=\frac{p-1}{p^2},\qquad
+ S(X,s;E)=\sum_{sp/X\in E}d_p\log p.\]</span> The sum ranges over rational primes <span class="math inline">\(p\)</span> and is finite.</p>
+</div>
+<div class="definition">
+<p class="env-heading"><strong>Definition 16.21 (Multiplicative fundamental domain).</strong></p>
+<p><span id="def:prime-fundamental-domain" label="def:prime-fundamental-domain"></span> For <span class="math inline">\(q&gt;1\)</span>, a set <span class="math inline">\(L\subset{\mathbb{R}}_{&gt;0}\)</span> is a <em>fundamental domain for multiplication by <span class="math inline">\(q^{\mathbb{Z}}\)</span></em>, up to endpoints, if every orbit <span class="math inline">\(\{q^jx:j\in{\mathbb{Z}}\}\)</span> meets <span class="math inline">\(L\)</span> exactly once, except for allowed endpoint identifications. For finite unions of intervals this implies <span class="math inline">\(|L|_{\log}=\log q\)</span>.</p>
+</div>
+<p>The difference between <span class="math inline">\(d_p\)</span> and <span class="math inline">\(1/p\)</span> is <span class="math inline">\(1/p^2\)</span>; it contributes a vanishing error on intervals tending to infinity. The precise weight <span class="math inline">\(d_p\)</span> is dictated by the local algebra in the next lecture.</p>
 <div class="deepinput">
-<p class="env-heading"><strong>Imported theorem 16.11 (Persistent prime excess: the rational case).</strong></p>
+<p class="env-heading"><strong>Imported theorem 16.22 (Persistent prime excess: the rational case).</strong></p>
 <p><span id="input:l09_excess" label="input:l09_excess"></span> Suppose RH fails. The specialization to <span class="math inline">\({\mathbb{Q}}\)</span> of <a href="references.html#bib-erh">[5, Lemma 3.3 and Definition 3.2]</a> supplies <span class="math inline">\(0&lt;\delta&lt;10^{-3}\)</span> and arbitrarily large fixed primes <span class="math inline">\(q\)</span> with the following data. Set <span class="math display">\[a=\tfrac12-\delta,\qquad \xi=\delta/1000,
  \qquad m=q^{\lfloor a\log X/\log q\rfloor}\asymp X^a.\]</span> For all sufficiently large <span class="math inline">\(X\)</span> there are compact sets <span class="math inline">\(L^\circ\subset L\subset[m^{-\xi},m^\xi]\)</span> and <span class="math inline">\(\mathcal H\subset[m^{-\xi},m^\xi]\)</span> such that:</p>
 <ol>
@@ -236,6 +280,7 @@
 </ol>
 <p>All constants are independent of <span class="math inline">\(X\)</span> after the fixed data have been chosen. The bands may change with <span class="math inline">\(X\)</span>.</p>
 </div>
+<p>The <a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L1619-L1650">regularity conditions</a> and the <a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L1686-L1703">prime-excess lemma</a> are stated separately in the source. Here both have been specialized to <span class="math inline">\(K={\mathbb{Q}}\)</span>.</p>
 <p>To see the rescaling, the primes in this sum lie in <span class="math inline">\((X/s)L^\circ\)</span>. Changing <span class="math inline">\(s\)</span> moves all component intervals together. The set itself is fixed during this movement. For example, <span class="math inline">\([1,\sqrt2]\cup[2\sqrt2,4]\)</span> is a fundamental domain for multiplication by <span class="math inline">\(2^{{\mathbb{Z}}}\)</span>, up to endpoints: it is obtained from <span class="math inline">\([1,2]\)</span> by multiplying its upper half by <span class="math inline">\(2\)</span>. Its logarithmic measure remains <span class="math inline">\(\log2\)</span>.</p>
 <p>In logarithmic coordinates this construction partitions <span class="math inline">\([0,\log q)\)</span> and translates its pieces by integer multiples of <span class="math inline">\(\log q\)</span>, preserving the total length. The analytic proof selects the translates using a smoothed weight, then proves that one choice works throughout the required dilation ranges. Also, <span class="math inline">\(L^\circ,\mathcal H\subset[m^{-\xi},m^\xi]\)</span> imply <span class="math inline">\(Xm^{-2\xi}\le p\le Xm^{2\xi}\)</span> for every counted prime. Thus the sets remain tied to the scale <span class="math inline">\(X\)</span> and have controlled lengths and gaps; these features are needed by the later finite algebraic construction.</p>
 <p>A condition at just one dilation would be weak: a finite set of selected prime locations has logarithmic measure zero. Persistence over whole intervals of <span class="math inline">\(s\)</span> prevents this type of selection. In the tensor argument, several degree comparisons use different dilations, so they need one common lower bound.</p>
@@ -249,7 +294,7 @@
 </div>
 <div class="exercise">
 <p class="env-heading"><strong>Exercise 16.2.</strong></p>
-<p><span id="ex:l09_vandermonde4" label="ex:l09_vandermonde4"></span> For the evaluation points <span class="math inline">\(0,1,2,3,4\)</span>, compute the Vandermonde determinant, its valuations at <span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span>, and the lower bounds supplied by Proposition <a href="prime-counting.html#prop:l09_local_basis">16.6</a>. Write the five replacement polynomials for <span class="math inline">\(p=2\)</span>. Explain why a lower bound can be strict.</p>
+<p><span id="ex:l09_vandermonde4" label="ex:l09_vandermonde4"></span> For the evaluation points <span class="math inline">\(0,1,2,3,4\)</span>, compute the Vandermonde determinant, its valuations at <span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span>, and the lower bounds supplied by Proposition <a href="prime-counting.html#prop:l09_local_basis">16.13</a>. Write the five replacement polynomials for <span class="math inline">\(p=2\)</span>. Explain why a lower bound can be strict.</p>
 </div>
 <div class="exercise">
 <p class="env-heading"><strong>Exercise 16.3.</strong></p>
@@ -262,7 +307,7 @@
 </div>
 <div class="exercise">
 <p class="env-heading"><strong>Exercise 16.5.</strong></p>
-<p><span id="ex:l09_exponents" label="ex:l09_exponents"></span> Treat <span class="math inline">\(X^{\beta-1}\)</span> as a model for a positive prime excess, with <span class="math inline">\(1/2&lt;\beta&lt;1\)</span>. Find all exponents <span class="math inline">\(a\)</span> for which <span class="math inline">\(m=X^a\)</span> satisfies both <span class="math inline">\(mX^{\beta-1}\to\infty\)</span> and <span class="math inline">\(m^2/X\to0\)</span>. Give one choice when <span class="math inline">\(\beta=3/4\)</span>, and explain why no such choice exists for <span class="math inline">\(\beta=1/2\)</span>. This is an exponent calculation, not a replacement for Imported Theorem <a href="prime-counting.html#input:l09_excess">16.11</a>.</p>
+<p><span id="ex:l09_exponents" label="ex:l09_exponents"></span> Treat <span class="math inline">\(X^{\beta-1}\)</span> as a model for a positive prime excess, with <span class="math inline">\(1/2&lt;\beta&lt;1\)</span>. Find all exponents <span class="math inline">\(a\)</span> for which <span class="math inline">\(m=X^a\)</span> satisfies both <span class="math inline">\(mX^{\beta-1}\to\infty\)</span> and <span class="math inline">\(m^2/X\to0\)</span>. Give one choice when <span class="math inline">\(\beta=3/4\)</span>, and explain why no such choice exists for <span class="math inline">\(\beta=1/2\)</span>. This is an exponent calculation, not a replacement for Imported Theorem <a href="prime-counting.html#input:l09_excess">16.22</a>.</p>
 </div>
 <div class="exercise">
 <p class="env-heading"><strong>Exercise 16.6.</strong></p>

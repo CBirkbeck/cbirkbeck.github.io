@@ -6,11 +6,14 @@ We finish by deriving a concrete consequence of $abc$, locating Beal's conjectur
 
 \section{A consequence of \texorpdfstring{$abc$}{abc} that we can prove completely}
 
-Fix positive integers $r,s,t\ge2$ and consider
+\begin{definition}[Generalized Fermat equations and hyperbolic exponents]\label{def:synthesis-fermat}
+For fixed integers $r,s,t\ge2$, the \emph{generalized Fermat equation} is
 \[
  A^r+B^s=C^t,\qquad A,B,C\in\Z_{>0}.
 \]
-Call a solution primitive if $\gcd(A,B,C)=1$. In this equation primitivity implies pairwise coprimality: a prime dividing any two bases also divides the third.
+A solution is \emph{primitive} if $\gcd(A,B,C)=1$. The exponent triple is \emph{hyperbolic} if $1/r+1/s+1/t<1$.
+\end{definition}
+In this equation primitivity implies pairwise coprimality: a prime dividing any two bases also divides the third.
 
 \begin{theorem}[Hyperbolic exponent triples]\label{thm:generalized-fermat}
 Assume the $abc$ inequality. If
@@ -38,11 +41,13 @@ The proof displays a general pattern. An equation gives a height on the left, a 
 
 \section{Why Beal's conjecture asks for more}
 
+\begin{definition}[Beal's assertion]\label{def:synthesis-beal}
 Beal's conjecture states that if
 \[
  A^r+B^s=C^t,\qquad r,s,t\ge3,
 \]
 then $A,B,C$ have a common prime factor. In other words, there are no primitive positive solutions.
+\end{definition}
 
 For every fixed exponent triple other than $(3,3,3)$, Theorem~\ref{thm:generalized-fermat} applies. Moreover, among triples with $r,s,t\ge3$ and at least one exponent at least four,
 \[
@@ -50,7 +55,7 @@ For every fixed exponent triple other than $(3,3,3)$, Theorem~\ref{thm:generaliz
 \]
 Thus one fixed sufficiently small $\eps$ gives a bound uniform over these exponent triples. If an explicit value of $K_\eps$ is available, this becomes a finite search in principle, supplemented by the all-cubes case. For a base at least two, its exponent is at most $\log M/\log2$; a base equal to one contributes the same power for every exponent and is treated separately. The size of the bound, and the proof that every case below it has been handled, are separate mathematical issues.
 
-The December 2026 Beal paper \cite{beal} uses additional explicit height inequalities to obtain useful finite bounds. It studies local approximation to marked points on the projective line, including first-order arithmetic lift data. The quantitative strength of those estimates is part of the proof; mere existence of an $abc$ constant does not supply its numerical calculation.
+The December 2026 Beal paper \cite{beal} states this assertion as its \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex#L115-L121}{Theorem~1.1}. It uses additional explicit height inequalities to obtain finite bounds; its \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex#L148-L164}{next theorem and the following reduction} give the bounds used before the finite computations. The argument studies local approximation to marked points on the projective line, including first-order arithmetic lift data. The quantitative strength of those estimates is part of its proof; existence of an unspecified $abc$ constant does not supply the numerical calculation.
 
 \begin{remark}[Three different conclusions]
 Keep the following assertions distinct:
@@ -66,21 +71,39 @@ The second implies the first. The third normally needs an additional argument af
 
 The ordinary derivative of $t^e$ is $et^{e-1}$, so differentiation retains all but one copy of a repeated factor. We saw this in the polynomial $abc$ theorem and in Taylor coefficient matrices. A related first-order phenomenon occurs in the later arithmetic height inequalities.
 
-In ordinary commutative algebra, the ring $R[\epsilon]/(\epsilon^2)$ records a value and one infinitesimal correction. If two lifts of an element agree modulo $\epsilon$, their difference divided by $\epsilon$ is a well-defined first-order quantity.
+\begin{definition}[Dual numbers and first-order differences]\label{def:synthesis-first-order}
+For a commutative ring $R$, its \emph{ring of dual numbers} is $R[\epsilon]/(\epsilon^2)$. Each element is uniquely $a+b\epsilon$, and the quotient map sends it to $a$.
+More generally, let $A$ be a commutative ring, let $\xi\in A$ be a nonzero divisor, and put $R=A/(\xi)$ with quotient map $\theta$. For two lifts $\widetilde t,\widehat t\in A/(\xi^2)$ of the same $t\in R$, their \emph{first-order difference} is
+\[
+ \theta\bigl((\widetilde t-\widehat t)/\xi\bigr)\in R.
+\]
+Division here means that their difference belongs to $(\xi)/(\xi^2)$, which is identified with $R$ by multiplication by $\xi$. Thus the displayed quotient is determined modulo $\xi$, not as a unique element of $A/(\xi^2)$.
+\end{definition}
 
-Write $\C_p$ for the completion of an algebraic closure of $\Q_p$, and $\OO_{\C_p}$ for its elements of $p$-adic absolute value at most one. The local construction in \cite{absolute} uses Fontaine's period ring
+\begin{definition}[The tilt and the infinite Witt ring]\label{def:synthesis-tilt}
+Let $\C_p$ be the completion of an algebraic closure of $\Q_p$, and let $\OO_{\C_p}=\{x:|x|_p\le1\}$. Its \emph{tilt valuation ring} is
+\[
+ \OO_{\C_p}^{\flat}=\varprojlim_{x\mapsto x^p}(\OO_{\C_p}/p).
+\]
+An element is a sequence $(\bar b_0,\bar b_1,\ldots)$ with $\bar b_{j+1}^{\,p}=\bar b_j$, with ring operations in the inverse limit. For a ring $R$, write $W(R)=\varprojlim_s W_s(R)$ under truncation of the Witt coordinates. Set $A_{\inf}=W(\OO_{\C_p}^{\flat})$.
+\end{definition}
+The local construction in \cite{absolute} uses the following standard facts about this ring, which we import:
 \[
  A_{\inf}=W(\OO_{\C_p}^{\flat}),\qquad
  \theta:A_{\inf}\longrightarrow\OO_{\C_p},\qquad
  \ker\theta=(\xi).
 \]
-Constructing the tilt $\OO_{\C_p}^{\flat}$ and this ring is beyond our prerequisites. For the present discussion, the important feature is the evaluation map and its first-order thickening $A_{\inf}[1/p]/(\xi^2)$. Choose compatible $p$-power roots and normalize the generator by $\xi=p-\langle p\rangle$. For an integral algebraic $t\in\C_p$, compare the lift $\widetilde t$ solving its minimal polynomial over $\Q_p$ with a multiplicative lift $\langle t\rangle$, both evaluating to $t$. Their first-order difference is
+The map $\theta$ is a surjective ring homomorphism and $\xi$ is a nonzero divisor. If compatible $p$-power roots of $t\in\OO_{\C_p}$ determine an element $b$ of the tilt, its Teichmuller representative $[b]\in A_{\inf}$ is denoted $\langle t\rangle$ and satisfies $\theta(\langle t\rangle)=t$. Choosing such roots for $p$ gives the normalization $\xi=p-\langle p\rangle$. These facts and the evaluation map are described in the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex#L727-L751}{source's construction of the period ring}.
+
+\begin{definition}[The first-order comparison of algebraic and multiplicative lifts]\label{def:synthesis-lift-comparison}
+For an integral algebraic $t\in\C_p$, let $\widetilde t$ be the root of its minimal polynomial over $\Q_p$ in $A_{\inf}[1/p]/(\xi^2)$ that evaluates to $t$. After choosing the multiplicative lift $\langle t\rangle$, put
 \[
  \partial t=\theta\left(\frac{\widetilde t-\langle t\rangle}{\xi}\right).
 \]
-This compares two kinds of lift; it is not an ordinary $\Q_p$-linear derivation on an algebraic extension of $\Q_p$.
+\end{definition}
+The existence and uniqueness of the algebraic lift use the simple-root lifting property in characteristic zero. The value $\partial t$ compares the specified lifts, as in Definition~\ref{def:synthesis-first-order}; it is not an ordinary $\Q_p$-linear derivation on an algebraic extension of $\Q_p$. The source later truncates its valuation to obtain a quantity independent of the choices.
 
-At an unramified place, for $t=p^m u$ with $m>0$ and $u$ a unit, choose $\langle t\rangle=\langle p\rangle^m\langle u\rangle$. With this normalization the source obtains
+The \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex#L284-L329}{source defines these two lifts and computes their difference}. At an unramified place, for $t=p^m u$ with $m>0$ and $u$ a unit, choose $\langle t\rangle=\langle p\rangle^m\langle u\rangle$. With this normalization the source obtains
 \[
  \partial t=mp^{m-1}u+p^m\partial u.
 \]
@@ -92,25 +115,32 @@ For a smooth projective curve of genus at least two over a fixed number field, M
 
 In higher dimension, an exceptional closed subset can itself have positive dimension. This changes the conclusion. A height inequality outside a proper closed set can prove finiteness of rational points outside that set, while the exceptional set may still contain infinitely many rational points. Thus the terms ``not Zariski dense,'' ``finite outside an exceptional set,'' and ``finite'' cannot be interchanged.
 
-For a variety of general type, Bombieri--Lang concerns the sparsity of rational points. The stronger statements in \cite{vojta} use geometric exceptional loci and additional positivity results. The simple curve deduction does not prove these higher-dimensional assertions: on a curve a proper closed subset is finite, and this special fact does essential work.
+\begin{definition}[General type]\label{def:synthesis-general-type}
+A smooth projective variety $X$ of dimension $d>0$ in characteristic zero is \emph{of general type} if its canonical line bundle is big, meaning
+\[
+ \limsup_{m\to\infty}\frac{\dim H^0(X,\mathcal O_X(mK_X))}{m^d}>0.
+\]
+Here $H^0$ denotes the vector space of global sections and $K_X$ is the divisor class of top-degree differential forms. For a smooth projective curve, this condition is equivalent to genus at least two.
+\end{definition}
+For a variety of general type over a number field, the Bombieri--Lang conjecture asserts that its rational points are not \hyperref[def:sch-zariski-density]{Zariski dense}. The stronger statements in \cite{vojta} use specified exceptional subsets and additional positivity results. The curve deduction does not prove these higher-dimensional assertions: on a curve a proper closed subset is finite, and this fact is essential.
 
-\section{A common proof architecture}
+\section{The common comparison argument}
 
 The applications use different arithmetic constructions, but one can ask the same sequence of questions in each.
 
-\paragraph{What is the global object?}
+\paragraph{A tensor over one number field.}
 In an elementary determinant argument it is a single integer or a matrix over a number field. In the ATG applications it is a specified tensor, often assembled from coefficient matrices and auxiliary linear maps. The local estimates must ultimately refer to this common object. Choosing unrelated objects at different primes gives no product-formula contradiction.
 
-\paragraph{Where do the finite-place contributions come from?}
-For $abc$, low Taylor order preserves powers beyond the radical. Witt polynomial identities relate the different probes. For ERH, Frobenius congruences and a Dwork coefficient estimate give local multiplicity. In the later explicit height inequalities, first-order period-ring jets supply refined local contact contributions.
+\paragraph{Local arithmetic estimates.}
+For $abc$, low Taylor order preserves powers beyond the radical. \hyperref[def:abc-simultaneous-identities]{Simultaneous Witt polynomial identities} relate the different Taylor matrices. For ERH, Frobenius congruences and the \hyperref[prop:l10_dwork]{Dwork coefficient estimate} give local multiplicity. In the later height inequalities, first-order differences of period-ring lifts give local contact terms.
 
-\paragraph{What pays for them at infinity?}
-Degree and coefficient bounds control ordinary archimedean norms. The global comparison theorem limits the total local discrepancy by these norms or by the corresponding height. A cost hidden in an auxiliary matrix must be included in this budget.
+\paragraph{Archimedean estimates.}
+Degree and coefficient bounds control the \hyperref[def:l05_local_norms]{archimedean coefficient norms}. The global comparison theorem bounds the sum of the local discrepancies by these norms or by the corresponding height. This estimate must include the norms of the auxiliary matrices used in the construction.
 
-\paragraph{What prevents the construction from becoming trivial?}
+\paragraph{A structural lower bound.}
 Classical arguments prove a polynomial or determinant nonzero. Here a strict lower bound on a structural invariant is often needed. The $abc$ certificate recovers an identity at a selected triple, and the ERH construction preserves extra independent output variation. Nonzero alone can be too weak.
 
-\paragraph{Which theorem permits the comparison?}
+\paragraph{The comparison theorem and its hypotheses.}
 Write the theorem actually being used, with its hypotheses. For $abc$ one can use the finite obstruction theorem. For ERH the two central assertions are the arithmetic upper bound and the geometric lower construction for the same invariants. A reference to ``information'' or ``geometry'' does not replace either assertion.
 
 The construction lectures in Part~I supply the common comparison tools. Lecture~\ref{chap:l13} gives their roadmap, and Lectures~\ref{chap:l15}--\ref{chap:l19} develop the spectral, geometric, arithmetic, and local construction stages. The applications in Part~II show what must be added for each number-theoretic problem. Lecture~\ref{chap:schanuel} gives another example: the comparison controls vanishing orders of period equations, and a differential-independence theorem then gives Schanuel's bound on transcendence degree.
@@ -123,13 +153,13 @@ Source terminology & Mathematical meaning used in these notes\\
 \midrule
 \endhead
 Register or leg & A specified vector-space factor, with a basis when coefficients matter.\\
-Placed tensor & A tensor whose factors have been assigned to groups at auxiliary Euclidean points.\\
-Wire & An identity tensor $\sum e_i\otimes e_i$ between two groups.\\
-Shared label & A diagonal tensor $\sum e_i^{\otimes r}$ across several groups.\\
+Placed tensor & A tensor with a specified plane point for each factor; see Definition~\ref{def:l03_placed_tensor}.\\
+Wire & A two-factor diagonal tensor $\sum_i e_i\otimes f_i$ in specified bases. Identifying the second factor with the dual by $f_i\mapsto e_i^*$ gives the identity in $V\otimes V^*$.\\
+Shared label & A \hyperref[def:l02_diagonal]{diagonal tensor} $\sum_i e_i^{\otimes r}$ across several factors with their specified bases.\\
 Local saving & An inequality in a local arithmetic functional, often produced by divisibility or a congruence after integral changes of basis.\\
 Information or geometric value & A specified invariant $\Phi$ with stated rules; not automatically Shannon entropy or ordinary tensor rank.\\
-Witt jet & A polynomial expansion under Witt addition, truncated by a specified weighted degree.\\
-Target in the $abc$ argument & One chosen integer triple at which the common polynomial certificate is normalized to recover an identity.\\
+Witt jet & The class of a scalar polynomial under Witt translation in the weighted quotient of Definition~\ref{def:witt-jet}.\\
+Target in the $abc$ argument & The distinguished index $i_*$ where the \hyperref[def:abc-simultaneous-identities]{simultaneous polynomial matrix} satisfies $GS_{i_*,1}=I_d$ on the prescribed jets.\\
 Multiplicity in the ERH argument & A certified local gain per polynomial degree, obtained from Frobenius and the Dwork coefficient bound.\\
 \bottomrule
 \end{longtable}

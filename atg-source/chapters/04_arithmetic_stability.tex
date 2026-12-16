@@ -1,9 +1,9 @@
 \chapter{Arithmetic stability: two kinds of error}\label{chap:l04}
-A rational number can be small in the usual absolute value, or it can be divisible by a large power of a prime. These are different conditions. This lecture studies an approximation with one error of each kind. We first prove a matrix version using determinants. We then state the tensor theorem that replaces matrix rank by the numerical quantities \(\Phi(T)\) of the previous lecture, and prove its consequence for many copies of a tensor. Recall that a \emph{functional} here simply means a rule assigning a real number to each nonzero tensor; it need not be a linear map. The rules imposed on \(\Phi\), rather than the word itself, determine what it can measure.
+A rational number can be small in the usual absolute value, or it can be divisible by a large power of a prime. This lecture studies an approximation with one error of each kind, using the absolute values of \cref{def:l01_padic}. We first prove a matrix version using determinants. We then state the tensor theorem for the structural functionals of \cref{def:l03_structural}, and prove its consequence for tensor powers.
 
 \learningaims{Follow the determinant argument that converts divisibility into a rank bound; see exactly why denominators must be controlled; distinguish the elementary matrix argument from the imported tensor theorem; and interpret its conclusion as a lower bound per tensor power.}
 
-\section{A determinant as a nonzero arithmetic witness}
+\section{Divisibility of a nonzero minor}
 
 Fix integers \(q\ge1\) and \(b\ge0\). Write \(\Mat_r(\Z)\) for the \(r\)-by-\(r\) integer matrices. A matrix in \(2^{-b}\Z\) means that every entry has denominator dividing \(2^b\). A matrix in \(2^q\Z\) has every entry divisible by \(2^q\). The prime \(2\) is chosen for the statement; the elementary determinant argument works at any prime.
 
@@ -25,18 +25,22 @@ We factor \(2^{-b}\) out of each chosen \(Z\)-row and \(2^q\) out of every chose
                     R\ge \frac{qr}{q+b}.
 \]
 
-There is a useful qualification. In this exact identity \(Z=I_r-G\) is actually integral, regardless of the advertised denominator allowance. Moreover \(Z\equiv I_r\pmod2\), so \(\det Z\) is odd and \(R=r\). Thus the displayed estimate is deliberately weaker here. Its value is the method: the same row expansion survives when a small ordinary error is added, and then \(Z\) can genuinely have denominators.
+There is a useful qualification. In this exact identity \(Z=I_r-G\) is actually integral, regardless of the allowed denominators. Moreover \(Z\equiv I_r\pmod2\), so \(\det Z\) is odd and \(R=r\). Thus the displayed estimate is deliberately weaker here. Its value is the method: the same row expansion survives when a small ordinary error is added, and then \(Z\) can have nonintegral entries.
 
 For a more general nonzero minor \(D\) of \(Z+G\), the argument gives a lower bound for \(|D|\). An independent ordinary norm estimate will give an upper bound. This is the matrix analogue of the scalar product-formula strategy from \cref{chap:arithmetic}: a nonzero arithmetic quantity cannot be too divisible and too small simultaneously.
 
 \section{How a small error controls rank}
 
-For a real or complex matrix \(A=(a_{ij})\), its Frobenius norm is
+\begin{definition}[Frobenius norm]\label{def:l04_frobenius}
+For \(A=(a_{ij})\in\Mat_{m\times n}(\C)\), its \emph{Frobenius norm} in the specified bases is
 \[
                          \lVert A\rVert_F
                               =\left(\sum_{i,j}|a_{ij}|^2\right)^{1/2}.
 \]
-It is the ordinary Euclidean norm of the coefficient vector. It is unchanged by unitary changes of row or column coordinates, meaning changes that preserve the usual inner product, and satisfies
+For a tensor in specified bases we use the same notation for the Euclidean norm of all its coefficients, as in \cref{def:l01_coefficient_norms}. The zero tensor has norm zero.
+\end{definition}
+
+This norm is unchanged by unitary changes of row or column coordinates, meaning changes that preserve the usual inner product, and satisfies
 \(\lVert A\otimes B\rVert_F=\lVert A\rVert_F\lVert B\rVert_F\).
 The latter identity follows by multiplying the two sums of squared entries.
 
@@ -53,7 +57,7 @@ On \(\ker B\), the map \(L\) is the identity. Choose an orthonormal basis of \(\
 
 This is already a robust rank statement: lowering the rank of an identity matrix requires a definite error. The divisible error below complicates the situation, because it can have arbitrarily large ordinary norm and full rank.
 
-In the next decomposition, \(Z\) is the approximation whose rank we want to bound, \(G\) is the error small in the \(2\)-adic absolute value, and \(L\) is the error small in the ordinary Euclidean norm. The parameter \(q\) measures divisibility, \(b\) limits denominators, and \(\eps\) measures relative ordinary error. The conclusion says that \(Z\) retains nearly all \(r\) independent directions when \(b/q\) and \(\eps\) are small. Setting \(\eps=0\) in the displayed bound recovers \(qr/(q+b)\); the additional logarithm records the cost of allowing a nonzero ordinary error.
+In the next decomposition, \(Z\) is the approximation whose rank we want to bound, \(G\) is the error small in the \(2\)-adic absolute value, and \(L\) is the error small in the ordinary Euclidean norm. The parameter \(q\) measures divisibility, \(b\) limits denominators, and \(\eps\) measures relative ordinary error. The conclusion says that \(Z\) retains nearly all \(r\) independent directions when \(b/q\) and \(\eps\) are small. Setting \(\eps=0\) in the displayed bound recovers \(qr/(q+b)\); the additional logarithm is the correction term for the ordinary error.
 
 \begin{theorem}[An elementary two-error matrix bound]\label{thm:l04_matrix}
 Suppose
@@ -62,7 +66,7 @@ Suppose
  Z\in2^{-b}\Mat_r(\Z),\quad G\in2^q\Mat_r(\Z),\quad
  \lVert L\rVert_F\le\eps\sqrt r,
 \]
-where \(b\ge0\), \(q\ge1\), and \(0\le\eps<1\). Then
+where \(b\ge0\) and \(q\ge1\) are integers and \(0\le\eps<1\). Then
 \[
  \rank Z\ge
  \frac{(1-\eps^2)r}{(q+b)\log2}
@@ -99,10 +103,10 @@ If the parenthesis in the theorem is positive, use
 
 The proof has three distinct steps. A small ordinary error leaves a large-rank matrix \(B\). A nonzero minor of \(B\) inherits divisibility unless many of its rows come from \(Z\). Its ordinary size is bounded because \(B\) is close to an identity. Comparing the last two facts forces \(Z\) to retain much of the rank.
 
-This proves the identity-matrix case of \cite[Theorem 2.1]{atg}. For a flattening of a product of diagonals, the source identifies disjoint identity blocks, selects one on which the relative error is small, and applies precisely this argument. That extension still concerns matrix ranks.
+This proves the identity-matrix case of \cite[Theorem 2.1]{atg}; see its \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L457-L473}{precise statement}. For a flattening of a product of diagonals, the source identifies disjoint identity blocks, selects one on which the relative error is small, and applies this argument. That extension still concerns the flattening ranks of \cref{def:l02_flattening}.
 
 \begin{example}[Reading the numerical bound]
-Suppose \(r=100\), \(q=10\), \(b=1\), and \(\eps=1/10\). The divisible matrix has every entry a multiple of \(1024\), the approximation has half-integral entries, and the ordinary error has Frobenius norm at most \(1\). The target has Frobenius norm \(10\), so this is a ten-percent relative error.
+Suppose \(r=100\), \(q=10\), \(b=1\), and \(\eps=1/10\). The divisible matrix has every entry a multiple of \(1024\), the approximation has half-integral entries, and the ordinary error has Frobenius norm at most \(1\). The identity matrix has Frobenius norm \(10\), so this is a ten-percent relative error.
 
 The theorem yields
 \[
@@ -115,7 +119,7 @@ For the last inequality, \(1+1/\sqrt{99}<1.11\), so its binary logarithm is less
 \(R>(99/11)(10-2/9)=88\).
 Since rank is an integer, \(R\ge89\). A matrix of rank fifty cannot satisfy these three simultaneous requirements, no matter how large the divisible error becomes at infinity.
 
-The bound is not meant to be sharp for every finite set of parameters. Its useful feature is its dependence on the ratios: it approaches the full target rank when the relative ordinary error tends to zero and the denominator allowance becomes negligible compared with the congruence precision. Both limits have visible roles in the proof.
+The bound is not meant to be sharp for every finite set of parameters. Its useful feature is its dependence on the ratios: it approaches the rank of the identity matrix when the relative ordinary error tends to zero and the denominator allowance becomes negligible compared with the congruence precision. Both limits have visible roles in the proof.
 \end{example}
 
 \section{Why the denominator hypothesis matters}
@@ -140,7 +144,7 @@ The denominator exponent is \(b=q\), so the precision gained at \(2\) is matched
 
 The errors also cannot be merged into a single harmless term. The entry \(-M\) is very small in the \(2\)-adic absolute value but very large in the ordinary absolute value. The entry \(-M^{-1}\) has the opposite behavior. We must retain both estimates and account for denominators when relating them.
 
-It is also essential that all terms refer to one common target identity. Choosing a favorable minor of one matrix at the real place and a different minor of an unrelated matrix at the prime does not give the two bounds on the same number \(D\). In the proof of \cref{thm:l04_matrix}, the minor is chosen only after forming the single matrix \(B=I_r-L=Z+G\). Its nonvanishing, its ordinary bound, and its divisibility then concern that exact same determinant. The tensor theorem below provides a replacement for this common witness when a single determinant does not capture enough of the algebraic structure.
+It is also essential that all terms refer to the same identity matrix. Choosing a favorable minor of one matrix at the real place and a different minor of an unrelated matrix at the prime does not give the two bounds on the same number \(D\). In the proof of \cref{thm:l04_matrix}, the minor is chosen only after forming the single matrix \(B=I_r-L=Z+G\). Its nonvanishing, its ordinary bound, and its divisibility then concern that exact same determinant. The tensor theorem below provides a comparison when no single minor suffices when a single determinant does not capture enough of the algebraic structure.
 
 \section{The tensor stability theorem}
 
@@ -150,18 +154,32 @@ We now ask for the same persistence when there are several tensor factors and th
  \qquad
                        w(Y)=\sum_\nu\Delta(I_\nu)\log d_\nu.
 \]
-Every function \(\Phi\) satisfying the preceding lecture's compatible structural rules assigns this same explicit number \(w(Y)\) to \(Y\). For an arbitrary tensor define
+The diagonals and their weights are defined in \cref{def:l02_partial_diagonal,def:l03_diagonal_weight}. Every compatible structural family assigns the same value \(w(Y)\) to this tensor.
+
+\begin{definition}[Upper structural functional]\label{def:l04_upper_functional}
+For a complex tensor \(T\) at a finite nonempty planar placement, define
 \[
                            \mathcal P(T)=\sup_\Phi\Phi(T),
 \]
-where the supremum is over all those compatible systems of functions on tensors with complex coefficients, at all finite placements in the plane. A supremum means the least upper bound of their values on the particular tensor \(T\). Thus \(\mathcal P\) is defined from the family of functions; it is not an additional choice of one of them. Their existence was an imported theorem in \cref{chap:l03}. They need not agree on a general \(T\), and we impose no extra requirement on their behavior when all distances in the plane are rescaled.
+where the supremum runs over all compatible families from \cref{def:l03_structural}, without any homogeneity requirement. Set \(\mathcal P(0)=-\infty\). For nonzero \(T\) the supremum is finite, by \cref{prop:l03_basic}.
+\end{definition}
 
-The Frobenius norm of a tensor means the Euclidean norm of all its coefficients in the specified bases. Let \(D_Y\) be the total number of coefficient positions, including zero entries. For instance, a \(2\)-by-\(2\) identity matrix has \(D_Y=4\), although only two entries are nonzero. Write \(\operatorname{diam}(S)\) for the largest distance between two points of \(S\). These geometric quantities depend on the chosen placement, whereas \(D_Y\) depends on the dimensions of the coefficient array.
+The supremum is the least upper bound of the values at the particular tensor \(T\); different compatible families may give different values there. In particular, \(\mathcal P\) need not satisfy all the equalities satisfied by an individual family. On a product of diagonals it satisfies \(\mathcal P(Y)=w(Y)\).
 
-The next result bounds the loss \(w(Y)-\mathcal P(Z)\) under the same two kinds of error. Its two dimensionless parameters have separate jobs: \(\alpha\) comes from the ordinary error, and \(\beta\) comes from the permitted denominators. The inequality is useful when their sum is less than one. It is a theorem about the previously defined quantities, not their definition.
+\begin{definition}[Coefficient dimension and diameter]\label{def:l04_dimension_diameter}
+For \(T\in\bigotimes_{x\in S}V_x\), set
+\[
+ D_T=\prod_{x\in S}\dim V_x,\qquad
+ \operatorname{diam}(S)=\max_{x,y\in S}\lVert x-y\rVert.
+\]
+Thus \(D_T\) counts all coefficients in product bases, including zero coefficients. A singleton has diameter zero.
+\end{definition}
+
+For example, \(D_{I_2}=4\), although only two entries of \(I_2\) are nonzero. In the next theorem \(\lVert\cdot\rVert_F\) is the norm of \cref{def:l04_frobenius}. The bound on \(w(Y)-\mathcal P(Z)\) depends on the relative ordinary error through \(\alpha\), and on the denominator and divisibility exponents through \(\beta\).
 
 \begin{deepinput}[The planar two-error estimate]\label{deep:l04_stability}
-Suppose
+Let \(S\subset\R^2\) be finite and nonempty, and let
+\(Y=\bigotimes_\nu D_{I_\nu}(d_\nu)\), where \(\varnothing\ne I_\nu\subseteq S\) and \(d_\nu\ge1\). In the standard product bases, suppose
 \[
  Y=Z+G+L,\qquad Z\in2^{-b}\Z,\quad G\in2^q\Z
  \quad\hbox{entrywise},
@@ -181,15 +199,17 @@ If \(\alpha+\beta<1\), then
 \]
 \end{deepinput}
 
-This is \cite[Theorem 1.1]{atg}, converted to natural logarithms. The factor \(\log2\) in the definition of \(\alpha\) must remain: it is a dimensionless correction proportion, not a structural value being rescaled.
+This is \cite[Theorem 1.1]{atg}, converted to natural logarithms; compare the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L234-L268}{source hypotheses and constants}. The factor \(\log2\) in \(\alpha\) must remain: only the structural values and other logarithms in the inequality are rescaled.
 
 The theorem supplies more than applying the matrix estimate to every cut. The tensors \(U_d,Y_d\) in \cref{chap:l03} have the same cut ranks and different structural bounds. The tensor theorem controls the distinctions retained by \(\Phi\) even when all those matrix ranks agree. Its proof uses the existence and comparison constructions in \cite[Sections 5--8]{atg}; the determinant argument by itself does not establish it.
 
 \section{What tensor powers accomplish}
 
-Tensor powers repeat the same tensor, grouping all repeated factors at each point. The following consequence removes the fixed additive constant in the theorem.
+Use the grouped tensor powers of \cref{def:l02_grouped_product}. The following consequence removes the fixed additive constant in the theorem.
 
 Here a lower limit \(\liminf a_n\ge a\) means that, for every \(\tau>0\), eventually \(a_n\ge a-\tau\). Also, \(u_n=o(n)\) means \(u_n/n\to0\). These notations express a bound per copy while allowing an error whose proportion tends to zero. No rate of convergence is asserted.
+
+This is the tensor-power consequence stated in \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L280-L289}{ATG Corollary 1.2}.
 
 \begin{corollary}[A lower bound per copy]\label{cor:l04_percopy}
 For the fixed tensor \(Y\), suppose that for every \(n\ge1\)
@@ -228,12 +248,12 @@ Let \(c_n\) be the largest explicit value of the pairwise-diagonal products used
 \(\mathcal P(Z_n)\le c_n+\Delta(S)\log m_n\), uniformly over the systems in the supremum. Combine this with the first conclusion.
 \end{proof}
 
-Notice that \(q_n\to\infty\) is not required: no denominator allowance, \(b_n=0\), and fixed positive congruence precision already satisfy \(b_n/q_n\to0\). The small-error assumption is relative to the norm of the target, which may itself grow exponentially.
+Notice that \(q_n\to\infty\) is not required: no denominator allowance, \(b_n=0\), and fixed positive congruence precision already satisfy \(b_n/q_n\to0\). The small-error assumption is relative to the norm of \(Y^{\otimes n}\), which may itself grow exponentially.
 
 For the size-two diagonal on a unit triangle, \(w(Y)=\tfrac32\log2\). The corollary says that the largest pairwise-diagonal product in such an approximation must have weighted logarithmic dimension at least \(\tfrac32n\log2-o(n)\). This is an asymptotic obstruction to a specified family of constructions. It neither constructs an optimal finite representation nor says that its number of local arithmetic operations is this value.
 
 The restriction on \(m_n\) is essential. The tensor \(D_S(2)^{\otimes n}\) is a diagonal of size \(2^n\), and hence a sum of \(2^n\) simple tensors. Each simple tensor has structural value zero. There is no contradiction: the sum bound includes
-\(\Delta(S)\log(2^n)=n\Delta(S)\log2\), exactly the scale of the target. Exponentially many summands can consume the entire lower bound.
+\(\Delta(S)\log(2^n)=n\Delta(S)\log2\), exactly the value of the diagonal tensor. Thus an exponential number of summands can account for the entire lower bound.
 
 \sourceboundary{The matrix argument is proved here and follows the identity-block proof in \cite[Theorem 2.1]{atg}. The planar comparison is imported from \cite[Theorem 1.1; Sections 5--8]{atg}. Its tensor-power consequence is \cite[Corollary 1.2]{atg}, with a complete derivation above. The example with \(b=q\) establishes the necessity of controlling denominators; it is not an approximation satisfying the corollary's hypotheses.}
 

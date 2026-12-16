@@ -11,20 +11,24 @@ Fix an integer \(r\ge2\). A tensor has the form
 \[
  T\in V_1\otimes\cdots\otimes V_r,
 \]
-where each \(V_i\) is a finite-dimensional rational vector space. The labels \(1,\ldots,r\) specify which factors must remain separate. They do not yet specify geometric positions. With bases chosen, \(T\) is a finite array \(T_{j_1,\ldots,j_r}\) of rational coefficients.
+where each \(V_i\) is a finite-dimensional rational vector space. The labels \(1,\ldots,r\) specify which factors must remain separate. They do not yet specify geometric positions. In chosen bases, write \(T_{j_1,\ldots,j_r}\) for the coefficients of \(T\), as in Definition~\ref{def:l01_coefficients}.
 
-If \(U\in W_1\otimes\cdots\otimes W_r\), write \(T\preceq U\) when there are linear maps \(A_i:W_i\to V_i\) such that
+\begin{definition}[Tensor restriction]\label{def:l15_restriction}
+For \(T\in\bigotimes_iV_i\) and \(U\in\bigotimes_iW_i\), write \(T\preceq U\) if there are \(\Q\)-linear maps \(A_i:W_i\to V_i\) such that
 \[
  T=(A_1\otimes\cdots\otimes A_r)U.
 \]
+We then call \(T\) a \emph{restriction} of \(U\).
+\end{definition}
+
 In coordinates, each output coefficient is a sum of input coefficients multiplied by one matrix entry from each \(A_i\). The maps may have kernels, their dimensions may differ, and their entries are unrestricted rational numbers.
 
 The relation is reflexive because we can take identity maps. It is transitive because
 \(\bigotimes_i A_i\) composed with \(\bigotimes_i B_i\) equals
 \(\bigotimes_i(A_iB_i)\). It need not be antisymmetric on tensors in specified spaces: adding zero coordinates and then projecting them away gives restrictions in both directions.
 
-\begin{definition}\label{def:l15_mutual}
-Two tensors are \emph{mutually restricted}, written \(T\sim U\), if
+\begin{definition}[Mutual restriction]\label{def:l15_mutual}
+Two tensors are \emph{mutually restrictable}, written \(T\sim U\), if
 \(T\preceq U\) and \(U\preceq T\). We write \([T]\) for the resulting equivalence class and \(\mathcal S_r\) for the set of these classes.
 \end{definition}
 
@@ -32,15 +36,24 @@ Reflexivity, symmetry, and transitivity of \(\sim\) follow immediately. Restrict
 
 \section{Addition and multiplication of classes}
 
-The direct sum \(T\oplus U\) belongs to
+We recall the operations from Definitions~\ref{def:l02_direct_sum}
+and~\ref{def:l02_grouped_product}, now with the factor labels fixed.
+
+\begin{definition}[Direct sum and grouped tensor product]\label{def:l15_operations}
+For \(T\in\bigotimes_iV_i\) and \(U\in\bigotimes_iW_i\), the \emph{direct sum} \(T\oplus U\) belongs to
 \(\bigotimes_{i=1}^r(V_i\oplus W_i)\). Its coefficients equal those of \(T\) in the block using \(V_i\) at every factor, and those of \(U\) in the block using \(W_i\) at every factor. Every mixed block has coefficient zero. For example, a three-factor direct sum uses the all-\(V\) and all-\(W\) blocks among the eight possible choices.
 
-The grouped tensor product belongs to
+The \emph{grouped tensor product} is the ordinary tensor product, regrouped as
 \[
  T\otimes U\in\bigotimes_{i=1}^r(V_i\otimes W_i).
 \]
 The coefficient at the list of pairs \(((j_1,k_1),\ldots,(j_r,k_r))\) is
 \(T_{j_1,\ldots,j_r}U_{k_1,\ldots,k_r}\). Grouping at each labelled factor is part of this operation.
+\end{definition}
+
+\begin{definition}[Commutative semiring]\label{def:l15_semiring_axioms}
+A \emph{commutative semiring} is a set with operations \(+\) and \(\cdot\), elements \(0,1\), and the usual associative, commutative, distributive, and identity laws of a commutative ring, including \(0a=0\). Additive inverses are not required.
+\end{definition}
 
 \begin{proposition}\label{prop:l15_semiring}
 The operations
@@ -60,9 +73,10 @@ For distributivity, apply at each position the linear isomorphism
 Under these maps, \(T\otimes(U\oplus Z)\) has exactly the two blocks \(T\otimes U\) and \(T\otimes Z\). The mixed blocks vanish. Thus it equals their direct sum after separate identifications.
 \end{proof}
 
-A semiring has the familiar addition and multiplication laws of a commutative ring, without a requirement of additive inverses. The addition here is the operation \(\oplus\). It is not ordinary addition of coefficient arrays in a fixed space. For instance, \(I_2\oplus I_2\) has rank four, whereas \(I_2+I_2=2I_2\) has rank two.
+The addition in \(\mathcal S_r\) is induced by \(\oplus\). Ordinary addition \(T+U\) is a different operation, defined when \(T,U\) lie in the same tensor product. For instance, \(I_2\oplus I_2\) has rank four, whereas \(I_2+I_2=2I_2\) has rank two.
 
-The analogue of a nonnegative integer \(d\) is
+The analogue of a nonnegative integer \(d\) is the
+\hyperref[def:l02_diagonal]{diagonal tensor}
 \[
  D_r(d)=\sum_{j=1}^d e_j\otimes\cdots\otimes e_j,
  \qquad D_r(0)=0.
@@ -73,7 +87,7 @@ It is a direct sum of \(d\) units. Reindexing by pairs gives
 
 \section{What a spectral assignment must satisfy}
 
-\begin{definition}\label{def:l15_spectral}
+\begin{definition}[Spectral point and asymptotic spectrum]\label{def:l15_spectral}
 A \emph{spectral point} is a function \(\varphi:\mathcal S_r\to\R_{\ge0}\) preserving zero, the unit, addition, multiplication, and order. Equivalently,
 \[
  \begin{aligned}
@@ -82,12 +96,16 @@ A \emph{spectral point} is a function \(\varphi:\mathcal S_r\to\R_{\ge0}\) prese
  \varphi(T\otimes U)&=\varphi(T)\varphi(U),
  \end{aligned}
 \]
-and \(T\preceq U\) implies \(\varphi(T)\le\varphi(U)\). We suppress equivalence-class brackets when evaluating \(\varphi\).
+and \(T\preceq U\) implies \(\varphi(T)\le\varphi(U)\). The set of all such functions is the \emph{asymptotic spectrum} of \(\mathcal S_r\). We suppress equivalence-class brackets when evaluating \(\varphi\).
 \end{definition}
 
 Calling \(\varphi\) a point means that it is one element of a space of possible assignments. It is not a tensor factor's position. The normalization forces \(\varphi(D_r(d))=d\).
 
-Write \(R(T)\) for ordinary tensor rank over \(\Q\). This is the least number of simple tensors in a sum representing \(T\). It cannot increase under restriction, since separate maps take a simple tensor to a simple tensor or zero. Therefore it is well-defined on \(\mathcal S_r\).
+Write \(R(T)\) for ordinary tensor rank over \(\Q\)
+(Definition~\ref{def:l02_tensor_rank}). It cannot increase under
+\hyperref[def:l15_restriction]{restriction}, since separate maps
+take a simple tensor to a simple tensor or zero. Therefore it is
+well-defined on \(\mathcal S_r\).
 
 \begin{proposition}[Bounds for every assignment]\label{prop:l15_bounds}
 For every nonzero tensor \(T\) and every spectral point,
@@ -105,14 +123,19 @@ These bounds will provide closed, bounded intervals in which to take limits. Def
 
 \section{Constructing assignments by flattening}
 
-Partition the labels into two nonempty sets \(A,B\). Regroup a tensor as
+The \hyperref[def:l02_flattening]{flattening} construction gives
+the following spectral points.
+
+\begin{definition}[Flattening rank]\label{def:l15_flattening}
+Partition \(\{1,\ldots,r\}\) into two nonempty sets \(A,B\). Regroup a tensor as
 \[
  T\in V_A\otimes V_B,
  \qquad V_A=\bigotimes_{i\in A}V_i,
  \qquad V_B=\bigotimes_{i\in B}V_i.
 \]
 It now has a matrix of coefficients, with the indices in \(A\) forming the row and those in \(B\) the column. Define
-\(\varphi_{A\mid B}(T)\) to be this matrix's rank.
+\(\varphi_{A\mid B}(T)\) to be this matrix's rank. Equivalently, it is the rank of the corresponding map \(V_A^*\to V_B\), so it is independent of the chosen bases.
+\end{definition}
 
 \begin{proposition}\label{prop:l15_flattening}
 Every nontrivial flattening rank \(\varphi_{A\mid B}\) is a spectral point.
@@ -149,24 +172,42 @@ There is a complete answer when \(r=2\). A matrix \(M\) of rank \(a\) is mutuall
 
 We now prove the compactness assertion recalled in \cite[Proposition 3.1]{atg}. For rational tensors it has an elementary sequential proof.
 
-For each format \((d_1,\ldots,d_r)\), there are only countably many coefficient arrays: they form a finite Cartesian power of \(\Q\). There are countably many formats, so there are countably many tensors in total. Taking equivalence classes preserves countability. Choose representatives
+For fixed dimensions \((d_1,\ldots,d_r)\), the tensors in \(\bigotimes_i\Q^{d_i}\) form a finite Cartesian power of \(\Q\), hence a countable set. There are countably many dimension tuples. Every tensor in arbitrary finite-dimensional rational spaces is isomorphic, by separate changes of basis, to one of these tensors. Taking equivalence classes therefore gives a countable set. Choose representatives
 \(T_1,T_2,\ldots\) of the nonzero classes and put \(R_j=R(T_j)\). The choice of representatives is for this existence argument; it is not an algorithm deciding mutual restriction.
 
-By Proposition~\ref{prop:l15_bounds}, a possible assignment is a sequence of real numbers in
+\begin{definition}[The space of bounded assignments]\label{def:l15_candidates}
+For the representatives just chosen, put
 \[
  \mathcal B=\prod_{j\ge1}[1,R_j].
 \]
-Zero always has value zero. Every interval is nonempty and bounded. A \emph{candidate} in \(\mathcal B\) need not satisfy the spectral rules. It simply chooses a bounded value for each tensor class.
+An element \(x=(x_j)\in\mathcal B\) assigns \(x_j\) to \([T_j]\);
+the zero class is assigned zero. Its product topology has basic
+open sets obtained by restricting finitely many coordinates to
+relatively open intervals and leaving all other coordinates free.
+A sequence \(x^{(n)}\) converges pointwise to \(x\) if
+\(x_j^{(n)}\to x_j\) for every fixed \(j\).
+\end{definition}
+
+\begin{definition}[Compactness and the Hausdorff property]
+\label{def:l15_compactness}
+A topological space is compact if every collection of open sets
+whose union is the whole space contains a finite collection with
+the same union. It is Hausdorff if any two distinct points have
+disjoint open neighborhoods. In particular every metric space
+is Hausdorff.
+\end{definition}
+
+Every spectral point gives an element of \(\mathcal B\) by Proposition~\ref{prop:l15_bounds}. A general element need not satisfy the spectral identities or order inequalities.
 
 \begin{lemma}[A simultaneous subsequence]\label{lem:l15_diagonal}
-Every sequence of candidates has a subsequence converging at every tensor class to another candidate.
+Every sequence in \(\mathcal B\) has a pointwise convergent subsequence with limit in \(\mathcal B\).
 \end{lemma}
 \begin{proof}
 Recall first why a sequence in a closed bounded real interval has a convergent subsequence. Bisect the interval and retain a closed half containing infinitely many terms. Repeat. The retained intervals have lengths tending to zero and a common point by completeness of \(\R\). Choosing increasing indices with a term in each successive interval gives convergence to that point. A singleton interval is immediate.
 
-Write the candidates as \(x^{(n)}=(x^{(n)}_1,x^{(n)}_2,\ldots)\). Apply this argument to the first coordinates in \([1,R_1]\), and let \(I_1\) be the infinite index set of a convergent subsequence. Among those indices choose an infinite subset \(I_2\subseteq I_1\) on which the second coordinates converge. Continue, obtaining nested infinite sets \(I_1\supseteq I_2\supseteq\cdots\).
+Write the sequence as \(x^{(n)}=(x^{(n)}_1,x^{(n)}_2,\ldots)\). Apply this argument to the first coordinates in \([1,R_1]\), and let \(I_1\) be the infinite index set of a convergent subsequence. Among those indices choose an infinite subset \(I_2\subseteq I_1\) on which the second coordinates converge. Continue, obtaining nested infinite sets \(I_1\supseteq I_2\supseteq\cdots\).
 
-Choose increasing indices \(n_k\in I_k\). For any fixed \(j\), all indices \(n_k\) with \(k\ge j\) belong to \(I_j\). Therefore \(x_j^{(n_k)}\) converges. Call its limit \(x_j\). Since \([1,R_j]\) is closed, \(x_j\) belongs to that interval. This produces one candidate \(x\) and one subsequence working for every coordinate.
+Choose increasing indices \(n_k\in I_k\). For any fixed \(j\), all indices \(n_k\) with \(k\ge j\) belong to \(I_j\). Therefore \(x_j^{(n_k)}\) converges. Call its limit \(x_j\). Since \([1,R_j]\) is closed, \(x_j\) belongs to that interval. This produces one element \(x\in\mathcal B\) and one subsequence working for every coordinate.
 \end{proof}
 
 The word \emph{pointwise} describes this convergence: for each fixed tensor the numbers converge. There is no assertion that convergence is uniform over all tensors. One may express this notion with the metric
@@ -192,20 +233,24 @@ If \(T\preceq U\), every \(n\) satisfies
 \(\varphi_n(T)\le\varphi_n(U)\), so the same weak inequality holds in the limit. These arguments apply to every pair. The subsequence assertion follows from Lemma~\ref{lem:l15_diagonal}.
 \end{proof}
 
-The crucial feature is that each rule involves only finitely many evaluations and is preserved under limits. For example, \(x_c=x_ax_b\) and \(x_a\le x_b\) are closed conditions on the candidates. Strict inequalities need not survive a limit.
+The crucial feature is that each rule involves only finitely many evaluations and is preserved under limits. For example, \(x_c=x_ax_b\) and \(x_a\le x_b\) are closed conditions on \(\mathcal B\). Strict inequalities need not survive a limit.
 
 \section{What compactness actually lets us construct}
 
-Call a condition on \(\mathcal B\) \emph{closed} if a pointwise limit of candidates satisfying it also satisfies it. All conditions used below are equalities or weak inequalities of continuous expressions in finitely many coordinates, so this property can be checked directly.
+\begin{definition}[Closed conditions and the finite-intersection property]\label{def:l15_closed_conditions}
+A condition on \(\mathcal B\) is \emph{closed} if its solution set contains the pointwise limit of every convergent sequence in that set. A family of subsets has the \emph{finite-intersection property} if the intersection of every finite subfamily is nonempty.
+\end{definition}
+
+The closed conditions used below are equalities or weak inequalities of continuous expressions in finitely many coordinates.
 
 \begin{theorem}[Countable finite-feasibility principle]\label{thm:l15_fip}
-Let \(C_1,C_2,\ldots\) be closed conditions on the candidates. Suppose every finite initial list \(C_1,\ldots,C_N\) has a simultaneous solution in \(\mathcal B\). Then all the conditions have a simultaneous solution in \(\mathcal B\).
+Let \(C_1,C_2,\ldots\) be closed conditions on \(\mathcal B\). Suppose every finite initial list \(C_1,\ldots,C_N\) has a simultaneous solution in \(\mathcal B\). Then all the conditions have a simultaneous solution in \(\mathcal B\).
 \end{theorem}
 \begin{proof}
-For each \(N\), choose a candidate \(x^{(N)}\) satisfying the first \(N\) conditions. Extract a pointwise convergent subsequence \(x^{(N_k)}\), with \(N_k\to\infty\), by Lemma~\ref{lem:l15_diagonal}. Fix \(j\). For all sufficiently large \(k\), we have \(N_k\ge j\), so \(x^{(N_k)}\) satisfies \(C_j\). Closedness implies that its limit satisfies \(C_j\). Since \(j\) was arbitrary, the same limit satisfies every condition.
+For each \(N\), choose \(x^{(N)}\in\mathcal B\) satisfying the first \(N\) conditions. Extract a pointwise convergent subsequence \(x^{(N_k)}\), with \(N_k\to\infty\), by Lemma~\ref{lem:l15_diagonal}. Fix \(j\). For all sufficiently large \(k\), we have \(N_k\ge j\), so \(x^{(N_k)}\) satisfies \(C_j\). Closedness implies that its limit satisfies \(C_j\). Since \(j\) was arbitrary, the same limit satisfies every condition.
 \end{proof}
 
-Equivalently, if \(F_j\subseteq\mathcal B\) is the solution set of \(C_j\), the hypothesis says that every finite intersection of the \(F_j\)'s is nonempty, and the conclusion says their full intersection is nonempty. This is the \emph{finite-intersection property}. The preceding proof establishes it here without an uncountable product theorem.
+Equivalently, if \(F_j\subseteq\mathcal B\) is the solution set of \(C_j\), the finite-intersection property implies that \(\bigcap_jF_j\ne\varnothing\). The preceding proof establishes this implication here without an uncountable product theorem.
 
 \paragraph{Why this is compactness in the usual sense.}
 A basic neighborhood specifies open intervals for finitely many coordinates and leaves the others unrestricted. Neighborhoods with rational endpoints form a countable family, and every open neighborhood contains one of them around each of its points. Given any open cover of \(\mathcal B\), for each such basic neighborhood contained in a member of the cover choose one containing member. These choices form a countable subcover, since every point has an appropriate basic neighborhood. If no finite part of that subcover covered \(\mathcal B\), the complements of its successive finite unions would be nonempty closed sets with the finite-intersection property. Theorem~\ref{thm:l15_fip} would give a point outside the entire subcover, a contradiction. Thus every open cover has a finite subcover. This also proves the finite-intersection statement for arbitrary families of closed sets, by taking complements. The spectrum is a closed subset by Proposition~\ref{prop:l15_closed}, so it too is compact.
@@ -233,7 +278,8 @@ These are existence arguments. They do not identify a preferred subsequence, pro
 
 \section{Where Strassen's comparison theorem enters}
 
-For a nonzero tensor, define its asymptotic rank by
+Recall the \hyperref[def:l13_asymptotic_rank]{asymptotic rank}
+of a nonzero tensor:
 \[
  \widetilde R(T)=\lim_{n\to\infty}R(T^{\otimes n})^{1/n}.
 \]
@@ -245,11 +291,13 @@ The limit exists because \(\log R(T^{\otimes(n+m)})\) is at most
 \]
 Regularization gives \(\widetilde R(T^{\otimes m})=\widetilde R(T)^m\), by taking a subsequence of the defining limit. It does not by itself give multiplicativity for two different tensors.
 
-Write \(T\preceq_{\mathrm{as}}U\) if there are positive integers \(k_n\), with \(\log k_n/n\to0\), such that
+\begin{definition}[Asymptotic restriction]\label{def:l15_asymptotic_restriction}
+For nonzero tensors \(T,U\) with the same factor labels, write \(T\preceq_{\mathrm{as}}U\) if there are positive integers \(k_n\), with \(\log k_n/n\to0\), such that
 \[
  T^{\otimes n}\preceq\bigoplus_{j=1}^{k_n}U^{\otimes n}
  \quad\hbox{for every }n\ge1.
 \]
+\end{definition}
 This comparison uses exact linear maps on each power. The extra allowance is a subexponential number of direct copies, not an error in the tensor coefficients.
 
 \begin{deepinput}[Strassen's converse]\label{deep:l15_strassen}
@@ -261,8 +309,14 @@ For nonzero rational tensors with the same labelled factors,
 \]
 \end{deepinput}
 
-The forward implication is elementary: applying \(\varphi\) gives
-\(\varphi(T)^n\le k_n\varphi(U)^n\), and taking \(n\)th roots proves the inequality. The converse is the imported part of Strassen's theorem; see \cite{Strassen} and \cite[Theorem 3.22]{WigdersonZuiddam}. Neither compactness nor the existence of flattening examples proves it.
+The forward implication is elementary: applying the
+\hyperref[def:l15_spectral]{spectral point} \(\varphi\) gives
+\(\varphi(T)^n\le k_n\varphi(U)^n\), and taking \(n\)th roots
+proves the inequality. The converse is the imported part of
+Strassen's theorem; see \cite{Strassen} and
+\href{https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf#page=39}{Theorem 3.22 of Wigderson--Zuiddam}
+\cite{WigdersonZuiddam}. Neither compactness nor the existence of
+flattening examples proves it.
 
 \begin{corollary}[Asymptotic rank as a maximum]\label{cor:l15_rankdual}
 For every nonzero rational tensor,
@@ -279,11 +333,15 @@ Strassen's converse gives integers \(k_n\) of subexponential growth with
 \[
  R(T^{\otimes mn})\le k_n a_m^n.
 \]
-Indeed the supply is a direct sum of diagonal tensors, hence a diagonal of dimension \(k_na_m^n\). Take \(n\)th roots and let \(n\to\infty\), obtaining
+Indeed the tensor on the right of this restriction is a direct sum of diagonal tensors, hence a diagonal of dimension \(k_na_m^n\). Take \(n\)th roots and let \(n\to\infty\), obtaining
 \(\widetilde R(T)^m\le a_m\). Now let \(m\to\infty\); since \(M\ge1\), we have \(\lceil M^m\rceil^{1/m}\to M\). Thus \(\widetilde R(T)\le M\).
 \end{proof}
 
-The maximum formula is also \cite[Theorem 3.25]{WigdersonZuiddam}. A maximizing spectral point can depend on \(T\). Taking separate maxima on two tensors therefore does not turn their asymptotic ranks into an automatically multiplicative assignment.
+The maximum formula is also
+\href{https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf#page=40}{Theorem 3.25 of Wigderson--Zuiddam}
+\cite{WigdersonZuiddam}. A maximizing spectral point can depend on
+\(T\). The separate-maxima argument therefore does not prove
+multiplicativity of asymptotic rank.
 
 The distinction between exact and asymptotic comparison is concrete. Example~\ref{eg:l13_w} gives a three-factor tensor \(W\) with rank three and asymptotic rank two. Every spectral point satisfies
 \(\varphi(W)\le2=\varphi(D_3(2))\), so \(W\preceq_{\mathrm{as}}D_3(2)\). Yet \(W\not\preceq D_3(2)\), since a restriction of that diagonal has rank at most two.

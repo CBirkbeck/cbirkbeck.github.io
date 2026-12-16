@@ -1,9 +1,10 @@
 \chapter{Constructing the local additive functionals}\label{chap:l18}
 
 The height obstruction from the previous lecture concerns one specially
-chosen structural functional \(\Phi\). We now turn it into local
-measurements. There are two distinct operations. First, we allow a
-tensor to be written as a sum and minimize the cost of that description.
+chosen structural functional \(\Phi\). We now construct local
+functionals from it. There are two distinct operations. First, we
+take an infimum of explicit bounds over all finite decompositions
+of a tensor as a sum.
 Second, we pass to large powers. This produces a useful bound \(p_v\),
 but does not by itself make that bound additive on products.
 Exact additivity will come from differentiating a function of several
@@ -24,26 +25,32 @@ arbitrary spectral functional. Fix a place \(v\) and a real number
 \(\lambda>0\). Initially all tensor coefficients and maps lie in \(K\).
 Extension to the completion \(K_v\) comes in the next lecture.
 
-Let \(S\) be a finite nonempty set of factor positions, and write
+\begin{definition}[The initial local bound]\label{def:l18_initial}
+Let \(S\subset\R^2\) be a finite nonempty set of factor positions.
+Write
 \[
  W=\Delta(S),\qquad w=W+\lambda>0.
 \]
-Here \(\Delta(S)\) is half the perimeter of its convex hull, with
-a segment counted twice. In particular \(W=0\) for a singleton.
-Recall that \(F_v\) is the Euclidean coefficient norm at an infinite
-place and the maximum coefficient norm at a finite place. For both,
+Here \(\Delta(S)\) is the
+\hyperref[def:l03_half_perimeter]{half-perimeter of the convex hull},
+with a segment counted twice. In particular \(W=0\) for a singleton.
+Using the \hyperref[def:l17_local_norm]{local coefficient norm},
+define, for a nonzero tensor \(T\) in specified bases,
+\[
+ c_v(T)=\Phi(T)+\lambda\log F_v(T).
+\]
+Set \(c_v(0)=-\infty\).
+\end{definition}
+
+Both coefficient norms satisfy
 \[
  F_v(T\otimes U)=F_v(T)F_v(U),\qquad
  F_v(T+U)\le F_v(T)+F_v(U).
 \]
 At a finite place the stronger maximum bound also holds.
 
-For a nonzero tensor define
-\[
- c_v(T)=\Phi(T)+\lambda\log F_v(T).
-\]
-This is a definition of an upper bound, not yet a construction of
-the desired additive local functional. It is additive on tensor
+The function \(c_v\) is an initial upper bound for the local
+functional that we seek. It is additive on tensor
 products, since both terms are. On an ordinary sum it can increase
 for two reasons: \(\Phi\) can pay \(W\log M\) for \(M\) equal-value
 terms, and the triangle inequality can pay another
@@ -51,7 +58,7 @@ terms, and the triangle inequality can pay another
 It is not the sharper direct-sum parameter that will eventually be
 proved at infinity.
 
-For real \(a_1,\ldots,a_m\), abbreviate
+Recall the abbreviation from Definition~\ref{def:l17_logsum}:
 \[
  \operatorname{soft}_w(a_1,\ldots,a_m)
        =w\log\left(\sum_{i=1}^m e^{a_i/w}\right).
@@ -62,7 +69,7 @@ sum of positive numbers.
 
 \section{Minimizing over decompositions}
 
-\begin{definition}\label{def:l18_cost}
+\begin{definition}[Infimum over finite decompositions]\label{def:l18_cost}
 For \(T\ne0\), set
 \[
  r_v(T)=\inf_{T=\sum_{i=1}^m T_i}
@@ -73,9 +80,10 @@ tensor spaces and bases as \(T\). Zero summands are omitted.
 Set \(r_v(0)=-\infty\). We suppress \(v\) when no confusion is possible.
 \end{definition}
 
-These are ordinary sums of coefficient arrays. They are different
-from direct sums, which put the terms into separate blocks at every
-position. A decomposition need not consist of simple tensors.
+These are ordinary sums in one tensor product of vector spaces.
+The \hyperref[def:l15_operations]{direct sum of tensors} instead
+enlarges each factor space. A decomposition in
+Definition~\ref{def:l18_cost} need not consist of simple tensors.
 
 \begin{proposition}\label{prop:l18_rbounds}
 For nonzero tensors, and for \(a\in K^\times\),
@@ -136,13 +144,22 @@ This comparison of two descriptions does not yet determine the infimum.
 
 \section{Regularization: the value per copy}
 
+\begin{definition}[Regularized local bound]\label{def:l18_regularized}
+For a nonzero tensor \(T\), define
+\[
+ p_v(T)=\inf_{n\ge1}\frac{r_v(T^{\otimes n})}{n},
+\]
+where \(r_v\) is the infimum in Definition~\ref{def:l18_cost}.
+Set \(p_v(0)=-\infty\).
+\end{definition}
+
 \begin{proposition}\label{prop:l18_regularization}
-For \(T\ne0\), the limit
+For \(T\ne0\), the sequence converges to this infimum:
 \[
  p_v(T)=\lim_{n\to\infty}\frac{r_v(T^{\otimes n})}{n}
-       =\inf_{n\ge1}\frac{r_v(T^{\otimes n})}{n}
+       =\inf_{n\ge1}\frac{r_v(T^{\otimes n})}{n}.
 \]
-exists and is finite. It satisfies
+The value is finite and satisfies
 \[
 \begin{gathered}
  \lambda\log F_v(T)\le p_v(T)\le c_v(T),\\
@@ -153,9 +170,6 @@ exists and is finite. It satisfies
 \]
 In particular \(p_v(a)=\lambda\log|a|_v\) on scalars.
 \end{proposition}
-
-We also set \(p_v(0)=-\infty\), so estimates with zero output
-are automatic.
 
 \begin{proof}
 Write \(a_n=r_v(T^{\otimes n})\) and \(a_0=0\).
@@ -256,6 +270,8 @@ on which \(L\) acts as the identity. Then
  p_v((L\otimes\id)T)
  \le p_v(T)+a+\lambda\log\lVert L\rVert_v.
 \]
+The norm \(\lVert L\rVert_v\) is the operator norm from
+Definition~\ref{def:l05_contraction}, for the specified coefficient norms.
 \end{proposition}
 
 \begin{proof}
@@ -268,7 +284,8 @@ Discard any zero outputs and use the converse of
 \cref{lem:l18_short}.
 \end{proof}
 
-In particular, a map at one point has \(a=0\), and a contraction
+In particular, a map at one point has \(a=0\), and a
+\hyperref[def:l05_contraction]{norm contraction}
 there cannot increase \(p_v\). Movement of a factor inherits its
 structural distance bound. The phrase \emph{uniform increase}
 is important: the estimate must still hold after other tensors
@@ -276,9 +293,10 @@ have been multiplied onto the input.
 
 \section{Which local assignments are permitted?}
 
-\begin{definition}\label{def:l18_admissible}
-On tensors placed in \(S\), an \emph{admissible local functional}
-is a finite real-valued assignment \(P\) on nonzero tensors, with
+\begin{definition}[Admissible local functional]\label{def:l18_admissible}
+Keep \(K,v,\lambda,\Phi,S\) fixed as above. An admissible local
+functional on tensors over \(K\) placed in \(S\) is a finite
+real-valued assignment \(P\) on nonzero tensors, with
 \(P(0)=-\infty\), satisfying:
 \begin{enumerate}
 \item \(P(T\otimes U)=P(T)+P(U)\), and
@@ -316,15 +334,21 @@ tensor. Existence still requires consistency of all the constraints.
 
 \section{Varying several tensor exponents}
 
-Take a finite list of nonzero tensors \(A_1,\ldots,A_l\).
-For a vector of nonnegative integers \(m=(m_1,\ldots,m_l)\), put
+\begin{definition}[The function of tensor exponents]\label{def:l18_exponents}
+Fix a finite list of nonzero tensors \(A_1,\ldots,A_l\), on the
+same set of factor positions. For \(m\in\Z_{\ge0}^l\), set
 \[
  q(m)=p_v\left(\bigotimes_{i=1}^{l}A_i^{\otimes m_i}\right).
 \]
-Homogeneity on powers gives a well-defined extension to rational
-exponents: clear a common denominator, evaluate, then divide by
-that denominator. These exponents describe numerical values;
-we are not defining fractional tensor powers.
+For \(x\in\Q_{\ge0}^l\), choose an integer \(d\ge1\) such that
+\(dx\in\Z_{\ge0}^l\), and set \(q(x)=q(dx)/d\).
+The zeroth tensor power is the scalar \(1\), so \(q(0)=0\).
+\end{definition}
+
+Homogeneity on powers shows that the definition is independent of
+\(d\): any two choices may be compared using a common multiple.
+Only the numerical function \(q\) has been extended; no fractional
+tensor power is being defined.
 
 Choose a nonzero coefficient \(a_i\) of each \(A_i\), and let
 \(e_i\) be the \(i\)th coordinate vector. Product subadditivity
@@ -347,7 +371,14 @@ It is positively homogeneous and subadditive:
 \]
 These imply convexity, since
 \(q(tx+(1-t)y)\le tq(x)+(1-t)q(y)\) for \(0\le t\le1\).
-Such a function is called \emph{sublinear}.
+\begin{definition}[Sublinear function and supporting linear form]
+\label{def:l18_sublinear}
+A real function \(q\) on \(\R_{\ge0}^l\) is sublinear if
+\(q(tx)=tq(x)\) for \(t\ge0\), and
+\(q(x+y)\le q(x)+q(y)\). A linear form \(\ell:\R^l\to\R\)
+supports \(q\) at \(x\) if \(\ell(y)\le q(y)\) for every
+\(y\in\R_{\ge0}^l\), with equality at \(y=x\).
+\end{definition}
 
 \begin{deepinput}[The real-analysis fact used here]\label{deep:l18_diff}
 A finite convex Lipschitz function on an open convex subset of
@@ -384,10 +415,14 @@ product represented by \(x\).
 \subsection*{The derivative for an ordinary sum}
 
 The remaining condition is nonlinear. Suppose \(C=A+B\ne0\).
-Let
+
+\begin{definition}[Binary entropy function]\label{def:l18_entropy}
+For \(0\le t\le1\), define
 \[
  H(t)=-t\log t-(1-t)\log(1-t),\qquad 0\log0=0 .
 \]
+\end{definition}
+
 This explicit function appears because binomial coefficients count
 the words in an expansion. Expanding a large power of \(A+B\),
 grouping by the number of \(A\)'s, and applying the ordinary-sum
@@ -430,16 +465,25 @@ zero partial sums can be omitted.
 \section{From finite lists to a functional on every tensor}
 
 \begin{theorem}[The local envelope]\label{thm:l18_envelope}
-For every nonzero tensor \(T\) on \(S\),
+For every nonzero tensor \(T\) on \(S\), the
+\hyperref[def:l18_regularized]{regularized bound} satisfies
 \[
  p_v(T)=\max_{P\text{ admissible}}P(T).
 \]
-The admissible \(P\)'s form one compact family used for all tensors.
+The \hyperref[def:l18_admissible]{admissible} \(P\)'s form one
+compact family used for all tensors.
 The member attaining the maximum may depend on \(T\).
 \end{theorem}
 
+This is the source's
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L1579-L1650}{lemma on additive local functionals for mixed products}.
+The definition of \(r_v\), the regularization, and the short
+decomposition argument appear
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L1503-L1569}{immediately before that lemma}.
+
 \begin{proof}
-Fix a target \(T\) and any finite collection of the desired conditions.
+Fix a nonzero tensor \(T\) and any finite collection of the conditions
+in Definition~\ref{def:l18_admissible}.
 Put every tensor occurring in these conditions, and \(T\), into
 the exponent list. Gradients at interior differentiability points
 satisfy all its product identities, map inequalities and ordinary-sum
@@ -450,7 +494,7 @@ Let differentiability points approach \(e_T\) from the interior.
 Since \(q(e_T)=p_v(T)\) and \(g\cdot x=q(x)\), boundedness of the
 other gradient coordinates implies \(g_T\to p_v(T)\).
 Take a convergent subsequence of these finite gradient vectors.
-The closed constraints persist, and the target value is attained.
+The closed constraints persist, and the value at \(T\) is attained.
 Every finite set of constraints, together with
 \(P(T)=p_v(T)\), is therefore consistent.
 
@@ -459,7 +503,7 @@ all constraints at once. Equivalently, enumerate the constraints,
 choose coordinate assignments satisfying the first \(n\), and
 take a diagonal limit. Bounds with arbitrary real constants can
 be imposed using rational upper approximations. This constructs
-an admissible \(P\) attaining the target value.
+an admissible \(P\) attaining \(p_v(T)\).
 The reverse inequality \(P(T)\le p_v(T)\) is part of admissibility.
 \end{proof}
 

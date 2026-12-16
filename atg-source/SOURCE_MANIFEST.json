@@ -1,146 +1,249 @@
 {
   "teaching_edition_date": "2026-12-16",
   "repository": "https://github.com/openai/math",
-  "note": "These hashes identify the retrieved LaTeX bytes used while preparing the teaching edition. The linked main branch may subsequently change. Original preprints are linked, not bundled. This manifest is source provenance, not an assertion that the full preprint proofs or associated formalizations were independently verified.",
+  "note": "The pinned repository revision and byte hashes identify the primary sources used to check the teaching edition. Earlier retrieval hashes are retained separately where their local copies included an extra trailing blank line. Original research papers are linked, not bundled. The checks concern the accuracy of definitions, quoted hypotheses, normalizations, and deductions in these notes; they are not an independent verification of every research proof or formalization.",
   "sources": [
     {
       "title_directory": "Arithmetic-tensor-geometry-December-11-2026",
-      "source_url": "https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex",
-      "pdf_url": "https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
-      "retrieved_source_sha256": "a09677d12a05168128ce185930d25b163bc425d085b3f405cf2ca1f966d4caa9",
-      "git_blob_sha1_of_retrieved_bytes": "a7610567891be377adc6d3296f89909a6d3f34cc"
+      "source_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex",
+      "pdf_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+      "retrieved_source_sha256": "e2535996d9b9d318fd527f56fff8e0480a20027220c37a196bc02f98a44dee23",
+      "git_blob_sha1_of_retrieved_bytes": "0a77d073455e0aad605714aed0fc009598b633a6",
+      "earlier_retrieval": {
+        "retrieved_source_sha256": "a09677d12a05168128ce185930d25b163bc425d085b3f405cf2ca1f966d4caa9",
+        "git_blob_sha1_of_retrieved_bytes": "a7610567891be377adc6d3296f89909a6d3f34cc"
+      },
+      "retrieved_on": "2026-12-16",
+      "source_line_count": 8156
     },
     {
       "title_directory": "Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026",
-      "source_url": "https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex",
-      "pdf_url": "https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
-      "retrieved_source_sha256": "1a985f41608272b77087bb5d038bdd914c85e29d4e190b04ffe0344b471aaf33",
-      "git_blob_sha1_of_retrieved_bytes": "8b0a667db861266ff8aed5f8c08a94569b4a52e7"
+      "source_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex",
+      "pdf_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+      "retrieved_source_sha256": "d64a5cd89ef50873c2619a3e85d5bc05fe3cc1f5b1ad7ab1a95e39b751949f9c",
+      "git_blob_sha1_of_retrieved_bytes": "c9f3e651efefe398c041b98ee0825b394d040f81",
+      "earlier_retrieval": {
+        "retrieved_source_sha256": "1a985f41608272b77087bb5d038bdd914c85e29d4e190b04ffe0344b471aaf33",
+        "git_blob_sha1_of_retrieved_bytes": "8b0a667db861266ff8aed5f8c08a94569b4a52e7"
+      },
+      "retrieved_on": "2026-12-16",
+      "source_line_count": 16844
     },
     {
       "title_directory": "The-abc-conjecture-December-11-2026",
-      "source_url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex",
-      "pdf_url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
-      "retrieved_source_sha256": "27ecf0661fa369d4a019c728c6fd9eaec2765c0366b026ca707dec271ac7033f",
-      "git_blob_sha1_of_retrieved_bytes": "3509d9f007fe11e93ed03c63ffc331efe35ed82e"
+      "source_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/build/main.tex",
+      "pdf_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+      "retrieved_source_sha256": "107a60261f60a2e39ff4b4d6e007b571ad4a49a0401e7a17bc237d619539a4a7",
+      "git_blob_sha1_of_retrieved_bytes": "c6e8f56d4b1fc5666b332365ca69c2824d4130ac",
+      "earlier_retrieval": {
+        "retrieved_source_sha256": "27ecf0661fa369d4a019c728c6fd9eaec2765c0366b026ca707dec271ac7033f",
+        "git_blob_sha1_of_retrieved_bytes": "3509d9f007fe11e93ed03c63ffc331efe35ed82e"
+      },
+      "retrieved_on": "2026-12-16",
+      "source_line_count": 7129
     },
     {
       "title_directory": "The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026",
-      "source_url": "https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex",
-      "pdf_url": "https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf",
-      "retrieved_source_sha256": "b2bb46340fa8c89b0e80d0f37cac296c98f776544ff659bc133e64dc732776c8",
-      "git_blob_sha1_of_retrieved_bytes": "a3b9c6d5a00d9be20125d047983d39aec2871ee6"
+      "source_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex",
+      "pdf_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf",
+      "retrieved_source_sha256": "7231eac3da04b6f8792231b635667fc9b011441e90845778a89990e4068f2916",
+      "git_blob_sha1_of_retrieved_bytes": "d2783a3cb8cda729d9eec750c3a06c4036ba12ce",
+      "earlier_retrieval": {
+        "retrieved_source_sha256": "b2bb46340fa8c89b0e80d0f37cac296c98f776544ff659bc133e64dc732776c8",
+        "git_blob_sha1_of_retrieved_bytes": "a3b9c6d5a00d9be20125d047983d39aec2871ee6"
+      },
+      "retrieved_on": "2026-12-16",
+      "source_line_count": 11823
     },
     {
       "title_directory": "Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026",
-      "source_url": "https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex",
-      "pdf_url": "https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
-      "retrieved_source_sha256": "7a138941f350d68694078263c114d208ccfd289a6ac5c7c5a9a12ca876b03abd",
-      "git_blob_sha1_of_retrieved_bytes": "e2cac06a268c0ad51463276b4fad19ae5542aa9f"
+      "source_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex",
+      "pdf_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
+      "retrieved_source_sha256": "b507d86018d62f14a63517cbb3b10284c5fc2755fc0f7c8f7f6db2e27f47123a",
+      "git_blob_sha1_of_retrieved_bytes": "4db3eaad8ae5815550a79cc4557238422d28d919",
+      "earlier_retrieval": {
+        "retrieved_source_sha256": "7a138941f350d68694078263c114d208ccfd289a6ac5c7c5a9a12ca876b03abd",
+        "git_blob_sha1_of_retrieved_bytes": "e2cac06a268c0ad51463276b4fad19ae5542aa9f"
+      },
+      "retrieved_on": "2026-12-16",
+      "source_line_count": 9427
     },
     {
       "title_directory": "Beals-conjecture-and-primes-of-order-three-December-14-2026",
-      "source_url": "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex",
-      "pdf_url": "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
-      "retrieved_source_sha256": "e2d1acfe3c7f420794f0148f71fd1bfaca6c147a5ce09050b3a6293e573d6446",
-      "git_blob_sha1_of_retrieved_bytes": "998753c8ad27b26b85f9ad225e5a6b05d13483f9"
+      "source_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex",
+      "pdf_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
+      "retrieved_source_sha256": "186ac2dc0717c50f642fd5b5fdaaec4adc0c780364b2fba8fad68e2726288c8a",
+      "git_blob_sha1_of_retrieved_bytes": "45b9668f2eb9f6341586a3dc16d1b65d7ddaf8f5",
+      "earlier_retrieval": {
+        "retrieved_source_sha256": "e2d1acfe3c7f420794f0148f71fd1bfaca6c147a5ce09050b3a6293e573d6446",
+        "git_blob_sha1_of_retrieved_bytes": "998753c8ad27b26b85f9ad225e5a6b05d13483f9"
+      },
+      "retrieved_on": "2026-12-16",
+      "source_line_count": 3928
     },
     {
       "title_directory": "Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026",
-      "source_url": "https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex",
-      "pdf_url": "https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf",
-      "retrieved_source_sha256": "31f6316ab87add65974d20966aa055f6fc3b33abd966df0724672e0b26444a79",
-      "git_blob_sha1_of_retrieved_bytes": "68ccb7f82f2c2312f38c4374e494ab246d061b87"
+      "source_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex",
+      "pdf_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf",
+      "retrieved_source_sha256": "4d673ba425def965b955bb45a11b4313a7dc436b6a56e2169c65fb58eb5eb98e",
+      "git_blob_sha1_of_retrieved_bytes": "35e2df39e877a246ec713b755ec3d49077cfd6c3",
+      "earlier_retrieval": {
+        "retrieved_source_sha256": "31f6316ab87add65974d20966aa055f6fc3b33abd966df0724672e0b26444a79",
+        "git_blob_sha1_of_retrieved_bytes": "68ccb7f82f2c2312f38c4374e494ab246d061b87"
+      },
+      "retrieved_on": "2026-12-16",
+      "source_line_count": 17332
     },
     {
       "title_directory": "Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026",
-      "source_url": "https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex",
-      "pdf_url": "https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf",
-      "retrieved_source_sha256": "f97917eb64b67c791e19f1403d3e630809870e480a546954b447e1f7bc6ea0da",
-      "git_blob_sha1_of_retrieved_bytes": "77e08a789dc939db949bbdc35768a1b43c93c991"
+      "source_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex",
+      "pdf_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf",
+      "retrieved_source_sha256": "78ff160248ae96732f1a6a4c3867ff9fd77dc1ef1d1c607d367c2d4595332d98",
+      "git_blob_sha1_of_retrieved_bytes": "440a38e44279db31aef0cc1d03dd94debf1e7a81",
+      "earlier_retrieval": {
+        "retrieved_source_sha256": "f97917eb64b67c791e19f1403d3e630809870e480a546954b447e1f7bc6ea0da",
+        "git_blob_sha1_of_retrieved_bytes": "77e08a789dc939db949bbdc35768a1b43c93c991"
+      },
+      "retrieved_on": "2026-12-16",
+      "source_line_count": 12281
     },
     {
       "title_directory": "Schanuels-conjecture-December-11-2026",
-      "source_url": "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/build/main.tex",
-      "pdf_url": "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+      "source_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Schanuels-conjecture-December-11-2026/build/main.tex",
+      "pdf_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
       "retrieved_source_sha256": "218a8c9d38e1e45471a53dfa1a6af6c65a326044dfc7270b7ccad92f01df1339",
       "git_blob_sha1_of_retrieved_bytes": "9ddb079dc07683b380f3edb9236fa53b34b0eeb8",
-      "reported_github_blob_sha1": "9ddb079dc07683b380f3edb9236fa53b34b0eeb8",
-      "retrieved_on": "2026-12-16"
+      "retrieved_on": "2026-12-16",
+      "earlier_retrieval": {
+        "retrieved_source_sha256": "218a8c9d38e1e45471a53dfa1a6af6c65a326044dfc7270b7ccad92f01df1339",
+        "git_blob_sha1_of_retrieved_bytes": "9ddb079dc07683b380f3edb9236fa53b34b0eeb8",
+        "reported_github_blob_sha1": "9ddb079dc07683b380f3edb9236fa53b34b0eeb8"
+      },
+      "source_line_count": 1877
     },
     {
       "title_directory": "Monodromy-and-algebraic-relations-among-periods-December-11-2026",
-      "source_url": "https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/main.tex",
-      "pdf_url": "https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+      "source_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/main.tex",
+      "pdf_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
       "retrieved_source_sha256": "b0c0509595cf158f7e3b9b899a7c7e4a90856951845668f02911aaa53deb5bfd",
       "git_blob_sha1_of_retrieved_bytes": "0c1be1d57179eb955a60112bd16245e8c94ee281",
-      "reported_github_blob_sha1": "0c1be1d57179eb955a60112bd16245e8c94ee281",
-      "retrieved_on": "2026-12-16"
+      "retrieved_on": "2026-12-16",
+      "earlier_retrieval": {
+        "retrieved_source_sha256": "b0c0509595cf158f7e3b9b899a7c7e4a90856951845668f02911aaa53deb5bfd",
+        "git_blob_sha1_of_retrieved_bytes": "0c1be1d57179eb955a60112bd16245e8c94ee281",
+        "reported_github_blob_sha1": "0c1be1d57179eb955a60112bd16245e8c94ee281"
+      },
+      "source_line_count": 10231
     },
     {
       "title_directory": "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
-      "source_url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex",
-      "pdf_url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+      "source_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex",
+      "pdf_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
       "retrieved_source_sha256": "d954afc0f54489e16d5e16b2b3df701f89653bed99e6c6dab822b0637b6b5ccf",
       "git_blob_sha1_of_retrieved_bytes": "badaa033ae1b8c48848922d57a6ac5d4e6aaebac",
-      "reported_github_blob_sha1": "badaa033ae1b8c48848922d57a6ac5d4e6aaebac",
-      "retrieved_on": "2026-12-16"
+      "retrieved_on": "2026-12-16",
+      "earlier_retrieval": {
+        "retrieved_source_sha256": "d954afc0f54489e16d5e16b2b3df701f89653bed99e6c6dab822b0637b6b5ccf",
+        "git_blob_sha1_of_retrieved_bytes": "badaa033ae1b8c48848922d57a6ac5d4e6aaebac",
+        "reported_github_blob_sha1": "badaa033ae1b8c48848922d57a6ac5d4e6aaebac"
+      },
+      "source_line_count": 314
     },
     {
       "title_directory": "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
-      "source_url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/main.tex",
-      "pdf_url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
-      "reported_github_blob_sha1": "724e7c8cb2e5fa6f7045d4698225bab7dc5f214b",
-      "retrieved_on": "2026-12-16"
+      "source_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/main.tex",
+      "pdf_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+      "retrieved_on": "2026-12-16",
+      "earlier_retrieval": {
+        "reported_github_blob_sha1": "724e7c8cb2e5fa6f7045d4698225bab7dc5f214b"
+      },
+      "retrieved_source_sha256": "97ca6821da2c20587dda3b9a3d56f1813292b118fd198287952521a8fcb86d0a",
+      "git_blob_sha1_of_retrieved_bytes": "724e7c8cb2e5fa6f7045d4698225bab7dc5f214b",
+      "source_line_count": 44
     },
     {
       "title_directory": "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
-      "source_url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex",
-      "pdf_url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
-      "reported_github_blob_sha1": "408773173318cb2dc09b5d288d021c969b7fed76",
-      "retrieved_on": "2026-12-16"
+      "source_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex",
+      "pdf_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+      "retrieved_on": "2026-12-16",
+      "earlier_retrieval": {
+        "reported_github_blob_sha1": "408773173318cb2dc09b5d288d021c969b7fed76"
+      },
+      "retrieved_source_sha256": "46297bc9dde7ccd5e3ceccdad65b08eafde0fc269593d42835d28b8b52180243",
+      "git_blob_sha1_of_retrieved_bytes": "408773173318cb2dc09b5d288d021c969b7fed76",
+      "source_line_count": 607
     },
     {
       "title_directory": "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
-      "source_url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/ew.tex",
-      "pdf_url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
-      "reported_github_blob_sha1": "d01621a9ee40b50e75f67fb29fc972f6affb6eda",
-      "retrieved_on": "2026-12-16"
+      "source_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/ew.tex",
+      "pdf_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+      "retrieved_on": "2026-12-16",
+      "earlier_retrieval": {
+        "reported_github_blob_sha1": "d01621a9ee40b50e75f67fb29fc972f6affb6eda"
+      },
+      "retrieved_source_sha256": "c32803ed338b4a1a98aba982eda5dae4b71bdda5f6789868d7734c342da64c3c",
+      "git_blob_sha1_of_retrieved_bytes": "d01621a9ee40b50e75f67fb29fc972f6affb6eda",
+      "source_line_count": 295
     },
     {
       "title_directory": "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
-      "source_url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex",
-      "pdf_url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
-      "reported_github_blob_sha1": "0eb6c62cecf2c2efd56adab4b84eb10b47a493ee",
-      "retrieved_on": "2026-12-16"
+      "source_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex",
+      "pdf_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+      "retrieved_on": "2026-12-16",
+      "earlier_retrieval": {
+        "reported_github_blob_sha1": "0eb6c62cecf2c2efd56adab4b84eb10b47a493ee"
+      },
+      "retrieved_source_sha256": "1747ba055ba8375259d39b2f5194108efdb6ef0190f0f42094e2655047d0dde3",
+      "git_blob_sha1_of_retrieved_bytes": "0eb6c62cecf2c2efd56adab4b84eb10b47a493ee",
+      "source_line_count": 183
     },
     {
       "title_directory": "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
-      "source_url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/diagonal.tex",
-      "pdf_url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
-      "reported_github_blob_sha1": "e69332dc1b12d4c5bc4033b6a38262b9aececb09",
-      "retrieved_on": "2026-12-16"
+      "source_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/diagonal.tex",
+      "pdf_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+      "retrieved_on": "2026-12-16",
+      "earlier_retrieval": {
+        "reported_github_blob_sha1": "e69332dc1b12d4c5bc4033b6a38262b9aececb09"
+      },
+      "retrieved_source_sha256": "8b3c04de3d98467850fb17e449cd1888bd679f7986c16bc35125e9b12f12cd0e",
+      "git_blob_sha1_of_retrieved_bytes": "e69332dc1b12d4c5bc4033b6a38262b9aececb09",
+      "source_line_count": 324
     },
     {
       "title_directory": "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
-      "source_url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex",
-      "pdf_url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
-      "reported_github_blob_sha1": "9269654e26f361ff7b130ae3adcc8007db719a04",
-      "retrieved_on": "2026-12-16"
+      "source_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex",
+      "pdf_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+      "retrieved_on": "2026-12-16",
+      "earlier_retrieval": {
+        "reported_github_blob_sha1": "9269654e26f361ff7b130ae3adcc8007db719a04"
+      },
+      "retrieved_source_sha256": "917a2c4cfd3a17f2a3feadceb4a30067061e7963d140f3a0cf90aee1cab19bd1",
+      "git_blob_sha1_of_retrieved_bytes": "9269654e26f361ff7b130ae3adcc8007db719a04",
+      "source_line_count": 241
     },
     {
       "title_directory": "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
-      "source_url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/ports.tex",
-      "pdf_url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
-      "reported_github_blob_sha1": "80a62e15556f00d5b48d4260cb5559d09b50745a",
-      "retrieved_on": "2026-12-16"
+      "source_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/ports.tex",
+      "pdf_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+      "retrieved_on": "2026-12-16",
+      "earlier_retrieval": {
+        "reported_github_blob_sha1": "80a62e15556f00d5b48d4260cb5559d09b50745a"
+      },
+      "retrieved_source_sha256": "a834dff84d256a69aee8e14af69bbcbcfc77a1f011823b6bff7c1dfc2de26068",
+      "git_blob_sha1_of_retrieved_bytes": "80a62e15556f00d5b48d4260cb5559d09b50745a",
+      "source_line_count": 59
     },
     {
       "title_directory": "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
-      "source_url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/descent.tex",
-      "pdf_url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
-      "reported_github_blob_sha1": "5cb781b316dd549f789f528e639fbaba64fb5433",
-      "retrieved_on": "2026-12-16"
+      "source_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/descent.tex",
+      "pdf_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+      "retrieved_on": "2026-12-16",
+      "earlier_retrieval": {
+        "reported_github_blob_sha1": "5cb781b316dd549f789f528e639fbaba64fb5433"
+      },
+      "retrieved_source_sha256": "26867c00ed067eaa95326e15111707e203985ac9a20db4890fa0182fbb3b49ed",
+      "git_blob_sha1_of_retrieved_bytes": "5cb781b316dd549f789f528e639fbaba64fb5433",
+      "source_line_count": 246
     }
   ],
   "other_source_readings": [
@@ -152,7 +255,7 @@
     },
     {
       "title": "The matrix multiplication exponent is nine fourths",
-      "url": "https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf",
+      "url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf",
       "note": "Cited for attribution by the adelic companion, Section A7; not independently used as a proved input in these notes."
     },
     {
@@ -181,20 +284,23 @@
       "retrieved_on": "2026-12-16"
     }
   ],
-  "edition_revision": "Reorganized the twenty lectures into two parts: Arithmetic tensor geometry (1–12), then Applications to number theory (13–20). Construction of the functionals and cluster connections now precede the arithmetic applications. Lecture, exercise, solution, and cross-reference numbering updated throughout; original website links retained as redirects to the same topics. The HTML course includes a persistent light/dark theme.",
+  "edition_revision": "Two-part course retained: ATG foundations and constructions before applications. Added named Definition environments and links back to definitions; replaced vague terminology with explicit mathematical language; checked key statements against pinned primary sources and expanded source links.",
   "additional_passages_checked": [
     {
-      "source_url": "https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex",
+      "source_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex",
       "reported_github_blob_sha1": "440a38e44279db31aef0cc1d03dd94debf1e7a81",
       "sections": "J.5, determinant maxima and valuated matroids",
       "retrieved_on": "2026-12-16",
-      "note": "Specific passages checked in the current repository version; the earlier full-file hash above records the previous retrieval."
+      "note": "The passage and the full source file were checked at the pinned repository revision; the source record above gives the matching byte hashes."
     },
     {
-      "source_url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex",
+      "source_url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex",
       "reported_github_blob_sha1": "9269654e26f361ff7b130ae3adcc8007db719a04",
       "sections": "Crossing identity and its rank bounds",
       "retrieved_on": "2026-12-16"
     }
-  ]
+  ],
+  "checked_repository_commit": "d8a83e95f2784780115951f4e26343f0de305676",
+  "checked_on": "2026-12-16",
+  "review_record": "SOURCE_REVIEW.md"
 }

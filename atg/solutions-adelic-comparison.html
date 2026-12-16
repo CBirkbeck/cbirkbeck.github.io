@@ -71,7 +71,7 @@
 <li><a href="geometric-functionals.html"><span class="nav-number">03</span><span>A geometric invariant of a placed tensor</span></a></li>
 <li><a href="arithmetic-stability.html"><span class="nav-number">04</span><span>Arithmetic stability: two kinds of error</span></a></li>
 <li><a href="adelic-comparison.html"><span class="nav-number">05</span><span>Local norms and a global tensor comparison</span></a></li>
-<li><a href="constructing-functionals.html"><span class="nav-number">06</span><span>How the tensor measurements are constructed</span></a></li>
+<li><a href="constructing-functionals.html"><span class="nav-number">06</span><span>Construction of the tensor functionals</span></a></li>
 <li><a href="spectral-construction.html"><span class="nav-number">07</span><span>Constructing spectral assignments from tensor operations</span></a></li>
 <li><a href="euclidean-construction.html"><span class="nav-number">08</span><span>From spectral points to Euclidean tensor functionals</span></a></li>
 <li><a href="arithmetic-construction.html"><span class="nav-number">09</span><span>Constructing the arithmetic comparison</span></a></li>
@@ -91,6 +91,7 @@
 </ol></section>
 <section class="nav-group"><h2>Reference and teaching</h2><ol>
 <li><a href="about.html">How to use the notes</a></li>
+<li><a href="definitions.html">Definitions</a></li>
 <li><a href="notation.html">Notation</a></li>
 <li><a href="solutions.html">Exercise solutions</a></li>
 <li><a href="teaching.html">Teaching guide</a></li>
@@ -107,7 +108,7 @@
         <article class="content" id="lecture-content">
           <p>Try the <a href="adelic-comparison.html">exercises in Lecture 5</a> before opening a solution.</p><details class="solution">
 <summary class="env-heading"><strong>Exercise 5.1.</strong></summary>
-<p class="solution-backlink"><a href="adelic-comparison.html#ex:l05_smith">Read the exercise statement</a></p><p>The least valuation of an entry at <span class="math inline">\(2\)</span> is <span class="math inline">\(1\)</span>, and <span class="math inline">\(\det M=16-24=-8\)</span> has valuation <span class="math inline">\(3\)</span>. Thus <span class="math inline">\(a_1=1\)</span> and <span class="math inline">\(a_2=2\)</span>. At every odd prime all entries are integral and the determinant is a unit, so both exponents are zero.</p>
+<p class="solution-backlink"><a href="adelic-comparison.html#ex:l05_smith">Read the exercise statement</a></p><p>Use the Smith exponents and determinantal ideals of <a href="adelic-comparison.html#def:l05_smith">Definition 5.9</a>, <a href="adelic-comparison.html#def:l05_determinantal_ideal">Definition 5.10</a>. The least valuation of an entry at <span class="math inline">\(2\)</span> is <span class="math inline">\(1\)</span>, and <span class="math inline">\(\det M=16-24=-8\)</span> has valuation <span class="math inline">\(3\)</span>. Thus <span class="math inline">\(a_1=1\)</span> and <span class="math inline">\(a_2=2\)</span>. At every odd prime all entries are integral and the determinant is a unit, so both exponents are zero.</p>
 <p>The matrix has rank two. Consequently <span class="math display">\[\Phi(M)=\log2,\qquad
             P_2(M)=\log(2^{-\lambda}+2^{-2\lambda}).\]</span> Its ordinary Euclidean coefficient norm is <span class="math inline">\(\sqrt{4+16+36+64}=\sqrt{120}\)</span>. Its maximum norm at <span class="math inline">\(2\)</span> is <span class="math inline">\(1/2\)</span>; at every odd prime its maximum norm is <span class="math inline">\(1\)</span>. Therefore <span class="math display">\[h(M)=\log\sqrt{120}-\log2
                                 =\log\sqrt{30}.\]</span> Equivalently, divide the entire matrix by <span class="math inline">\(2\)</span> to obtain primitive integer coefficients <span class="math inline">\(1,2,3,4\)</span>, whose Euclidean norm is <span class="math inline">\(\sqrt{30}\)</span>.</p>
@@ -118,12 +119,12 @@
  -\log p\,
  \frac{\sum_ja_jp^{-\lambda a_j}}{\sum_jp^{-\lambda a_j}},
  \qquad
- f'(0)=-\frac{\log p}{r}\sum_ja_j.\]</span> Thus the derivative at zero sees the average Smith exponent. For a full-rank square matrix this is <span class="math inline">\(-(\log p)v_p(\det M)/r\)</span>.</p>
+ f'(0)=-\frac{\log p}{r}\sum_ja_j.\]</span> Thus the derivative at zero is minus the average Smith exponent times <span class="math inline">\(\log p\)</span>. For a full-rank square matrix this is <span class="math inline">\(-(\log p)v_p(\det M)/r\)</span>.</p>
 <p>If <span class="math inline">\(s&gt;0\)</span> exponents are zero, their terms tend to <span class="math inline">\(1\)</span>, while all other terms tend to zero. Hence <span class="math inline">\(f(\lambda)\to\log s\)</span>. This <span class="math inline">\(s\)</span> is the rank of the reduction modulo <span class="math inline">\(p\)</span>. If all exponents are positive, the entire sum tends to zero and <span class="math inline">\(f(\lambda)\to-\infty\)</span>. More precisely, if <span class="math inline">\(a_1\)</span> is the least exponent and it occurs <span class="math inline">\(t\)</span> times, then <span class="math inline">\(f(\lambda)+\lambda a_1\log p\to\log t\)</span>.</p>
 </details>
 <details class="solution">
 <summary class="env-heading"><strong>Exercise 5.3.</strong></summary>
-<p class="solution-backlink"><a href="adelic-comparison.html#ex:l05_vector">Read the exercise statement</a></p><p>At a finite place choose a coordinate <span class="math inline">\(x_k\)</span> with <span class="math inline">\(|x_k|_p=F_p(x)\)</span>. The map <span class="math inline">\({\mathbb{Q}}_p\to{\mathbb{Q}}_p^d\)</span> sending <span class="math inline">\(z\)</span> to <span class="math inline">\(z\,x/x_k\)</span> has all entries in <span class="math inline">\({\mathbb{Z}}_p\)</span>, hence is a contraction, and sends the scalar <span class="math inline">\(x_k\)</span> to <span class="math inline">\(x\)</span>. Coordinate projection onto the <span class="math inline">\(k\)</span>th entry is also a contraction and sends <span class="math inline">\(x\)</span> back to <span class="math inline">\(x_k\)</span>. The two monotonicity inequalities give <span class="math inline">\(P_p(x)=P_p(x_k)=\lambda\log F_p(x)\)</span>.</p>
+<p class="solution-backlink"><a href="adelic-comparison.html#ex:l05_vector">Read the exercise statement</a></p><p>Use norm contractions in the sense of <a href="adelic-comparison.html#def:l05_contraction">Definition 5.4</a>. At a finite place choose a coordinate <span class="math inline">\(x_k\)</span> with <span class="math inline">\(|x_k|_p=F_p(x)\)</span>. The map <span class="math inline">\({\mathbb{Q}}_p\to{\mathbb{Q}}_p^d\)</span> sending <span class="math inline">\(z\)</span> to <span class="math inline">\(z\,x/x_k\)</span> has all entries in <span class="math inline">\({\mathbb{Z}}_p\)</span>, hence is a contraction, and sends the scalar <span class="math inline">\(x_k\)</span> to <span class="math inline">\(x\)</span>. Coordinate projection onto the <span class="math inline">\(k\)</span>th entry is also a contraction and sends <span class="math inline">\(x\)</span> back to <span class="math inline">\(x_k\)</span>. The two monotonicity inequalities give <span class="math inline">\(P_p(x)=P_p(x_k)=\lambda\log F_p(x)\)</span>.</p>
 <p>At the complex place put <span class="math inline">\(c=\lVert x\rVert_2&gt;0\)</span>. The map <span class="math inline">\(z\mapsto zx/c\)</span> is an isometry from <span class="math inline">\({\mathbb{C}}\)</span> to its image and sends the scalar <span class="math inline">\(c\)</span> to <span class="math inline">\(x\)</span>. The linear functional <span class="math display">\[y\longmapsto \frac1c\sum_j\overline{x_j}y_j\]</span> has operator norm <span class="math inline">\(1\)</span>, by Cauchy–Schwarz, and sends <span class="math inline">\(x\)</span> to <span class="math inline">\(c\)</span>. Again both inequalities give <span class="math inline">\(P_\infty(x)=\lambda\log c\)</span>.</p>
 </details>
 <details class="solution">
@@ -153,7 +154,7 @@
 </details>
 
         </article>
-        
+
         <footer class="site-footer">
           <p>Arithmetic Tensor Geometry · Lecture notes<br><span>Updated 16 December 2026</span></p>
           <div><button class="theme-system" type="button" data-theme-system hidden>Use system theme</button><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source repository</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>

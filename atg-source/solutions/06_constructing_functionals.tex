@@ -1,4 +1,4 @@
-\section{Lecture~\ref{chap:l13}: How the tensor measurements are constructed}
+\section{Lecture~\ref{chap:l13}: Construction of the tensor functionals}
 
 \begin{solution}[Exercise~\ref{ex:l13_matrix}]
 Invertible row and column operations take \(M\) to a block matrix with \(I_r\) and zeros. Coordinate projections remove the unused zero rows and columns, while inclusions put them back. Thus \(M\) and \(I_r\) are mutually restricted. Monotonicity in both directions gives
@@ -12,7 +12,7 @@ For three or more factors there is no corresponding rank normal form under separ
 \end{solution}
 
 \begin{solution}[Exercise~\ref{ex:l13_overhead}]
-Monotonicity, product multiplicativity, and direct-sum additivity give
+The spectral-point axioms in \cref{def:l13_spectral} give
 \[
  \varphi(T)^n\le k_n\varphi(U)^n.
 \]
@@ -24,7 +24,7 @@ For \(k_n=\lceil e^{0.1n}\rceil\), we have
 \(\log k_n/n\to0.1\). The conclusion is only
 \(\log\varphi(T)\le\log\varphi(U)+0.1\).
 Multiplying by the fixed structural scale \(w\) gives
-\(\Phi(T)\le\Phi(U)+0.1w\). Exponentially many alternatives can therefore contribute a nonvanishing cost per copy.
+\(\Phi(T)\le\Phi(U)+0.1w\). An exponential number of direct summands can therefore contribute a nonzero term to the bound per copy.
 \end{solution}
 
 \begin{solution}[Exercise~\ref{ex:l13_compatibility}]
@@ -80,7 +80,7 @@ The local upper bound gives \(g_v(T)\ge0\). For finite partial sums containing a
  &\le\lambda h(T).
  \end{split}
 \]
-It is important to group the differences as displayed; one should not separately sum the constant \(\Phi(T)\) over infinitely many places.
+The convergent sum groups the differences as displayed; one should not separately sum the constant \(\Phi(T)\) over infinitely many places.
 
 For a nonzero scalar \(a\), the structural value is zero,
 \(F_v(a)=|a|_v\), and the local scalar rule is

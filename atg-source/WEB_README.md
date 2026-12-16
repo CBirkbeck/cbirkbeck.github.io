@@ -14,6 +14,25 @@ exercise statements and solutions, renders TikZ diagrams as SVG, and validates
 local links and anchors. Search runs entirely in the browser against a local
 JSON index. There is no account, database, analytics service, or server code.
 
+## Definitions and source references
+
+Every definition has a descriptive name, a number, and a stable LaTeX label.
+The builder collects these into `definitions.html`, grouped by lecture, and
+checks that the index points to the corresponding definition environments.
+Definitions also appear as individual search results, linked to their labels.
+Use `\hyperref[def:label]{mathematical term}` to link a later use of a term
+back to its definition. Both the PDFs and website support these links;
+ordinary `\ref`, `\cref`, and `\eqref` references are linked as well.
+
+Research statements have citations and, where relevant, links to specific
+source passages. The OpenAI repository links are pinned to the revision
+recorded in `SOURCE_MANIFEST.json`, so a subsequent edit to a preprint does not
+silently change the source of a statement in the notes. The bibliography gives
+separate links to each paper's PDF and LaTeX source. `SOURCE_REVIEW.md` records
+the scope of the mathematical checks and the corrections made in this edition.
+
+## Colour themes
+
 The header's theme switch follows the reader's device preference until they
 choose light or dark mode. That choice is stored locally in the browser under
 `atg-theme`; the footer's **Use system theme** control removes the override.
@@ -43,6 +62,11 @@ that retain query strings and fragments, with an ordinary fallback link for
 readers who disable JavaScript. Keep the existing manifest entries unchanged
 when reordering again. Redirect pages are checked by the link validator but
 are excluded from the search index and sitemap.
+
+`site_src/legacy_anchors.json` preserves earlier section-heading fragments
+when a heading is rewritten. Each entry maps an old fragment to the current
+fragment on the same page. Explicit labels on definitions, theorems, and
+exercises should remain unchanged.
 
 ## Requirements
 
@@ -83,5 +107,5 @@ publishes the repository root through its existing Pages deployment. The root
 `.nojekyll` file keeps these pages as ordinary static files.
 
 The PDF source ZIP contains the TeX, bibliography, teaching guide, provenance,
-and exercise solutions. The website template and builder are maintained here in
-GitHub alongside them.
+source review, and exercise solutions. The website template and builder are
+maintained here in GitHub alongside them.

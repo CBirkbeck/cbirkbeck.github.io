@@ -1,7 +1,7 @@
 \section{Lecture~\ref{chap:l05}: Local norms and a global tensor comparison}
 
 \begin{solution}[Exercise~\ref{ex:l05_smith}]
-The least valuation of an entry at \(2\) is \(1\), and
+Use the Smith exponents and determinantal ideals of \cref{def:l05_smith,def:l05_determinantal_ideal}. The least valuation of an entry at \(2\) is \(1\), and
 \(\det M=16-24=-8\) has valuation \(3\). Thus \(a_1=1\) and \(a_2=2\). At every odd prime all entries are integral and the determinant is a unit, so both exponents are zero.
 
 The matrix has rank two. Consequently
@@ -27,13 +27,13 @@ The finite sum defines a smooth function at \(\lambda=0\), where \(f(0)=\log r\)
  \qquad
  f'(0)=-\frac{\log p}{r}\sum_ja_j.
 \]
-Thus the derivative at zero sees the average Smith exponent. For a full-rank square matrix this is \(-(\log p)v_p(\det M)/r\).
+Thus the derivative at zero is minus the average Smith exponent times \(\log p\). For a full-rank square matrix this is \(-(\log p)v_p(\det M)/r\).
 
 If \(s>0\) exponents are zero, their terms tend to \(1\), while all other terms tend to zero. Hence \(f(\lambda)\to\log s\). This \(s\) is the rank of the reduction modulo \(p\). If all exponents are positive, the entire sum tends to zero and \(f(\lambda)\to-\infty\). More precisely, if \(a_1\) is the least exponent and it occurs \(t\) times, then \(f(\lambda)+\lambda a_1\log p\to\log t\).
 \end{solution}
 
 \begin{solution}[Exercise~\ref{ex:l05_vector}]
-At a finite place choose a coordinate \(x_k\) with
+Use norm contractions in the sense of \cref{def:l05_contraction}. At a finite place choose a coordinate \(x_k\) with
 \(|x_k|_p=F_p(x)\). The map \(\Q_p\to\Q_p^d\) sending \(z\) to
 \(z\,x/x_k\) has all entries in \(\Z_p\), hence is a contraction, and sends the scalar \(x_k\) to \(x\). Coordinate projection onto the \(k\)th entry is also a contraction and sends \(x\) back to \(x_k\). The two monotonicity inequalities give
 \(P_p(x)=P_p(x_k)=\lambda\log F_p(x)\).

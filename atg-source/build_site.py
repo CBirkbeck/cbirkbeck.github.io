@@ -133,12 +133,26 @@ class Builder:
         self.search = []
         self.warnings = []
         self.redirects = json.loads((ROOT / "site_src/legacy_urls.json").read_text())
+        self.legacy_anchors = json.loads((ROOT / "site_src/legacy_anchors.json").read_text())
         for chapter in self.chapters:
             self.map_labels(chapter["path"], chapter["url"])
             self.map_labels(ROOT / "solutions" / chapter["path"].name, chapter["solutions"])
         for file, page in [("notation.tex", "notation.html"), ("teaching_guide.tex", "teaching.html")]:
             self.map_labels(ROOT / file, page)
         self.labels["app:solutions"] = {"number": "C", "type": "chapter", "page": "solutions.html"}
+        self.definitions = []
+        for chapter in self.chapters:
+            source = uncomment(chapter["path"].read_text())
+            pattern = r"\\begin\{definition\}(?:\[((?:[^\[\]]|\[[^\[\]]*\])*)\])?(.*?)\\end\{definition\}"
+            for match in re.finditer(pattern, source, flags=re.S):
+                name, body = match.groups()
+                keys = re.findall(r"\\label\{([^}]+)\}", body)
+                key = next((key for key in keys if self.labels.get(key, {}).get("type") == "definition"), None)
+                if key is None or not name:
+                    raise ValueError(f"A definition needs a name and label in {chapter['path'].name}")
+                self.definitions.append({"key": key, "name": plain_tex(name),
+                    "number": self.labels[key]["number"], "url": chapter["url"],
+                    "chapter": chapter["number"], "chapter_title": chapter["title"]})
 
     def map_labels(self, path, page):
         for label in re.findall(r"\\label\{([^}]+)\}", uncomment(path.read_text())):
@@ -263,6 +277,17 @@ class Builder:
         text = re.sub(pattern, env, text)
         text = re.sub(r"\\cite(?:\[([^]]*)\])?\{([^}]+)\}", self.citations, text)
         text = re.sub(r"\\(cref|Cref|eqref|ref)\{([^}]+)\}", lambda m: self.ref(*m.groups()), text)
+        # A LaTeX hyperref can point into another lecture. Resolve it through
+        # the same label map as numbered references, retaining the author's
+        # mathematical wording as the link text.
+        for match in reversed(list(re.finditer(r"\\hyperref\[([^\]]+)\]\{", text))):
+            key = match.group(1)
+            display, end = brace_arg(text, match.end() - 1)
+            info = self.labels.get(key, {})
+            if "page" not in info:
+                raise ValueError(f"Missing hyperlink destination: {key}")
+            link = r"\href{" + info["page"] + "#" + key + "}{" + display + "}"
+            text = text[:match.start()] + link + text[end:]
         # Number actual sections using their LaTeX counters; starred headings stay unnumbered.
         if not solutions:
             def section(match):
@@ -358,6 +383,15 @@ class Builder:
                 dark_image.set("class", "diagram-dark")
         if root.xpath('.//span[@class="citation"] | .//a[@data-reference]'):
             raise ValueError(f"Unresolved citation or reference in {slug}")
+        # Preserve previously published heading links when an editorial change
+        # gives a section a clearer title. Explicit theorem labels never change.
+        for old, current in self.legacy_anchors.get(slug + ".html", {}).items():
+            if root.xpath('.//*[@id=$key]', key=old):
+                continue
+            targets = root.xpath('.//*[@id=$key]', key=current)
+            if len(targets) != 1:
+                raise ValueError(f"Missing destination for historical anchor {slug}#{old}: {current}")
+            targets[0].addprevious(etree.Element("span", id=old, **{"class": "equation-anchor", "aria-hidden": "true"}))
         # On-page navigation uses the same visible headings as the document.
         headings = root.xpath(".//h2")
         if headings and not solutions:
@@ -387,7 +421,7 @@ class Builder:
                 out.append(f'<li><a href="{c["url"]}"{active}><span class="nav-number">{c["number"]:02}</span><span>{html.escape(c["title"])}</span></a></li>')
             out.append("</ol></section>")
         out.append('<section class="nav-group"><h2>Reference and teaching</h2><ol>')
-        for url, name in [("about.html", "How to use the notes"), ("notation.html", "Notation"), ("solutions.html", "Exercise solutions"), ("teaching.html", "Teaching guide"), ("references.html", "Bibliography")]:
+        for url, name in [("about.html", "How to use the notes"), ("definitions.html", "Definitions"), ("notation.html", "Notation"), ("solutions.html", "Exercise solutions"), ("teaching.html", "Teaching guide"), ("references.html", "Bibliography")]:
             active = ' class="current" aria-current="page"' if current == url else ""
             out.append(f'<li><a href="{url}"{active}>{name}</a></li>')
         out.append("</ol></section></nav>")
@@ -408,6 +442,7 @@ class Builder:
             template = re.sub(r'<nav class="page-navigation"[^>]*>\s*</nav>', "", template)
         if re.search(r"\{\{[A-Z_]+\}\}", template):
             raise ValueError(f"Unfilled template in {url}")
+        template = re.sub(r"[ \t]+\n", "\n", template)
         (self.output / url).write_text(template)
         self.pages.append(url)
         fragment = lh.fragment_fromstring(content, create_parent="div")
@@ -427,7 +462,7 @@ class Builder:
 
     def bibliography(self):
         items = re.split(r"\\bibitem\{([^}]+)\}", self.bib)[1:]
-        output = ['<ol class="bibliography">']
+        output = ['<p>The repository links refer to the source version checked on 16 December 2026. Specific passages are linked beside the statements in the lectures; the entries below link to the complete papers and their LaTeX sources.</p>', '<ol class="bibliography">']
         for key, item in zip(items[::2], items[1::2]):
             item = item.replace(r"\end{thebibliography}", "")
             body = self.convert(item, 0, "bib-" + key, strip_title=False)
@@ -435,10 +470,28 @@ class Builder:
         output.append("</ol>")
         self.write_page("references.html", "Bibliography", "\n".join(output))
 
+    def definition_index(self):
+        output = ['<p>Each link opens the numbered definition in its lecture. Later uses of a term also link back to the relevant definition. The <a href="notation.html">notation reference</a> collects the symbols used throughout the course.</p>']
+        current = None
+        for entry in self.definitions:
+            if entry["chapter"] != current:
+                if current is not None:
+                    output.append("</ul></section>")
+                current = entry["chapter"]
+                output.append(f'<section><h2>Lecture {current}. {html.escape(entry["chapter_title"])}</h2><ul>')
+            output.append(f'<li><a href="{entry["url"]}#{entry["key"]}">Definition {entry["number"]}. {html.escape(entry["name"])}</a></li>')
+        if current is not None:
+            output.append("</ul></section>")
+        self.write_page("definitions.html", "Definitions", "\n".join(output))
+        for entry in self.definitions:
+            title = f'Definition {entry["number"]}. {entry["name"]}'
+            self.search.append({"title": title, "url": entry["url"] + "#" + entry["key"],
+                "text": f'{title}. Lecture {entry["chapter"]}: {entry["chapter_title"]}.'})
+
     def home(self):
         part_count = len({c["part"] for c in self.chapters})
         exercise_count = sum(c["path"].read_text().count(r"\begin{exercise}") for c in self.chapters)
-        out = ['<div class="intro"><p class="lead">From a nonzero integer with too many prime factors to tensors, compatible numerical measurements, and their arithmetic applications.</p>',
+        out = ['<div class="intro"><p class="lead">Tensor invariants, local norms, and the product formula in number theory.</p>',
             '<p>A course for students who know linear algebra, tensor products, and introductory commutative algebra. Part I develops arithmetic tensor geometry, constructs its functionals, and explores connections with cluster pictures. Part II applies these tools to number-theory problems. Heights, local absolute values, Witt coordinates, and the comparison theorems are introduced as they are needed.</p></div>',
             f'<div class="course-facts"><span><strong>{len(self.chapters)}</strong> lectures</span><span><strong>{exercise_count}</strong> exercises with solutions</span><span><strong>{part_count}</strong> parts</span></div>',
             '<div class="hero-actions"><a class="button primary" href="arithmetic-size.html">Start with Lecture 1 <span aria-hidden="true">→</span></a><a class="button secondary" href="witt-and-jets.html">Start the applications</a></div>',
@@ -468,7 +521,7 @@ class Builder:
             '<a class="download-card" href="downloads/ATG_Student_Notes.pdf"><strong>Student notes</strong><span>All lectures and exercises · PDF</span></a>',
             '<a class="download-card" href="downloads/ATG_Lecture_Notes.pdf"><strong>Complete notes</strong><span>Teaching guide and full solutions · PDF</span></a>',
             '<a class="download-card" href="downloads/ATG_Lecture_Notes_Source.zip"><strong>LaTeX sources</strong><span>Editable sources for both editions · ZIP</span></a></div>',
-            '<p>The HTML lectures and both PDFs use the same source files. The <a href="teaching.html">teaching guide</a> suggests board work and course lengths; the <a href="solutions.html">solutions</a> are available separately so students can try the exercises first.</p>',
+            '<p>The HTML lectures and both PDFs use the same source files. Use the <a href="definitions.html">definition index</a> to revisit a mathematical term. The <a href="teaching.html">teaching guide</a> suggests board work and course lengths; the <a href="solutions.html">solutions</a> are available separately so students can try the exercises first.</p>',
             '<section class="callout"><h2>What is proved here?</h2><p>Elementary arguments are proved in full. Deeper results are labelled <strong>Imported theorem</strong>, with hypotheses and source references. The notes explain deductions from the cited research theorems; they do not independently verify every preprint proof or the associated Lean code. Worked examples and proposed connections are identified explicitly.</p><p><a href="about.html">Read the scope and teaching schedule</a> · <a href="references.html">Consult the bibliography</a></p></section>'])
         self.write_page("index.html", "Arithmetic Tensor Geometry", "\n".join(out), "overview")
 
@@ -548,6 +601,7 @@ class Builder:
         solution_index = '<span id="app:solutions"></span><p>Solutions are grouped by lecture. Each solution is folded closed until you choose to open it.</p><ol>'
         solution_index += "".join(f'<li><a href="{c["solutions"]}">{html.escape(c["title"])}</a></li>' for c in self.chapters)
         self.write_page("solutions.html", "Exercise solutions", solution_index + "</ol>")
+        self.definition_index()
         self.bibliography()
         self.write_redirects()
         (self.output / "search-index.json").write_text(json.dumps(self.search, ensure_ascii=False, separators=(",", ":")))
@@ -589,8 +643,34 @@ class Builder:
         rendered_solutions = sum(len(lh.fromstring((self.output / c["solutions"]).read_text()).xpath('.//details[@class="solution"]')) for c in self.chapters)
         if exercises != rendered_exercises or exercises != rendered_solutions:
             errors.append(f"Exercise mismatch: sources {exercises}; statements {rendered_exercises}; solutions {rendered_solutions}")
+        rendered_definitions = 0
+        definition_references = 0
+        source_passages = 0
+        definition_keys = {entry["key"] for entry in self.definitions}
+        for chapter in self.chapters:
+            doc = lh.fromstring((self.output / chapter["url"]).read_text())
+            rendered_definitions += len(doc.xpath('.//div[@class="definition"]'))
+            for href in doc.xpath('//article//a/@href'):
+                parsed = urlsplit(href)
+                if not parsed.scheme and unquote(parsed.fragment) in definition_keys:
+                    definition_references += 1
+                if parsed.netloc == "github.com" and parsed.path.startswith("/openai/math/blob/") and re.fullmatch(r"L\d+(?:-L\d+)?", parsed.fragment):
+                    source_passages += 1
+        if rendered_definitions != len(self.definitions):
+            errors.append(f"Definition mismatch: sources {len(self.definitions)}; rendered {rendered_definitions}")
+        index = lh.fromstring((self.output / "definitions.html").read_text())
+        indexed = index.xpath('//article//li/a/@href')
+        expected_index = [entry["url"] + "#" + entry["key"] for entry in self.definitions]
+        if indexed != expected_index:
+            errors.append("Definition index does not match the numbered definitions")
+        for entry in self.search:
+            parsed = urlsplit(entry["url"])
+            if parsed.path not in ids or (parsed.fragment and unquote(parsed.fragment) not in ids[parsed.path]):
+                errors.append(f'Invalid search destination: {entry["url"]}')
         report = {"pages": len(self.pages), "lectures": len(self.chapters), "exercises": rendered_exercises,
-                  "solutions": rendered_solutions, "redirects": len(self.redirects), "errors": errors}
+                  "solutions": rendered_solutions, "definitions": rendered_definitions,
+                  "definition_references": definition_references, "source_passage_links": source_passages,
+                  "redirects": len(self.redirects), "errors": errors}
         (self.work / "validation.json").write_text(json.dumps(report, indent=2) + "\n")
         print(json.dumps(report, indent=2))
         if errors:

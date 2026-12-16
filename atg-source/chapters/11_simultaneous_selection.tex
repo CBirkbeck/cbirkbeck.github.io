@@ -19,9 +19,9 @@ values using Smith forms and singular values.}
 
 Keep the fixed \(K,\Phi,\lambda\) of Lecture~\ref{chap:l18}.
 For each place let \(\mathcal A_v\) be its compact family of
-admissible local functionals, so
+\hyperref[def:l18_admissible]{admissible local functionals}, so
 \(p_v(T)=\max_{P\in\mathcal A_v}P(T)\).
-The weights \(n_v\) are those of the product formula;
+The weights \(n_v\) are those of Definition~\ref{def:l17_local_norm};
 \(\sum_{v\mid\infty}n_v=1\).
 
 \begin{proposition}\label{prop:l19_product}
@@ -110,10 +110,26 @@ the imported estimates.
 
 \subsection*{The structural value survives the parity conditions}
 
-A binary linear code is a vector subspace
-\(C\subseteq\F_2^{A}\oplus\F_2^{B}\).
-Its indicator matrix has entry one at \((a,b)\in C\) and zero
-elsewhere. If its projections have dimensions \(r_A,r_B\)
+\begin{definition}[Code tensor and cut matrix]\label{def:l19_code}
+Let \((G_i)_{i\in I}\) be a finite family of finite abelian groups,
+and let \(C\) be a subgroup of \(\prod_{i\in I}G_i\).
+For a field \(K\), give \(K^{G_i}\) the basis \((e_g)_{g\in G_i}\).
+The unsigned code tensor of \(C\) is
+\[
+ \mathbf1_C=\sum_{(g_i)\in C}\bigotimes_{i\in I}e_{g_i}
+       \in\bigotimes_{i\in I}K^{G_i}.
+\]
+The word unsigned means that its coefficients are zero or one.
+A partition \(I=A\sqcup B\) gives a cut matrix by grouping the
+factors in \(A\) as row indices and those in \(B\) as column
+indices, as in Definition~\ref{def:l15_flattening}.
+A binary linear code is a subspace \(C\subseteq\F_2^I\), the
+special case \(G_i=\F_2\).
+\end{definition}
+
+For a binary code \(C\subseteq\F_2^{A}\oplus\F_2^{B}\), its cut
+matrix has entry one at \((a,b)\in C\) and zero elsewhere.
+If its projections have dimensions \(r_A,r_B\)
 and \(\dim C=r\), then
 \[
  \rank_K(1_C)=2^{r_A+r_B-r}.
@@ -128,20 +144,25 @@ Each block has rank one, proving the formula.
 The source combines this calculation with a further theorem:
 for unsigned abelian code tensors on a Euclidean flat,
 \[
- \Phi(C)=\sqrt{\pi/2}\,
+ \Phi(\mathbf1_C)=\sqrt{\pi/2}\,
     \mathbb E_g\int_{\R}\log\rank M_{g,t}(C)\,\mathrm dt.
 \]
-Here \(g\) is a standard Gaussian vector in the plane, and
+Here \(g\) is a \hyperref[def:l16_gaussian]{standard Gaussian}
+vector in the plane, and
 \(M_{g,t}\) groups positions on the two sides of
 \(\langle x,g\rangle=t\).
-This special formula is imported from \cite[Theorem A.1]{atg};
+This special formula is imported from the
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L7006-L7042}{Gaussian cut theorem, Theorem A.1}
+of \cite{atg};
 it does not define \(\Phi\) for arbitrary tensors.
 In the parity assembly, a directional ordering of the equations
 shows that every original diagonal factor crossing a cut still
 contributes its binary dimension. Integrating gives the lower
 bound \(M_R\Phi(T)\); the tensor restrictions give the reverse
 bound. The lattice counting is part of
-\cref{deep:l19_parity}, not a consequence of dimension alone.
+\cref{deep:l19_parity}; see the
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L1682-L1784}{proof of the contribution of shared bits}
+in the companion.
 
 \subsection*{The infinite norm decreases}
 
@@ -188,10 +209,21 @@ not establish the later sharp diagonal values.
 
 \section{A finite-dimensional selection theorem}
 
-A finite probability mixture chooses objects with probabilities
-\(\theta_i\ge0\), \(\sum_i\theta_i=1\); its expected value is
-their weighted average. Thus all attainable expected vectors
-form a convex set.
+\begin{definition}[Finite probability measure and convex hull]
+\label{def:l19_finite_probability}
+For elements \(P_1,\ldots,P_r\) of a set, a finitely supported
+probability measure is an expression
+\(\mu=\sum_{i=1}^r\theta_i\delta_{P_i}\), where
+\(\theta_i\ge0\), \(\sum_i\theta_i=1\), and \(\delta_P\)
+assigns probability one to \(P\). The expectation of a real
+function \(f\) is \(\mathbb E_\mu f=\sum_i\theta_i f(P_i)\).
+The convex hull of \(E\subset\R^m\) is the set of all finite
+weighted sums \(\sum_i\theta_i x_i\) with \(x_i\in E\) and
+these probability weights.
+\end{definition}
+
+Thus expectations of finite probability measures on \(E\) give
+exactly its convex hull.
 
 \begin{lemma}[The separation alternative]\label{lem:l19_separation}
 Let \(D\subset\R^m\) be nonempty, compact and convex.
@@ -284,22 +316,41 @@ weighted product \(X\). Their purpose is to rule out a separating
 hyperplane. The final distributions satisfy all the tests
 simultaneously; they are not these tensor-dependent maximizers.
 
+\begin{definition}[Radon probability measure, support, and weak convergence]
+\label{def:l19_probability}
+Let \(X\) be a compact Hausdorff space
+(Definition~\ref{def:l15_compactness}). Its Borel sets form the
+smallest collection containing the open sets and closed under
+complements and countable unions. A Borel probability measure
+\(\mu\) is a countably additive, nonnegative measure on these
+sets with \(\mu(X)=1\). It is Radon if
+\[
+ \mu(A)=\sup\{\mu(C):C\subseteq A,\ C\text{ compact}\}
+\]
+for every Borel set \(A\). Its support \(\operatorname{supp}\mu\)
+consists of the points every open neighborhood of which has positive
+measure. Write \(\mathbb E_\mu f=\int_X f\,d\mu\).
+The topology of weak convergence on probability measures is the
+coarsest topology making every map \(\mu\mapsto\int_Xf\,d\mu\), for
+continuous real \(f\), continuous.
+\end{definition}
+
 \begin{deepinput}[Compactness for probability distributions]
 \label{deep:l19_probcompact}
-On a compact space, Radon probability distributions form a compact
-space for weak convergence: integrals of continuous functions
-are the quantities required to converge. Products of such compact
+On a compact Hausdorff space, Radon probability measures form a
+compact space for the weak topology in
+Definition~\ref{def:l19_probability}. Products of such compact
 spaces are compact. Consequently, if every finite collection of
 closed conditions on these integrals is consistent, all the
 conditions are consistent together.
 \end{deepinput}
 
 This standard compactness theorem is the measure-theoretic input
-in \cite[Sections A8--A9]{adelic}. Borel sets are the sets generated
-by open sets under complements and countable unions.
-A Radon probability measure assigns a Borel set the supremum of
-the measures of its compact subsets. On our fixed finite-position
-spaces these are ordinary probability measures on compact metric spaces.
+in the source's
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L1786-L1819}{simultaneous selection argument}
+\cite[Sections A8--A9]{adelic}. On our fixed finite-position
+spaces the admissible functionals form compact metric spaces,
+so the definition applies.
 We have proved the substantive finite consistency condition.
 Each tensor evaluation is continuous and bounded on
 \(\mathcal A_v\), so each finite-place-sum test is closed.
@@ -318,6 +369,10 @@ whenever the recorded factorization contains \(k\) binary factors.
 
 \section{Forcing the exact diagonal and direct-sum values}
 
+In this section each \(P_v\) belongs to the support of the
+probability measure chosen above, in the sense of
+Definition~\ref{def:l19_probability}.
+
 For \(D=D_I(2)\), the pointwise upper bounds are
 \[
  P_v(D)\le
@@ -330,11 +385,13 @@ After subtracting \(\Phi(D)\), their weighted sum is exactly
 \((\lambda/2)\log2\), the lower bound just enforced.
 Thus the nonnegative difference between each upper bound
 and \(P_v(D)\) has expectation zero at every place.
-It vanishes throughout the support of \(\mu_v\): if it were
+It vanishes throughout \(\operatorname{supp}\mu_v\), the
+\hyperref[def:l19_probability]{support of the measure}: if it were
 positive at a support point, continuity would make it positive
 on a neighborhood of positive probability.
 
-Put
+\begin{definition}[The local diagonal parameter]\label{def:l19_diagonal_parameter}
+For a nonempty finite set \(I\) of factor positions, put
 \[
  \kappa_v(I)=
  \begin{cases}
@@ -342,6 +399,8 @@ Put
  \Delta(I)+\lambda/2,&v\mid\infty .
  \end{cases}
 \]
+\end{definition}
+
 We have proved \(P_v(D_I(2))=\kappa_v(I)\log2\).
 For any integer \(d\ge1\), choose
 \(2^{j_n}\le d^n<2^{j_n+1}\).
@@ -357,7 +416,7 @@ Dividing by \(n\) proves
 \(\kappa_v(I)=0\).
 
 \begin{proposition}[Sharp direct-sum rule]\label{prop:l19_directsum}
-For every supported local functional and every direct sum
+For every \(P_v\in\operatorname{supp}\mu_v\) and every direct sum
 on a nonempty set \(S\) containing the nontrivial positions of
 all summands,
 \[
@@ -421,6 +480,9 @@ by its mean while retaining all the individual axioms.
 
 \section{Completing the domains and making the laws invariant}
 
+Here we follow the source's
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L1840-L1905}{continuity and translation-invariance argument}.
+
 For a fixed tensor format, the ordinary-sum inequality gives
 \[
  \left|e^{P_v(T)/w}-e^{P_v(U)/w}\right|
@@ -462,7 +524,19 @@ bounds preserve continuity on each fixed format.
 We are not assuming that independently chosen finite-set laws
 already agree on their overlaps.
 
-Finally average the \emph{distributions} under translations.
+\begin{definition}[Pushforward measure and translation invariance]
+\label{def:l19_pushforward}
+If \(f:X\to Y\) is a continuous map and \(\mu\) is a Borel
+probability measure on \(X\), its pushforward is the measure
+\(f_*\mu\) on \(Y\) defined by
+\((f_*\mu)(A)=\mu(f^{-1}(A))\) for Borel sets \(A\subseteq Y\).
+Translation by \(t\in\R^2\) acts on functionals by
+\((\tau_tP)(T;x)=P(T;x+t)\), where every point of the placement
+is translated by \(t\). A distribution \(\mu\) of functionals
+is translation invariant if \((\tau_t)_*\mu=\mu\) for every \(t\).
+\end{definition}
+
+Finally average the probability measures under translations.
 For finitely many translations \(t_1,\ldots,t_r\), average their
 pushforwards over
 \[
@@ -470,14 +544,30 @@ pushforwards over
 \]
 Applying one \(t_i\) changes only two boundary faces, a fraction
 at most \(2/N\). Compactness as \(N\to\infty\) gives an invariant
-law for these translations, and another finite-consistency
+probability measure for these translations, and another finite-consistency
 argument gives invariance for all translations.
 All constraints persist because translations preserve \(\Phi\)
 and coefficient norms, and the expectation inequalities are
 linear in the distributions.
 
-Section A9 of \cite{adelic} also proves further complex-analytic
-regularity. Its starting identity, for a polynomial tensor
+\begin{definition}[Upper semicontinuity and plurisubharmonicity]
+\label{def:l19_psh}
+A function \(u:\Omega\to[-\infty,\infty)\), on an open subset
+\(\Omega\subset\C^m\), is upper semicontinuous if
+\(\limsup_{z\to z_0}u(z)\le u(z_0)\) at every \(z_0\in\Omega\).
+It is plurisubharmonic if it is upper semicontinuous and satisfies
+the following inequality on every closed disk contained in
+\(\Omega\) and lying in a complex line:
+\[
+ u(z_0)\le\frac1{2\pi}\int_0^{2\pi}
+       u(z_0+r e^{i\theta}a)\,d\theta,
+ \qquad \|a\|=1.
+\]
+The identically \(-\infty\) restriction to a line is allowed.
+\end{definition}
+
+Section A9 of \cite{adelic} also proves plurisubharmonicity.
+Its starting identity, for a polynomial tensor
 \(T(z)\) of degree at most \(d\), is
 \[
  T(0)^{\otimes n}
@@ -486,16 +576,13 @@ regularity. Its starting identity, for a polynomial tensor
 Ordinary-sum and scalar bounds give a disk maximum principle
 after division by \(n\), since the extra cost is \(O(\log n)\).
 The source then uses approximation and harmonic comparison to
-prove plurisubharmonicity: upper semicontinuity, together with the
-condition that on every complex line the value at a disk centre
-is at most the boundary average whenever the disk lies in the
-domain. Upper semicontinuity means that the value at a point is
-at least the limit superior of nearby values.
+prove the disk-average inequality of
+Definition~\ref{def:l19_psh}.
 We do not need or prove those further analytic steps here.
 
 \section{The height bound and a complete matrix calculation}
 
-The resulting laws are chosen once for each \(\lambda\), with
+The resulting probability measures are chosen once for each \(\lambda\), with
 the same \(\Phi\) for all \(\lambda>0\).
 For every nonzero tensor over \(K\),
 \[
@@ -510,6 +597,10 @@ bounds. The nonnegative local gaps satisfy
        \le\lambda h(T),\qquad
  h(T)=\sum_vn_v\log F_v(T).
 \]
+This extends the logarithmic coefficient height of
+Definition~\ref{def:l01_coefficient_height} to \(K\), using the
+weights of Definition~\ref{def:l17_local_norm}, Euclidean norms
+at infinity, and maximum norms at finite places.
 The norm-height sum has finite support. The comparison series
 converges by the partial-sum argument above, so this subtraction
 and the displayed nonnegative sum are justified.
@@ -531,7 +622,7 @@ eigenvalues of \(M^*M\). They are isometries in both directions, so
        \log\left(\sum_{j=1}^{r}
            \sigma_j^{\lambda/(L+\lambda/2)}\right).
 \]
-These values are forced for every supported functional.
+These values are forced for every \(P_v\in\operatorname{supp}\mu_v\).
 For rational matrices, we may work in \(K=\Q(i)\) and group
 the weights above each rational place; they sum to one.
 

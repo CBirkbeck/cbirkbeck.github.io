@@ -17,7 +17,7 @@ Modulo \((u,v)^3\), \(n^2=u^2\), since \(2uv^2\) and \(v^4\) have degree at leas
 \]
 Direct multiplication leaves \(1\) plus terms of degree at least three.
 
-The ordered basis \(1,u,v,u^2,uv,v^2\) identifies \(A\) with a six-dimensional coefficient space. Multiplication by the unit \(\Omega\) is an invertible linear operator. For each basis monomial \(m_J\), form \(V_J=m_J\Omega^{-1}\). Then the coefficient of the basis monomial \(m_K\) in \(V_J\Omega\) is \(\mathbf1_{J=K}\). These coefficient rows give the identity matrix. If several probe blocks produce the same \(\Omega\), using the same \(V_J\) in every block preserves their agreement while normalizing the target.
+The ordered basis \(1,u,v,u^2,uv,v^2\) identifies \(A\) with a six-dimensional coefficient space. Multiplication by the unit \(\Omega\) is an invertible linear operator. For each basis monomial \(m_J\), form \(V_J=m_J\Omega^{-1}\). Then the coefficient of the basis monomial \(m_K\) in \(V_J\Omega\) is \(\mathbf1_{J=K}\). These coefficient rows give the identity matrix. If several Taylor-matrix blocks produce the same \(\Omega\), using the same \(V_J\) in every block preserves their agreement while normalizing the distinguished center.
 \end{solution}
 
 \begin{solution}[Exercise~\ref{ex:abc8-increments}]
@@ -27,7 +27,7 @@ The \(N-1\) nonnegative differences telescope:
 \]
 At least one is no greater than the average \(B_0/(N-1)\le1/m_*\). If \(B_0=0\), all increments are zero.
 
-The target is selected by the characteristic-zero values of the geometric functional on the assembled tensors. Its identity may therefore be unknown when the polynomial-existence theorem is proved. A theorem asserting a certificate for every target lets us select the small increment first and then use the certificate corresponding to that target. Having a certificate at only one previously designated label would not guarantee that label has a small increment.
+The distinguished index is selected by the characteristic-zero values of the geometric functional on the assembled tensors. Its identity may therefore be unknown when the polynomial-existence theorem is proved. A theorem asserting a certificate for every distinguished index lets us select the small increment first and then use the certificate corresponding to that index. Having a certificate at only one previously designated index would not guarantee that index has a small increment.
 \end{solution}
 
 \begin{solution}[Exercise~\ref{ex:abc8-position}]
@@ -64,7 +64,7 @@ It is therefore sufficient to choose
 \[
  \Lambda\ge1+\frac{8C(m_*-1)}{\zeta}.
 \]
-The estimate is deliberately generous: an actual word uses only \(m_*-1\) factors, but the sum over all earlier labels bounds any choices of those factors. The separation makes the target's saving dominate this bound.
+The estimate is deliberately generous: an actual tensor product uses only \(m_*-1\) factors, but the sum over all earlier indices bounds any choices of those factors. The separation makes the local norm saving at the distinguished index dominate this bound.
 \end{solution}
 
 \begin{solution}[Exercise~\ref{ex:abc8-geometric-gain}]

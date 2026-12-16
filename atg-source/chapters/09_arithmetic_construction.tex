@@ -8,7 +8,7 @@ Two kinds of largeness occur below. A multiple of \(2^q\) is small for the \(2\)
 \section{An explicit calculation of precision loss}
 
 \begin{lemma}\label{lem:l17_coefficients}
-Let \(A\) be a rational matrix with at most \(D\) nonzero entries per row. Suppose every entry has absolute value at most \(M\), and every denominator divides \(2^b\). If the entries of \(G\) belong to \(2^q\Z\), and those of \(L\) have ordinary absolute value at most \(\epsilon\), then
+Let \(A\in\Mat_{s\times t}(\Q)\) have at most \(D\) nonzero entries per row. Suppose every entry has absolute value at most \(M\), and every denominator divides \(2^b\), where \(b\ge0\) is an integer. If \(G\in(2^q\Z)^t\), with \(q\ge0\) an integer, and \(L\in\C^t\) satisfies \(|L_j|\le\epsilon\), then
 \[
  AG\in2^{q-b}\Z\quad\hbox{entrywise},\qquad
  |(AL)_i|\le DM\epsilon.
@@ -21,7 +21,7 @@ Write \(A_{ij}=2^{-b}a_{ij}\), with \(a_{ij}\in\Z\), and
 For the second, the triangle inequality bounds each of the at most \(D\) summands \(A_{ij}L_j\) by \(M\epsilon\).
 \end{proof}
 
-Flattening a coefficient array into a column lets us apply this lemma to any specified linear operation on tensors. Choose nonnegative integers \(a,b,d\), rounding bounds upward if necessary. Suppose its row counts, entry sizes, and denominators are bounded respectively by
+Listing a tensor's coefficients in a fixed order gives a coordinate vector (Definition~\ref{def:l01_coefficients}). This lets us apply the lemma to any specified linear operation on tensors. Choose nonnegative integers \(a,b,d\), rounding bounds upward if necessary. Suppose its row counts, entry sizes, and denominators are bounded respectively by
 \(2^{dn},2^{an},2^{bn}\). Input errors at rate \(c\) then give
 \[
  G\in2^{cn}\Z\Longrightarrow AG\in2^{(c-b)n}\Z,
@@ -53,13 +53,13 @@ Round \(a,b,d\) upward to nonnegative integers if necessary. Only now choose the
 \[
  c'\ge c+1+\max\{b,a+d\}.
 \]
-Substitute that comparison into each outer copy of \(Y^{\otimes n}\). The lemma shows that its propagated high error still lies in \(2^{(c+1)n}\Z\), and its propagated low error has magnitude at most \(2^{-(c+1)n}\). The original outer errors satisfy the same bounds. Adding high errors preserves divisibility; adding the two low bounds gives
+Substitute that comparison into each outer copy of \(Y^{\otimes n}\). The lemma shows that its propagated divisible error still lies in \(2^{(c+1)n}\Z\), and its propagated archimedean error has magnitude at most \(2^{-(c+1)n}\). The original outer errors satisfy the same bounds. Adding divisible errors preserves divisibility; adding the two low bounds gives
 \(2\cdot2^{-(c+1)n}\le2^{-cn}\) for \(n\ge1\).
 
 The copy counts multiply to at most \(e^{\epsilon n}\). Products of dyadic denominators and exponentially many sums of exponentially bounded entries still have bounds \(2^{O(n)}\), so the composed maps meet the height requirement. All fixed tests hold simultaneously once \(n\) is sufficiently large.
 
 For completeness, an integral nonzero tensor cannot satisfy
-\(X\preceq_{\rm M}0\). Its low error would be integral and of absolute value less than one, hence zero. A fixed nonzero coefficient of \(X\), raised to the \(n\)th power, cannot be divisible by \(2^{cn}\) for arbitrarily large \(c\). Cases involving zero therefore reduce to the trivial restriction of zero.
+\(X\preceq_{\rm M}0\). Its archimedean error would be integral and of absolute value less than one, hence zero. A fixed nonzero coefficient of \(X\), raised to the \(n\)th power, cannot be divisible by \(2^{cn}\) for arbitrarily large \(c\). Cases involving zero therefore reduce to the trivial restriction of zero.
 \end{proof}
 
 The full assertion that this comparison is a semiring preorder, independent of representatives and compatible with grouping factors, is imported from \cite[Section 5.1]{atg}. Direct sums require additional grouping of the words in their powers; transitivity alone does not prove that assertion.
@@ -75,15 +75,54 @@ An arbitrary composition of two operations on small blocks can join many copies.
 \]
 A partition coarser than both must put all six positions together. The same alternating construction connects arbitrarily long even cycles. Thus two-element blocks in each separate operation do not give a uniform block bound on their composition.
 
-The \emph{blocked comparison}, denoted \(X\preceq_{\rm B}Y\), repairs this by requiring the test to work for \emph{every} prescribed partition of the \(n\) copies into seeds of size at most \(b\), for every fixed \(b\). Each term constructing the approximation from \(Y^{\otimes n}\) must use bounded blocks that are unions of whole seeds. On each block it applies one integral map per factor position. The block-size bound and finite list of maps may depend on \(X,Y,b,c,\epsilon\), but are uniform in \(n\) and the seed partition. Each summand has its own scalar in \(\OO_K[1/2]\), with denominator dividing \(2^{O(n)}\) and absolute value at most \(e^{O(n)}\) at every infinite embedding. The number of terms is at most \(e^{\epsilon n}\); high errors lie in \(2^{cn}\OO_K\), and low errors have absolute value at most \(2^{-cn}\) at every infinite place. These requirements hold for every \(b,c,\epsilon\) and all sufficiently large \(n\).
+\begin{definition}[Blocked comparison]\label{def:l17_blocked}
+Choose integral representatives \(X,Y\) over \(K\) on the same
+finite set of factor positions. Write \(X\preceq_{\rm B}Y\) if the
+following holds for every pair of positive integers \(b,c\) and
+every \(\epsilon>0\). For all sufficiently large \(n\) and every
+partition \(\mathcal P\) of \(\{1,\ldots,n\}\) into sets of size
+at most \(b\), there is an equality over \(K\)
+\[
+ X^{\otimes n}=P_n+G_n+L_n,\qquad
+ (G_n)_I\in2^{cn}\OO_K,\qquad
+ |(L_n)_I|_v\le2^{-cn}\quad(v\mid\infty).
+\]
+The tensor \(P_n\) is a sum of at most \(e^{\epsilon n}\) terms
+constructed from \(Y^{\otimes n}\). For each term choose a
+partition coarser than \(\mathcal P\); its sets are called blocks.
+On each block apply one integral linear map per factor position,
+take the tensor product over blocks, and multiply by a scalar in
+\(\OO_K[1/2]\). The scalar has denominator dividing \(2^{O(n)}\)
+and absolute value at most \(e^{O(n)}\) at every infinite place.
+Block sizes are bounded, and block maps belong to a finite list.
+These bounds and the list may depend on \(X,Y,b,c,\epsilon\), but
+are uniform in \(n\) and \(\mathcal P\).
+\end{definition}
 
-When composing, use the blocks chosen by the outer comparison as the seeds of the inner comparison. The latter is required to accommodate that choice. The full closure and spectral comparison results for this definition are imported from \cite[Section A2]{adelic}.
+The source calls the sets of the prescribed partition \(\mathcal P\)
+\emph{seeds}. In a composition, prescribe the outer comparison's
+blocks as the inner comparison's initial partition. The inner test
+must work for that choice. The full closure and spectral comparison
+results are imported from \cite[Section A2]{adelic}; the
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L580-L603}{source definition}
+has exactly these quantifiers.
+
+\begin{definition}[Modular spectral point and modular system]
+\label{def:l17_modular}
+A spectral point over \(\Q\) is rational modular if it is monotone
+for the \hyperref[def:l17_dyadic]{dyadic comparison}:
+\(X\preceq_{\rm M}Y\) implies \(\varphi(X)\le\varphi(Y)\).
+A spectral point over \(K\) is modular if it is monotone for the
+\hyperref[def:l17_blocked]{blocked comparison}.
+A modular spectral system is a compatible system of logarithmic
+spectral values with this monotonicity on every finite placement.
+\end{definition}
 
 \begin{deepinput}[Modular Euclidean geometry]\label{deep:l17_modular}
 There are spectral systems realizing Euclidean distances that are monotone for dyadic comparison. Over \(K\), systems with the corresponding geometric rules can be chosen monotone for blocked comparison. They retain the transport estimate and convexity in the factor positions.
 \end{deepinput}
 
-The rational existence statement is \cite[Theorem 5.8]{atg}; the extension needed for blocked comparison is developed in \cite[Section A2]{adelic}. Such systems are called \emph{modular}. Their existence is a substantive theorem: adding the two-error comparisons to the axioms does not by itself show that any system survives.
+The rational existence statement is \cite[Theorem 5.8]{atg}; the extension needed for blocked comparison is developed in \cite[Section A2]{adelic}. The existence of a modular system is a substantive theorem: adding comparison inequalities to the axioms does not by itself prove that those axioms have a solution.
 
 \section{Homogeneity and a minimal choice}
 
@@ -100,14 +139,34 @@ It satisfies \(\Psi_0\le\Psi\) and
 
 Shrinking toward zero is deliberate here: it produces a homogeneous system below the original one, which is what the minimality argument needs. The large-dilation limit used in Lecture~\ref{chap:l16} serves a different geometric normalization purpose.
 
+\begin{definition}[Logarithm of a sum of exponentials]
+\label{def:l17_logsum}
+We use the function of Definition~\ref{def:l03_soft} in the
+following notation. For \(w>0\) and finitely many real numbers
+\(a_1,\ldots,a_k\), set
+\[
+ \operatorname{soft}_w(a_1,\ldots,a_k)
+ =w\log\left(\sum_{j=1}^k e^{a_j/w}\right).
+\]
+At \(w=0\) set \(\operatorname{soft}_0(a_1,\ldots,a_k)=\max_j a_j\).
+An entry \(-\infty\) contributes zero to the exponential sum.
+\end{definition}
+
 Product additivity and monotonicity pass to this limit. The direct-sum rule passes because the placement scale \(w=\Delta(S)\) becomes \(tw\), and
 \[
  \frac1t\operatorname{soft}_{tw}(a_1,\ldots,a_k)
  =\operatorname{soft}_{w}(a_1/t,\ldots,a_k/t).
 \]
-Here \(\operatorname{soft}_w(a_j)=w\log\sum_j e^{a_j/w}\), with maximum at \(w=0\). The prescribed shared-index values also survive. Thus homogenizing produces another modular system with the same normalized geometry.
+The prescribed diagonal-tensor values also survive. Thus homogenizing produces another modular system with the same normalized geometry.
 
-A \emph{pointwise minimal} member of a family means one with no distinct member below it at every coordinate. This differs from a \emph{least} member, which must lie below every member.
+\begin{definition}[Pointwise order, minimal member, and least member]
+\label{def:l17_minimal}
+For real functions \(f,g\) on the same set, write \(f\le g\) if
+\(f(x)\le g(x)\) at every argument \(x\). A member \(f\) of a
+family \(\mathcal C\) is minimal for this order if
+\(g\in\mathcal C\) and \(g\le f\) imply \(g=f\). It is a least
+member if \(f\le g\) for every \(g\in\mathcal C\).
+\end{definition}
 
 \begin{proposition}[Minimality on countably many coordinates]\label{prop:l17_minimal}
 Let \(\mathcal C\) be a nonempty compact family of bounded real assignments on coordinates \(1,2,\ldots\), with continuous coordinate evaluations. Then \(\mathcal C\) has a pointwise minimal member.
@@ -120,13 +179,35 @@ Suppose \(y\in\mathcal C\) and \(y\le x\) coordinatewise. Its first coordinate c
 
 For systems on all real placements, the source uses the corresponding compactness and order argument without a countability assumption. A decreasing chain has a lower bound: the closed requirements of lying below its members have the finite-intersection property. Zorn's lemma, applied to the reversed order, gives a minimal member. We import this extension and the compactness of the full geometric family from \cite[Section A2, ``A minimal modular spectral functional on the plane'']{adelic}.
 
-Choose a minimal homogeneous member \(\Phi\). It is minimal even against nonhomogeneous modular systems with the same normalized geometry. If \(\Psi\le\Phi\), then
+Choose a homogeneous member \(\Phi\) minimal for the
+\hyperref[def:l17_minimal]{pointwise order}. It is minimal even
+against nonhomogeneous modular systems with the same normalized
+geometry. If \(\Psi\le\Phi\), then
 \(\Psi_0\le\Psi\le\Phi\). Homogeneous minimality forces \(\Psi_0=\Phi\), and the two inequalities then force \(\Psi=\Phi\). This strengthened minimality is used in the square estimate below.
 
 \section{The exact height obstruction to be proved}
 
-For a tensor in fixed bases, let \(F_v\) be the Euclidean coefficient norm at an infinite place and the maximum coefficient absolute value at a finite place. Let
-\(n_v=[K_v:\Q_{v_0}]/[K:\Q]\) be the product-formula weight. These norms multiply under tensor products.
+\begin{definition}[Local coefficient norm and place weight]
+\label{def:l17_local_norm}
+Let \(T\) have coefficient family \((T_I)\) in specified bases,
+as in Definition~\ref{def:l01_coefficients}. For a place \(v\) of
+\(K\), define
+\[
+ F_v(T)=
+ \begin{cases}
+ (\sum_I|T_I|_v^2)^{1/2},&v\mid\infty,\\
+ \max_I|T_I|_v,&v\nmid\infty,
+ \end{cases}
+ \qquad n_v=\frac{[K_v:\Q_{v_0}]}{[K:\Q]}.
+\]
+Here \(v_0\) is the place of \(\Q\) below \(v\), and the absolute
+values extend the usual real and \(p\)-adic absolute values.
+Thus \(\sum_v n_v\log|a|_v=0\) for \(a\in K^\times\).
+The bases are part of the data; these are coefficient norms, as in
+Definition~\ref{def:l01_coefficient_norms}.
+\end{definition}
+
+These norms multiply under tensor products.
 
 \begin{deepinput}[Height obstruction]\label{deep:l17_height}
 Fix a nonzero placed tensor \(T_0\) over \(K\) and the minimal functional \(\Phi\) just selected. Let \(\Sigma\) be a finite set of places containing every infinite place, every place above two, and every place where \(T_0\) is not integral. Suppose \(\delta>0\), and fix real numbers \(a_v\) with
@@ -141,7 +222,13 @@ Fix a nonzero placed tensor \(T_0\) over \(K\) and the minimal functional \(\Phi
 The corrections \(Z_v\) can depend on \(v\).
 \end{deepinput}
 
-This is the Height estimate in \cite[Section A3]{adelic}, proved there through Section A6. It precedes the construction of the local functionals \(P_v\). We will therefore explain its proof mechanisms without using the finished local comparison theorem. The remaining imported geometric and lifting steps will be stated explicitly.
+This is the
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L836-L865}{Height estimate in Section A3}
+of \cite{adelic}, proved there through Section A6. It precedes the
+construction of the local functionals \(P_v\). We will therefore
+explain its proof mechanisms without using the finished local
+comparison theorem. The remaining imported geometric and lifting
+steps will be stated explicitly.
 
 \section{Balancing the errors with one scalar}
 
@@ -173,7 +260,14 @@ for all sufficiently large \(m\). Outside \(\Sigma\), \(|u|_v=1\).
 
 For example, bounds \(6^m,2^{-3m},3^{-2m}\) at \(\infty,2,3\) become respectively \(2^{-m},2^{-m},3^{-m}\) after multiplication by \(u=12^{-m}\). The same scalar improves all three bounds because their original product is already less than one.
 
-For a number field, a \(\Sigma\)-unit is an element with absolute value one at every finite place outside \(\Sigma\). The source uses the theorem that the vectors
+\begin{definition}[\(\Sigma\)-unit]\label{def:l17_sigma_unit}
+Let \(\Sigma\) be a finite set of places of a number field \(K\),
+containing all infinite places. A \(\Sigma\)-unit is an element
+\(u\in K^\times\) such that \(|u|_v=1\) for every finite
+place \(v\notin\Sigma\).
+\end{definition}
+
+The source uses the theorem that the vectors
 \((\log|u|_v)_{v\in\Sigma}\) of these units form a full lattice in the hyperplane \(\sum n_vx_v=0\). The unit theorem and finiteness of the ideal class group supply this arithmetic input. A full lattice permits approximation to bounded error, giving the same proof with
 \(2\eta=-\sum n_va_v/\sum n_v\). This number-field lattice theorem is imported; the rational rounding calculation above displays its exact purpose.
 
@@ -224,7 +318,7 @@ At each \(v\in\Sigma\), the expansion of \(R_J^{\otimes n}\) separates as
  R_J^{\otimes n}=\mathcal F_v+\mathcal C_v,
  \qquad F_v(\mathcal F_v)\le e^{-10J^2n}.
 \]
-The first part consists of terms with fewer than the prescribed fraction \(\alpha\) of corrections. For the other part, group words by their correction counts within bounded groups of copies and contract away hidden factors. Products of these group outputs with nonnegative total excess of corrections have strictly smaller value than the matching power of \(Y\) at \emph{every} ordinary spectral functional on the retained factors. On each fixed finite list of such outputs, they can therefore be supplied exactly from powers of \(Y\), with arbitrarily small exponential term allowance, bounded blocks, and maps from a finite list.
+The first part consists of terms with fewer than the prescribed fraction \(\alpha\) of corrections. For the other part, group words by their correction counts within bounded groups of copies and contract away hidden factors. Products of these group outputs with nonnegative total excess of corrections have strictly smaller value than the matching power of \(Y\) at \emph{every} ordinary spectral functional on the retained factors. On each fixed finite list of such outputs, they can therefore be obtained by restrictions from powers of \(Y\), with arbitrarily small exponential term allowance, bounded blocks, and maps from a finite list.
 \end{deepinput}
 
 Here the excess is the number of correction occurrences minus \(\alpha\) times the total number of tile occurrences. It is summed over all the groups; an individual group need not have nonnegative excess. A group output is what the source calls a \emph{chunk closure}. Its total copy length \(L\) is matched by \(Y^{\otimes JL}\). The finite-list simulation is the corollary ``Simulation on blocks'' in Section A5.
@@ -235,7 +329,16 @@ The useful difference of scales is now visible. The discarded error has logarith
 
 \section{What a field trace preserves}
 
-For a finite extension \(L/K\), the field trace \(\Tr_{L/K}(a)\) is the trace of the \(K\)-linear map \(z\mapsto az\) on \(L\). In characteristic zero it equals the sum of the images of \(a\) under the embeddings of \(L\) into an algebraic closure that fix \(K\). One way to see this is to extend scalars to the algebraic closure: the multiplication map becomes diagonal, with those conjugates as eigenvalues.
+\begin{definition}[Field trace]\label{def:l17_trace}
+For a finite extension \(L/K\) and \(a\in L\), the field trace
+\(\Tr_{L/K}(a)\) is the matrix trace of the \(K\)-linear map
+\(L\to L\), \(z\mapsto az\).
+\end{definition}
+
+In characteristic zero it equals the sum of the images of \(a\)
+under the embeddings of \(L\) into an algebraic closure that fix
+\(K\). Indeed, after extending scalars to the algebraic closure,
+the multiplication map is diagonal with these conjugates as eigenvalues.
 
 \begin{lemma}\label{lem:l17_trace}
 Field trace sends \(\OO_L\) into \(\OO_K\), and sends \(2^q\OO_L\) into \(2^q\OO_K\).
@@ -253,7 +356,12 @@ The trace is not divided by \([L:K]\). For example,
 Here is the elementary second-moment calculation used to control large contractions. A second moment means the average of the squared absolute value.
 
 \begin{proposition}[Independent signs]\label{prop:l17_signs}
-For a finite complex coefficient array \(T_{i_1,\ldots,i_r}\), choose independent signs \(\xi_{a,j}\in\{-1,1\}\), each with probability \(1/2\). Independence includes both labels \(a\) and coordinate indices \(j\). Put
+For a coefficient family \(T_{i_1,\ldots,i_r}\in\C\), indexed by
+\(1\le i_a\le d_a\) for fixed positive integers \(d_1,\ldots,d_r\),
+choose independent signs \(\xi_{a,j}\in\{-1,1\}\), each with
+probability \(1/2\). Independence includes both \(a\) and \(j\).
+Equivalently, average uniformly over all \(2^{d_1+\cdots+d_r}\)
+sign choices. Put
 \[
  Z=\sum_{i_1,\ldots,i_r}T_{i_1,\ldots,i_r}
                            \prod_{a=1}^r\xi_{a,i_a}.
@@ -288,9 +396,9 @@ The Chinese remainder theorem combines the scalar coefficients of these finite-p
 \[
  P=(U-V)+(V-A_v)+\text{a small error}.
 \]
-Only now are the scalar coefficients in the archimedean representations of \(V-A_v\) rounded to \(\OO_K[1/2]\). The highly divisible tensor \(U-V\) is already fixed; this last rounding adds only to the small error. Section A6 tracks the exponential sizes, term counts, and seed partitions through these steps. They give \(D\preceq_{\rm B}Y\), contradicting \(\Phi(Y)<\Phi(D)\).
+Only now are the scalar coefficients in the archimedean representations of \(V-A_v\) rounded to \(\OO_K[1/2]\). The highly divisible tensor \(U-V\) is already fixed; this last rounding adds only to the small error. Section A6 tracks the exponential sizes, term counts, and prescribed partitions through these steps. They give \(D\preceq_{\rm B}Y\), contradicting \(\Phi(Y)<\Phi(D)\).
 
-The choices have a necessary order. First fix the requested accuracy, copy allowance, and seed bound. Then choose a sufficiently large \(J\), obtain the block maps, choose the lifting field, and finally choose a large fixed group length. Only after all of these choices does \(n\) tend to infinity. The original large power \(m\), defining \(T\), was fixed earlier still. This order is part of the proof that the error estimates and the finite lists of maps remain uniform in \(n\).
+The choices have a necessary order. First fix the requested accuracy, copy allowance, and initial block-size bound. Then choose a sufficiently large \(J\), obtain the block maps, choose the lifting field, and finally choose a large fixed group length. Only after all of these choices does \(n\) tend to infinity. The original large power \(m\), defining \(T\), was fixed earlier still. This order is part of the proof that the error estimates and the finite lists of maps remain uniform in \(n\).
 
 \sourceboundary{The coefficient-loss estimate, transitivity calculation, countable minimality argument, rational balancing, word inequalities, trace-integrality lemma, and sign calculation were proved here. The full semiring properties and modular Euclidean existence are imported from \cite[Section 5]{atg} and \cite[Section A2]{adelic}. The height obstruction is the result proved in \cite[Sections A3--A6]{adelic}. Its square estimates and simultaneous comparisons on retained factors, the number-field unit-lattice input, and the arithmetic lifting construction remain imported steps. The final trace and rounding discussion explains their use and order; it does not replace the complete error accounting in A6.}
 
@@ -302,7 +410,7 @@ A coefficient map has denominators dividing \(2^{3n}\), entries bounded by \(2^{
 \end{exercise}
 
 \begin{exercise}\label{ex:l17_blocks}
-Prove that every partition coarser than both pair partitions displayed in this lecture has a single block. Generalize to an even cycle on \(2k\) positions. Explain how the universal seed-partition requirement prevents this example from invalidating the bounded-block composition argument.
+Prove that every partition coarser than both pair partitions displayed in this lecture has a single block. Generalize to an even cycle on \(2k\) positions. Explain how the universal prescribed-partition requirement prevents this example from invalidating the bounded-block composition argument.
 \end{exercise}
 
 \begin{exercise}\label{ex:l17_minimal}

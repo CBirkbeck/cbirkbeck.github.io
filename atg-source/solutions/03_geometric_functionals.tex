@@ -1,7 +1,7 @@
 \section{Lecture~\ref{chap:l03}: A geometric invariant of a placed tensor}
 
 \begin{solution}[Exercise~\ref{ex:l03_square}]
-The convex hull of all four vertices has perimeter \(4\), so the diagonal on all four vertices has value \(2\log d\). An edge has length \(1\), giving \(\log d\). The segment between opposite vertices has length \(\sqrt2\), giving \(\sqrt2\log d\). The four edge diagonals are independent tensor factors; additivity under their grouped tensor product gives \(4\log d\).
+By \cref{def:l03_half_perimeter}, the convex hull of all four vertices has perimeter \(4\), so the diagonal on all four vertices has value \(2\log d\). An edge has length \(1\), giving \(\log d\). The segment between opposite vertices has length \(\sqrt2\), giving \(\sqrt2\log d\). The four edge diagonals are independent tensor factors; additivity under their grouped tensor product gives \(4\log d\).
 
 In particular, the diagonal on all four vertices is not the product of the four edge diagonals. The former uses a single common summation index; the latter has four independently varying indices.
 \end{solution}
@@ -9,7 +9,7 @@ In particular, the diagonal on all four vertices is not the product of the four 
 \begin{solution}[Exercise~\ref{ex:l03_stack}]
 Write the matrix as \(M:W^\vee\to V\), of rank \(d\). Its \(m\)-fold direct sum has rank \(md\), so its value is \(L\log(md)\).
 
-The vertical stack is the map
+The stack of \cref{def:l03_stack} is the map
 \[
  W^\vee\longrightarrow V^{\oplus m},\qquad
  z\longmapsto(Mz,\ldots,Mz).
@@ -44,7 +44,7 @@ The stated strict inequality is equivalent, after exponentiating, to
 \end{solution}
 
 \begin{solution}[Exercise~\ref{ex:l03_upper}]
-If \(T\preccurlyeq U\), then \(\Phi(T)\le\Phi(U)\) for every system, hence
+If \(T\preccurlyeq U\), then \(\Phi(T)\le\Phi(U)\) for every compatible family, hence
 \(\mathcal P(T)\le\mathcal P(U)\). For nonzero tensors the supremum is finite because every \(\Phi(T)\) lies between \(0\) and
 \(\Delta(S)\log R_\C(T)\). For a sum,
 \[
@@ -52,12 +52,12 @@ If \(T\preccurlyeq U\), then \(\Phi(T)\le\Phi(U)\) for every system, hence
  \le \sup_\Phi\left(\max_j\Phi(T_j)+\Delta(S)\log m\right)
  \le \max_j\mathcal P(T_j)+\Delta(S)\log m.
 \]
-The sharper soft-maximum bound follows in the same way, using that
+The sharper bound using \cref{def:l03_soft} follows in the same way, using that
 \(\operatorname{soft}_{\Delta(S)}\) is increasing in each argument.
 
 For the product, each fixed system satisfies
 \(\Phi(T\otimes U)=\Phi(T)+\Phi(U)\le\mathcal P(T)+\mathcal P(U)\).
 Taking its supremum proves subadditivity. One cannot in general assert the reverse inequality by choosing two different maximizing systems, since the product equality requires a single common system.
 
-If \(T,U\) are products of diagonals, every system gives the same values \(w(T),w(U)\) and \(w(T\otimes U)=w(T)+w(U)\). Taking suprema does nothing to these values, so equality holds in this case.
+If \(T,U\) are products of diagonals, every compatible family gives the same values \(w(T),w(U)\) and \(w(T\otimes U)=w(T)+w(U)\). Taking suprema does nothing to these values, so equality holds in this case.
 \end{solution}

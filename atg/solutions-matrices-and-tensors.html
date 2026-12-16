@@ -71,7 +71,7 @@
 <li><a href="geometric-functionals.html"><span class="nav-number">03</span><span>A geometric invariant of a placed tensor</span></a></li>
 <li><a href="arithmetic-stability.html"><span class="nav-number">04</span><span>Arithmetic stability: two kinds of error</span></a></li>
 <li><a href="adelic-comparison.html"><span class="nav-number">05</span><span>Local norms and a global tensor comparison</span></a></li>
-<li><a href="constructing-functionals.html"><span class="nav-number">06</span><span>How the tensor measurements are constructed</span></a></li>
+<li><a href="constructing-functionals.html"><span class="nav-number">06</span><span>Construction of the tensor functionals</span></a></li>
 <li><a href="spectral-construction.html"><span class="nav-number">07</span><span>Constructing spectral assignments from tensor operations</span></a></li>
 <li><a href="euclidean-construction.html"><span class="nav-number">08</span><span>From spectral points to Euclidean tensor functionals</span></a></li>
 <li><a href="arithmetic-construction.html"><span class="nav-number">09</span><span>Constructing the arithmetic comparison</span></a></li>
@@ -91,6 +91,7 @@
 </ol></section>
 <section class="nav-group"><h2>Reference and teaching</h2><ol>
 <li><a href="about.html">How to use the notes</a></li>
+<li><a href="definitions.html">Definitions</a></li>
 <li><a href="notation.html">Notation</a></li>
 <li><a href="solutions.html">Exercise solutions</a></li>
 <li><a href="teaching.html">Teaching guide</a></li>
@@ -107,11 +108,11 @@
         <article class="content" id="lecture-content">
           <p>Try the <a href="matrices-and-tensors.html">exercises in Lecture 2</a> before opening a solution.</p><details class="solution">
 <summary class="env-heading"><strong>Exercise 2.1.</strong></summary>
-<p class="solution-backlink"><a href="matrices-and-tensors.html#ex:l02_normal">Read the exercise statement</a></p><p>A restriction is obtained by left and right multiplication, so its rank cannot exceed the source rank. Mutual restriction therefore forces equality. Conversely, matrices of rank <span class="math inline">\(s\)</span> are both mutually restricted with <span class="math inline">\(I_s\)</span>, by <a href="matrices-and-tensors.html#prop:l02_matrix_normal">Proposition 2.2</a>; transitivity supplies the maps between them. The only tensors obtainable from the zero matrix by linear maps are zero matrices. Zero matrices of any dimensions are mutually restricted, and they form the rank-zero case.</p>
+<p class="solution-backlink"><a href="matrices-and-tensors.html#ex:l02_normal">Read the exercise statement</a></p><p>By <a href="matrices-and-tensors.html#def:l02_restriction">Definition 2.2</a>, a matrix restriction is obtained by left and right multiplication, so its rank cannot exceed the source rank. Mutual restriction therefore forces equality. Conversely, matrices of rank <span class="math inline">\(s\)</span> are both mutually restricted with <span class="math inline">\(I_s\)</span>, by <a href="matrices-and-tensors.html#prop:l02_matrix_normal">Proposition 2.3</a>; transitivity supplies the maps between them. The only tensors obtainable from the zero matrix by linear maps are zero matrices. Zero matrices of any dimensions are mutually restricted, and they form the rank-zero case.</p>
 </details>
 <details class="solution">
 <summary class="env-heading"><strong>Exercise 2.2.</strong></summary>
-<p class="solution-backlink"><a href="matrices-and-tensors.html#ex:l02_diagonal">Read the exercise statement</a></p><p>There are three partitions up to interchanging the two sides. For <span class="math inline">\(D_{\{1,2,3\}}(d)\)</span>, each separates at least one occurrence of the index from another, so every rank is <span class="math inline">\(d\)</span>. For <span class="math inline">\(D_{\{1,2\}}(d)\)</span>, the ranks at <span class="math inline">\(1\mid23\)</span> and <span class="math inline">\(2\mid13\)</span> are <span class="math inline">\(d\)</span>, while the rank at <span class="math inline">\(3\mid12\)</span> is one. To remove the third copy, use the identity maps in the first two factors and the covector <span class="math inline">\(\lambda(e_j)=1\)</span> in the third: <span class="math display">\[(\mathop{\mathrm{id}}\otimes\mathop{\mathrm{id}}\otimes\lambda)
+<p class="solution-backlink"><a href="matrices-and-tensors.html#ex:l02_diagonal">Read the exercise statement</a></p><p>Use the flattenings of <a href="matrices-and-tensors.html#def:l02_flattening">Definition 2.9</a>. There are three partitions up to interchanging the two sides. For <span class="math inline">\(D_{\{1,2,3\}}(d)\)</span>, each separates at least one occurrence of the index from another, so every rank is <span class="math inline">\(d\)</span>. For <span class="math inline">\(D_{\{1,2\}}(d)\)</span>, the ranks at <span class="math inline">\(1\mid23\)</span> and <span class="math inline">\(2\mid13\)</span> are <span class="math inline">\(d\)</span>, while the rank at <span class="math inline">\(3\mid12\)</span> is one. To remove the third copy, use the identity maps in the first two factors and the covector <span class="math inline">\(\lambda(e_j)=1\)</span> in the third: <span class="math display">\[(\mathop{\mathrm{id}}\otimes\mathop{\mathrm{id}}\otimes\lambda)
        \sum_{j=1}^d e_j\otimes e_j\otimes e_j
        =\sum_{j=1}^d e_j\otimes e_j.\]</span> An inclusion into a one-dimensional factor supplies the convention for the trivial third factor. The reverse restriction would increase the last flattening rank from one to <span class="math inline">\(d\)</span>, which is impossible.</p>
 </details>
@@ -134,13 +135,13 @@
 <p class="solution-backlink"><a href="matrices-and-tensors.html#ex:l02_complex">Read the exercise statement</a></p><p>Write <span class="math inline">\(z=a+ib\)</span>, <span class="math inline">\(w=c+id\)</span>. The three real products <span class="math display">\[P=ac,\qquad Q=bd,\qquad R=(a+b)(c+d)\]</span> give <span class="math display">\[zw=P(1-i)+Q(-1-i)+Ri.\]</span> This is a sum of three simple tensors, so the real rank is at most three.</p>
 <p>Suppose a decomposition with at most two terms existed: <span class="math display">\[\mu(z,w)=\alpha_1(z)\beta_1(w)c_1+
           \alpha_2(z)\beta_2(w)c_2\]</span> for real linear forms and fixed output vectors. Choose a nonzero <span class="math inline">\(z\)</span> in the kernel of <span class="math inline">\(\alpha_1\)</span>; such a vector exists in the two-dimensional real input space, including when <span class="math inline">\(\alpha_1=0\)</span>. The resulting map <span class="math inline">\(w\mapsto\mu(z,w)\)</span> has image in the one-dimensional space <span class="math inline">\({\mathbb{R}}c_2\)</span>. But multiplication by a nonzero complex number is invertible on <span class="math inline">\({\mathbb{R}}^2\)</span>, a contradiction. The real rank is therefore three.</p>
-<p>After extending scalars, <span class="math display">\[{\mathbb{C}}\otimes_{\mathbb{R}}{\mathbb{C}}
+<p>After the scalar extension of <a href="matrices-and-tensors.html#def:l02_scalar_extension">Definition 2.18</a>, <span class="math display">\[{\mathbb{C}}\otimes_{\mathbb{R}}{\mathbb{C}}
  \cong {\mathbb{C}}[X]/(X^2+1)
  \cong {\mathbb{C}}\times{\mathbb{C}}.\]</span> The last map evaluates a polynomial at <span class="math inline">\(i\)</span> and at <span class="math inline">\(-i\)</span>; it is an isomorphism because the two linear factors are coprime. Multiplication becomes coordinatewise multiplication on <span class="math inline">\({\mathbb{C}}\times{\mathbb{C}}\)</span>, represented by the two-term diagonal tensor. Its output flattening has rank two, so its tensor rank is exactly two.</p>
 </details>
 
         </article>
-        
+
         <footer class="site-footer">
           <p>Arithmetic Tensor Geometry · Lecture notes<br><span>Updated 16 December 2026</span></p>
           <div><button class="theme-system" type="button" data-theme-system hidden>Use system theme</button><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source repository</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
