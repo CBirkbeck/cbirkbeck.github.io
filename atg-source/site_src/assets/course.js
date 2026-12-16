@@ -4,6 +4,45 @@
   const root = document.documentElement;
   const body = document.body;
   root.classList.add('js-enabled');
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  const themeToggle = document.querySelector('[data-theme-toggle]');
+  const themeReset = document.querySelector('[data-theme-system]');
+  let themePreference = root.dataset.themePreference || 'system';
+
+  function applyTheme(preference, save = false) {
+    themePreference = preference === 'light' || preference === 'dark' ? preference : 'system';
+    const dark = themePreference === 'dark' || (themePreference === 'system' && systemTheme.matches);
+    root.dataset.theme = dark ? 'dark' : 'light';
+    root.dataset.themePreference = themePreference;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.content = dark ? '#131c23' : '#ffffff';
+    if (themeToggle) {
+      const action = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      themeToggle.setAttribute('aria-label', action);
+      themeToggle.title = action;
+      themeToggle.querySelector('[data-theme-label]').textContent = dark ? 'Light' : 'Dark';
+      themeToggle.querySelector('[data-theme-moon]').toggleAttribute('hidden', dark);
+      themeToggle.querySelector('[data-theme-sun]').toggleAttribute('hidden', !dark);
+      themeToggle.hidden = false;
+    }
+    if (themeReset) themeReset.hidden = themePreference === 'system';
+    if (save) {
+      try {
+        if (themePreference === 'system') localStorage.removeItem('atg-theme');
+        else localStorage.setItem('atg-theme', themePreference);
+      } catch (_) { /* The switch still works when browser storage is unavailable. */ }
+    }
+  }
+
+  applyTheme(themePreference);
+  themeToggle?.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true));
+  themeReset?.addEventListener('click', () => applyTheme('system', true));
+  systemTheme.addEventListener('change', () => {
+    if (themePreference === 'system') applyTheme('system');
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === 'atg-theme' || event.key === null) applyTheme(event.newValue || 'system');
+  });
   const mobile = window.matchMedia('(max-width: 960px)');
   const sidebar = document.querySelector('#course-navigation');
   const menuToggle = document.querySelector('[data-menu-toggle]');

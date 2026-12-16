@@ -4,14 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Lecture 20. Cluster mutations, tensor diagrams, and root pictures. Undergraduate lecture notes on arithmetic tensor geometry, with examples, proofs and exercises.">
-  <meta name="theme-color" content="#173e52">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
   <title>Lecture 20. Cluster mutations, tensor diagrams, and root pictures · Arithmetic Tensor Geometry</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/course.css">
+  <script>
+    (() => {
+      let preference = 'system';
+      try {
+        const saved = localStorage.getItem('atg-theme');
+        if (saved === 'light' || saved === 'dark') preference = saved;
+      } catch (_) {}
+      const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.documentElement.dataset.themePreference = preference;
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#131c23' : '#ffffff';
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/course.css?v=dark1">
   <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],tags:"none"},svg:{fontCache:"local"},options:{enableMenu:false}};</script>
   <script src="assets/mathjax/tex-svg.js" defer></script>
-  <script src="assets/course.js" defer></script>
+  <script src="assets/course.js?v=dark1" defer></script>
 </head>
 <body id="top" data-page-kind="lecture">
   <a class="skip-link" href="#main-content">Skip to the notes</a>
@@ -25,6 +38,11 @@
         <span class="brand-text"><strong>Arithmetic Tensor Geometry</strong><span>Lecture notes</span></span>
       </a>
       <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" hidden>
+          <svg data-theme-moon viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.7 13.3A8.7 8.7 0 0 1 10.7 3.3a8.8 8.8 0 1 0 10 10Z"/></svg>
+          <svg data-theme-sun viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></svg>
+          <span data-theme-label>Dark</span>
+        </button>
         <button class="search-trigger" type="button" data-search-open aria-label="Search the notes" aria-haspopup="dialog" aria-controls="course-search" hidden>
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
           <span>Search</span><kbd aria-hidden="true">/</kbd>
@@ -112,7 +130,7 @@
 <p>If the two rows of the matrix are independent, they span a two-dimensional subspace of <span class="math inline">\(K^4\)</span>. The set of such subspaces is the <em>Grassmannian</em> <span class="math inline">\(\operatorname{Gr}(2,4)\)</span>. Changing the row basis multiplies every <span class="math inline">\(p_{ij}\)</span> by the same nonzero determinant, so these minors give homogeneous coordinates for that subspace. We will retain their common scale and work with the minors themselves. This is the coordinate algebra of the affine cone over the Grassmannian, the version used in this cluster example.</p>
 <p>Draw the labels <span class="math inline">\(1,2,3,4\)</span> in cyclic order. Associate <span class="math inline">\(p_{ij}\)</span> with the segment joining <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>. The four side coordinates are <span class="math display">\[a=p_{12},\qquad b=p_{23},\qquad c=p_{34},\qquad d=p_{14}.\]</span> One choice of diagonal supplies <span class="math inline">\(x=p_{13}\)</span>; the other supplies <span class="math inline">\(x'=p_{24}\)</span>. The relation is <span class="math display">\[xx'=ac+bd,\qquad x'=\frac{ac+bd}{x}.\]</span></p>
 <figure id="fig:l20_flip">
-<img src="assets/figures/lecture-20-01.svg" alt="A cluster flip keeps the four side coordinates and exchanges the diagonal coordinate using  \(xx'=ac+bd\) . The lengths drawn here have no role in that coordinate identity." loading="lazy">
+<div class="diagram"><img src="assets/figures/lecture-20-01.svg" alt="A cluster flip keeps the four side coordinates and exchanges the diagonal coordinate using  \(xx'=ac+bd\) . The lengths drawn here have no role in that coordinate identity." loading="lazy" class="diagram-light"><img src="assets/figures/lecture-20-01-dark.svg" alt="A cluster flip keeps the four side coordinates and exchanges the diagonal coordinate using  \(xx'=ac+bd\) . The lengths drawn here have no role in that coordinate identity." loading="lazy" class="diagram-dark"></div>
 <figcaption>A cluster flip keeps the four side coordinates and exchanges the diagonal coordinate using <span class="math inline">\(xx'=ac+bd\)</span>. The lengths drawn here have no role in that coordinate identity.</figcaption>
 </figure>
 <p>A <em>cluster seed</em> specifies a collection of algebraically independent coordinates, some designated mutable, together with rules for replacing a mutable coordinate. The remaining coordinates are called <em>frozen</em>. In the present example there is one mutable coordinate <span class="math inline">\(x\)</span>, four frozen coordinates <span class="math inline">\(a,b,c,d\)</span>, and the displayed exchange rule. General seeds encode their rules in a matrix or directed graph; this single exchange can be studied entirely through its formula. It is the basic example in <a href="references.html#bib-clusterintro">[22, Sections 1.2 and 3.1]</a>.</p>
@@ -130,7 +148,7 @@
 <p>Place positions <span class="math inline">\(1,2,3,4\)</span> at <span class="math inline">\(x_1=(0,0)\)</span>, <span class="math inline">\(x_2=(1,0)\)</span>, <span class="math inline">\(x_3=(1,1)\)</span>, <span class="math inline">\(x_4=(0,1)\)</span>. This time the distances are part of the data. Since the matrix of <span class="math inline">\(\varepsilon\)</span> has rank two, separate invertible row and column maps identify it with <span class="math inline">\(I_2\)</span>. The matrix rule from Lecture <a href="lecture-15.html#chap:l15">15</a> and the Euclidean calibration give <span class="math display">\[\Phi(\varepsilon_{ij})=|x_i-x_j|\log2.\]</span> The value of a product on disjoint pairs is the sum of the values of its two factors. Hence <span class="math display">\[\Phi(X)=2\sqrt2\log2,\qquad
  \Phi(Y)=\Phi(Z)=2\log2.\]</span></p>
 <figure id="fig:l20_pairings">
-<img src="assets/figures/lecture-20-02.svg" alt="The three products in  \(X=Y+Z\) . A crossing of drawn segments is not an extra contraction point. Each product consists of two independent rank-two tensors." loading="lazy">
+<div class="diagram"><img src="assets/figures/lecture-20-02.svg" alt="The three products in  \(X=Y+Z\) . A crossing of drawn segments is not an extra contraction point. Each product consists of two independent rank-two tensors." loading="lazy" class="diagram-light"><img src="assets/figures/lecture-20-02-dark.svg" alt="The three products in  \(X=Y+Z\) . A crossing of drawn segments is not an extra contraction point. Each product consists of two independent rank-two tensors." loading="lazy" class="diagram-dark"></div>
 <figcaption>The three products in <span class="math inline">\(X=Y+Z\)</span>. A crossing of drawn segments is not an extra contraction point. Each product consists of two independent rank-two tensors.</figcaption>
 </figure>
 <p>Thus <span class="math display">\[\Phi(Y+Z)&gt;\max\{\Phi(Y),\Phi(Z)\}.\]</span> This shows explicitly that the global structural value is not a tropical valuation on ordinary tensor sums. The calculation uses the matrix and tensor-product rules; it does not require an explicit formula for <span class="math inline">\(\Phi\)</span> on arbitrary tensors.</p>
@@ -230,7 +248,7 @@
 \end{array}\]</span> The roots <span class="math inline">\(0,3\)</span> form a depth-one cluster; so do <span class="math inline">\(1,4\)</span>. A difference between these two clusters is a <span class="math inline">\(3\)</span>-adic unit. The full root set has depth zero. Every single root is also a cluster.</p>
 </div>
 <figure id="fig:l20_roots">
-<img src="assets/figures/lecture-20-03.svg" alt="The root clusters for  \(0,1,3,4\)  over  \({\mathbb{Q}}_3\) . Roots are grouped by their valuations of differences; their horizontal spacing does not represent ordinary real distance. The displayed depths are absolute depths." loading="lazy">
+<div class="diagram"><img src="assets/figures/lecture-20-03.svg" alt="The root clusters for  \(0,1,3,4\)  over  \({\mathbb{Q}}_3\) . Roots are grouped by their valuations of differences; their horizontal spacing does not represent ordinary real distance. The displayed depths are absolute depths." loading="lazy" class="diagram-light"><img src="assets/figures/lecture-20-03-dark.svg" alt="The root clusters for  \(0,1,3,4\)  over  \({\mathbb{Q}}_3\) . Roots are grouped by their valuations of differences; their horizontal spacing does not represent ordinary real distance. The displayed depths are absolute depths." loading="lazy" class="diagram-dark"></div>
 <figcaption>The root clusters for <span class="math inline">\(0,1,3,4\)</span> over <span class="math inline">\({\mathbb{Q}}_3\)</span>. Roots are grouped by their valuations of differences; their horizontal spacing does not represent ordinary real distance. The displayed depths are absolute depths.</figcaption>
 </figure>
 <p>For these roots the Plücker exchange reads <span class="math display">\[3\cdot3=1\cdot1+4\cdot2,\qquad 9=1+8.\]</span> Its two summands are units, but their sum has valuation two. The three quantities in Proposition <a href="lecture-20.html#prop:l20_tropical">20.5</a> are therefore <span class="math display">\[0,\qquad 2,\qquad 0.\]</span> The minimum is attained twice, just as required. Replacing the exchange by the unconditional numerical equality <span class="math inline">\(q_{13}+q_{24}=\min(q_{12}+q_{34},q_{14}+q_{23})\)</span> would give the wrong answer.</p>
@@ -280,7 +298,7 @@
         </nav>
         <footer class="site-footer">
           <p>Arithmetic Tensor Geometry · Lecture notes<br><span>Updated 16 December 2026</span></p>
-          <div><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source repository</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+          <div><button class="theme-system" type="button" data-theme-system hidden>Use system theme</button><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source repository</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
         </footer>
       </div>
     </main>

@@ -197,6 +197,36 @@ class Builder:
                 with fitz.open(self.work / (stem + ".pdf")) as pdf:
                     target.write_text(pdf[0].get_svg_image(text_as_path=True))
                 cached.write_text(digest)
+            # These SVGs contain outlined TeX glyphs and literal TikZ colors.
+            # Recolor only paint attributes, retaining every path, transform,
+            # identifier, and transparent area. Always derive this copy from
+            # the current normal SVG, including when the TeX result is cached.
+            dark_target = target.with_name(stem + "-dark.svg")
+            svg = etree.fromstring(target.read_bytes())
+            colors = {
+                "#19405b": "#9ed9ee", "#c6c6c6": "#7f96a3", "#7f807f": "#a7b8c3",
+                "#000": "#e2e8ec", "#000000": "#e2e8ec", "black": "#e2e8ec",
+                "rgb(0,0,0)": "#e2e8ec",
+                "#fff": "#141e25", "#ffffff": "#141e25", "white": "#141e25",
+            }
+            if svg.get("fill") is None:
+                svg.set("fill", "#e2e8ec")
+            for element in svg.iter():
+                for attribute in ("fill", "stroke"):
+                    paint = element.get(attribute)
+                    if paint is not None:
+                        normalized = re.sub(r"\s+", "", paint.lower())
+                        if normalized in colors:
+                            element.set(attribute, colors[normalized])
+                style = element.get("style")
+                if style:
+                    element.set("style", re.sub(
+                        r"(?i)(\b(?:fill|stroke)\s*:\s*)([^;]+)",
+                        lambda m: m.group(1) + colors.get(
+                            re.sub(r"\s+", "", m.group(2).lower()), m.group(2)), style))
+            dark_content = etree.tostring(svg, encoding="unicode")
+            if not dark_target.exists() or dark_target.read_text() != dark_content:
+                dark_target.write_text(dark_content)
             return r"\includegraphics{assets/figures/" + stem + ".svg}"
         return re.sub(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", render, text, flags=re.S)
 
@@ -310,6 +340,16 @@ class Builder:
             caption = image.xpath("ancestor::figure/figcaption")
             image.set("alt", " ".join(caption[0].itertext()).strip() if caption else "Mathematical diagram described in the surrounding text")
             image.set("loading", "lazy")
+            image_source = image.get("src", "")
+            if image_source.startswith("assets/figures/") and image_source.endswith(".svg"):
+                pair = etree.Element("div", {"class": "diagram"})
+                pair.tail, image.tail = image.tail, None
+                image.addprevious(pair)
+                image.set("class", "diagram-light")
+                pair.append(image)
+                dark_image = etree.SubElement(pair, "img", dict(image.attrib))
+                dark_image.set("src", image_source[:-4] + "-dark.svg")
+                dark_image.set("class", "diagram-dark")
         if root.xpath('.//span[@class="citation"] | .//a[@data-reference]'):
             raise ValueError(f"Unresolved citation or reference in {slug}")
         # On-page navigation uses the same visible headings as the document.

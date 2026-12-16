@@ -14,6 +14,12 @@ exercise statements and solutions, renders TikZ diagrams as SVG, and validates
 local links and anchors. Search runs entirely in the browser against a local
 JSON index. There is no account, database, analytics service, or server code.
 
+The header's theme switch follows the reader's device preference until they
+choose light or dark mode. That choice is stored locally in the browser under
+`atg-theme`; the footer's **Use system theme** control removes the override.
+Dark colors apply only on screen, so printed notes retain their light palette.
+The build creates matching dark SVG diagrams alongside the original figures.
+
 ## Requirements
 
 Install Python 3, Pandoc, and Tectonic, then:
