@@ -1,0 +1,189 @@
+\section{Lecture~\ref{chap:l20}: Cluster mutations, tensor diagrams, and root pictures}
+
+\begin{solution}[Exercise~\ref{ex:l20_chart}]
+Direct calculation gives
+\[
+ \begin{array}{c|cccccc}
+ ij&12&23&34&14&13&24\\ \hline
+ p_{ij}&a&b&c&d&x&(ac+bd)/x .
+ \end{array}
+\]
+For example,
+\[
+ \det(v_2,v_4)=\frac{b}{x}d-a\frac{-c}{x}
+              =\frac{ac+bd}{x}.
+\]
+Suppose a polynomial \(F\) in five variables vanishes identically when evaluated at the five indicated minor functions of a general \(2\)-by-\(4\) matrix. Substituting these four vectors, whose entries lie in the rational function field \(\Q(a,b,c,d,x)\), gives
+\[
+ F(a,b,c,d,x)=0.
+\]
+The five symbols are independent indeterminates, so this forces \(F\) to be the zero polynomial. The five minor functions are therefore algebraically independent. The argument concerns the minors with their common scale retained, as functions on the affine cone, rather than five independent functions on the four-dimensional projective Grassmannian.
+
+The displayed vectors use \(x^{-1}\), so this chart requires \(x\ne0\). Solving back from \(x'\) by \(x=(ac+bd)/x'\) requires \(x'\ne0\). The two coordinate descriptions give inverse maps on the open set where both denominators are nonzero. The polynomial identity
+\[
+ p_{13}p_{24}-p_{12}p_{34}-p_{14}p_{23}=0
+\]
+has no denominator, and its direct proof did not use nonvanishing. It continues to hold for matrices outside either chart.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l20_rectangle}]
+The two diagonal distances are \(\sqrt{a^2+b^2}\). The pairs \(\{1,2\},\{3,4\}\) have length \(a\), and the pairs \(\{1,4\},\{2,3\}\) have length \(b\). Each alternating tensor has matrix rank two. Matrix calibration and product additivity therefore give
+\[
+ \Phi(X)=2\sqrt{a^2+b^2}\log2,\qquad
+ \Phi(Y)=2a\log2,\qquad
+ \Phi(Z)=2b\log2.
+\]
+Since \(a,b>0\), the diagonal length exceeds each side length. Thus
+\[
+ \Phi(X)>\max\{\Phi(Y),\Phi(Z)\}.
+\]
+Together with the coefficient identity \(X=Y+Z\), this demonstrates the failure of a maximum rule for ordinary tensor addition.
+
+For the unit square the half-perimeter is \(W=2\), and
+\[
+ \Phi(Y\oplus Z)
+ =2\log\!\left(e^{(2\log2)/2}+e^{(2\log2)/2}\right)
+ =2\log4=4\log2.
+\]
+The ordinary sum has the exact value
+\(\Phi(Y+Z)=\Phi(X)=2\sqrt2\log2\), which is less than \(4\log2\).
+
+For the ordinary sum, both tensors lie in
+\((\Q^2)^{\otimes4}\), with the same two-dimensional local space at every position. For the direct sum, the local space at position \(i\) is
+\[
+ V_i^{(Y)}\oplus V_i^{(Z)}\simeq\Q^2\oplus\Q^2.
+\]
+The direct-sum tensor has one block with all four factors in the \(Y\) spaces and a second block with all four in the \(Z\) spaces; it has no mixed-block coefficients. Applying the four maps
+\[
+ V_i^{(Y)}\oplus V_i^{(Z)}\longrightarrow\Q^2,
+ \qquad (u,v)\longmapsto u+v
+\]
+turns it into the ordinary sum \(Y+Z\). Monotonicity under these separate linear maps gives
+\(\Phi(Y+Z)\le\Phi(Y\oplus Z)\).
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l20_changes}]
+Let \(\widetilde C\) be obtained by replacing \(c_i\) with \(u_i c_i\). For every \(n\)-element row set,
+\[
+ \det\widetilde C_B=\left(\prod_{i\in B}u_i\right)\det C_B.
+\]
+Choose new weights
+\[
+ \widetilde t_i=t_i+\alpha v(u_i).
+\]
+Then for every basis,
+\[
+\begin{split}
+ \sum_{i\in B}\widetilde t_i-\alpha v(\det\widetilde C_B)
+ &=
+ \sum_{i\in B}\bigl(t_i+\alpha v(u_i)\bigr)
+ -\alpha\left(\sum_{i\in B}v(u_i)+v(\det C_B)\right)\\
+ &=\sum_{i\in B}t_i-\alpha v(\det C_B).
+\end{split}
+\]
+Zero determinants remain zero because all \(u_i\) are nonzero. Thus the entire score system, and its maximum, is unchanged. Without the compensating change of weights, row scaling would in general change the maximum.
+
+For a right multiplication by \(G\), row selection commutes with the multiplication: \((CG)_B=C_BG\). Hence
+\[
+ v(\det(CG)_B)=v(\det C_B)+v(\det G)
+\]
+for every basis, and the set of bases is unchanged. Every score shifts by the same amount, giving
+\[
+ \boxed{M_{CG}(t)=M_C(t)-\alpha v(\det G).}
+\]
+If \(v(\det G)=0\), the maximum is unchanged. In particular, a change of coordinates whose matrix and inverse both have entries in the valuation ring has determinant a valuation unit. General changes of coordinates can carry a nonzero arithmetic scale, which the last term records.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l20_chambers}]
+The determinant of the last pair is \(p^m\), while the determinants of all five other pairs are units. The pair scores are
+\[
+\begin{array}{c|c}
+ B&s_t(B)\\ \hline
+ \{1,2\}&0\\
+ \{1,3\},\{2,3\}&a\\
+ \{1,4\},\{2,4\}&b\\
+ \{3,4\}&a+b-\alpha m .
+\end{array}
+\]
+Since \(a,b\ge0\), the maximum is
+\[
+ \boxed{M_C(0,0,a,b)=\max\{a,b,a+b-\alpha m\}.}
+\]
+The last pair attains this maximum exactly when
+\[
+ a+b-\alpha m\ge a,\qquad
+ a+b-\alpha m\ge b,
+\]
+or equivalently \(a\ge\alpha m\) and \(b\ge\alpha m\). If both inequalities are strict, its score strictly exceeds every other score, so it is the unique maximizing pair.
+
+On the boundary \(a=\alpha m\), \(b>\alpha m\), the last pair has score \(b\). It ties with the two mixed pairs containing row \(4\), while the two mixed pairs containing row \(3\) have the smaller score \(a\). On the other boundary, \(b=\alpha m\), \(a>\alpha m\), the analogous tie is with the two mixed pairs containing row \(3\). At the corner \(a=b=\alpha m\), all four mixed pairs and the last pair tie at score \(\alpha m\); the coordinate pair has score zero.
+
+Outside the region \(a,b\ge\alpha m\), the last score is smaller than \(\max\{a,b\}\). The maximum there is \(a\) when \(a>b\), \(b\) when \(b>a\), and is attained by all four mixed pairs when \(a=b<\alpha m\). At \(a=b=0\), the coordinate pair also attains the maximum zero. This describes every boundary tie.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l20_sixroots}]
+Reduction modulo \(3\) divides the roots into the three pairs
+\[
+ \{0,9\},\qquad \{1,4\},\qquad \{2,5\}.
+\]
+Their internal differences have valuations \(2,1,1\), respectively. Every difference between roots in distinct pairs is a \(3\)-adic unit. Thus the clusters with at least two roots are precisely these three pairs and the full set \(R\), with depths
+\[
+ d_{\{0,9\}}=2,\qquad
+ d_{\{1,4\}}=1,\qquad
+ d_{\{2,5\}}=1,\qquad d_R=0.
+\]
+For completeness, each pair is the intersection with an appropriate ball: use \(D(0,2)\), \(D(1,1)\), and \(D(2,1)\). If a ball contains roots from different residue classes, the valuation of their difference is zero, so its depth parameter is at most zero. Because all six roots are integral, such a ball then contains all six. There can therefore be no cluster combining exactly two of the three pairs, nor any other cluster with at least two elements.
+
+In the specified order of roots the only minors of positive valuation are
+\[
+ v(p_{12})=v(9)=2,\qquad
+ v(p_{34})=v(3)=1,\qquad
+ v(p_{56})=v(3)=1.
+\]
+All other minors have valuation zero. Consequently
+\[
+ v(\operatorname{disc}(f))
+ =2\sum_{i<j}v(r_j-r_i)
+ =2(2+1+1)=8.
+\]
+This computes the discriminant of the given monic polynomial in its given coordinate. Determining a minimal discriminant for an associated curve requires studying allowed changes of model and their effects on the equation. Nothing in this calculation establishes minimality.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l20_cancellation}]
+The six minors are
+\[
+\begin{array}{c|c}
+ ij&p_{ij}\\ \hline
+ 12&1\\
+ 23&p-1\\
+ 34&1+p^N-p\\
+ 14&1+p^N\\
+ 13&p\\
+ 24&p^N .
+\end{array}
+\]
+The first four entries are units: their residues modulo \(p\) are \(1,-1,1,1\). Hence the seed valuation vector is always
+\[
+ (q_{12},q_{23},q_{34},q_{14},q_{13})=(0,0,0,0,1),
+\]
+independently of \(N\). The new valuation is \(q_{24}=N\).
+
+The exchange is verified directly:
+\[
+\begin{split}
+ p_{12}p_{34}+p_{14}p_{23}
+ &=(1+p^N-p)+(1+p^N)(p-1)\\
+ &=p^{N+1}\\
+ &=p_{13}p_{24}.
+\end{split}
+\]
+Both terms on the first line are units, but their sum has valuation \(N+1\). The three tropical Pl\"ucker quantities are
+\[
+ q_{12}+q_{34}=0,\qquad
+ q_{13}+q_{24}=N+1,\qquad
+ q_{14}+q_{23}=0.
+\]
+Their minimum is attained twice for every \(N\), as required.
+
+The same five seed valuations thus allow arbitrarily large different values of the mutated valuation. They cannot determine it by any single numerical rule valid for all these points. Passing to valuations retained the orders of divisibility of the individual coordinates but discarded their unit parts, including congruences to higher powers of \(p\). Those congruences control the depth of cancellation in the exchange numerator. If the two numerator terms have different valuations there is no such ambiguity; this example shows why their equal-valuation case requires extra information.
+\end{solution}

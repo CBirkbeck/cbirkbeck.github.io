@@ -1,0 +1,745 @@
+\chapter{From spectral points to Euclidean tensor functionals}
+\label{chap:l16}
+
+The geometric functional is not obtained by writing Euclidean distances
+into a formula for tensor rank. The construction starts with spectral
+evaluations and discovers which distances those evaluations can realize.
+This lecture follows that construction in \cite{geometry}, including the
+finite existence argument that must precede the final compactness step.
+
+\learningaims{Derive a metric and a transport estimate from elementary
+tensor contractions; understand normalization when sites are added;
+follow exterior-algebra interpolation; identify the hard existence
+theorem for large Euclidean flats; and see how random nearly isometric
+maps produce one invariant system.}
+
+All logarithms here are natural. The source's binary-logarithm price
+\(H\) corresponds to \(\Phi=(\log2)H\). Thus a binary shared index
+between sites at distance \(d\) has value \(d\log2\).
+Sites are locations for tensor factors, not places of a number field.
+
+\section{How a spectral evaluation supplies distances}
+
+Fix a field \(k\) and a finite set \(J\) of at least two sites.
+A spectral point \(\varphi\) is a nonnegative assignment to tensors
+that preserves zero and one, is monotone under separate linear maps,
+multiplies on grouped tensor products, and adds on direct sums.
+Initially set \(\Phi(T)=\log\varphi(T)\) for \(T\ne0\).
+Set \(\Phi(0)=-\infty\), so \(e^{\Phi(0)}=0\).
+Positive multiples of this assignment are also allowed.
+For a nonempty \(S\subseteq J\), write
+\[
+ D_S(q)=\sum_{j=1}^q\bigotimes_{s\in S}e_j,
+ \qquad E_{ab}(q)=D_{\{a,b\}}(q),
+\]
+with a one-dimensional factor at every unused site.
+The two-factor tensor \(E_{ab}(q)\) is called a \emph{wire}: the
+name denotes this specific identity matrix, used to transfer an index.
+Define
+\[
+ \delta(S)=\frac{\Phi(D_S(2))}{\log2},
+ \qquad d(a,b)=\frac{\Phi(E_{ab}(2))}{\log2},\qquad d(a,a)=0.
+\]
+
+\begin{lemma}[Changing the size of a shared index]\label{lem:l16-size}
+For \(q\ge1\), \(\Phi(D_S(q))=\delta(S)\log q\).
+\end{lemma}
+\begin{proof}
+Tensoring two shared indices multiplies their sizes. Projecting
+onto a subset of the basis decreases size by a restriction.
+Let \(r_n=\lfloor n\log q/\log2\rfloor\). Then
+\[
+ D_S(2^{r_n})\preceq D_S(q)^{\otimes n}
+                    \preceq D_S(2^{r_n+1}).
+\]
+Apply \(\Phi\), divide by \(n\), and use
+\(r_n/n\to\log q/\log2\). The case \(q=1\) is immediate.
+\end{proof}
+
+Here is the contraction that produces the triangle inequality.
+The product \(E_{ab}(q)\otimes E_{bc}(q)\) has two indices at \(b\).
+Apply there the linear functional
+\(e_i\otimes e_j\mapsto\mathbf1_{i=j}\). The resulting tensor is
+\[
+ \sum_{i,j}\mathbf1_{i=j}e_i^{(a)}\otimes e_j^{(c)}
+       =E_{ac}(q).
+\]
+Monotonicity and product additivity give \(d(a,c)\le d(a,b)+d(b,c)\).
+Symmetry and nonnegativity are immediate. Thus \(d\) is a
+\emph{pseudometric}: it satisfies the metric axioms except that distinct
+sites can have distance zero.
+
+The same calculation explains transport. Suppose factor \(V_i\) of
+\(T\) has dimension \(q_i\). To move it from \(x_i\) to \(y_i\),
+tensor with \(E_{x_i y_i}(q_i)\), then pair the old factor with the
+wire's factor at \(x_i\). If \(T=\sum_jT_j\otimes e_j\), the result is
+\(\sum_jT_j\otimes e_j\), with that last factor now at \(y_i\).
+Moving all factors and then reversing the procedure proves
+\[
+ \boxed{\;
+ |\Phi(T;x)-\Phi(T;y)|
+       \le\sum_i d(x_i,y_i)\log q_i \qquad(T\ne0).
+ \;}\tag{8.1}\label{eq:l16-transport}
+\]
+Consequently zero-distance sites can be identified without changing
+any value.
+
+\paragraph{Grouping is different from distance.}
+At coincident sites, \(V_i,V_j\) are grouped as \(V_i\otimes V_j\),
+and one may apply an arbitrary linear map to that grouped space.
+At distinct sites only separate maps are available.
+The distance calibrates the value of a transfer; it does not change
+the definition of a separate linear map.
+For example, \(E_{ab}(q)\) has value \(d(a,b)\log q\) when its ends
+are separated. At a single site it is a nonzero vector, mutually
+restrictable with the unit, and its value is zero.
+
+A shared index on \(S\) restricts to a shared index at any two sites
+by applying all-ones functionals at the others.
+Conversely, a product of identity matrices along a tree joining \(S\)
+produces \(D_S(2)\): at each vertex keep only equal incident labels.
+It follows that
+\[
+ \operatorname{diam}(S)\le\delta(S)
+       \le\sum_{ab\text{ in the tree}}d(a,b).
+ \tag{8.2}\label{eq:l16-tree}
+\]
+These bounds will keep later normalizations away from zero and infinity.
+
+\section{Compatibility requires renormalizing the spectral point}
+
+Restrict a spectral point \(\varphi\) on \(J\) to tensors supported
+on \(S\subset J\), by adding one-dimensional factors outside \(S\);
+call the resulting evaluation \(G\).
+It need not itself be a normalized spectral point on \(S\).
+Indeed, the preceding lemma gives
+\[
+ G(D_S(q))=q^e,\qquad e=\frac{\log G(D_S(2))}{\log2}.
+\]
+If \(e=0\), \(1\preceq T\preceq D_S(R_k(T))\) shows that
+\(G(T)=1\) for all nonzero \(T\). If \(e>0\), the correct
+normalization is \(G^{1/e}\).
+
+\begin{proposition}[Normalization on a subset]\label{prop:l16-normalize}
+For \(e>0\), the assignment \(\varphi_S(T)=G(T)^{1/e}\) is a
+spectral point on \(S\).
+\end{proposition}
+\begin{proof}
+If \(U\) or \(V\) is zero the assertion is immediate, so assume both
+are nonzero.
+Only direct-sum additivity is not automatic.
+In \((U\oplus V)^{\otimes n}\), group the terms according to their
+number \(j\) of \(U\)-factors. After permuting factors locally,
+that group is
+\[
+ U^{\otimes j}\otimes V^{\otimes(n-j)}
+                       \otimes D_S\!\left(\binom nj\right).
+\]
+Each group is a restriction of the full tensor; the full tensor is
+the ordinary sum of the \(n+1\) groups.
+The value of an ordinary sum on \(J\) is at most the sum of the
+\(\varphi\)-values, since adding blocks is a local linear map.
+If
+\[
+ M_n=\max_{0\le j\le n}
+    \binom nj G(U)^{j/e}G(V)^{(n-j)/e},
+\]
+we therefore have
+\[
+ M_n\le G(U\oplus V)^{n/e}\le(n+1)^{1/e}M_n.
+\]
+The binomial theorem also gives
+\[
+ M_n\le\bigl(G(U)^{1/e}+G(V)^{1/e}\bigr)^n\le(n+1)M_n.
+\]
+Take \(n\)th roots and let \(n\to\infty\).
+\end{proof}
+
+A \emph{spectral space} is a metric space with values on all finite
+tensor placements, unchanged when unused sites are inserted, such that
+on each finite \(S\) of positive diameter
+\[
+ \Phi(T;x)=\delta(S)\log\varphi_S(T)
+\]
+for one spectral point \(\varphi_S\). Binary shared indices recover
+the metric. Nonzero tensors at a single site have value zero.
+The proposition shows that a finite spectral point supplies such a
+system after identifying zero-distance sites.
+Grouping coincident factors preserves the normalization: extra
+blocks introduced by grouped direct sums have coefficient zero and
+can be removed and restored by local projections and inclusions.
+
+Compatibility concerns \(\Phi\), not equality of the normalized
+\(\varphi_S\) for different \(S\). On \(A\subset S\), both of positive
+diameter, it says
+\[
+ \varphi_S(T\otimes\mathbf1)
+       =\varphi_A(T)^{\delta(A)/\delta(S)}.
+\]
+It also gives the useful ordinary-sum bound on the \emph{output} sites:
+\[
+ \Phi\!\left(\sum_{j=1}^mT_j\right)
+ \le\delta(S)\log\sum_{j=1}^m e^{\Phi(T_j)/\delta(S)}
+ \le\max_j\Phi(T_j)+\delta(S)\log m .
+ \tag{8.3}\label{eq:l16-sum}
+\]
+The first inequality uses the restriction from a direct sum; the
+second bounds a sum of \(m\) positive numbers by \(m\) times its
+largest term. Auxiliary sites used to produce the different \(T_j\)
+can be removed before applying the bound.
+
+\begin{example}[Why averaging cuts fails]\label{eg:l16-cuts}
+On the four corners of a square, let \(r_v,r_h\) be flattening ranks
+across its vertical and horizontal midlines.
+A binary horizontal shared index \(U\) has ranks \((2,1)\);
+a vertical one \(V\) has ranks \((1,2)\).
+The proposed evaluation \(F(T)=\sqrt{r_v(T)r_h(T)}\) gives
+\[
+ F(U)=F(V)=\sqrt2,\qquad F(U\oplus V)=3>2\sqrt2.
+\]
+It fails direct-sum additivity. Taking the average of the two log
+ranks therefore does not construct a spectral functional.
+Integrating cuts in all directions can recover Euclidean distances
+on identity matrices, but agreement on those test tensors does not
+establish the required rules on all tensors.
+\end{example}
+
+\section{Inserting points and interpolating tensor values}
+
+Giving each pair a distance is easier than constructing an intermediate
+point while preserving \emph{all} old tensor evaluations.
+The following extension theorem does the latter.
+
+\begin{deepinput}[Exact extension, \cite{geometry}, Theorem 3.1]
+\label{deep:l16-extension}
+Given a spectral point on \(J\), sites \(a,b\), and
+\(\lambda_a,\lambda_b\ge0\) with
+\(\lambda_a+\lambda_b=d(a,b)\), there is a spectral point on
+\(J\cup\{p\}\) agreeing with every old evaluation and satisfying
+\[
+ d(a,p)=\lambda_a,\qquad d(p,b)=\lambda_b .
+\]
+The corresponding assertion holds for scaled spectral spaces.
+\end{deepinput}
+
+The proof has a finite feasibility argument, not a free choice of
+two new numbers. A product containing \(u\) new binary indices
+toward \(a\) and \(v\) toward \(b\), when contracted at \(p\), gives
+a matrix of rank at most \(2^{\min(u,v)}\) on \(a,b\).
+Its old logarithmic value is bounded by
+\[
+ d(a,b)\min(u,v)\log2
+       \le (u\lambda_a+v\lambda_b)\log2.
+\]
+Balanced multiplicities attain this bound using an identity matrix.
+If no extending spectral point matched the targets simultaneously,
+compactness would give finitely many offending evaluations.
+Strict spectral comparison then turns those finitely many
+inequalities into a restriction between tensor powers.
+Contracting its new factor contradicts the preceding sharp bound.
+The source supplies this separation argument in the proof of
+Theorem 3.1; it is the imported part of the extension.
+
+The next calculation explains why values interpolate along the new
+segments. The space \(\bigwedge^b k^Q\) has a basis
+\(e_{i_1}\wedge\cdots\wedge e_{i_b}\), one for each increasing
+\(b\)-element subset. Interchanging two entries changes the sign,
+and a repeated entry gives zero. The direct sum over \(b\) is the
+\emph{exterior algebra}. On this algebra let
+\(L_i(v)=e_i\wedge v\), and let \(D_j\) remove \(e_j\), with the
+sign given by its position in an ordered wedge.
+Expanding a wedge gives
+\[
+ D_j(e_i\wedge v)=\mathbf1_{i=j}v-e_i\wedge D_jv,\qquad
+ D_jL_i+L_iD_j=\mathbf1_{i=j}\,\id .
+ \tag{8.4}\label{eq:l16-exterior}
+\]
+This is an identity with integer coefficients, valid also in
+characteristic two.
+
+\begin{proposition}[One moving index]\label{prop:l16-one}
+Suppose \(d(A,C)=t\,d(A,B)\) and
+\(d(C,B)=(1-t)d(A,B)\), \(0\le t\le1\).
+Write \(T_A,T_B,T_C\) for one tensor whose marked index is placed
+at these sites, with all other indices fixed. Then
+\[
+ \Phi(T_C)\le(1-t)\Phi(T_A)+t\Phi(T_B).
+\]
+\end{proposition}
+\begin{proof}
+Trivial moves follow from transport. Otherwise let the marked dimension
+be \(q\ge2\) and put \(d=d(A,B)>0\).
+In the \(n\)th tensor power its dimension is \(Q=q^n\).
+On exterior degree \(b\), put
+\[
+ R=\binom Qb,\qquad R_+=\binom Q{b+1},\qquad R_-=\binom Q{b-1}.
+\]
+Write \(t_{\mathbf r j}\) for the coefficients of \(T^{\otimes n}\),
+with \(j\) the marked index. Define two arrays by
+\[
+ X_{\mathbf r i\beta\alpha}
+    =\sum_j(D_jL_i)_{\beta\alpha}t_{\mathbf r j},
+ \qquad
+ Y_{\mathbf r i\beta\alpha}
+    =\sum_j(L_iD_j)_{\beta\alpha}t_{\mathbf r j}.
+\]
+Identity \eqref{eq:l16-exterior} gives
+\(X+Y=(t_{\mathbf r i}\mathbf1_{\beta=\alpha})\).
+With \(i\) at \(C\), \(\alpha\) at \(A\), and \(\beta\) at \(B\),
+this is \(T_C^{\otimes n}\otimes E_{AB}(R)\).
+In the first summand, the old index is at \(B\), with dimensions
+\(R,R_+\) along \(A\)--\(C\)--\(B\); in the second it is at \(A\),
+with dimensions \(R_-,R\) along the same two segments.
+The intermediate dimensions are \(R_+\) and \(R_-\) because exterior
+multiplication raises degree by one and contraction lowers it.
+Apply the transport construction and \eqref{eq:l16-sum}, then cancel
+the common \(d\log R\). On the fixed set \(S\) of sites this yields
+\[
+ \Phi(T_C)\le
+ \max\left\{
+ \begin{aligned}
+  &\Phi(T_B)+(1-t)d\,\frac{\log(R_+/R)}n,\\
+  &\Phi(T_A)+td\,\frac{\log(R_-/R)}n
+ \end{aligned}\right\}
+ +\frac{\delta(S)\log2}{n}.
+\]
+By transport,
+\(s=(\Phi(T_A)-\Phi(T_B))/(d\log q)\) belongs to \([-1,1]\).
+Choose \(b\) so that
+\[
+ R_+/R=Q^{s+o(1)},\qquad R_-/R=Q^{-s+o(1)}.
+\]
+For \(s>0\), use \(b=\lfloor Q^{1-s}\rfloor\); for \(s<0\)
+use the complementary degree; for \(s=0\) use a middle degree.
+The identities \(R_+/R=(Q-b)/(b+1)\) and
+\(R_-/R=b/(Q-b+1)\) verify these assertions.
+As \(n\to\infty\), both expressions in the maximum tend to
+\((1-t)\Phi(T_A)+t\Phi(T_B)\), and the last term tends to zero.
+\end{proof}
+
+Moving indices one at a time does not yet give joint convexity.
+For example, both ends of an identity matrix moving together remain
+coincident and have value zero. Independent endpoint choices
+would introduce positive terms with separated ends.
+
+\begin{deepinput}[Joint convexity and geodesic extension]
+\label{deep:l16-joint}
+If all indices move at the same fraction \(t\) along their segments,
+\[
+ \Phi(T;z)\le(1-t)\Phi(T;x)+t\Phi(T;y).
+\]
+Every spectral space embeds, with its old tensor values preserved,
+in a complete uniquely geodesic spectral space
+\cite[Proposition 3.3 and Corollary 3.4]{geometry}.
+\end{deepinput}
+
+A \emph{geodesic} is a path whose distances are proportional to
+parameter differences; completeness means that every Cauchy sequence
+converges. The proof uses the exterior identity
+repeatedly to split endpoint tables into almost additively separable
+tables; synchronized endpoint choices then have the required average.
+This stronger argument is imported.
+Applied to a binary shared index, it gives
+\[
+ d([a,b]_t,[c,e]_t)\le(1-t)d(a,c)+t\,d(b,e).
+\]
+Two choices of a point between the same endpoints consequently have
+distance zero. Repeated midpoint insertion and completion produce
+the geodesics. The transport estimate supplies limits of every
+tensor value at the same time.
+
+\section{Why Euclidean flats require a further theorem}
+
+Geodesics and convexity do not make a space Euclidean.
+The next constraint comes from a tensor identity across two different
+matrix cuts.
+
+\begin{deepinput}[Shifted crossing, \cite{geometry}, Theorem 4.1]
+\label{deep:l16-crossing}
+For \(t,u>0\), put \(s=t^2+u^2\), and take \(-s<\eta<s\).
+There are dimensions with
+\(\log d_X=nt+o(n)\), \(\log d_Y=nu+o(n)\), and an ordinary sum
+\[
+ E_{X_+X_-}(d_X)\otimes E_{Y_+Y_-}(d_Y)=T_++T_-.
+\]
+Across the respective cuts
+\[
+ X_+Y_+\mid X_-Y_-,
+ \qquad X_+Y_-\mid X_-Y_+,
+\]
+the two summands have matrix ranks at most
+\(\exp(n\sqrt{s+\eta}+o(n))\) and
+\(\exp(n\sqrt{s-\eta}+o(n))\).
+Their coefficients and factorizations can be chosen over \(\Z\),
+so the construction works over every field.
+\end{deepinput}
+
+The statement has been converted from binary to natural logarithms.
+A rank-\(r\) matrix factorization is implemented by an identity matrix
+of size \(r\) joining its two factors. Thus each summand has a
+placement cost controlled by its cut rank and distances to two
+auxiliary sites. If a normed plane violates the parallelogram law,
+the source places those auxiliary sites so that \emph{both} summands
+cost less, by a fixed multiple of \(n\), than the original two
+identity matrices. The ordinary-sum penalty
+\(\delta(S)\log2\) is independent of \(n\), giving a contradiction.
+This is the norm-rigidity argument of \cite[Lemma 4.2]{geometry}.
+The crossing identity itself is a substantial algebraic input.
+
+\begin{deepinput}[Squared midpoint inequality]
+\label{deep:l16-midpoint}
+In a complete geodesic spectral space, if \(m=[x,y]_{1/2}\), then
+\[
+ d(z,m)^2\le
+ \frac{d(z,x)^2+d(z,y)^2}{2}-\frac{d(x,y)^2}{4}.
+\]
+The space is \(\operatorname{CAT}(0)\): distances inside a geodesic
+triangle are at most the corresponding distances in a Euclidean
+triangle with the same side lengths
+\cite[Theorem 4.3 and Lemma 4.4]{geometry}.
+\end{deepinput}
+
+The proof rescales pairs of geodesics near their common origin.
+Convexity makes separation linear in the limit; norm rigidity makes
+the resulting sectors Euclidean. This yields the midpoint inequality.
+Neither this inequality nor its name asserts the presence of an
+entire Euclidean plane: a line already satisfies it.
+
+A \emph{spectral flat} is a whole \(\R^N\) with its Euclidean
+distances and compatible tensor values. A bounded Euclidean-looking
+configuration alone is not a flat.
+
+\begin{deepinput}[Existence of flats, \cite{geometry}, Theorem 1.2]
+\label{deep:l16-flats}
+Over every field, spectral flats exist in every positive finite
+dimension.
+\end{deepinput}
+
+This is the major existence theorem in the construction, proved
+in Parts II--III of the source. Its argument is more specific than
+a general appeal to compactness:
+
+\begin{enumerate}
+\item \emph{A missing dimension excludes a cube uniformly.}
+Field transfer reduces a failure to a finite prime field.
+Midpoints and rescaling already produce a whole line, so there
+would be a largest flat dimension \(r\ge1\).
+If the corners of a unit \((r+1)\)-cube could be approximated
+arbitrarily well, a limit would realize them exactly.
+Equality cases of the midpoint inequality fill in that cube.
+Expanding it about its center and taking a limit gives a whole
+\((r+1)\)-flat, a contradiction. Thus the error in realizing its
+corner distances is bounded below by a positive constant.
+
+\item \emph{Cube exclusion enables compression.}
+The proof uses the exclusion twice: to construct graphs of bounded
+degree that control distances during compression, and to guide local
+replacements of identity matrices.
+The first construction compresses exact contractions if operations
+testing tagged permutations are supplied. Such an operation checks
+that addresses form a permutation and that the corresponding data
+agree. The second construction approximates these operations while
+returning auxiliary identity tensors. Its error is measured by a
+strict saving below the value of those returned tensors.
+Here size counts local tensors, each with at most three binary indices.
+The result is an amortized simulation. For each sufficiently large
+fixed \(A\), there is a fixed \(A'>A\). For every sufficiently
+large integer \(w\), put \(V=2^w\).
+A size-\(V\) contraction with at most \(V/w^{A'}\) open binary
+indices has a simulation of some integer \(1\le q\le V^{o(1)}\)
+copies using
+at most \(qV/w^A\) local tensors. In the prescribed flat placements,
+its saving below the auxiliary identity's value is at least
+\(V^{1-o(1)}\), uniformly for every assignment of the open indices.
+Thus the size per copy decreases by arbitrarily large fixed powers
+of \(w=\log V/\log2\).
+This is the imported Amortized simulation theorem in the section
+\emph{From tagged permutations to amortized simulation}.
+
+\item \emph{The final diagonal argument contradicts the error bound.}
+An exact grid computes a tensor \(Z(a)\), where \(a\) is a program
+supplied as data. The compressed construction computes
+\(\widehat Z(a)\), with
+\(\Phi(Z(a)-\widehat Z(a))<\Phi(I)\) for a through identity tensor \(I\).
+The size saving leaves enough capacity in the exact grid to
+evaluate the compressed construction itself and add \(I\).
+Choose its program accordingly. Entry by entry,
+\[
+ Z(a)=\widehat Z(a)+I,
+\]
+so its error has value exactly \(\Phi(I)\), contradicting the strict
+bound. The source fixes the universal construction before choosing
+the program and checks the input, time, and error budgets.
+Those checks, in \emph{A diagonal argument on the external wires},
+are part of the imported proof, not consequences of the short
+display alone.
+\end{enumerate}
+
+This identifies where the hard work proving finite-dimensional
+feasibility lies. Compactness subsequently combines these already
+available flats; it does not create them from their desired properties.
+
+\section{Translation invariance and homogeneity on a flat}
+
+On a spectral flat, joint convexity makes the value of a fixed tensor
+under translation along a line a convex function of that translation
+parameter. Moving every factor to the first one bounds it above by
+\(\sum_i\|x_i-x_1\|\log q_i\), independently of the translation.
+A convex function on the whole real line bounded above is constant:
+any nonzero secant slope would force unbounded growth in one direction.
+Thus translation invariance is already forced.
+
+For \(0<s<t\), convexity from the completely collapsed placement gives
+\[
+ \frac{\Phi(T;sx)}s\le\frac{\Phi(T;tx)}t
+       \le\sum_i\|x_i\|\log q_i .
+\]
+Therefore
+\[
+ \Phi_\infty(T;x)=\lim_{t\to\infty}\frac{\Phi(T;tx)}t
+\]
+exists, is jointly convex, and is positively homogeneous:
+substitution \(r=at\) gives
+\(\Phi_\infty(T;ax)=a\Phi_\infty(T;x)\), \(a>0\).
+It preserves every binary distance, although values on general
+tensors may change.
+On each finite set the normalized spectral points remain spectral:
+the scale stays positive and bounded by \eqref{eq:l16-tree},
+and the spectral axioms are closed under pointwise limits.
+This proves the homogenization step of
+\cite[Lemma 5.1]{geometry}.
+
+One further input fixes these scales exactly.
+The mean-width theorem gives
+\[
+ \delta(S)=W(S),\qquad
+ \Phi(D_S(q))=W(S)\log q
+ \quad\text{on every whole Euclidean flat}.
+\]
+Here \(W(S)\) averages lengths of projections of the convex hull,
+normalized to give a segment its length; on the plane it is half
+the hull perimeter, as in Lecture~\ref{chap:l03}.
+For the vertices of a \(3\)--\(4\)--\(5\) triangle, one common
+\(q\)-valued index costs \(6\log q\). Three independent such indices,
+one on each edge, cost \(12\log q\) by tensor-product additivity.
+The full mean-width law is imported from
+\cite[Theorem 5.3]{geometry}.
+
+\section{Finite Gaussian feasibility before compactness}
+
+Fix a real Hilbert space \(K\): an inner-product space complete for
+its associated distance. Choose on each \(\R^N\) a homogeneous
+spectral system \(\Phi_N\) as above.
+Translation invariance does not yet say that general tensor values
+are rotation invariant. We must produce one system satisfying all
+congruence requirements. The following is the construction in
+\cite[Theorem 6.1]{geometry}.
+
+First fix \emph{finitely many} triples \((T,x,y)\), where \(x,y\)
+are labelled congruent placements of the same nonzero tensor:
+their corresponding pairwise distances agree.
+All their points lie in some finite-dimensional subspace
+\(E\subset K\), of dimension \(m\).
+We will find one isometric embedding \(J:E\to\R^N\) such that
+\[
+ |\Phi_N(T;Jx)-\Phi_N(T;Jy)|<\eps
+ \quad\text{for every prescribed triple}.
+ \tag{8.5}\label{eq:l16-finite}
+\]
+
+Choose an \(N\times m\) matrix \(G\) with independent standard
+Gaussian entries, each having density
+\((2\pi)^{-1/2}e^{-t^2/2}\), and put \(A=G/\sqrt N\).
+For a fixed placement, define the random variable
+\(f_x(G)=\Phi_N(T;Ax)\).
+Writing \(b_i=\log q_i\), transport gives
+\[
+ |f_x(G)-f_x(G')|
+ \le\frac{\sum_i b_i\|x_i\|}{\sqrt N}\,
+                          \|G-G'\|_{\mathrm{Fr}},
+\]
+where the Frobenius norm is the square root of the sum of squared
+matrix entries. Thus \(f_x\) is Lipschitz, meaning its changes are
+bounded by a constant times distance, with constant \(O(N^{-1/2})\).
+The implied constant depends only on this fixed tensor and placement.
+
+Congruence gives \(y_i=Qx_i+v\) for an orthogonal map \(Q\) of \(E\)
+and a vector \(v\). This follows by comparing inner products of
+the differences from the first point.
+Translation invariance removes \(Av\), and \(GQ\) has the same
+distribution as \(G\): the joint Gaussian density depends only on
+the sum of squared entries, which an orthogonal change preserves,
+and that change has Jacobian of absolute value one. Consequently
+\[
+ \mathbb E f_x=\mathbb E f_y.
+\]
+Here \(\mathbb E\) means average with respect to the indicated
+probability density. Equal averages alone are insufficient;
+we need concentration around those averages.
+
+\begin{lemma}[A dimension-independent variance bound]\label{lem:l16-var}
+For a standard Gaussian vector \(G\) in any finite dimension and
+an \(L\)-Lipschitz real function \(f\),
+\[
+ \operatorname{Var}f(G)
+ =\mathbb E\bigl(f(G)-\mathbb Ef(G)\bigr)^2
+ \le\frac{\pi^2}{8}L^2.
+\]
+\end{lemma}
+\begin{proof}
+Let \(G'\) be independent with the same distribution and put
+\(Z_s=G\cos s+G'\sin s\).
+Its derivative \(\dot Z_s=-G\sin s+G'\cos s\) is an independent
+standard Gaussian vector. For smooth \(f\), the fundamental theorem
+of calculus and Cauchy--Schwarz give
+\[
+\begin{aligned}
+ 2\operatorname{Var}f(G)
+ &=\mathbb E\bigl(f(G')-f(G)\bigr)^2\\
+ &\le\frac{\pi}{2}\int_0^{\pi/2}
+       \mathbb E\langle\nabla f(Z_s),\dot Z_s\rangle^2\,ds\\
+ &=\frac{\pi}{2}\int_0^{\pi/2}
+       \mathbb E\|\nabla f(Z_s)\|^2\,ds
+ \le\frac{\pi^2}{4}L^2.
+\end{aligned}
+\]
+The equality in the third line conditions on \(Z_s\) and uses
+the covariance identity \(\mathbb E G_iG_j=\mathbf1_{i=j}\).
+Smooth local averaging approximates a Lipschitz function without
+increasing its Lipschitz constant; passing to the limit proves
+the stated version.
+\end{proof}
+
+Thus each of the finitely many \(f_x\) has variance \(O(N^{-1})\).
+Chebyshev's inequality,
+\[
+ \Pr(|f_x-\mathbb Ef_x|\ge r)
+ \le \operatorname{Var}(f_x)/r^2,
+\]
+follows by bounding the squared deviation below by \(r^2\) on
+that event. Summing the failure probabilities shows that, with
+probability tending to one, all the required values are simultaneously
+close to their expectations.
+
+The map \(A\) is only approximately isometric. Each entry of
+\(A^*A\) is an average of \(N\) independent products with mean
+the corresponding entry of \(I_m\) and variance \(O(N^{-1})\).
+The same inequality gives \(A^*A\to I_m\) in probability.
+With probability tending to one, \(A^*A\) is positive definite.
+On this event its inverse square root exists, and
+\[
+ J=A(A^*A)^{-1/2},\qquad J^*J=I_m.
+\]
+This \emph{polar correction} is an exact isometry, and
+\(\|J-A\|\to0\) in probability: for every fixed \(r>0\), the
+probability that \(J\) is undefined or \(\|J-A\|>r\) tends to zero.
+Transport changes each price by at most
+\(\|J-A\|\sum_i b_i\|x_i\|\).
+There is therefore a positive-probability choice satisfying
+\eqref{eq:l16-finite} for the whole finite list.
+We choose one such \(J\). We have not averaged spectral points;
+the resulting evaluations still come from one actual flat.
+
+\paragraph{One system for all placements.}
+Extend each \(J\) to \(B=J P_E:K\to\R^N\), where \(P_E\) is
+orthogonal projection. For every fixed nonzero tensor and placement,
+\[
+ 0\le\Phi_N(T;Bx)\le\sum_i b_i\|x_i\|.
+\]
+We now use compactness of an arbitrary product of compact intervals,
+an imported extension of the countable-product proof in
+Lecture~\ref{chap:l15}. Form closed conditions expressing the
+spectral axioms, compatibility, convexity, homogeneity, and each
+congruence comparison with error at most \(1/q\), for every integer
+\(q\ge1\). A finite test includes all tensor evaluations used by its
+axioms. Put all its sites in \(E\), and apply the finite Gaussian
+construction to its congruence requirements with the smallest
+prescribed tolerance. One pulled-back flat satisfies that finite test.
+The closed conditions therefore have the finite-intersection property,
+so product compactness supplies a common assignment \(\Phi(T;x)\).
+Requiring every \(1/q\) makes congruence equality exact.
+This formulation handles arbitrary fields and Hilbert spaces without
+requiring a countable enumeration of their tensor placements.
+
+For clarity, consider a finite support \(S\) of positive diameter.
+In each finite construction including \(S\subset E\), the map \(B\)
+is isometric on \(S\), with binary-diagonal scale \(W(S)\), and
+\[
+ T\longmapsto\exp\!\left(\frac{\Phi_N(T;Bx)}{W(S)}\right)
+\]
+is a spectral point. Its additive, multiplicative, and order identities
+are among the finite-coordinate closed conditions just imposed.
+The common normalized assignment is consequently spectral.
+Coincident-factor grouping and compatibility hold by the same argument.
+This completes the construction of one homogeneous,
+isometry-invariant compatible system on \(K\).
+It proves existence, not a unique numerical formula for every tensor.
+
+\sourceboundary{The elementary calculus and subset normalization are
+from \cite[\S2]{geometry}; exact extension and exterior interpolation
+are in \S3. Shifted crossing, norm rigidity, and curvature are in
+\S4; homogenization and the flat diagonal law are in \S5; the finite
+Gaussian construction is Theorem 6.1.
+The existence of flats is Theorem 1.2, proved using field transfer,
+cube exclusion, compression, and the final diagonal argument in
+Parts II--III. These notes prove the displayed elementary calculations
+and explain finite feasibility. Exact extension, joint convexity,
+the crossing construction, and the large flat-existence machinery
+retain the imported boundaries stated above.}
+
+\section*{Exercises}
+\begin{exercise}\label{ex:l16-three}
+For sites at distances \(d(a,b)=3\), \(d(b,c)=4\), \(d(a,c)=5\),
+use only restrictions and a two-edge tree to bound
+\(\Phi(D_{\{a,b,c\}}(q))\). Then use the flat law to give its value
+when these sites lie on a Euclidean flat.
+Compare the value of three independent size-\(q\) identity matrices
+on the three edges.
+\end{exercise}
+
+\begin{exercise}\label{ex:l16-cuts}
+Replace the binary indices in \cref{eg:l16-cuts} by size \(q>1\).
+Compute \(F(U),F(V),F(U\oplus V)\) and the additivity defect.
+For the metric obtained by averaging the two binary cut metrics,
+compute the side and diagonal lengths of the square.
+\end{exercise}
+
+\begin{exercise}\label{ex:l16-exterior}
+On \(\bigwedge k^2\), with basis \(1,e_1,e_2,e_1\wedge e_2\),
+verify \(D_1L_1+L_1D_1=\id\) on all four basis vectors.
+Explain why it remains true in characteristic two.
+For \(b=\lfloor\sqrt Q\rfloor\), verify
+\(R_+/R=Q^{1/2+o(1)}\), \(R_-/R=Q^{-1/2+o(1)}\).
+\end{exercise}
+
+\begin{exercise}\label{ex:l16-quad}
+Deduce from the squared midpoint inequality that
+\[
+ d(A,C)^2+d(B,D)^2
+ \le d(A,B)^2+d(B,C)^2+d(C,D)^2+d(D,A)^2.
+\]
+Use the side and diagonal lengths from \cref{ex:l16-cuts} to
+show that the averaged-cut square cannot occur as a spectral metric.
+\end{exercise}
+
+\begin{exercise}\label{ex:l16-gaussian}
+Let \(A=G/\sqrt N\) as above. Compute the mean and variance of
+diagonal and off-diagonal entries of \(A^*A\), using
+\(\mathbb EG^2=1\), \(\mathbb EG^4=3\).
+For \(M\) random variables with variances at most \(C/N\),
+show that all are within \(\eps\) of their respective means with
+probability at least \(1-MC/(N\eps^2)\).
+Explain why fixing \(M\) before taking \(N\to\infty\) matters.
+\end{exercise}
+
+\begin{exercise}\label{ex:l16-seminorm}
+For the final invariant system and fixed nonzero \(T\), prove that
+\(x\mapsto\Phi(T;x)\) is a seminorm on the vector space of placements,
+unchanged by a common translation. A seminorm is nonnegative,
+subadditive, and satisfies \(p(ax)=|a|p(x)\).
+In finite-dimensional Euclidean space, prove
+\(\Phi(T;Lx)\le\|L\|\Phi(T;x)\) for a linear map \(L\).
+For the contraction case, express a diagonal matrix with entries
+in \([0,1]\) as a convex combination of diagonal sign matrices,
+then use singular-value decomposition.
+\end{exercise}

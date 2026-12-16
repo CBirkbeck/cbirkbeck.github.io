@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Solutions to Lecture 8. Undergraduate lecture notes on arithmetic tensor geometry, with examples, proofs and exercises.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+  <title>Solutions to Lecture 8 · Arithmetic Tensor Geometry</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      let preference = 'system';
+      try {
+        const saved = localStorage.getItem('atg-theme');
+        if (saved === 'light' || saved === 'dark') preference = saved;
+      } catch (_) {}
+      const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.documentElement.dataset.themePreference = preference;
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#131c23' : '#ffffff';
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/course.css?v=dark1">
+  <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],tags:"none"},svg:{fontCache:"local"},options:{enableMenu:false}};</script>
+  <script src="assets/mathjax/tex-svg.js" defer></script>
+  <script src="assets/course.js?v=dark1" defer></script>
+  <link rel="canonical" href="https://cbirkbeck.github.io/atg/solutions-euclidean-construction.html">
+</head>
+<body id="top" data-page-kind="solutions">
+  <a class="skip-link" href="#main-content">Skip to the notes</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="course-navigation" aria-expanded="false" aria-label="Open course contents" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="index.html" aria-label="Arithmetic Tensor Geometry, course overview">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true"><rect width="40" height="40" rx="9" fill="currentColor"/><path d="m10 29 10-19 10 19H10Z" stroke="#fff" stroke-width="1.3" opacity=".75"/><path d="m20 10 0 19" stroke="#fff" stroke-width="1.3" opacity=".4"/><circle cx="10" cy="29" r="2.5" fill="#fff"/><circle cx="20" cy="10" r="2.5" fill="#fff"/><circle cx="30" cy="29" r="2.5" fill="#fff"/></svg>
+        <span class="brand-text"><strong>Arithmetic Tensor Geometry</strong><span>Lecture notes</span></span>
+      </a>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" hidden>
+          <svg data-theme-moon viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.7 13.3A8.7 8.7 0 0 1 10.7 3.3a8.8 8.8 0 1 0 10 10Z"/></svg>
+          <svg data-theme-sun viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></svg>
+          <span data-theme-label>Dark</span>
+        </button>
+        <button class="search-trigger" type="button" data-search-open aria-label="Search the notes" aria-haspopup="dialog" aria-controls="course-search" hidden>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <span>Search</span><kbd aria-hidden="true">/</kbd>
+        </button>
+        <details class="download-menu">
+          <summary aria-label="Downloads"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>Downloads</span></summary>
+          <div class="download-popover">
+            <a href="downloads/ATG_Student_Notes.pdf"><strong>Student edition</strong><span>Lectures and exercises · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes.pdf"><strong>Complete edition</strong><span>Includes the guide and solutions · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes_Source.zip"><strong>Editable sources</strong><span>LaTeX files for both editions · ZIP</span></a>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+  </header>
+  <div class="nav-backdrop" data-nav-backdrop hidden></div>
+  <div class="site-layout">
+    <aside class="sidebar" id="course-navigation" aria-label="Course contents">
+      <div class="sidebar-heading"><span>Course contents</span><button class="icon-button sidebar-close" type="button" data-menu-close aria-label="Close course contents" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <nav aria-label="Course contents"><a class="nav-overview" href="index.html">Course overview</a>
+<section class="nav-group"><h2>Part I · Arithmetic tensor geometry</h2><ol>
+<li><a href="arithmetic-size.html"><span class="nav-number">01</span><span>Arithmetic size and the product formula</span></a></li>
+<li><a href="matrices-and-tensors.html"><span class="nav-number">02</span><span>Matrices, tensors, and separate linear maps</span></a></li>
+<li><a href="geometric-functionals.html"><span class="nav-number">03</span><span>A geometric invariant of a placed tensor</span></a></li>
+<li><a href="arithmetic-stability.html"><span class="nav-number">04</span><span>Arithmetic stability: two kinds of error</span></a></li>
+<li><a href="adelic-comparison.html"><span class="nav-number">05</span><span>Local norms and a global tensor comparison</span></a></li>
+<li><a href="constructing-functionals.html"><span class="nav-number">06</span><span>How the tensor measurements are constructed</span></a></li>
+<li><a href="spectral-construction.html"><span class="nav-number">07</span><span>Constructing spectral assignments from tensor operations</span></a></li>
+<li><a href="euclidean-construction.html"><span class="nav-number">08</span><span>From spectral points to Euclidean tensor functionals</span></a></li>
+<li><a href="arithmetic-construction.html"><span class="nav-number">09</span><span>Constructing the arithmetic comparison</span></a></li>
+<li><a href="local-construction.html"><span class="nav-number">10</span><span>Constructing the local additive functionals</span></a></li>
+<li><a href="simultaneous-selection.html"><span class="nav-number">11</span><span>Choosing the local functionals simultaneously</span></a></li>
+<li><a href="clusters-and-tensors.html"><span class="nav-number">12</span><span>Cluster mutations, tensor diagrams, and root pictures</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part II · Applications to number theory</h2><ol>
+<li><a href="witt-and-jets.html"><span class="nav-number">13</span><span>Witt vectors, carries, and arithmetic jets</span></a></li>
+<li><a href="abc-arithmetic.html"><span class="nav-number">14</span><span>The arithmetic behind abc</span></a></li>
+<li><a href="abc-comparison.html"><span class="nav-number">15</span><span>How the tensor comparison closes the abc argument</span></a></li>
+<li><a href="prime-counting.html"><span class="nav-number">16</span><span>Zeros, weighted prime counts, and auxiliary determinants</span></a></li>
+<li><a href="erh.html"><span class="nav-number">17</span><span>How the tensor comparison enters the ERH argument</span></a></li>
+<li><a href="mordell.html"><span class="nav-number">18</span><span>From height inequalities to Mordell’s theorem</span></a></li>
+<li><a href="schanuel.html"><span class="nav-number">19</span><span>Schanuel’s conjecture: from periods to algebraic independence</span></a></li>
+<li><a href="consequences-and-synthesis.html"><span class="nav-number">20</span><span>Further consequences and a guide to the method</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Reference and teaching</h2><ol>
+<li><a href="about.html">How to use the notes</a></li>
+<li><a href="notation.html">Notation</a></li>
+<li><a href="solutions.html">Exercise solutions</a></li>
+<li><a href="teaching.html">Teaching guide</a></li>
+<li><a href="references.html">Bibliography</a></li>
+</ol></section></nav>
+      <div class="sidebar-bottom"><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source on GitHub <span aria-hidden="true">↗</span></a></div>
+    </aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="reading-column">
+        <header class="page-header">
+          <p class="eyebrow"><a href="index.html">Arithmetic Tensor Geometry</a></p>
+          <h1>Solutions to Lecture 8</h1>
+        </header>
+        <article class="content" id="lecture-content">
+          <p>Try the <a href="euclidean-construction.html">exercises in Lecture 8</a> before opening a solution.</p><details class="solution">
+<summary class="env-heading"><strong>Exercise 8.1.</strong></summary>
+<p class="solution-backlink"><a href="euclidean-construction.html#ex:l16-three">Read the exercise statement</a></p><p>Discarding the factor at <span class="math inline">\(b\)</span> produces the identity matrix between <span class="math inline">\(a,c\)</span>, so the lower bound is <span class="math inline">\(5\log q\)</span>. The two edges of lengths <span class="math inline">\(3,4\)</span> form a tree. Equating their labels at <span class="math inline">\(b\)</span> produces the shared index on all three sites, giving <span class="math display">\[5\log q\le\Phi(D_{\{a,b,c\}}(q))\le7\log q.\]</span> The other two spanning trees give the weaker upper bounds <span class="math inline">\(8\log q\)</span> and <span class="math inline">\(9\log q\)</span>. On a whole Euclidean flat the half-perimeter law gives <span class="math inline">\(\Phi(D_{\{a,b,c\}}(q))=6\log q\)</span>. Three independent identity matrices have value <span class="math inline">\((3+4+5)\log q=12\log q\)</span>. Sharing one label and supplying three independent labels are different tensors even though their sites are the same.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 8.2.</strong></summary>
+<p class="solution-backlink"><a href="euclidean-construction.html#ex:l16-cuts">Read the exercise statement</a></p><p>The flattening-rank pairs are <span class="math inline">\((q,1)\)</span> for <span class="math inline">\(U\)</span> and <span class="math inline">\((1,q)\)</span> for <span class="math inline">\(V\)</span>. On the direct sum, both ranks are <span class="math inline">\(q+1\)</span>. Thus <span class="math display">\[F(U)=F(V)=\sqrt q,\qquad F(U\oplus V)=q+1,\]</span> and the excess over <span class="math inline">\(F(U)+F(V)\)</span> is <span class="math display">\[q+1-2\sqrt q=(\sqrt q-1)^2&gt;0.\]</span> For a binary shared index, the normalized logarithmic value is one for a separating cut and zero for a nonseparating cut. Adjacent corners are separated by one of the two cuts, giving distance <span class="math inline">\(1/2\)</span>. Opposite corners are separated by both, giving distance <span class="math inline">\(1\)</span>.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 8.3.</strong></summary>
+<p class="solution-backlink"><a href="euclidean-construction.html#ex:l16-exterior">Read the exercise statement</a></p><p>The needed actions are <span class="math display">\[\begin{array}{c|cccc}
+ v&amp;1&amp;e_1&amp;e_2&amp;e_1\wedge e_2\\ \hline
+ D_1L_1(v)&amp;1&amp;0&amp;e_2&amp;0\\
+ L_1D_1(v)&amp;0&amp;e_1&amp;0&amp;e_1\wedge e_2
+\end{array}\]</span> so their sum is the identity on the displayed basis. These are integer coefficient identities, and reducing them modulo two preserves equality. The exterior algebra in characteristic two still satisfies <span class="math inline">\(e_i\wedge e_i=0\)</span>.</p>
+<p>For <span class="math inline">\(b=\lfloor\sqrt Q\rfloor\)</span>, we have <span class="math inline">\(b/\sqrt Q\to1\)</span>. Therefore <span class="math display">\[\frac{R_+}{R}=\frac{Q-b}{b+1}\sim\sqrt Q,\qquad
+ \frac{R_-}{R}=\frac b{Q-b+1}\sim\frac1{\sqrt Q}.\]</span> Taking logarithms and dividing by <span class="math inline">\(\log Q\)</span> gives the required exponents <span class="math inline">\(1/2+o(1)\)</span> and <span class="math inline">\(-1/2+o(1)\)</span>.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 8.4.</strong></summary>
+<p class="solution-backlink"><a href="euclidean-construction.html#ex:l16-quad">Read the exercise statement</a></p><p>Let <span class="math inline">\(m\)</span> be the midpoint of <span class="math inline">\(AC\)</span>. Apply the midpoint inequality with <span class="math inline">\(z=B\)</span> and with <span class="math inline">\(z=D\)</span>, and add: <span class="math display">\[2d(B,m)^2+2d(D,m)^2
+ \le d(B,A)^2+d(B,C)^2+d(D,A)^2+d(D,C)^2-d(A,C)^2.\]</span> The triangle inequality and <span class="math inline">\((s+t)^2\le2s^2+2t^2\)</span> give <span class="math display">\[d(B,D)^2\le2d(B,m)^2+2d(m,D)^2.\]</span> Combining and rearranging proves the four-point inequality. For the averaged-cut square the left side is <span class="math inline">\(1^2+1^2=2\)</span>; the right side is <span class="math inline">\(4(1/2)^2=1\)</span>. It violates the inequality. If it were a spectral metric, its geodesic spectral extension would preserve these distances and satisfy the inequality, which is impossible.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 8.5.</strong></summary>
+<p class="solution-backlink"><a href="euclidean-construction.html#ex:l16-gaussian">Read the exercise statement</a></p><p>Write <span class="math inline">\(G_{\ell i}\)</span> for the entries. Then <span class="math display">\[(A^*A)_{ij}=\frac1N\sum_{\ell=1}^N G_{\ell i}G_{\ell j}.\]</span> For <span class="math inline">\(i=j\)</span>, every summand has mean <span class="math inline">\(1\)</span> and variance <span class="math inline">\(\mathbb EG_{\ell i}^4-(\mathbb EG_{\ell i}^2)^2=3-1=2\)</span>. Independence across <span class="math inline">\(\ell\)</span> gives mean <span class="math inline">\(1\)</span> and variance <span class="math inline">\(2/N\)</span>. For <span class="math inline">\(i\ne j\)</span>, independence of the two factors gives mean zero and second moment <span class="math inline">\(1\)</span>, hence variance <span class="math inline">\(1/N\)</span> for the average.</p>
+<p>For each of the <span class="math inline">\(M\)</span> random variables, Chebyshev bounds the probability of a deviation at least <span class="math inline">\(\varepsilon\)</span> by <span class="math inline">\(C/(N\varepsilon^2)\)</span>. The probability of at least one failure is at most the sum of these probabilities, even if the variables are dependent. Its complement has probability at least <span class="math inline">\(1-MC/(N\varepsilon^2)\)</span>. For fixed <span class="math inline">\(M,C,\varepsilon\)</span>, this tends to one and is eventually positive. If <span class="math inline">\(M\)</span> grows arbitrarily with <span class="math inline">\(N\)</span>, the displayed estimate need not tend to one or even give a positive lower bound. This is why the construction first solves a fixed finite family.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 8.6.</strong></summary>
+<p class="solution-backlink"><a href="euclidean-construction.html#ex:l16-seminorm">Read the exercise statement</a></p><p>Nonnegativity follows from <span class="math inline">\(1\le\varphi(T)\)</span>; at the collapsed placement the value is zero. Positive homogeneity is part of the constructed system. Reflection <span class="math inline">\(x\mapsto-x\)</span> preserves all labelled distances, so <span class="math inline">\(\Phi(T;-x)=\Phi(T;x)\)</span>. This gives absolute homogeneity. Joint convexity gives <span class="math display">\[\Phi(T;x+y)=2\Phi\!\left(T;\frac{x+y}{2}\right)
+             \le\Phi(T;x)+\Phi(T;y).\]</span> Thus it is a seminorm. Translation invariance makes it constant on cosets of the subspace of common translations, so it descends to the quotient by that subspace.</p>
+<p>First suppose <span class="math inline">\(\|L\|\le1\)</span> on a finite-dimensional Euclidean space. By singular-value decomposition write <span class="math inline">\(L=U\operatorname{diag}(s_1,\ldots,s_d)V^*\)</span>, where <span class="math inline">\(U,V\)</span> are orthogonal and <span class="math inline">\(0\le s_i\le1\)</span>. For <span class="math inline">\(\epsilon=(\epsilon_1,\ldots,\epsilon_d)\in\{-1,1\}^d\)</span>, put <span class="math display">\[p_\epsilon=\prod_{i=1}^d\frac{1+\epsilon_i s_i}{2}.\]</span> These numbers are nonnegative and sum to one, and <span class="math inline">\(\sum_\epsilon p_\epsilon\epsilon_i=s_i\)</span>. Consequently <span class="math display">\[L=\sum_\epsilon p_\epsilon\,
+            U\operatorname{diag}(\epsilon)V^*\]</span> is a convex combination of orthogonal maps. Joint convexity and isometry invariance imply <span class="math inline">\(\Phi(T;Lx)\le\sum_\epsilon p_\epsilon\Phi(T;x)=\Phi(T;x)\)</span>. For <span class="math inline">\(L\ne0\)</span>, apply this to <span class="math inline">\(L/\|L\|\)</span> and use homogeneity. For <span class="math inline">\(L=0\)</span>, the conclusion is immediate.</p>
+</details>
+
+        </article>
+        
+        <footer class="site-footer">
+          <p>Arithmetic Tensor Geometry · Lecture notes<br><span>Updated 16 December 2026</span></p>
+          <div><button class="theme-system" type="button" data-theme-system hidden>Use system theme</button><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source repository</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <dialog class="search-dialog" id="course-search" aria-labelledby="search-title">
+    <div class="search-dialog-heading"><h2 id="search-title">Search the notes</h2><button class="icon-button" type="button" data-search-close aria-label="Close search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <label class="search-label" for="course-search-input">Find a topic, definition, or example</label>
+    <input id="course-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Try Smith normal form or Plücker" aria-describedby="search-status">
+    <p class="search-status" id="search-status" role="status" aria-live="polite" aria-atomic="true">Search all lectures and reference pages.</p>
+    <ol class="search-results" id="search-results"></ol>
+    <p class="search-dialog-footnote"><kbd>Esc</kbd> to close · <kbd>Tab</kbd> to move through results</p>
+  </dialog>
+</body>
+</html>

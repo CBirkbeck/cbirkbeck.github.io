@@ -21,7 +21,7 @@ Prerequisites: linear algebra, tensor products, and introductory commutative alg
 \end{minipage}
 \vfill
 {\large Teaching edition, 16 December 2026\par}
-{\small With detailed constructions and a lecture on cluster connections\par}
+{\small ATG foundations and constructions, followed by number-theory applications\par}
 \vspace{5mm}
 {\small Based on the cited OpenAI mathematics preprints and classical sources.\par}
 \end{titlepage}
@@ -39,13 +39,15 @@ We will see how determinants let us ask the same question about matrices. We wil
 
 A matrix is already a tensor with two factors. In the applications, the route is often from arithmetic data to matrices of polynomial coefficients, and then to tensors that also retain which matrix, coefficient, or position is being used. The proof must establish useful relations among these objects. Writing down a larger array is only the beginning.
 
-The applications concern number-theoretic questions: how the prime factors of $a,b,c$ constrain an equation $a+b=c$; how zeros of zeta functions govern the distribution of primes; why certain curves have only finitely many rational points; and how algebraic relations among complex numbers constrain their exponentials. The aim is to understand how the constructions in the cited papers connect these questions to the tensor calculations developed here.
+The course has two parts. \textbf{Part I, Lectures 1--12, develops arithmetic tensor geometry.} We first learn what its objects and numerical measurements are, then how the compatible functionals are constructed, and finally how the theory connects with cluster identities and pictures. \textbf{Part II, Lectures 13--20, applies that theory to number theory.} The main application arguments therefore begin after the construction sequence is complete.
 
-Two distinctions will recur. Coincident placement points allow factors to be grouped for a joint linear operation, while distances between distinct points determine the calibration of the structural functional. Arithmetic conclusions then require control of coefficient norms as well as structure. Lecture 13 explains why constructing a compatible family of functionals with all the required properties is a substantial theorem. Lecture 14 follows their use in the Schanuel paper through estimates for periods.
+Two distinctions will recur. Coincident placement points allow factors to be grouped for a joint linear operation, while distances between distinct points determine the calibration of the structural functional. Arithmetic conclusions then require control of coefficient norms as well as structure. Lecture 6 gives the construction roadmap and explains why obtaining a compatible family of functionals with all the required properties is a substantial theorem.
 
-Lectures 15--19 return to the construction in detail. They begin with explicit spectral points obtained by flattening a tensor, prove the compactness principle used to combine finite constructions, and explain the successive geometric, arithmetic, and convex arguments. The aim is to replace an appeal to a mysterious measurement by a sequence of mathematical tasks. Some tasks are proved completely; the deeper research inputs are stated where they are needed.
+Lectures 7--11 develop that roadmap in detail. They begin with explicit spectral points obtained by flattening a tensor, prove the compactness principle used to combine finite constructions, and explain the successive geometric, arithmetic, and convex arguments. The aim is to replace an appeal to a mysterious measurement by a sequence of mathematical tasks. Some tasks are proved completely; the deeper research inputs are stated where they are needed.
 
-Lecture 20 explores the connections with cluster algebras and $p$-adic cluster pictures. Its starting point is a determinant identity that can also be read as a tensor identity. We calculate what the structural functional does to that identity, then explain the valuated matroids that occur explicitly in the simultaneous comparison paper. This lecture distinguishes an established connection from a possible direction for further research.
+Lecture 12 closes Part I with connections to cluster algebras and $p$-adic cluster pictures. Its starting point is a determinant identity that can also be read as a tensor identity. We calculate what the structural functional does to that identity, then explain the valuated matroids that occur explicitly in the simultaneous comparison paper. This lecture distinguishes an established connection from a possible direction for further research.
+
+Part II begins with Witt coordinates and arithmetic jets, the polynomial tools used in several application-specific constructions. The applications then concern how the prime factors of $a,b,c$ constrain an equation $a+b=c$; how zeros of zeta functions govern the distribution of primes; why certain curves have only finitely many rational points; and how algebraic relations among complex numbers constrain their exponentials. In each case we ask which arithmetic objects supply the tensors, which estimates the application must prove, and which comparison theorem from Part I completes the deduction. The final lecture draws together the method and its further consequences.
 
 \section*{What is proved, and what is imported}
 
@@ -55,11 +57,11 @@ Some results are proved in full; others require more mathematics than this cours
 \item \textbf{Imported theorems.} We quote a theorem from a cited source without proving it here. Its hypotheses are stated, and we explain what it allows us to deduce. This label does not mean that the reader is expected to know the theorem already.
 \item \textbf{Examples and proof outlines.} A calculation with a small matrix can explain one step in a much larger argument. We identify what the example proves and what additional theorem the application needs.
 \end{itemize}
-The notes explain deductions from the cited research theorems; they do not independently verify all the preprint proofs or associated Lean code. Mordell's theorem is the classical theorem of Faltings. Lecture 11 explains routes to its finiteness conclusion through the other stated inputs.
+The notes explain deductions from the cited research theorems; they do not independently verify all the preprint proofs or associated Lean code. Mordell's theorem is the classical theorem of Faltings. Lecture 18 explains routes to its finiteness conclusion through the other stated inputs.
 
 \section*{Suggested teaching schedule}
 
-Each numbered chapter is a teaching unit rather than a promise of one fifty-minute meeting. The original application course, Lectures 1--14, can use 22--28 contact hours plus problem classes. The construction sequence, Lectures 15--19, adds roughly 10--15 hours, depending on how many proofs are developed at the board. It can also form a separate reading seminar after Lectures 1--5 and the overview in Lecture 13.
+Each numbered chapter is a teaching unit rather than a promise of one fifty-minute meeting. The full course should allow roughly 34--46 contact hours plus problem classes, depending on how many proofs are developed at the board. The recommended order is the printed order: complete the ATG part before beginning the application part. Lectures 1--12 can also form a foundations seminar on their own. Within that part, the five detailed construction lectures, 7--11, deserve roughly 10--15 hours.
 
 {\small
 \begin{longtable}{@{}L{.09\textwidth}L{.33\textwidth}L{.49\textwidth}@{}}
@@ -72,26 +74,28 @@ Lecture & Topic & Main mathematical task\\
 3 & Extending matrix rank & What properties should a useful numerical measurement of a tensor satisfy?\\
 4 & Divisibility and approximation & How much rank can remain when a matrix has both a divisible error and a small error?\\
 5 & Combining comparisons & How can information from different primes be compared with ordinary size?\\
-6 & Calculating carries & How can polynomials encode calculations modulo a power of a prime?\\
-7 & The arithmetic of $abc$ & How do repeated prime factors provide useful divisibility?\\
-8 & The tensor step in $abc$ & How does one construction organize a family of triples and matrices?\\
-9 & Prime counts & How do zeros of zeta functions affect the distribution of primes?\\
-10 & The ERH argument & How does the tensor comparison use an excess of primes?\\
-11 & Mordell & How can a bound on coordinates give finitely many rational points?\\
-12 & Further consequences & What else follows, and which additional inputs are needed?\\
-13 & Constructing the functionals & How do asymptotic comparison, convexity, and arithmetic estimates produce compatible numerical rules?\\
-14 & Schanuel's conjecture & How do period estimates force enough independent field differentials?\\
-15 & Building spectral points & How do flattenings, algebraic rules, finite feasibility, and compactness produce assignments?\\
-16 & Building Euclidean geometry & How are distances, compatible extensions, Euclidean flats, and symmetry obtained?\\
-17 & Making comparison arithmetic & How do controlled errors, minimality, amplification, and field traces enter?\\
-18 & Building local functionals & How do decompositions, tensor powers, and supporting linear functions produce additive local measurements?\\
-19 & Choosing all places together & How do convex separation and shared-index tests give one global comparison with the sharp direct-sum rule?\\
-20 & Cluster connections and tensor pictures & How do Pl\"ucker identities, determinant valuations, and root clusters connect these subjects, and where do the analogies stop?\\
+6 & Construction roadmap & How do asymptotic comparison, convexity, and arithmetic estimates produce compatible numerical rules?\\
+7 & Building spectral points & How do flattenings, algebraic rules, finite feasibility, and compactness produce assignments?\\
+8 & Building Euclidean geometry & How are distances, compatible extensions, Euclidean flats, and symmetry obtained?\\
+9 & Making comparison arithmetic & How do controlled errors, minimality, amplification, and field traces enter?\\
+10 & Building local functionals & How do decompositions, tensor powers, and supporting linear functions produce additive local measurements?\\
+11 & Choosing all places together & How do convex separation and shared-index tests give one global comparison with the sharp direct-sum rule?\\
+12 & Cluster connections and tensor pictures & How do Pl\"ucker identities, determinant valuations, and root clusters connect these subjects, and where do the analogies stop?\\
+13 & Calculating carries & How can polynomials encode calculations modulo a power of a prime?\\
+14 & The arithmetic of $abc$ & How do repeated prime factors provide useful divisibility?\\
+15 & The tensor step in $abc$ & How does one construction organize a family of triples and matrices?\\
+16 & Prime counts & How do zeros of zeta functions affect the distribution of primes?\\
+17 & The ERH argument & How does the tensor comparison use an excess of primes?\\
+18 & Mordell & How can a bound on coordinates give finitely many rational points?\\
+19 & Schanuel's conjecture & How do period estimates force enough independent field differentials?\\
+20 & Further consequences & What else follows, and which additional inputs are needed?\\
 \bottomrule
 \end{longtable}
 }
 
-For a first pass focused on Diophantine equations, read Lectures 1--5, the elementary parts of Lecture 6, Lectures 7--8, and Lecture 11. For a first pass focused on RH, read Lectures 1--5 and 9--10. The construction route is Lectures 1--5, then the roadmap in Lecture 13, then Lectures 15--19. The transcendence route is Lectures 1--5 and 13--14; it does not require the detailed $abc$ construction. Lecture 20 can be read after Lectures 1--3, with its final discussion returning to Lecture 19. Allow two or three additional meetings for its calculations and exercises. The advanced outlook in Lecture 12 is optional. The original lecture numbers are retained so that references to the earlier edition still locate the same topics.
+After Part I, the application routes can be chosen independently. For Diophantine equations, read Lectures 13--15 and 18. For the zeta-function application, read the arithmetic preparation in Lecture 13 and then Lectures 16--17. For transcendence, proceed to Lecture 19; it does not require the detailed $abc$ construction. Lecture 20 brings the applications together and includes an optional advanced outlook.
+
+For a shorter course, Lectures 1--6 give the definitions, comparison statements, and construction roadmap. An instructor can select worked arguments from Lectures 7--12 before beginning the applications, while stating the remaining construction results as imported theorems. This preserves the same order of ideas while changing the depth of treatment. The lecture and exercise numbers throughout both editions follow the new two-part order.
 
 \section*{Notation is introduced when it is needed}
 

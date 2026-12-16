@@ -181,7 +181,7 @@
       "retrieved_on": "2026-12-16"
     }
   ],
-  "edition_revision": "Lecture 20 added on cluster algebras, tensor pictures, valuated matroids, and p-adic root clusters; all earlier lecture numbers retained. HTML course published from the same sources.",
+  "edition_revision": "Reorganized the twenty lectures into two parts: Arithmetic tensor geometry (1–12), then Applications to number theory (13–20). Construction of the functionals and cluster connections now precede the arithmetic applications. Lecture, exercise, solution, and cross-reference numbering updated throughout; original website links retained as redirects to the same topics. The HTML course includes a persistent light/dark theme.",
   "additional_passages_checked": [
     {
       "source_url": "https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex",

@@ -20,6 +20,30 @@ choose light or dark mode. That choice is stored locally in the browser under
 Dark colors apply only on screen, so printed notes retain their light palette.
 The build creates matching dark SVG diagrams alongside the original figures.
 
+## Course order and page addresses
+
+The course has two parts. **Part I, Lectures 1–12**, develops arithmetic tensor
+geometry: its arithmetic and tensor language, the construction of the
+functionals, simultaneous selection, and the cluster connections. **Part II,
+Lectures 13–20**, applies this framework to number theory, starting with Witt
+coordinates and the abc argument and continuing with prime counts, ERH,
+Mordell, Schanuel, and further consequences.
+
+The order and part headings come from `ATG_Lecture_Notes.tex`. Each chapter's
+page address comes from the descriptive portion of its source filename, for
+example `chapters/14_abc_arithmetic.tex` produces `abc-arithmetic.html` and
+`solutions-abc-arithmetic.html`. Renumbering a lecture therefore does not change
+its address. The homepage, sidebar, next/previous links, search index, and
+sitemap use these descriptive addresses.
+
+`site_src/legacy_urls.json` preserves the original numbered addresses. Its
+40 entries map each old lecture or solution URL to the **same original topic**,
+regardless of the topic's new lecture number. The builder writes redirects
+that retain query strings and fragments, with an ordinary fallback link for
+readers who disable JavaScript. Keep the existing manifest entries unchanged
+when reordering again. Redirect pages are checked by the link validator but
+are excluded from the search index and sitemap.
+
 ## Requirements
 
 Install Python 3, Pandoc, and Tectonic, then:

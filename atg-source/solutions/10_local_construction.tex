@@ -1,0 +1,112 @@
+\section{Lecture~\ref{chap:l18}: Constructing the local additive functionals}
+
+\begin{solution}[Exercise~\ref{ex:l18_soft}]
+Let \(A=\max_i a_i\). Then
+\[
+ e^{A/w}\le\sum_i e^{a_i/w}\le m e^{A/w}.
+\]
+Apply \(w\log\). Replacing \(a_i\) by \(a_i+b\) multiplies the
+sum by \(e^{b/w}\), so it adds \(b\) to the result.
+
+For the power inequality, if \(x+y=0\) there is nothing to prove.
+Otherwise put \(t=x/(x+y)\). Since \(0\le t\le1\) and
+\(0<\alpha\le1\), we have \(t^\alpha\ge t\) and
+\((1-t)^\alpha\ge1-t\). Adding and multiplying by
+\((x+y)^\alpha\) gives
+\(x^\alpha+y^\alpha\ge(x+y)^\alpha\).
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l18_vector}]
+The lower and upper bounds coincide:
+\[
+ r_v(T)=p_v(T)=\lambda\log F_v(T).
+\]
+At infinity \(F_\infty(3,4)=5\), giving \(2\log5\).
+At \(2\), the entry \(3\) is a unit and the maximum coefficient
+norm is one. At \(3\), the entry \(4\) is a unit. Thus both
+finite-place values are zero.
+There is no structural contribution when all factors are grouped
+at one point; the local quantity is exactly the coefficient norm
+in logarithmic units.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l18_types}]
+Each word of the chosen type has cost \(jw\log3\).
+There are \(\binom nj\) words, with equal structural value and
+norm. Their sum therefore has cost at most
+\[
+ jw\log3+w\log\binom nj
+        =w\log\left(\binom nj3^j\right).
+\]
+The binomial identity
+\(\sum_{j=0}^n\binom nj3^j=4^n\) shows that this is at most
+\(nw\log4\). The \(n+1\) type sums give a decomposition of
+\(T^{\otimes n}\) with a subexponential number of terms.
+The short-decomposition criterion implies
+\(p_v(T)\le w\log4\). This is an upper bound, not a proof of equality.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l18_sublinear}]
+Write \(\ell_1(x,y)=2x+y\) and \(\ell_2(x,y)=x+3y\).
+For \(t\ge0\), their linearity gives \(q(tu)=tq(u)\).
+For vectors \(u,v\),
+\[
+ q(u+v)=\max_i\bigl(\ell_i(u)+\ell_i(v)\bigr)
+              \le\max_i\ell_i(u)+\max_i\ell_i(v).
+\]
+Homogeneity and this subadditivity imply convexity.
+The first function is larger when \(x>2y\), where the gradient
+is \((2,1)\); the second is larger when \(x<2y\), where the
+gradient is \((1,3)\). At an interior point of the line \(x=2y\),
+the gradients disagree, so \(q\) is not differentiable there.
+
+A linear function attaining the two axis values would have to
+be \(2x+3y\). At \((1,1)\) it equals five, whereas \(q(1,1)=4\).
+It is therefore not a linear function below \(q\).
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l18_variational}]
+On \(0<t<1\), the first and second derivatives of the objective are
+\[
+ a-b+w\log\frac{1-t}{t},\qquad
+       -\frac{w}{t(1-t)}<0.
+\]
+The first derivative tends to positive infinity at zero and
+negative infinity at one. There is a unique maximum, at
+\[
+ t_*=\frac{e^{a/w}}{e^{a/w}+e^{b/w}}.
+\]
+Set \(Z=e^{a/w}+e^{b/w}\). Since
+\(\log t_*=a/w-\log Z\) and
+\(\log(1-t_*)=b/w-\log Z\), substitution yields \(w\log Z\).
+For the specified numbers, \(t_*=2/5\) and the value is \(2\log5\).
+
+When the gradient coordinates assigned to \(A\) and \(B\) are
+\(a,b\), the mixed-exponent inequality bounds the coordinate
+assigned to \(A+B\) by this maximum. It therefore supplies
+the ordinary-sum upper bound for the additive functional.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l18_continuity}]
+The ordinary-sum inequality applied to \(T=U+(T-U)\) gives
+\[
+ e^{P(T)/w}\le e^{P(U)/w}+e^{P(T-U)/w}.
+\]
+Interchange \(T,U\). The scalar rule gives
+\(P(U-T)=P(T-U)\), because \(|-1|_v=1\). Hence the absolute
+difference of the first two exponentials is at most the third.
+The upper bound \(P(A)\le\Phi(A)+\lambda\log F_v(A)\) now gives
+the required estimate, also for \(A=0\) using \(e^{-\infty}=0\).
+
+If \(T_n\) over \(K\) converges coefficientwise to a tensor over
+\(K_v\), the estimate makes \(e^{P(T_n)/w}\) a Cauchy sequence.
+The same estimate applied to two approximating sequences shows
+that their limits agree. Density of \(K\) in \(K_v\) gives a
+unique continuous extension.
+At a nonzero tensor choose a coefficient \(a\ne0\).
+The extraction lower bound
+\(e^{P(T_n)/w}\ge |a_n|_v^{\lambda/w}\) keeps the limit positive.
+Its logarithm therefore defines a finite value of \(P\) there.
+At zero the exponential tends to zero; its logarithm is naturally
+\(-\infty\), so requiring a finite value would be inappropriate.
+\end{solution}

@@ -1,0 +1,155 @@
+\section{Lecture~\ref{chap:l19}: Choosing the local functionals simultaneously}
+
+\begin{solution}[Exercise~\ref{ex:l19_convex}]
+The first mixture has expected vector
+\[
+ \theta(-1,2)+(1-\theta)(2,-1)=(2-3\theta,\,3\theta-1).
+\]
+Both coordinates are nonnegative exactly when
+\(1/3\le\theta\le2/3\).
+For the second pair the expectation is
+\((1-3\theta,3\theta-2)\), which would require simultaneously
+\(\theta\le1/3\) and \(\theta\ge2/3\).
+The nonnegative vector \(a=(1,1)\) separates: its dot product
+with either original vector, and hence with every mixture,
+is \(-1\). A point of the nonnegative orthant has nonnegative
+dot product with \(a\).
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l19_boundary}]
+On expanding \(|Z_y|^2\), expectation in \(\eta\) kills all
+cross terms with \(x\ne x'\), because one of their coordinates
+differs and its random sign has mean zero.
+
+If \(b<m\), for every \(x,\epsilon\) exactly
+\(2^{m-b-1}\) external vectors \(y\) satisfy the parity condition.
+Summing the surviving terms over \(y\) therefore gives
+\[
+ 2^{m-b-1}\sum_x|z_x|^2,
+\]
+independently of \(\epsilon\).
+If \(b=m\), there is one empty external vector. Because \(m\ge1\),
+the uniformly shifted parity condition holds for each \(x\)
+with probability \(1/2\). The answer is again
+\(2^{m-1-b}\sum_x|z_x|^2\).
+This also covers \(b=0<m\): there are no random internal
+coordinates, and the number of even external assignments is
+\(2^{m-1}\).
+
+Thus an interior check always halves the expected squared norm.
+A boundary check can lose that improvement or increase the norm.
+The assembly works because the number of boundary checks is
+negligible relative to the interior count in a growing box.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l19_code}]
+There is one independent equation in four variables, so
+\(\dim C=3\). Each projection is all of \(\F_2^2\), since
+any two chosen bits can be completed by two others.
+The formula gives rank \(2^{2+2-3}=2\).
+With rows and columns ordered \(00,01,10,11\), the matrix is
+\[
+ \begin{pmatrix}
+ 1&0&0&1\\
+ 0&1&1&0\\
+ 0&1&1&0\\
+ 1&0&0&1
+ \end{pmatrix}.
+\]
+There are two distinct nonzero rows, with disjoint supports.
+They are linearly independent over \(K\), and the rank is two.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l19_matrix}]
+At \(2\) the Smith exponents are \(0,1\), as \(3\) is a unit.
+At \(3\) they are again \(0,1\), with \(2\) the unit.
+At every other prime both exponents are zero.
+Thus
+\[
+ P_2(M)=\log(5/4),\qquad
+ P_3(M)=\log(10/9),\qquad
+ P_p(M)=\log2\quad(p\ne2,3).
+\]
+The singular values are \(2,3\), so
+\(P_\infty(M)=2\log5\).
+Here \(\Phi(M)=\log2\), every finite coefficient norm is one,
+and \(F_\infty(M)=\sqrt{13}\). The only nonzero gaps are
+\[
+ G_2=\log(8/5),\qquad
+ G_3=\log(9/5),\qquad
+ G_\infty=\log(26/25).
+\]
+Their sum is \(\log(1872/625)\).
+Since \(h(M)=\tfrac12\log13\), the height bound says
+\[
+ \log(1872/625)\le\log13.
+\]
+It holds because \(1872=13\cdot144<13\cdot625\).
+The remaining global excess is \(\log(625/144)>0\).
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l19_determinant}]
+For positive \(x_1,\ldots,x_r\), the arithmetic-geometric mean
+inequality gives
+\[
+ \log\sum_jx_j\ge\log r+\frac1r\sum_j\log x_j.
+\]
+At \(p\), apply this with \(x_j=p^{-\lambda a_j/L}\).
+The sum of the Smith exponents is \(v_p(\det M)\), so
+\[
+ P_p(M)\ge L\log r+\frac{\lambda}{r}\log|\det M|_p.
+\]
+At infinity put \(\kappa=L+\lambda/2\) and
+\(x_j=\sigma_j^{\lambda/\kappa}\). The product of the singular
+values is \(|\det M|_\infty\), giving
+\[
+ P_\infty(M)\ge
+       \left(L+\frac\lambda2\right)\log r
+              +\frac{\lambda}{r}\log|\det M|_\infty.
+\]
+Subtract \(L\log r\) at each place and sum. The determinant
+terms cancel by the scalar product formula, leaving
+\((\lambda/2)\log r\).
+Only finitely many finite terms differ from zero, since almost
+all local Smith exponents vanish.
+
+This proof uses local diagonal forms and the fact that their
+diagonal products are the absolute values of one rational
+determinant. General tensors have more than two separate factors
+and do not admit these matrix normal forms. The calculation
+therefore verifies a special case, not the general comparison.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l19_folding}]
+By Cauchy--Schwarz,
+\[
+ \left\lVert\sum_i\sqrt{p_i}u_i\right\rVert^2
+ \le\left(\sum_i p_i\right)\left(\sum_i\lVert u_i\rVert^2\right)
+ =\sum_i\lVert u_i\rVert^2.
+\]
+Equality is attained by \(u_i=\sqrt{p_i}u\), so the norm is one.
+Applying these maps at the \(s\) positions multiplies the
+\(i\)th summand by \(p_i^{s/2}\). The stated pre-scaling cancels it.
+The direct-sum and scalar rules imply
+\[
+ P_v\left(\sum_iT_i\right)
+ \le\kappa\log\sum_i
+       \exp\left(\frac{P_v(T_i)-(s\lambda/2)\log p_i}{\kappa}\right).
+\]
+Write \(b=s\lambda/2\), \(A_i=P_v(T_i)\), and
+\[
+ Z=\sum_i e^{A_i/(\kappa+b)},\qquad
+ p_i=\frac{e^{A_i/(\kappa+b)}}{Z}.
+\]
+For nonzero summands these probabilities are positive.
+Substitution transforms the sum inside the logarithm into
+\[
+ \sum_i e^{A_i/\kappa}
+        \left(\frac{e^{A_i/(\kappa+b)}}{Z}\right)^{-b/\kappa}
+       =Z^{b/\kappa}\sum_i e^{A_i/(\kappa+b)}
+       =Z^{(\kappa+b)/\kappa}.
+\]
+The resulting upper bound is \((\kappa+b)\log Z\), as required.
+Zero summands are simply omitted; if the total is zero, its
+value is \(-\infty\) and the inequality is automatic.
+\end{solution}

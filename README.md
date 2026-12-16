@@ -13,4 +13,4 @@ The course is published at https://cbirkbeck.github.io/atg/. It contains 20 lect
 - `atg/`: generated static site.
 - `atg-source/`: editable LaTeX and site builder. See [the build instructions](atg-source/WEB_README.md).
 
-The course is generated from the same LaTeX as the PDFs. The existing Tau Ceti redirects are retained.
+The course is generated from the same LaTeX as the PDFs. Part I develops ATG and constructs its functionals; Part II treats the number-theory applications. The site supports light and dark modes, and old numbered lecture links redirect to the same topics. The existing Tau Ceti redirects are retained.

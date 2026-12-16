@@ -1,0 +1,96 @@
+\section{Lecture~\ref{chap:prime-counting}: Zeros, weighted prime counts, and auxiliary determinants}
+
+\begin{solution}[Exercise~\ref{ex:l09_logderivative}]
+The proof of the Euler product gives $\zeta(s)=\exp F(s)$ with
+\[
+ F(s)=\sum_p\sum_{r\ge1}\frac{p^{-rs}}r.
+\]
+For $\Re s\ge1+\eps$, the sum of the absolute values of the derivatives is bounded by
+\[
+ \sum_p\sum_{r\ge1}(\log p)p^{-r(1+\eps)}
+ \le\frac1{1-2^{-(1+\eps)}}
+       \sum_{n\ge2}\frac{\log n}{n^{1+\eps}}<\infty.
+\]
+The last series converges by the integral test. This bound is uniform on the indicated half-plane. The original series is uniformly absolutely convergent there as well, so the standard termwise-differentiation theorem for locally uniformly convergent holomorphic series applies. It gives
+\[
+ F'(s)=-\sum_p\sum_{r\ge1}(\log p)p^{-rs}.
+\]
+Since $\zeta'/\zeta=F'$, grouping the terms by the prime power $n=p^r$ proves
+\[
+ -\frac{\zeta'(s)}{\zeta(s)}
+ =\sum_{n\ge1}\Lambda(n)n^{-s}.
+\]
+Every prime power has a unique underlying prime, so there is no ambiguity in this grouping. Absolute convergence justifies the rearrangement.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l09_vandermonde4}]
+For the integers $0,1,\ldots,M$, group the differences in the Vandermonde product by their larger endpoint:
+\[
+ \prod_{0\le i<j\le M}(j-i)=\prod_{j=1}^M j!.
+\]
+At $M=4$ this is $1!\,2!\,3!\,4!=288=2^5\cdot3^2$. Thus the actual valuations are $v_2=5$ and $v_3=2$.
+
+The guaranteed exponents are
+\[
+ \sum_{j=1}^4\lfloor j/2\rfloor=0+1+1+2=4,
+ \qquad
+ \sum_{j=1}^4\lfloor j/3\rfloor=0+0+1+1=2.
+\]
+For $p=2$, the replacement polynomials are
+\[
+ 1,\quad t,\quad t^2-t,\quad t(t^2-t),\quad (t^2-t)^2.
+\]
+The column argument proves only the factors of $2$ obtained by factoring $2^0,2^0,2^1,2^1,2^2$ from those columns. The resulting integer matrix may still have even determinant. Here its determinant is $288/2^4=18$, which has one further factor of $2$. Indeed, modulo $2$ the columns obtained from $(t^2-t)/2$ and $(t^2-t)^2/4$ at integer arguments agree: for $a=t(t-1)/2$, one has $a^2\equiv a\pmod2$. Thus a further dependence remains after the guaranteed column factors have been removed.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l09_generalbasis}]
+Write $j=ar+b$ with $0\le b<r$. The polynomial $F(t)^a t^b$ is monic of degree $j$. Replacing $t^j$ by this polynomial is an integral triangular basis change with diagonal entries one. The determinant is unchanged. At every evaluation point the new column is divisible by $p^a$, proving the required lower bound after multiplying these factors over all columns.
+
+If $F$ vanishes modulo $p$ at every integer, its reduction has all $p$ elements of $\F_p$ as roots. It is a nonzero polynomial of degree $r$, because its leading coefficient is one. The elementary root bound over a field therefore gives $r\ge p$.
+
+Among arguments of this form using one monic polynomial that is divisible by $p$ at every integer, the smallest possible degree is $p$, attained by $t^p-t$. A larger degree decreases the available count $\lfloor j/r\rfloor$. This does not exclude methods using stronger congruences, special evaluation sets, or several tensor factors; it identifies a limitation of this particular basis construction.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l09_partial}]
+For $x>0$ and $q>1$, write $\vartheta(t)=\sum_{p\le t}\log p$ inside the integral. Only finitely many primes are involved on $[x,qx]$, so
+\begin{align*}
+ \int_x^{qx}\frac{\vartheta(t)}{t^2}\,dt
+ &=\sum_{p\le x}(\log p)\left(\frac1x-\frac1{qx}\right)\\
+ &\quad+\sum_{x<p\le qx}(\log p)\left(\frac1p-\frac1{qx}\right).
+\end{align*}
+Adding $\vartheta(qx)/(qx)-\vartheta(x)/x$ cancels the terms from primes at most $x$ and the terms $-(\log p)/(qx)$ from the other primes. The result is exactly $\sum_{x<p\le qx}(\log p)/p$.
+
+Given $\eps>0$, the prime number theorem implies $|\vartheta(t)/t-1|\le\eps$ for all sufficiently large $t$. The error is therefore uniformly bounded by $\eps$ throughout $[x,qx]$ for large $x$. The two boundary terms contribute $O(\eps)$ after their main terms cancel, and the integral is $\log q+O(\eps\log q)$. With $q$ fixed, letting $x\to\infty$ proves the claimed main term.
+
+Finally $1/p-d_p=1/p^2$, so the correction is nonnegative and at most
+\[
+ \sum_{n>x}\frac{\log n}{n^2}
+ =O\left(\frac{\log x+1}{x}\right)=o(1),
+\]
+by comparison with $\int_x^\infty(\log t)t^{-2}\,dt=(\log x+1)/x$. This proves that the two prime weights have the same main term on the fixed-ratio interval.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l09_exponents}]
+With $m=X^a$, the two relevant quantities are
+\[
+ mX^{\beta-1}=X^{a+\beta-1},\qquad m^2/X=X^{2a-1}.
+\]
+The first tends to infinity precisely when $a>1-\beta$, and the second tends to zero precisely when $a<1/2$. Hence the allowable interval is $(1-\beta,1/2)$.
+
+For $\beta=3/4$, take $a=3/8$. The amplified model contribution is $X^{1/8}$ and the relative quadratic cost is $X^{-1/4}$. For $\beta=1/2$ the two strict inequalities demand both $a>1/2$ and $a<1/2$, which is impossible.
+
+Rounding $X^a$ down to a power of a fixed prime $q$ changes it by a factor between $1/q$ and $1$, so it does not change these conclusions. The calculation concerns only exponents. It does not establish that an oscillating zero contribution is positive, dominates the other zeros, or persists throughout a range of dilations. Those are additional conclusions of the imported analytic theorem.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l09_stability}]
+Every orbit for multiplication by $2^{\Z}$ has a representative $t_0$ in $[1,2)$, unique apart from the endpoint convention. Retain $t_0$ if $t_0\le\sqrt2$ and replace it by $2t_0$ otherwise. This gives the displayed set and one representative per orbit apart from endpoints. Its logarithmic measure is
+\[
+ \int_1^{\sqrt2}\frac{dt}{t}
+ +\int_{2\sqrt2}^4\frac{dt}{t}
+ =\tfrac12\log2+\tfrac12\log2=\log2.
+\]
+
+Write $I=[a,b]$ with $0<a<b$. If the sum $S(X,s;E)$ is nonzero, there are $e\in E$ and a prime $p$ with $s=Xe/p$. In addition, $s\ge a$ forces $p\le X\max(E)/a$. There are finitely many such primes and finitely many $e$, hence only finitely many possible values of $s$ in $I$. Outside that finite set the sum is zero. If $E$ is empty, the conclusion is immediate.
+
+A nondegenerate interval contains points outside a finite set, so a strictly positive lower bound cannot persist on all of $I$ for this choice of $E$. This is why selecting the locations of finitely many primes at one dilation says little, whereas the persistent-excess statement constrains a common set over whole intervals of dilations.
+\end{solution}

@@ -2,7 +2,7 @@
 
 Teaching edition: 16 December 2026. Prepared for Chris Birkbeck's proposed undergraduate course.
 
-This revision adds Lecture 20 on cluster connections and tensor pictures, following the five detailed construction lectures. The course now has twenty lectures. They work through algebraic spectral points, compactness and finite feasibility, compatible Euclidean geometry, arithmetic robustness, local regularization, and simultaneous selection. The original fourteen lecture numbers are retained, including the construction roadmap in Lecture 13 and the Schanuel application in Lecture 14. The earlier accessibility improvements and all application chapters remain in place.
+The course has twenty lectures in two parts. **Part I, Lectures 1–12, develops arithmetic tensor geometry:** its objects, comparison statements, construction of the functionals, and connections with cluster identities and pictures. **Part II, Lectures 13–20, applies the theory to number theory:** Witt coordinates and jets supply arithmetic preparation, followed by abc, ERH, Mordell, Schanuel, and further consequences. The detailed construction now comes before the application arguments. Lecture numbers, exercises, solutions, and reading routes follow this order.
 
 ## Deliverables
 
@@ -12,7 +12,7 @@ This revision adds Lecture 20 on cluster connections and tensor pictures, follow
 
 The audience is assumed to know linear algebra, tensor products, and introductory commutative algebra. Local absolute values, coefficient heights, Witt vectors, curve heights, and the necessary analytic terminology are introduced in the notes. Deeper research results and classical background outside these prerequisites are explicitly labelled **Imported theorem**.
 
-There are 118 exercises with complete solutions in the teaching edition. Lectures 15–19 contribute 30 construction exercises; Lecture 20 adds six on Plücker relations, tensor pairings, determinant valuations, and root clusters.
+There are 118 exercises with complete solutions in the teaching edition. Lectures 7–11 contain 30 construction exercises; Lecture 12 contains six on Plücker relations, tensor pairings, determinant valuations, and root clusters.
 
 ## Build
 
@@ -41,32 +41,39 @@ For Overleaf, upload the source archive and choose either `ATG_Lecture_Notes.tex
 - `bibliography.tex`: research and classical references with links.
 - `SOURCE_MANIFEST.json`: URLs and hashes of the retrieved research-source text used for this edition.
 
-The `ch07_`, `ch08_`, and `ch11_` filename prefixes are simply filenames; the main document determines their lecture numbers. Cross-references use labels, so later insertions do not require manual renumbering.
+The numbered chapter and solution filenames follow the lecture order. The main document determines the actual typeset numbers. Existing label identifiers are retained so that references continue to identify the same mathematical statements when lecture numbers change.
 
 ## Course outline
+
+### Part I — Arithmetic tensor geometry
 
 1. Arithmetic size and the product formula.
 2. Matrices, tensors, separate linear maps, and labelled matrix families.
 3. Geometric functionals, placement, and the distinction between direct sums and stacks.
 4. Arithmetic stability with a divisible error and a small ordinary error.
 5. Local norms, Smith normal form, and the adelic tensor comparison.
-6. Witt vectors, carries, and arithmetic jets.
-7. The arithmetic behind abc and the integral Taylor probes.
-8. The finite obstruction, common polynomial certificates, and the selected-position tensor argument.
-9. Zeta functions, prime counts, and auxiliary determinants.
-10. The ERH argument: Dwork multiplicity, independent digits, and the two incompatible bounds.
-11. Mordell from Vojta and from number-field abc through Belyi's theorem.
-12. Generalized Fermat consequences, the relation to Beal, and a synthesis of the method.
-13. Construction of the functionals: asymptotic spectra, compatible geometry, arithmetic amplification, local regularization, and simultaneous selection.
-14. Schanuel's conjecture: algebraic independence, field differentials, exponential periods, and the arithmetic bound on vanishing orders.
-15. Building spectral points: semiring operations, flattening constructions, compactness, and finite feasibility.
-16. Building compatible Euclidean geometry: wire distances, interpolation, flats, and Gaussian finite constructions.
-17. Making comparison arithmetic: two error estimates, bounded blocks, minimality, amplification, and field trace.
-18. Building local functionals: decomposition costs, tensor-power regularization, and additive supporting functionals.
-19. Choosing all places together: convex separation, probability distributions, shared labels, and the sharp direct-sum rule.
-20. Cluster connections and tensor pictures: Plücker exchange, a square-tensor calculation, valuated matroids, and p-adic root clusters.
+6. Construction roadmap: asymptotic spectra, compatible geometry, arithmetic amplification, local regularization, and simultaneous selection.
+7. Building spectral points: semiring operations, flattening constructions, compactness, and finite feasibility.
+8. Building compatible Euclidean geometry: wire distances, interpolation, flats, and Gaussian finite constructions.
+9. Making comparison arithmetic: two error estimates, bounded blocks, minimality, amplification, and field trace.
+10. Building local functionals: decomposition costs, tensor-power regularization, and additive supporting functionals.
+11. Choosing all places together: convex separation, probability distributions, shared labels, and the sharp direct-sum rule.
+12. Cluster connections and tensor pictures: Plücker exchange, a square-tensor calculation, valuated matroids, and p-adic root clusters.
 
-Lecture 13 can be read immediately after Lecture 5. For the detailed construction, then read Lectures 15–19 in order. A route focused on transcendence is Lectures 1–5 and 13–14; it does not require the detailed abc construction. The new construction sequence is designed for roughly 10–15 hours of teaching or a separate reading seminar.
+### Part II — Applications to number theory
+
+13. Witt vectors, carries, and arithmetic jets.
+14. The arithmetic behind abc and the integral Taylor probes.
+15. The finite obstruction, common polynomial certificates, and the selected-position tensor argument.
+16. Zeta functions, prime counts, and auxiliary determinants.
+17. The ERH argument: Dwork multiplicity, independent digits, and the two incompatible bounds.
+18. Mordell from Vojta and from number-field abc through Belyi's theorem.
+19. Schanuel's conjecture: algebraic independence, field differentials, exponential periods, and the arithmetic bound on vanishing orders.
+20. Generalized Fermat consequences, the relation to Beal, and a synthesis of the method.
+
+The recommended route is the printed order, with all of Part I before Part II. Part I can also stand alone as a foundations seminar. The construction roadmap in Lecture 6 prepares for the detailed sequence in Lectures 7–11, which is designed for roughly 10–15 hours of teaching. Lecture 12 then develops the cluster connections.
+
+After Part I, a Diophantine route follows Lectures 13–15 and 18; a zeta-function route follows the preparation in 13 and then 16–17; and a transcendence route proceeds to 19 without needing the detailed abc construction. A shorter course can use Lectures 1–6 and selected arguments from 7–12 before starting the applications, importing the construction results not proved in class. The full twenty-lecture course should allow roughly 34–46 contact hours plus problem classes.
 
 ## Mathematical conventions and scope
 
@@ -82,4 +89,4 @@ The manuscript and exercise solutions were checked for consistency, references, 
 
 ## Online edition
 
-Read the complete course at https://cbirkbeck.github.io/atg/. The website provides searchable HTML lectures, linked references, separate expandable solutions, and downloads of both PDFs and this source archive. The site and its build scripts are maintained in https://github.com/CBirkbeck/cbirkbeck.github.io. Lecture 20 separates the explicit determinant and valuated-matroid connection from proposed links with general cluster mutation.
+Read the complete course at https://cbirkbeck.github.io/atg/. The website provides searchable HTML lectures, linked references, separate expandable solutions, and downloads of both PDFs and this source archive. The site and its build scripts are maintained in https://github.com/CBirkbeck/cbirkbeck.github.io. Lecture 12 separates the explicit determinant and valuated-matroid connection from proposed links with general cluster mutation.

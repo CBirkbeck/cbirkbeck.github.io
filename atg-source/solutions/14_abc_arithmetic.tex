@@ -1,0 +1,97 @@
+\section{Lecture~\ref{chap:abc-arithmetic}: The arithmetic behind \texorpdfstring{$abc$}{abc}}
+
+\begin{solution}[Exercise~\ref{ex:abc-quantifiers}]
+Write \(K=K_{\eps/2}\), replacing it by \(\max(K,1)\) if necessary. The assumed inequality gives
+\[
+ H\le(1+\eps/2)R+\log K.
+\]
+For a triple in the question, \(R\le H/(1+\eps)\). Hence
+\[
+ H\left(1-\frac{1+\eps/2}{1+\eps}\right)\le\log K,
+ \qquad
+ H\le\frac{2(1+\eps)}{\eps}\log K.
+\]
+This bounds \(c=e^H\), and therefore bounds the number of triples. By contrast, a set of occupied interval indices can have cardinality one and be \(\{10^{100}\}\), or \(\{j\}\) for any other prescribed \(j\). A uniform bound for its cardinality does not give a uniform upper bound for its largest member. An argument excluding sufficiently long lists establishes finiteness but, by that fact alone, gives no computable location for all exceptions.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:abc-mason-charp}]
+In characteristic \(p\), the Frobenius identity gives
+\[
+ 1-t^{p^r}=(1-t)^{p^r}.
+\]
+Thus the product \(fgh\) has exactly two distinct roots, \(0\) and \(1\), and its radical has degree \(2\). The claimed characteristic-zero conclusion would be \(p^r\le1\), which is false for \(r\ge1\). Both derivatives vanish, so \(W=f'g-fg'=0\). In characteristic zero the assertion \(W=0\) forced \(f/g\) to be constant; in characteristic \(p\), a nonconstant \(p\)-th power can have derivative zero. The order-of-vanishing argument cannot compare the degree of this zero polynomial with a finite divisor.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:abc-exponent-one}]
+For \(j=1\), \(3^2-1=8\), with valuation \(3\). If \(j\ge1\), then \(3^{2^j}\equiv1\pmod8\), since its exponent is even. Thus
+\[
+ 3^{2^{j+1}}-1=(3^{2^j}-1)(3^{2^j}+1),
+ \qquad
+ \ord_2(3^{2^j}+1)=1.
+\]
+Induction increases the valuation by one at each step.
+
+Set \(n=3^{2^j}-1\). An integer with \(2\)-adic valuation \(j+2\) satisfies
+\[
+ \rad(n)\le \frac{n}{2^{j+1}},
+\]
+because replacing its power of \(2\) by one factor of \(2\) removes \(2^{j+1}\), and removing any other repeated primes only decreases the radical further. Also \(3\nmid n\). For the primitive triple \((1,n,n+1)\),
+\[
+ \frac{n+1}{\rad(n(n+1))}
+ =\frac{3^{2^j}}{3\rad(n)}
+ \ge\frac{2^{j+1}}3\frac{n+1}{n}
+ >\frac{2^{j+1}}3.
+\]
+This tends to infinity. Thus no fixed \(K\) can work at exponent one.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:abc-taylor-general}]
+Work in \(V=\Q[u]/(u^{J+1})\). The rows of the matrix are the coefficient vectors of
+\[
+ (q+u)^b,\ (q+u)^{b+1},\ldots,(q+u)^{b+J}.
+\]
+The change from the ordered monomial basis \(1,u,\ldots,u^J\) to \(1,q+u,\ldots,(q+u)^J\) is triangular with diagonal entries \(1\), hence determinant \(1\). Multiplication by \((q+u)^b\) on \(V\) is triangular with every diagonal entry \(q^b\). Its determinant is \(q^{b(J+1)}\). Taking coefficient vectors as rows rather than columns transposes the representing matrix and does not change the determinant.
+
+For the direct divisibility calculation,
+\[
+ S[I,j]=\binom{b+I}{j}q^{b+I-j},
+ \qquad 0\le I,j\le J,
+\]
+with a zero entry when \(j>b+I\). Every nonzero exponent \(b+I-j\) is at least \(b-J\), and every entry is integral. Thus \(q^{\max(b-J,0)}\) divides every entry, including when \(q\) is composite or negative.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:abc-factorization}]
+The exponent divisions are
+\[
+ 8=2\cdot3+2,\qquad4=1\cdot3+1,\qquad1=0\cdot3+1.
+\]
+The prescribed construction therefore gives
+\[
+ G_1=3\cdot5=15,\qquad G_2=2,\qquad G_3=2^2\cdot3=12.
+\]
+Indeed \(G_1G_2^2G_3^3=2^8 3^4 5\). Their product is \(360=2^3 3^2 5\), so
+\[
+ \sum_e\log G_e=3\log2+2\log3+\log5.
+\]
+The radical is \(30\), and the grouping has counted \(2\) two extra times and \(3\) once extra. The saved exponent sum is
+\[
+ \sum_e(e-1)\log G_e
+ =\log2+2\log12=5\log2+2\log3.
+\]
+By comparison,
+\[
+ \log x-\log\rad(x)=7\log2+3\log3.
+\]
+The difference \(2\log2+\log3\) is the grouping loss. It is at most \((\log x)/3\), as the general estimate asserts. Increasing \(E\) reduces the relative loss at the cost of introducing more factors.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:abc-three-probes}]
+At infinity the minimum is \(0\), since two probes have norm \(1\). At a prime \(\ell\mid M\), the minimum is
+\(-\ord_\ell(M)\log\ell\), supplied by \(S_2\). At every other finite prime it is \(0\). Hence the sum is \(-\log M\).
+
+When \(p\nmid M\), let
+\[
+ G=(1,\overline M^{-1},1).
+\]
+Then \(GS_1=GS_2=GS_3=1\) in \(\F_p\). As a constant polynomial, \(G\) gives these equalities on formal jets of every order at a single label. This does not contradict the finite obstruction: that theorem requires many labels, bounds on their sizes and spacing, and a single matrix of controlled degree that annihilates the differences at \emph{all} labels while normalizing any chosen target. Neither negative local minima nor the existence of a left inverse at one label is forbidden by itself.
+\end{solution}

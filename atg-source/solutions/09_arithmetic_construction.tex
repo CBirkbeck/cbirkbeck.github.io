@@ -1,0 +1,87 @@
+\section{Lecture~\ref{chap:l17}: Constructing the arithmetic comparison}
+
+\begin{solution}[Exercise~\ref{ex:l17_precision}]
+At input rate \(c\), the divisibility exponent after applying the map is at least \((c-3)n\), and the low error is at most \(2^{-(c-2-4)n}=2^{-(c-6)n}\). Thus both requirements hold when
+\[
+ c\ge7+3=10,\qquad c\ge7+6=13.
+\]
+The rate \(c=13\) suffices: it gives divisibility by \(2^{10n}\) and low error at most \(2^{-7n}\). At rate fourteen these become \(2^{11n}\) and \(2^{-8n}\), leaving four additional powers per copy in the high exponent and one in the low exponent relative to the target rates.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l17_blocks}]
+In a common coarsening, the first partition forces \(1,2\) into the same block. The second forces \(2,3\) together, hence \(1,2,3\) are together. The first then adjoins \(4\), the second adjoins \(5\), and the first adjoins \(6\). Thus every position lies in one block.
+
+On an even cycle, alternate the adjacent pairs between the two partitions. Their union contains every edge of the cycle and is connected. Any common coarsening must put the endpoints of each such edge together, hence all \(2k\) positions together. The resulting block size is unbounded as \(k\) grows.
+
+Blocked comparison does not compose independently chosen partitions in this way. Once the outer maps have chosen their bounded blocks, those blocks become the prescribed seeds of the inner comparison. The inner comparison is required to exist for that particular seed partition and to use unions of whole seeds. Its own block-size bound is uniform in the total number of copies. Consequently the composed maps act within those bounded inner blocks.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l17_minimal}]
+Suppose \((s,1-s)\le(t,1-t)\). The first coordinate gives \(s\le t\), while the second gives \(1-s\le1-t\), hence \(s\ge t\). Therefore the points agree, and every point of \(\mathcal C\) is minimal.
+
+A least member would lie below both \((0,1)\) and \((1,0)\). Its two coordinates would then be at most zero. No point of \(\mathcal C\), whose coordinates sum to one, has this property. Thus there is no least member.
+
+Minimizing the first coordinate chooses \(t=0\), giving \((0,1)\). Minimizing the second coordinate first chooses \(t=1\), giving \((1,0)\). The construction of a minimal member can depend on the order of minimization.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l17_balance}]
+For \(u=12^{-m}=2^{-2m}3^{-m}\), its three relevant absolute values are
+\[
+ |u|_\infty=12^{-m},\qquad |u|_2=2^{2m},\qquad |u|_3=3^m.
+\]
+Multiplying the given norm bounds gives
+\[
+ 12^{-m}6^m=2^{-m},\qquad
+ 2^{2m}2^{-3m}=2^{-m},\qquad
+ 3^m3^{-2m}=3^{-m}.
+\]
+The product of the three scaling absolute values is one, as required by the product formula.
+
+For the second example, put \(k=\lfloor5m/2\rfloor\). At infinity the new logarithmic bound is \((2m-k)\log5\). Since \(k\ge5m/2-1\),
+\[
+ 2m-k\le-m/2+1\le-m/4\qquad(m\ge4).
+\]
+At five, \(|u|_5=5^k\), so the new bound is
+\((k-3m)\log5\le-(m/2)\log5\le-(m/4)\log5\).
+Both are therefore at most \(-\eta m\), for \(\eta=(\log5)/4\).
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l17_words}]
+The chosen threshold is \(\alpha=6/[2(6+4)]=0.3\). For \(t\le0.3\),
+\[
+ -(1-t)A+tB=-6+10t\le-3.
+\]
+For \(t\ge0.3\), the structural excess over \(\Phi(T)\) is
+\[
+ (1-t)C-t\gamma=1-21t\le1-6.3=-5.3.
+\]
+This also implies the weaker bound with saving five.
+
+Monotonicity says that a restriction cannot increase any spectral functional. It gives a necessary condition for a restriction. The converse comparison theorem requires inequalities at every spectral point, and even then its usual conclusion concerns powers with a copy allowance. A single inequality involving the selected \(\Phi\) therefore does not construct a restriction. The square and retained-factor comparison is the additional imported step that establishes the necessary simultaneous spectral bounds in this application.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l17_trace_signs}]
+The conjugates of \(\omega\) add to one. Therefore
+\[
+ \Tr_{\Q(\sqrt5)/\Q}(2^q\omega)=2^q,
+ \qquad
+ \frac12\Tr_{\Q(\sqrt5)/\Q}(2^q\omega)=2^{q-1}.
+\]
+Normalization loses one power of two; when \(q=0\), it also loses integrality.
+
+With independent row signs \(\xi_1,\xi_2\) and column signs \(\eta_1,\eta_2\), the matrix gives
+\[
+ Z=\xi_1\eta_1+2\xi_1\eta_2+3\xi_2\eta_1+4\xi_2\eta_2.
+\]
+All cross terms have expectation zero, so
+\(\mathbb E|Z|^2=1^2+2^2+3^2+4^2=30\).
+
+Suppose first that \(B>0\). For a nonnegative random variable \(X\), the inequality
+\(\mathbb E X\ge a\Pr(X>a)\) follows by restricting its average to the event \(X>a\). Apply this with \(X=|Z_j|^2\) and \(a=2NB^2\):
+\[
+ \Pr\bigl(|Z_j|>\sqrt{2N}B\bigr)\le\frac1{2N}.
+\]
+The probability that at least one of the \(N\) bounds fails is at most the sum of these probabilities, hence at most \(1/2\). There is therefore a common choice for which every bound holds. Independence of the outputs \(Z_j\) is unnecessary.
+
+If \(B=0\), every nonnegative variable \(|Z_j|^2\) has expectation zero, hence equals zero with probability one. The intersection of these finitely many probability-one events still has probability one. In the finite sign probability space, every possible outcome has positive probability, so each output is identically zero there.
+\end{solution}

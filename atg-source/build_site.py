@@ -121,12 +121,18 @@ class Builder:
             else:
                 path = ROOT / (m.group(2) + ".tex")
                 num = len(self.chapters) + 1
+                # A lecture number describes its place in the course, not its
+                # identity. Topic URLs remain stable when that order changes.
+                slug = re.sub(r"^(?:ch)?\d+_", "", path.stem).replace("_", "-")
+                if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+                    raise ValueError(f"Invalid chapter URL slug: {slug}")
                 self.chapters.append({"number": num, "part": part, "path": path,
                     "title": plain_tex(title_from_tex(path.read_text())),
-                    "url": f"lecture-{num:02}.html", "solutions": f"solutions-{num:02}.html"})
+                    "url": slug + ".html", "solutions": "solutions-" + slug + ".html"})
         self.pages = []
         self.search = []
         self.warnings = []
+        self.redirects = json.loads((ROOT / "site_src/legacy_urls.json").read_text())
         for chapter in self.chapters:
             self.map_labels(chapter["path"], chapter["url"])
             self.map_labels(ROOT / "solutions" / chapter["path"].name, chapter["solutions"])
@@ -357,7 +363,7 @@ class Builder:
         if headings and not solutions:
             nav = etree.Element("nav", {"class": "toc", "aria-label": "On this page"})
             title = etree.SubElement(nav, "p")
-            etree.SubElement(title, "strong").text = "In this lecture" if slug.startswith("lecture") else "On this page"
+            etree.SubElement(title, "strong").text = "In this lecture" if isinstance(number, int) and number > 0 else "On this page"
             listing = etree.SubElement(nav, "ol")
             for heading in headings:
                 li = etree.SubElement(listing, "li")
@@ -397,6 +403,7 @@ class Builder:
             "UPDATED_DATE": DATE, "REPO_URL": REPO}
         for key, value in values.items():
             template = template.replace("{{" + key + "}}", value)
+        template = template.replace("</head>", f'  <link rel="canonical" href="{BASE_URL}{url}">\n</head>', 1)
         if not prev_next:
             template = re.sub(r'<nav class="page-navigation"[^>]*>\s*</nav>', "", template)
         if re.search(r"\{\{[A-Z_]+\}\}", template):
@@ -429,28 +436,34 @@ class Builder:
         self.write_page("references.html", "Bibliography", "\n".join(output))
 
     def home(self):
+        part_count = len({c["part"] for c in self.chapters})
+        exercise_count = sum(c["path"].read_text().count(r"\begin{exercise}") for c in self.chapters)
         out = ['<div class="intro"><p class="lead">From a nonzero integer with too many prime factors to tensors, compatible numerical measurements, and their arithmetic applications.</p>',
-            '<p>A course for students who know linear algebra, tensor products, and introductory commutative algebra. Heights, local absolute values, Witt coordinates, and the comparison theorems are introduced as they are needed.</p></div>',
-            '<div class="course-facts"><span><strong>20</strong> lectures</span><span><strong>118</strong> exercises with solutions</span><span><strong>6</strong> thematic parts</span></div>',
-            '<div class="hero-actions"><a class="button primary" href="lecture-01.html">Start with Lecture 1 <span aria-hidden="true">→</span></a><a class="button secondary" href="lecture-20.html">Read the cluster connections</a></div>',
+            '<p>A course for students who know linear algebra, tensor products, and introductory commutative algebra. Part I develops arithmetic tensor geometry, constructs its functionals, and explores connections with cluster pictures. Part II applies these tools to number-theory problems. Heights, local absolute values, Witt coordinates, and the comparison theorems are introduced as they are needed.</p></div>',
+            f'<div class="course-facts"><span><strong>{len(self.chapters)}</strong> lectures</span><span><strong>{exercise_count}</strong> exercises with solutions</span><span><strong>{part_count}</strong> parts</span></div>',
+            '<div class="hero-actions"><a class="button primary" href="arithmetic-size.html">Start with Lecture 1 <span aria-hidden="true">→</span></a><a class="button secondary" href="witt-and-jets.html">Start the applications</a></div>',
             '<section class="callout"><h2>A concrete starting point</h2><p>If a nonzero integer is divisible by both 32 and 27, it is divisible by 864. It cannot also have absolute value smaller than 864. The notes begin with this familiar conflict between divisibility and size, then explain why matrices and tensors let us organize more complicated versions of it.</p></section>',
-            '<h2 id="routes">Choose a route</h2><div class="route-grid">',
-            '<section class="route-card"><h3>The first encounter</h3><p>Lectures 1–5 build the arithmetic and tensor language from examples.</p><a href="lecture-01.html">Begin with arithmetic size →</a></section>',
-            '<section class="route-card"><h3>Diophantine equations</h3><p>After 1–5, read 6–8 for abc and 11 for Mordell. Lecture 12 explains further deductions.</p><a href="lecture-07.html">The arithmetic behind abc →</a></section>',
-            '<section class="route-card"><h3>Prime counts and ERH</h3><p>After 1–5, Lectures 9–10 explain the analytic input, coefficient tensors, and competing estimates.</p><a href="lecture-09.html">From zeros to prime counts →</a></section>',
-            '<section class="route-card"><h3>How the functionals are built</h3><p>Read the roadmap in 13, then the five detailed construction lectures, 15–19.</p><a href="lecture-15.html">Start the construction sequence →</a></section>',
-            '<section class="route-card"><h3>Transcendence</h3><p>Lectures 13–14 explain the comparison framework and its use in the cited Schanuel argument.</p><a href="lecture-14.html">The Schanuel application →</a></section>',
-            '<section class="route-card"><h3>Cluster connections</h3><p>After 1–3, explore Plücker relations, tensor diagrams, valuated matroids, and p-adic root clusters in 20.</p><a href="lecture-20.html">Explore the connections →</a></section></div>',
-            '<h2 id="lectures">The lectures</h2>']
+            '<h2 id="lectures">The course, in order</h2>',
+            '<p>First learn the ATG language and how the functionals are constructed in Lectures 1–12. Then study their number-theory applications in Lectures 13–20.</p>']
         part = None
+        part_number = 0
         for c in self.chapters:
             if c["part"] != part:
                 if part is not None:
                     out.append("</ol></section>")
                 part = c["part"]
-                out.append(f'<section class="lecture-group"><h3>{html.escape(part)}</h3><ol start="{c["number"]}">')
+                part_number += 1
+                roman = ["I", "II", "III", "IV", "V", "VI"][part_number - 1]
+                out.append(f'<section class="lecture-group"><h3>Part {roman} · {html.escape(part)}</h3><ol start="{c["number"]}">')
             out.append(f'<li><a href="{c["url"]}">{html.escape(c["title"])}</a></li>')
         out.append("</ol></section>")
+        out.extend(['<h2 id="routes">Reading routes within the two parts</h2><div class="route-grid">',
+            '<section class="route-card"><h3>The ATG language</h3><p>Lectures 1–5 build the arithmetic and tensor language from examples, through geometric and local comparison functionals.</p><a href="arithmetic-size.html">Begin with arithmetic size →</a></section>',
+            '<section class="route-card"><h3>Constructing the functionals</h3><p>Lecture 6 gives the roadmap. Lectures 7–11 develop spectral assignments, geometric and arithmetic constructions, local functionals, and simultaneous selection.</p><a href="constructing-functionals.html">Begin the construction sequence →</a></section>',
+            '<section class="route-card"><h3>Cluster connections</h3><p>Lecture 12 completes Part I with Plücker relations, tensor diagrams, valuated matroids, and p-adic root clusters.</p><a href="clusters-and-tensors.html">Explore the connections →</a></section>',
+            '<section class="route-card"><h3>Diophantine equations</h3><p>In Part II, Lectures 13–15 develop the arithmetic preparation and abc argument. Lecture 18 treats Mordell, and Lecture 20 brings together further consequences.</p><a href="witt-and-jets.html">Begin the arithmetic applications →</a></section>',
+            '<section class="route-card"><h3>Prime counts and ERH</h3><p>With the ATG framework from Part I in place, Lectures 16–17 explain the analytic input, coefficient tensors, and competing estimates.</p><a href="prime-counting.html">From zeros to prime counts →</a></section>',
+            '<section class="route-card"><h3>Transcendence</h3><p>Lecture 19 applies the comparison framework developed in Part I to the cited Schanuel argument.</p><a href="schanuel.html">The Schanuel application →</a></section></div>'])
         out.extend(['<h2 id="downloads">Download and teach</h2><div class="download-grid">',
             '<a class="download-card" href="downloads/ATG_Student_Notes.pdf"><strong>Student notes</strong><span>All lectures and exercises · PDF</span></a>',
             '<a class="download-card" href="downloads/ATG_Lecture_Notes.pdf"><strong>Complete notes</strong><span>Teaching guide and full solutions · PDF</span></a>',
@@ -458,6 +471,35 @@ class Builder:
             '<p>The HTML lectures and both PDFs use the same source files. The <a href="teaching.html">teaching guide</a> suggests board work and course lengths; the <a href="solutions.html">solutions</a> are available separately so students can try the exercises first.</p>',
             '<section class="callout"><h2>What is proved here?</h2><p>Elementary arguments are proved in full. Deeper results are labelled <strong>Imported theorem</strong>, with hypotheses and source references. The notes explain deductions from the cited research theorems; they do not independently verify every preprint proof or the associated Lean code. Worked examples and proposed connections are identified explicitly.</p><p><a href="about.html">Read the scope and teaching schedule</a> · <a href="references.html">Consult the bibliography</a></p></section>'])
         self.write_page("index.html", "Arithmetic Tensor Geometry", "\n".join(out), "overview")
+
+    def write_redirects(self):
+        """Keep previously shared numbered URLs attached to their original topics."""
+        canonical_pages = set(self.pages)
+        for old, target in self.redirects.items():
+            if not re.fullmatch(r"(?:lecture|solutions)-\d{2}\.html", old):
+                raise ValueError(f"Invalid legacy URL: {old}")
+            if old in canonical_pages or target not in canonical_pages:
+                raise ValueError(f"Invalid legacy redirect: {old} -> {target}")
+            # The destination is a fixed local page from the manifest. Retain
+            # fragments so links to an exercise, theorem, or section still work.
+            page = f'''<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Updated course address · Arithmetic Tensor Geometry</title>
+  <link rel="canonical" href="{BASE_URL}{target}">
+  <script>window.location.replace({json.dumps(target)} + window.location.search + window.location.hash);</script>
+</head>
+<body>
+  <h1>This course page has a new address</h1>
+  <p>The lectures now begin with arithmetic tensor geometry and continue with its applications to number theory.</p>
+  <p><a href="{target}">Continue to the same topic in the reorganized course.</a></p>
+</body>
+</html>
+'''
+            (self.output / old).write_text(page)
 
     def assets(self):
         shutil.copytree(ROOT / "site_src/assets", self.output / "assets", dirs_exist_ok=True)
@@ -507,6 +549,7 @@ class Builder:
         solution_index += "".join(f'<li><a href="{c["solutions"]}">{html.escape(c["title"])}</a></li>' for c in self.chapters)
         self.write_page("solutions.html", "Exercise solutions", solution_index + "</ol>")
         self.bibliography()
+        self.write_redirects()
         (self.output / "search-index.json").write_text(json.dumps(self.search, ensure_ascii=False, separators=(",", ":")))
         sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         sitemap += "\n".join(f"<url><loc>{BASE_URL}{page}</loc></url>" for page in self.pages) + "\n</urlset>\n"
@@ -516,7 +559,8 @@ class Builder:
     def validate(self):
         ids = {}
         errors = []
-        for page in self.pages:
+        all_pages = self.pages + list(self.redirects)
+        for page in all_pages:
             doc = lh.fromstring((self.output / page).read_text())
             found = doc.xpath("//@id")
             duplicates = [key for key, count in Counter(found).items() if count > 1]
@@ -528,7 +572,7 @@ class Builder:
             if doc.xpath('.//div[@class="tabular" or @class="longtable"]'):
                 errors.append(f"{page}: a LaTeX table was not converted")
         from urllib.parse import urlsplit, unquote
-        for page in self.pages:
+        for page in all_pages:
             doc = lh.fromstring((self.output / page).read_text())
             for value in doc.xpath("//@href | //@src"):
                 parsed = urlsplit(value)
@@ -546,7 +590,7 @@ class Builder:
         if exercises != rendered_exercises or exercises != rendered_solutions:
             errors.append(f"Exercise mismatch: sources {exercises}; statements {rendered_exercises}; solutions {rendered_solutions}")
         report = {"pages": len(self.pages), "lectures": len(self.chapters), "exercises": rendered_exercises,
-                  "solutions": rendered_solutions, "errors": errors}
+                  "solutions": rendered_solutions, "redirects": len(self.redirects), "errors": errors}
         (self.work / "validation.json").write_text(json.dumps(report, indent=2) + "\n")
         print(json.dumps(report, indent=2))
         if errors:

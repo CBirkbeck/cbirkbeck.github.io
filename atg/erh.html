@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lecture 17. How the tensor comparison enters the ERH argument. Undergraduate lecture notes on arithmetic tensor geometry, with examples, proofs and exercises.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+  <title>Lecture 17. How the tensor comparison enters the ERH argument · Arithmetic Tensor Geometry</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      let preference = 'system';
+      try {
+        const saved = localStorage.getItem('atg-theme');
+        if (saved === 'light' || saved === 'dark') preference = saved;
+      } catch (_) {}
+      const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.documentElement.dataset.themePreference = preference;
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#131c23' : '#ffffff';
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/course.css?v=dark1">
+  <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],tags:"none"},svg:{fontCache:"local"},options:{enableMenu:false}};</script>
+  <script src="assets/mathjax/tex-svg.js" defer></script>
+  <script src="assets/course.js?v=dark1" defer></script>
+  <link rel="canonical" href="https://cbirkbeck.github.io/atg/erh.html">
+</head>
+<body id="top" data-page-kind="lecture">
+  <a class="skip-link" href="#main-content">Skip to the notes</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="course-navigation" aria-expanded="false" aria-label="Open course contents" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="index.html" aria-label="Arithmetic Tensor Geometry, course overview">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true"><rect width="40" height="40" rx="9" fill="currentColor"/><path d="m10 29 10-19 10 19H10Z" stroke="#fff" stroke-width="1.3" opacity=".75"/><path d="m20 10 0 19" stroke="#fff" stroke-width="1.3" opacity=".4"/><circle cx="10" cy="29" r="2.5" fill="#fff"/><circle cx="20" cy="10" r="2.5" fill="#fff"/><circle cx="30" cy="29" r="2.5" fill="#fff"/></svg>
+        <span class="brand-text"><strong>Arithmetic Tensor Geometry</strong><span>Lecture notes</span></span>
+      </a>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" hidden>
+          <svg data-theme-moon viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.7 13.3A8.7 8.7 0 0 1 10.7 3.3a8.8 8.8 0 1 0 10 10Z"/></svg>
+          <svg data-theme-sun viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></svg>
+          <span data-theme-label>Dark</span>
+        </button>
+        <button class="search-trigger" type="button" data-search-open aria-label="Search the notes" aria-haspopup="dialog" aria-controls="course-search" hidden>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <span>Search</span><kbd aria-hidden="true">/</kbd>
+        </button>
+        <details class="download-menu">
+          <summary aria-label="Downloads"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>Downloads</span></summary>
+          <div class="download-popover">
+            <a href="downloads/ATG_Student_Notes.pdf"><strong>Student edition</strong><span>Lectures and exercises · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes.pdf"><strong>Complete edition</strong><span>Includes the guide and solutions · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes_Source.zip"><strong>Editable sources</strong><span>LaTeX files for both editions · ZIP</span></a>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+  </header>
+  <div class="nav-backdrop" data-nav-backdrop hidden></div>
+  <div class="site-layout">
+    <aside class="sidebar" id="course-navigation" aria-label="Course contents">
+      <div class="sidebar-heading"><span>Course contents</span><button class="icon-button sidebar-close" type="button" data-menu-close aria-label="Close course contents" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <nav aria-label="Course contents"><a class="nav-overview" href="index.html">Course overview</a>
+<section class="nav-group"><h2>Part I · Arithmetic tensor geometry</h2><ol>
+<li><a href="arithmetic-size.html"><span class="nav-number">01</span><span>Arithmetic size and the product formula</span></a></li>
+<li><a href="matrices-and-tensors.html"><span class="nav-number">02</span><span>Matrices, tensors, and separate linear maps</span></a></li>
+<li><a href="geometric-functionals.html"><span class="nav-number">03</span><span>A geometric invariant of a placed tensor</span></a></li>
+<li><a href="arithmetic-stability.html"><span class="nav-number">04</span><span>Arithmetic stability: two kinds of error</span></a></li>
+<li><a href="adelic-comparison.html"><span class="nav-number">05</span><span>Local norms and a global tensor comparison</span></a></li>
+<li><a href="constructing-functionals.html"><span class="nav-number">06</span><span>How the tensor measurements are constructed</span></a></li>
+<li><a href="spectral-construction.html"><span class="nav-number">07</span><span>Constructing spectral assignments from tensor operations</span></a></li>
+<li><a href="euclidean-construction.html"><span class="nav-number">08</span><span>From spectral points to Euclidean tensor functionals</span></a></li>
+<li><a href="arithmetic-construction.html"><span class="nav-number">09</span><span>Constructing the arithmetic comparison</span></a></li>
+<li><a href="local-construction.html"><span class="nav-number">10</span><span>Constructing the local additive functionals</span></a></li>
+<li><a href="simultaneous-selection.html"><span class="nav-number">11</span><span>Choosing the local functionals simultaneously</span></a></li>
+<li><a href="clusters-and-tensors.html"><span class="nav-number">12</span><span>Cluster mutations, tensor diagrams, and root pictures</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part II · Applications to number theory</h2><ol>
+<li><a href="witt-and-jets.html"><span class="nav-number">13</span><span>Witt vectors, carries, and arithmetic jets</span></a></li>
+<li><a href="abc-arithmetic.html"><span class="nav-number">14</span><span>The arithmetic behind abc</span></a></li>
+<li><a href="abc-comparison.html"><span class="nav-number">15</span><span>How the tensor comparison closes the abc argument</span></a></li>
+<li><a href="prime-counting.html"><span class="nav-number">16</span><span>Zeros, weighted prime counts, and auxiliary determinants</span></a></li>
+<li><a href="erh.html" class="current" aria-current="page"><span class="nav-number">17</span><span>How the tensor comparison enters the ERH argument</span></a></li>
+<li><a href="mordell.html"><span class="nav-number">18</span><span>From height inequalities to Mordell’s theorem</span></a></li>
+<li><a href="schanuel.html"><span class="nav-number">19</span><span>Schanuel’s conjecture: from periods to algebraic independence</span></a></li>
+<li><a href="consequences-and-synthesis.html"><span class="nav-number">20</span><span>Further consequences and a guide to the method</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Reference and teaching</h2><ol>
+<li><a href="about.html">How to use the notes</a></li>
+<li><a href="notation.html">Notation</a></li>
+<li><a href="solutions.html">Exercise solutions</a></li>
+<li><a href="teaching.html">Teaching guide</a></li>
+<li><a href="references.html">Bibliography</a></li>
+</ol></section></nav>
+      <div class="sidebar-bottom"><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source on GitHub <span aria-hidden="true">↗</span></a></div>
+    </aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="reading-column">
+        <header class="page-header">
+          <p class="eyebrow"><a href="index.html">Arithmetic Tensor Geometry</a></p>
+          <h1>Lecture 17. How the tensor comparison enters the ERH argument</h1>
+        </header>
+        <article class="content" id="lecture-content">
+          <span id="chap:erh" class="chapter-anchor"></span>
+<nav class="toc" aria-label="On this page"><p><strong>In this lecture</strong></p><ol><li><a href="#the-global-inequality-and-its-local-meaning">17.1 The global inequality and its local meaning</a></li><li><a href="#the-integer-arrays-being-compared">17.2 The integer arrays being compared</a></li><li><a href="#a-complete-local-calculation-with-formal-exponentials">17.3 A complete local calculation with formal exponentials</a></li><li><a href="#two-frobenius-operations-and-the-multiplicity-problem">17.4 Two Frobenius operations and the multiplicity problem</a></li><li><a href="#the-actual-pair-of-bounds">17.5 The actual pair of bounds</a></li><li><a href="#why-the-critical-exponent-is-one-half">17.6 Why the critical exponent is one half</a></li><li><a href="#frobenius-classes-and-the-passage-to-erh-and-grh">17.7 Frobenius classes and the passage to ERH and GRH</a></li><li><a href="#exercises">Exercises</a></li></ol></nav><p>The previous lecture produced the desired prime excess from a hypothetical off-line zero. We now examine the algebra that is meant to amplify it. We prove the coefficient estimate responsible for the weight <span class="math inline">\((p-1)/p^2\)</span>, explain the integer arrays to which the adelic comparison is applied, and identify the two imported bounds that finish the argument. The elementary calculations are complete; the large tensor construction and its uniform comparison theorem remain explicit research inputs.</p>
+<p id="learning-aims." class="paragraph-heading"><strong>Learning aims.</strong></p>
+<p>Locate the precise use of ATG; prove the relevant Artin–Hasse integrality and Dwork coefficient bound; distinguish a multiplicity model from the actual comparison; explain the two roles of the primes <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>, the square-root scale, and the deduction of Dirichlet GRH from ERH.</p>
+<h2 id="the-global-inequality-and-its-local-meaning">17.1 The global inequality and its local meaning</h2>
+<p>We retain <span class="math inline">\(\Phi\)</span> for the global structural tensor functional. The ERH paper denotes it by <span class="math inline">\(H\)</span>; ordinary logarithmic size will be denoted by <span class="math inline">\(h\)</span> here. On a matrix with its two factors one unit apart, <span class="math inline">\(\Phi\)</span> is the logarithm of the rank. On tensors with more factors it is the invariant supplied by the earlier geometric and adelic comparison theorems, not an ordinary determinant or degree.</p>
+<p>Let <span class="math inline">\(K\)</span> be a number field. At a place <span class="math inline">\(v\)</span> above a place <span class="math inline">\(v_0\)</span> of <span class="math inline">\({\mathbb{Q}}\)</span>, use the absolute value extending the usual one on <span class="math inline">\({\mathbb{Q}}_{v_0}\)</span> and the weight <span class="math display">\[n_v=\frac{[K_v:{\mathbb{Q}}_{v_0}]}{[K:{\mathbb{Q}}]}.\]</span> The field <span class="math inline">\(K_v\)</span> is the completion at <span class="math inline">\(v\)</span>. For a coefficient array <span class="math inline">\(U\)</span>, let <span class="math inline">\(F_v(U)\)</span> be its maximum entry norm at a finite place and its Euclidean entry norm at an infinite place. At a finite place the comparison supplies arithmetic functionals <span class="math inline">\(\mathcal P_v\)</span> satisfying <span class="math display">\[\mathcal P_v(U)\le\Phi(U)+\lambda\log F_v(U),\qquad \lambda&gt;0.\]</span> They need not form a canonical choice. For the fixed <span class="math inline">\(\Phi\)</span> and <span class="math inline">\(\lambda\)</span>, let <span class="math inline">\(B_v(U)\)</span> be the supremum of <span class="math inline">\(\mathcal P_v(U)\)</span> over all the compatible local functionals. The compatibility inequality must hold for every nonzero tensor, not just for <span class="math inline">\(U\)</span>.</p>
+<div class="deepinput">
+<p class="env-heading"><strong>Imported theorem 17.1 (The adelic comparison used in ERH).</strong></p>
+<p><span id="input:l10_adelic" label="input:l10_adelic"></span> One can choose a single <span class="math inline">\(\Phi\)</span> over <span class="math inline">\(\overline{\mathbb{Q}}\)</span> so that, for every number field, every <span class="math inline">\(\lambda&gt;0\)</span>, and every nonzero integral tensor <span class="math inline">\(U\)</span>, <span id="eq:l10_adelic" class="equation-anchor"></span><span class="math display">\[
+ 0\le\sum_{v\nmid\infty}n_v\bigl(\Phi(U)-B_v(U)\bigr)
+ \le\lambda\sum_{v\mid\infty}n_v\log F_v(U).
+\tag{17.1}\]</span> Each finite-place summand is nonnegative. This is <a href="references.html#bib-erh">[5, Theorem 4.2]</a>, deduced there from <a href="references.html#bib-adelic">[3, Theorem A.1]</a>. The same <span class="math inline">\(\Phi\)</span> works after the finite field extensions needed in the local arguments.</p>
+</div>
+<p>For a scalar <span class="math inline">\(a\ne0\)</span>, <span class="math inline">\(\Phi(a)=0\)</span> and the finite summand is <span class="math inline">\(-\lambda\log|a|_v\)</span>. Thus <a href="erh.html#eq:l10_adelic">(17.1)</a> includes the scalar product formula. For arrays it detects congruences among entries even when the entries have no common divisor. A local upper bound must hold for every allowed <span class="math inline">\(\mathcal P_v\)</span> to bound their supremum <span class="math inline">\(B_v\)</span>.</p>
+<div class="example">
+<p class="env-heading"><strong>Example 17.2 (A hidden congruence).</strong></p>
+<p>With the two indices one unit apart, take <span class="math display">\[U=\begin{pmatrix}1&amp;1\\1&amp;1+p\end{pmatrix}.\]</span> Subtracting the first row from the second and then the first column from the second gives <span class="math inline">\(\mathop{\mathrm{diag}}(1,p)\)</span>. The operations and their inverses are integral at <span class="math inline">\(p\)</span>. The direct-sum rule, with <span class="math inline">\(\lambda=1\)</span>, gives <span class="math display">\[\Phi(U)=\log2,
+ \qquad \mathcal P_p(U)=\log(1+p^{-1}).\]</span> Every entry of the original matrix is a <span class="math inline">\(p\)</span>-adic unit, but the local invariant is smaller than the characteristic-zero invariant. This is the example in <a href="references.html#bib-erh">[5, Section 2.5]</a>.</p>
+</div>
+<h2 id="the-integer-arrays-being-compared">17.2 The integer arrays being compared</h2>
+<p>The final arrays in the proof often have entries zero and one. Their coefficients alone do not exhibit the required divisibility. The arithmetic comparison first uses arrays containing powers of actual algebraic integers.</p>
+<p>For an integer <span class="math inline">\(z\)</span>, translation <span class="math inline">\(f(Y)\mapsto f(Y+z)\)</span> on polynomials of degree at most <span class="math inline">\(L\)</span> has matrix entries <span id="eq:l10_translation" class="equation-anchor"></span><span class="math display">\[
+ A(z)_{j,\ell}=\binom{\ell}{j}z^{\ell-j}
+ \quad(0\le j\le\ell\le L),
+\tag{17.2}\]</span> and zero entries when <span class="math inline">\(j&gt;\ell\)</span>. In a tensor product of such matrices, restrict to columns with total degree <span class="math inline">\(c\)</span> and rows with total degree <span class="math inline">\(r\)</span>. Each remaining entry has total degree <span class="math inline">\(k=c-r\)</span> in the values <span class="math inline">\(z\)</span> being used. For example, the entries with <span class="math inline">\((\ell_1,\ell_2)=(2,1)\)</span> and <span class="math inline">\((j_1,j_2)=(1,0)\)</span> give <span class="math inline">\(2z_1z_2\)</span>, of degree two. When the two values coincide this is <span class="math inline">\(2z^2\)</span>.</p>
+<p>These fixed-degree pieces are finite integral tensors. Their degree indices can be assigned linear rewards, added to their <span class="math inline">\(\Phi\)</span>-values, and optimized after dividing by the number of copies. This describes the optimization used in the paper without assigning an analytic meaning to the auxiliary variables. Notice that the whole translation matrix has determinant one. Its determinant alone would discard precisely the degree-by-degree distinctions the proof needs.</p>
+<p>The characteristic-zero optimization selects one piece for the global comparison. At every counted prime the proof estimates that same piece using local congruences. This is the tensor counterpart of choosing one Vandermonde determinant and then changing its polynomial basis separately at each prime <a href="references.html#bib-erh">[5, Sections 2.6 and 11]</a>.</p>
+<p>Thus the translation matrices provide the arithmetic coefficients, and the retained degree indices specify relations that the comparison must respect. Forming their tensor product does not establish the needed bounds. The congruence calculation and the construction that preserves independent choices establish them; the final lower and upper bounds concern the same construction.</p>
+<h2 id="a-complete-local-calculation-with-formal-exponentials">17.3 A complete local calculation with formal exponentials</h2>
+<p>Recall <span class="math inline">\(v_p(p)=1\)</span>, <span class="math inline">\(v_p(ab)=v_p(a)+v_p(b)\)</span>, and <span class="math inline">\(v_p(a+b)\ge\min(v_p(a),v_p(b))\)</span>, with <span class="math inline">\(v_p(0)=+\infty\)</span>. The field <span class="math inline">\({\mathbb{Q}}_p\)</span> is the completion of <span class="math inline">\({\mathbb{Q}}\)</span> for <span class="math inline">\(|a|_p=p^{-v_p(a)}\)</span>, and <span class="math display">\[{\mathbb{Z}}_p=\{a\in{\mathbb{Q}}_p:v_p(a)\ge0\}.\]</span> Equivalently, an element of <span class="math inline">\({\mathbb{Z}}_p\)</span> is a compatible sequence of residues modulo <span class="math inline">\(p,p^2,p^3,\ldots\)</span>. It is a limit of ordinary nonnegative integers in the <span class="math inline">\(p\)</span>-adic metric. We use the standard extension of this valuation to finite algebraic extensions of <span class="math inline">\({\mathbb{Q}}_p\)</span>.</p>
+<div class="lemma">
+<p class="env-heading"><strong>Lemma 17.3 (Factorials and a formal exponential).</strong></p>
+<p><span id="lem:l10_factorial" label="lem:l10_factorial"></span> If <span class="math inline">\(s_p(n)\)</span> is the sum of the base-<span class="math inline">\(p\)</span> digits of <span class="math inline">\(n\)</span>, then <span class="math display">\[v_p(n!)=\sum_{a\ge1}\left\lfloor\frac n{p^a}\right\rfloor
+        =\frac{n-s_p(n)}{p-1}.\]</span> If <span class="math inline">\(\pi^{p-1}=-p\)</span>, the coefficient <span class="math inline">\(c_n=\pi^n/n!\)</span> of <span class="math inline">\(T^n\)</span> in <span class="math inline">\(\exp(\pi T)\)</span> satisfies <span class="math inline">\(v_p(c_n)=s_p(n)/(p-1)\)</span>.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Multiples of <span class="math inline">\(p\)</span> in <span class="math inline">\(1,\ldots,n\)</span> each contribute one factor of <span class="math inline">\(p\)</span>, multiples of <span class="math inline">\(p^2\)</span> another, and so on. This proves the sum of floors. Writing <span class="math inline">\(n=\sum_j a_jp^j\)</span> and summing the resulting geometric sums gives <span class="math inline">\((n-\sum_j a_j)/(p-1)\)</span>. Finally <span class="math inline">\(v_p(\pi)=1/(p-1)\)</span>, so subtraction gives the coefficient valuation. ◻</p>
+</div>
+<p>All exponentials below are formal power series. No assertion about convergence at a particular <span class="math inline">\(p\)</span>-adic number is required. The preceding coefficient bound is not linear in <span class="math inline">\(n\)</span>: for <span class="math inline">\(n=p^a\)</span> its value is always <span class="math inline">\(1/(p-1)\)</span>. A Frobenius correction improves it substantially.</p>
+<div class="proposition">
+<p class="env-heading"><strong>Proposition 17.4 (Artin–Hasse integrality).</strong></p>
+<p><span id="prop:l10_arthasse" label="prop:l10_arthasse"></span> The formal series <span class="math display">\[E_p(T)=\exp\left(\sum_{j\ge0}\frac{T^{p^j}}{p^j}\right)\]</span> has coefficients in <span class="math inline">\({\mathbb{Z}}_p\)</span>.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Let <span class="math inline">\(\mu(n)\)</span> be the Möbius function: it is zero if a square of a prime divides <span class="math inline">\(n\)</span>, and otherwise is <span class="math inline">\((-1)^r\)</span> for a product of <span class="math inline">\(r\)</span> distinct primes. Unique factorization gives <span class="math inline">\(\sum_{d\mid n}\mu(d)=0\)</span> unless <span class="math inline">\(n=1\)</span>, when the sum is one. Taking formal logarithms proves <span id="eq:l10_ahproduct" class="equation-anchor"></span><span class="math display">\[
+ E_p(T)=\prod_{p\nmid h}(1-T^h)^{-\mu(h)/h}.
+\tag{17.3}\]</span> Indeed the coefficient of <span class="math inline">\(T^n\)</span> in the logarithm on the right is <span class="math display">\[\frac1n\sum_{\substack{h\mid n\\p\nmid h}}\mu(h),\]</span> which is <span class="math inline">\(1/n\)</span> when <span class="math inline">\(n\)</span> is a power of <span class="math inline">\(p\)</span> and zero otherwise.</p>
+<p>For <span class="math inline">\(a\in{\mathbb{Z}}_p\)</span>, every <span class="math inline">\(\binom a r\)</span> belongs to <span class="math inline">\({\mathbb{Z}}_p\)</span>. To see this, approximate <span class="math inline">\(a\)</span> by nonnegative integers <span class="math inline">\(a_N\to a\)</span>. The polynomial <span class="math inline">\(\binom Xr\in{\mathbb{Q}}_p[X]\)</span> is continuous; its values at the <span class="math inline">\(a_N\)</span> are integers, and <span class="math inline">\({\mathbb{Z}}_p\)</span> is closed. Since <span class="math inline">\(\mu(h)/h\in{\mathbb{Z}}_p\)</span> when <span class="math inline">\(p\nmid h\)</span>, the binomial expansion of each factor of <a href="erh.html#eq:l10_ahproduct">(17.3)</a> is integral. Only finitely many factors contribute to any fixed coefficient. Their product is therefore integral too. This standard argument is the form of Artin–Hasse integrality used in <a href="references.html#bib-ArtinHasse">[21]</a> and <a href="references.html#bib-erh">[5, Section 9.2]</a>. ◻</p>
+</div>
+<div class="proposition">
+<p class="env-heading"><strong>Proposition 17.5 (The coefficient slope).</strong></p>
+<p><span id="prop:l10_dwork" label="prop:l10_dwork"></span> In an extension containing <span class="math inline">\(\pi\)</span> with <span class="math inline">\(\pi^{p-1}=-p\)</span>, put <span class="math display">\[D_p(T)=\exp\bigl(\pi(T-T^p)\bigr),\qquad d_p=\frac{p-1}{p^2}.\]</span> For every <span class="math inline">\(n\ge0\)</span>, <span id="eq:l10_dwork" class="equation-anchor"></span><span class="math display">\[
+ v_p([T^n]D_p(T))\ge n d_p.
+\tag{17.4}\]</span></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Because <span class="math inline">\(\pi^p/p=-\pi\)</span>, the Artin–Hasse series gives the factorization <span class="math display">\[D_p(T)=E_p(\pi T)
+        \prod_{j\ge2}\exp\left(-\frac{\pi^{p^j}T^{p^j}}{p^j}\right).\]</span> The first factor has coefficient valuation at least <span class="math inline">\(n/(p-1)\ge nd_p\)</span>. In the <span class="math inline">\(j\)</span>th factor, the coefficient of <span class="math inline">\(T^{rp^j}\)</span> is <span class="math inline">\((-\pi^{p^j}/p^j)^r/r!\)</span>. Lemma <a href="erh.html#lem:l10_factorial">17.3</a> gives its valuation at least <span class="math display">\[r\left(\frac{p^j-1}{p-1}-j\right)\ge rp^j d_p.\]</span> For completeness, subtract <span class="math inline">\(p^{j-2}(p-1)\)</span> from the expression in parentheses. The difference is zero at <span class="math inline">\(j=2\)</span>, and its increase from <span class="math inline">\(j\)</span> to <span class="math inline">\(j+1\)</span> is <span class="math inline">\((2p-1)p^{j-2}-1\ge0\)</span>. This proves the second inequality.</p>
+<p>If two series have valuation at least <span class="math inline">\(d_p\)</span> times the degree coefficientwise, so does their product: every term contributing to degree <span class="math inline">\(n\)</span> has valuation at least <span class="math inline">\(nd_p\)</span>, and addition cannot decrease that bound. In each degree the displayed infinite product uses only finitely many factors, proving <a href="erh.html#eq:l10_dwork">(17.4)</a>. This is the precise Dwork estimate used in <a href="references.html#bib-erh">[5, Section 9.2]</a>; compare <a href="references.html#bib-Dwork">[20]</a>. ◻</p>
+</div>
+<p>For example, when <span class="math inline">\(p=3\)</span> and <span class="math inline">\(\pi^2=-3\)</span>, the coefficients in degrees one, two, and three are <span class="math inline">\(\pi,-3/2,-3\pi/2\)</span>. Their valuations are <span class="math inline">\(1/2,1,3/2\)</span>, each at least the corresponding multiple of <span class="math inline">\(d_3=2/9\)</span>.</p>
+<p>Suppose now that integral quantities satisfy <span class="math inline">\(x^p\equiv z\pmod p\)</span>. Let <span class="math inline">\(S\)</span> be a formal degree variable and <span class="math inline">\(\eta\)</span> another integral quantity; the following valuations are taken coefficientwise in <span class="math inline">\(S\)</span>. Inserting the correction <span class="math inline">\(\exp(-\pi S^pz\eta^p)\)</span> into <span class="math inline">\(\exp(\pi Sx\eta)\)</span> gives <span class="math display">\[D_p(Sx\eta)\,
+ \exp\bigl(\pi S^p(x^p-z)\eta^p\bigr).\]</span> The first factor has the slope just proved. In the second, the degree-<span class="math inline">\(pr\)</span> coefficient has valuation at least <span class="math inline">\(r\)</span>, which is at least <span class="math inline">\(pr d_p\)</span>. Thus the Frobenius congruence supplies a coefficientwise saving even if <span class="math inline">\(x\)</span> and <span class="math inline">\(z\)</span> themselves are units.</p>
+<div class="deepinput">
+<p class="env-heading"><strong>Imported theorem 17.6 (From coefficients to a local tensor comparison).</strong></p>
+<p><span id="input:l10_local" label="input:l10_local"></span> The local certificate theorem of <a href="references.html#bib-erh">[5, Theorem 9.2 and Section 10]</a> converts these estimates into a comparison of the optimized fixed-degree pieces. Under its integral certificate and strict separation hypotheses, a certificate with <span class="math inline">\(j\)</span> units of multiplicity permits decreasing the characteristic-zero reward per output power by <span class="math inline">\(j d_p\log p\)</span>, in product-formula units, while still bounding every compatible local functional. The theorem requires <span class="math inline">\(1\le j\le m&lt;p\)</span> and uses the same <span class="math inline">\(\Phi\)</span> over the extensions containing <span class="math inline">\(\pi\)</span>.</p>
+</div>
+<p>The passage in this imported theorem is substantial. Proposition <a href="erh.html#prop:l10_dwork">17.5</a> alone does not supply arbitrary multiplicity, or a global inequality for any chosen array. The certificate rules must survive sums, products, and every permitted splitting of the degree.</p>
+<h2 id="two-frobenius-operations-and-the-multiplicity-problem">17.4 Two Frobenius operations and the multiplicity problem</h2>
+<p>The counted primes are denoted by <span class="math inline">\(p\)</span>. A different prime <span class="math inline">\(q\)</span> is fixed once and for all for the digit construction, and <span class="math inline">\(m=q^u\)</span>. For every integer <span class="math inline">\(b\)</span>, <span class="math display">\[b^m\equiv b\pmod q.\]</span> This follows by iterating Frobenius on <span class="math inline">\({\mathbb{F}}_q\)</span>. Thus a high-degree expression can preserve a freely chosen residue modulo <span class="math inline">\(q\)</span>. At a counted prime <span class="math inline">\(p\ne q\)</span>, however, powers of <span class="math inline">\(q\)</span> are units and cannot be discarded as small errors.</p>
+<div class="example">
+<p class="env-heading"><strong>Example 17.7 (Preserving a digit while changing its expression).</strong></p>
+<p><span id="example:l10_digit" label="example:l10_digit"></span> Let <span class="math inline">\(0\le u_0&lt;q^m\)</span> and <span class="math inline">\(0\le v,b&lt;q\)</span>. Write <span class="math display">\[y=u_0+q^m v=w+z,
+ \qquad z=q^m b^m,\qquad w=y-z.\]</span> Modulo <span class="math inline">\(q^{m+1}\)</span>, <span class="math display">\[w\equiv u_0+q^m(v-b).\]</span> For fixed <span class="math inline">\(u_0\)</span> and fixed <span class="math inline">\(c=(v-b)\bmod q\)</span>, every value of <span class="math inline">\(v\)</span> is still possible: take <span class="math inline">\(b=v-c\)</span> modulo <span class="math inline">\(q\)</span>. Specifying this residue of <span class="math inline">\(w\)</span> therefore leaves <span class="math inline">\(q\)</span> possible exact values of <span class="math inline">\(y\)</span>. To use the identity at another prime, the construction needs adequate multiplicity for both <span class="math inline">\(w\)</span> and <span class="math inline">\(z\)</span>.</p>
+</div>
+<p>Taking a product of <span class="math inline">\(m\)</span> factors does not by itself add <span class="math inline">\(m\)</span> local savings. Consider <span class="math display">\[F(X)=1+pX+X^2.\]</span> Although the middle coefficient is divisible by <span class="math inline">\(p\)</span>, <span class="math display">\[[X^2]F(X)^2=1+p^2+1.\]</span> The unwanted degree splittings <span class="math inline">\(2=0+2\)</span> and <span class="math inline">\(2=2+0\)</span> remain. A second degree can exclude them: <span class="math display">\[[X^2]F(XY)F(X)=1+p^2Y+Y^2,
+ \qquad [X^2Y]F(XY)F(X)=p^2.\]</span> The exponent pair <span class="math inline">\((2,1)\)</span> forces one unit of <span class="math inline">\(X\)</span>-degree from each factor. This is the paper’s elementary explanation of why planar degree constraints enter <a href="references.html#bib-erh">[5, Section 2.7]</a>.</p>
+<p>The actual construction repeatedly restricts possible degree splittings so that all required factors contribute. It must also prove that the restriction preserves enough independent <span class="math inline">\(q\)</span>-adic digits, with small total height expense. The extra degree in this example illustrates the first requirement; it proves neither of the latter two.</p>
+<h2 id="the-actual-pair-of-bounds">17.5 The actual pair of bounds</h2>
+<p>We first describe the rational specialization, so that the height main term is <span class="math inline">\(m\log q\)</span>. Fix the regular bands from Imported Theorem <a href="prime-counting.html#input:l09_excess">16.11</a>. Fix one global <span class="math inline">\(\Phi\)</span> and an associated geometric functional <span class="math inline">\(J\)</span> over <span class="math inline">\({\mathbb{F}}_q\)</span>, obtained by reduction in the adelic comparison. In particular, <span class="math display">\[J(\overline U)\le\Phi(U)\]</span> for integral arrays. These functionals are chosen once and kept fixed in both bounds.</p>
+<p>The construction uses a finite set <span class="math inline">\(E\)</span> and arrays of the form <span class="math display">\[T=\sum_{e\in E}e_e\otimes\bigotimes_a e_{f_a(e)}.\]</span> The first factor is placed at <span class="math inline">\(O=(0,0)\)</span>, and the others at specified plane points. A function on <span class="math inline">\(E\)</span> is <em>available</em> at a point if it is determined by the grouped basis indices there. It is available on a polytope if it is available at all its vertices. This is an ordinary statement about functions of a finite set.</p>
+<p>There are integral auxiliary functions <span class="math inline">\(x_i\)</span> available on polytopes <span class="math inline">\(K_i\)</span> containing <span class="math inline">\(O\)</span>, and integral output functions <span class="math inline">\(y_1,\ldots,y_n\)</span>, with <span class="math inline">\(n\ge1\)</span>. Put <span class="math inline">\(D=(1,0)\)</span> and assign each auxiliary residue a point <span class="math inline">\(V_i=v_iD\)</span>, <span class="math inline">\(v_i&gt;0\)</span>. The array <span class="math inline">\(T^+\)</span> appends the residues <span class="math inline">\(x_i\bmod q\)</span> at their points and the exact values <span class="math inline">\(y_j\)</span> at <span class="math inline">\(D/100\)</span>. Reduction of coefficients modulo <span class="math inline">\(q\)</span> does not identify the basis vectors indexed by, for example, the integers <span class="math inline">\(0\)</span> and <span class="math inline">\(q\)</span>. Such an identification would be an additional linear map.</p>
+<p>For a compact set <span class="math inline">\(K\)</span> let <span class="math inline">\(W(K)\)</span> be half the perimeter of its convex hull, with <span class="math inline">\(W(\{a,b\})=|a-b|\)</span>. The full allowance for appending the auxiliary residues is <span class="math display">\[\mathcal B_{\mathrm{aux}}=(\log q)\sum_i
+       \bigl(W(K_i\cup\{V_i\})-W(K_i)\bigr).\]</span> Define the quantity actually compared by <span id="eq:l10_excess" class="equation-anchor"></span><span class="math display">\[
+ e(T)=\frac{J(T^+)-\Phi(T)-\mathcal B_{\mathrm{aux}}}{n}.
+\tag{17.5}\]</span> It measures an increase in a tensor invariant after the entire permitted contribution of the auxiliary residues has been subtracted. It is not just the increase from appending exact outputs: the reduction loss <span class="math inline">\(\Phi(T)-J(\overline T)\)</span> must also be accounted for.</p>
+<p id="the-hypotheses-called-admissibility." class="paragraph-heading"><strong>The hypotheses called admissibility.</strong></p>
+<p>The word <em>admissible</em> in the following imported result means the full conditions of <a href="references.html#bib-erh">[5, Section 5, especially Definition 5.3]</a>. It is not a claim about all arrays of small height. The outputs satisfy, uniformly over their values, <span id="eq:l10_outputheight" class="equation-anchor"></span><span class="math display">\[
+ \log|y_j|\le m\log q+o(\log m),\qquad \log0=-\infty.
+\tag{17.6}\]</span> The auxiliary functions have log size bounds <span class="math inline">\(h_i\)</span>. Each has a positive frequency band <span class="math inline">\(S_i\)</span> that is a fundamental domain for multiplication by <span class="math inline">\(q^{{\mathbb{Z}}}\)</span>, with <span class="math inline">\(\inf S_i\ge s_i&gt;0\)</span>. Counts per output, heights, geometric sizes, band data, and the relevant reciprocals have bounds <span class="math inline">\(\exp((\log m)^C)\)</span> for a fixed <span class="math inline">\(C\)</span>.</p>
+<p>There is also a precise integrated budget. Write a real degree-weight vector as <span class="math inline">\(P=(s,r)\)</span>, let <span class="math inline">\(d\mu\)</span> be half arc length on the unit circle, and let <span class="math inline">\(h_K(P)=\max_{x\in K}x\cdot P\)</span>. Then <span id="eq:l10_budget" class="equation-anchor"></span><span class="math display">\[
+ \sum_i\frac{1+h_i}{s_i}
+ \int_{\{P:s&gt;0,\ 2V_i\cdot P\ge h_{K_i}(P)\}}s\,d\mu(P)
+ \le n m^{2+50\xi}.
+\tag{17.7}\]</span> Finally, a universal local multiplicity test is imposed at every prime <span class="math inline">\(p\ge X/m^{5\xi}\)</span> and every allowed dilation. It must force multiplicity <span class="math inline">\(m\)</span> for each output at normalized horizontal degree one, using the given auxiliary functions. The test must hold in every filtered residue algebra permitted by <a href="references.html#bib-erh">[5, Definitions 5.1 and 5.3]</a>, hence for every possible splitting of a product’s degree. This last condition is a research-level algebraic certificate requirement; we import it with the construction rather than replacing it by the assertion that the output is an <span class="math inline">\(m\)</span>th power. At these prime scales <span class="math inline">\(p&gt;m\)</span> for large <span class="math inline">\(X\)</span>, as the local comparison requires.</p>
+<div class="deepinput">
+<p class="env-heading"><strong>Imported theorem 17.8 (The two bounds, with their quantifiers).</strong></p>
+<p><span id="input:l10_twobounds" label="input:l10_twobounds"></span> Fix the same regular data and the same pair <span class="math inline">\(\Phi,J\)</span> throughout.</p>
+<ol>
+<li><p>If the persistent prime-excess inequality <a href="prime-counting.html#eq:l09_excess">(16.4)</a> holds, every admissible family satisfies <span class="math display">\[J(T^+)\le\Phi(T)+\mathcal B_{\mathrm{aux}}+o(n),
+ \qquad\text{or equivalently } e(T)\le o(1).\]</span> This is the rational specialization of <a href="references.html#bib-erh">[5, Theorem 5.5]</a>.</p></li>
+<li><p>For sufficiently large fixed <span class="math inline">\(q\)</span>, regularity of the bands alone supplies one admissible family with <span class="math display">\[e(T)\ge\frac{\Delta\log q}{100}A-o(A),
+ \quad A=\lfloor\sqrt{\log m}\rfloor,
+ \quad\Delta=\frac12\int_2^3\frac{dt}{(1+t^2)^{3/2}}&gt;0.\]</span> This is <a href="references.html#bib-erh">[5, Theorem 5.6]</a>. The threshold for <span class="math inline">\(q\)</span> is chosen before the bands, and this construction assumes no prime excess.</p></li>
+</ol>
+</div>
+<p>Why should the arithmetic estimate have this form? For one power <span class="math inline">\(y^k\)</span>, multiplicity <span class="math inline">\(m\)</span> gives finite saving approximately <span class="math inline">\(kmS\)</span>, whereas its archimedean size costs at most <span class="math inline">\(k(m\log q+o(\log m))\)</span>. There are also binomial coefficients in <a href="erh.html#eq:l10_translation">(17.2)</a>. In a one-variable model the remaining inequality is <span class="math display">\[kR\le\log\binom\ell k\le k\log(e\ell/k),
+ \qquad R=m^\xi/2,\]</span> which implies <span class="math inline">\(k/\ell\le e^{1-R}\)</span>. Thus the part of the degree used by the output becomes extremely small. This calculation explains the role of the excess; the actual theorem proves a simultaneous estimate across all degree pieces and scales, and then uses interpolation to recover the exact output indices. It does not literally force a scalar auxiliary integer to vanish.</p>
+<p>The construction in the second bound preserves <span class="math inline">\(A\)</span> extra independent digits, even after subtracting the auxiliary allowance and the possible loss under reduction. Their height expense is <span class="math inline">\(O(A)=o(\log m)\)</span>, permitted by <a href="erh.html#eq:l10_outputheight">(17.6)</a>. Their contribution to <a href="erh.html#eq:l10_excess">(17.5)</a> is a fixed positive constant times <span class="math inline">\(A\)</span>. This quantitative lower bound replaces the bare statement that an auxiliary determinant is nonzero.</p>
+<div class="proof">
+<p><em>Deduction of RH from the imported bounds.</em> If RH fails, choose the prime <span class="math inline">\(q\)</span> in Imported Theorem <a href="prime-counting.html#input:l09_excess">16.11</a> large enough for the construction. Fix <span class="math inline">\(\Phi,J\)</span>, and take the family from the second part of Imported Theorem <a href="erh.html#input:l10_twobounds">17.8</a>. The first part applies to that very family and those very functionals. It yields <span class="math display">\[\frac{\Delta\log q}{100}A-o(A)\le e(T)\le o(1).\]</span> The left side tends to infinity because <span class="math inline">\(A\to\infty\)</span>, whereas the upper limit on the right is zero. This is impossible. This is the deduction in <a href="references.html#bib-erh">[5, Section 5.4 and the concluding proof of the main theorem]</a>; the two imported estimates contain the substantial construction and comparison work. ◻</p>
+</div>
+<h2 id="why-the-critical-exponent-is-one-half">17.6 Why the critical exponent is one half</h2>
+<p>The useful heuristic is an interval of exponents. A zero with real part <span class="math inline">\(\beta&gt;1/2\)</span> suggests an excess of scale <span class="math inline">\(X^{\beta-1}\)</span>. To amplify it while keeping a quadratic construction cost below <span class="math inline">\(X\)</span>, choose <span class="math display">\[m\asymp X^a,\qquad 1-\beta&lt;a&lt;1/2.\]</span> Then <span class="math inline">\(mX^{\beta-1}\to\infty\)</span> and <span class="math inline">\(m^2=o(X)\)</span>. Such an <span class="math inline">\(a\)</span> exists precisely when <span class="math inline">\(\beta&gt;1/2\)</span>. Oscillation and uniformity mean that this heuristic cannot replace the stable prime-excess theorem.</p>
+<p>The rigorous parameters are <span class="math inline">\(m\asymp X^{1/2-\delta}\)</span> and <span class="math inline">\(\xi=\delta/1000\)</span>. Testing degree contributions at scale <span class="math inline">\(1/m\)</span> already costs order <span class="math inline">\(m\)</span> for each of <span class="math inline">\(m\)</span> contributions. The proof leaves slack around this quadratic expense: <span class="math display">\[m^2=o(m^{2+50\xi}),\qquad m^{2+50\xi}=o(X).\]</span> Indeed <span class="math inline">\((2+50\xi)(1/2-\delta)&lt;1\)</span>. The construction bounds its budget by <span class="math inline">\(nm^{2+12\xi}\)</span>, and the arithmetic argument bounds its related archimedean expense by <span class="math inline">\(nm^{2+60\xi}=o(nX)\)</span>; see <a href="references.html#bib-erh">[5, Section 5.4]</a>. Meanwhile the amplified prime surplus is at least <span class="math inline">\(m^\xi\)</span>, which dominates the permitted <span class="math inline">\(o(\log m)\)</span> extra height.</p>
+<h2 id="frobenius-classes-and-the-passage-to-erh-and-grh">17.7 Frobenius classes and the passage to ERH and GRH</h2>
+<p>For a Galois extension <span class="math inline">\(K/{\mathbb{Q}}\)</span> of degree <span class="math inline">\(d\)</span>, an unramified prime <span class="math inline">\(p\)</span> has residue fields <span class="math inline">\({\mathcal{O}}_K/v\)</span> of sizes <span class="math inline">\(p^f\)</span>. Unramified means that no prime ideal above <span class="math inline">\(p\)</span> occurs with exponent greater than one in <span class="math inline">\(p{\mathcal{O}}_K\)</span>. The arithmetic Frobenius at <span class="math inline">\(v\)</span> is the automorphism characterized by <span class="math display">\[\operatorname{Frob}_v(a)\equiv a^p\pmod v.\]</span> Its order is <span class="math inline">\(f\)</span>, and the different choices of <span class="math inline">\(v\)</span> give one conjugacy class. The elementary congruence needed in the construction is <span class="math display">\[h(a)^p\equiv a\pmod v
+ \quad\text{when }\operatorname{Frob}_v=h^{-1}.\]</span> The inverse is dictated by this equation.</p>
+<p>For the conjugacy class <span class="math inline">\(C\)</span> of <span class="math inline">\(h^{-1}\)</span>, normalized local degrees give <span id="eq:l10_classweight" class="equation-anchor"></span><span class="math display">\[
+ \sum_{\substack{v\mid p\\\operatorname{Frob}_v=h^{-1}}}
+ \frac{[K_v:{\mathbb{Q}}_p]}d
+ =\frac{\mathbf1_C(\operatorname{Frob}_p)}{|C|}.
+\tag{17.8}\]</span> For example, among <span class="math inline">\(d\)</span> embeddings into an algebraic closure of the residue field, the fraction conjugating a given Frobenius element to <span class="math inline">\(h^{-1}\)</span> is <span class="math inline">\(|Z_G(h^{-1})|/d=1/|C|\)</span>. Grouping these embeddings by their place gives the left side. This is the counting argument in <a href="references.html#bib-erh">[5, Section 3.1]</a>.</p>
+<p>The Chebotarev density theorem, imported here, gives the class density <span class="math inline">\(|C|/d\)</span>. The weight in <a href="erh.html#eq:l10_classweight">(17.8)</a> therefore has mean <span class="math inline">\(1/d\)</span>. Accordingly the prime-excess main term becomes <span class="math inline">\((\log q)/d\)</span>. The fixed digit prime <span class="math inline">\(q\)</span> splits completely and has a principal prime <span class="math inline">\((\alpha)\)</span> above it. The unit theorem permits representatives modulo <span class="math inline">\(\alpha^j\)</span> with <span class="math display">\[\log|\sigma(a)|\le j\frac{\log q}{d}+O_K(1)\]</span> at every embedding <span class="math inline">\(\sigma\)</span>; this balancing result is imported from <a href="references.html#bib-erh">[5, Section 3.6]</a>. The height main term and the prime-sum main term therefore still match. The two comparison theorems hold with these normalized heights and Frobenius weights. The same contradiction proves the paper’s ERH statement for Dedekind zeta functions. Passage from an arbitrary field to its Galois normal closure uses <a href="references.html#bib-erh">[5, Proposition 3.4]</a>, also imported.</p>
+<p>Finally, the standard abelian factorization for a cyclotomic field is <span class="math display">\[\zeta_{{\mathbb{Q}}(\zeta_N)}(s)=\prod_{\chi\bmod N}L(s,\chi^*),\]</span> where <span class="math inline">\(\zeta_N\)</span> is a primitive <span class="math inline">\(N\)</span>th root of unity and <span class="math inline">\(\chi^*\)</span> is the primitive character inducing <span class="math inline">\(\chi\)</span>. We import this factorization, including its Euler factors at ramified primes. Every factor is holomorphic in the open strip. A strip zero of a primitive Dirichlet factor is therefore a zero of the Dedekind zeta function, with no cancellation by a pole. ERH implies Dirichlet GRH.</p>
+<p>The same argument covers finite-order Hecke characters. These are finite-image characters of ideal class groups with congruence conditions: ideals prime to a fixed modulus are identified when their quotient has a generator congruent to one at that modulus, with positivity at any specified real embeddings. Their <span class="math inline">\(L\)</span>-series are the ideal-theoretic counterparts of Dirichlet series with characters. An Artin <span class="math inline">\(L\)</span>-function is attached to a representation of a finite Galois group on a complex vector space; at an unramified rational prime its Euler factor is <span class="math inline">\(\det(1-\rho(\operatorname{Frob}_p)p^{-s})^{-1}\)</span>. The paper locates strip zeros and poles of these Artin functions on the critical line; it does not exclude poles there <a href="references.html#bib-erh">[5, Corollary 1.2 and its proof]</a>.</p>
+<p id="sources-and-proof-boundary." class="paragraph-heading"><strong>Sources and proof boundary.</strong></p>
+<p>We proved the factorial formula, Artin–Hasse integrality, the Dwork coefficient slope, and the elementary examples explaining degree isolation and digits. The global tensor product formula, the conversion of local certificates into comparisons, the two bounds for admissible families, the prime-excess result, and the stated number-field inputs are imported. Thus these notes explain the claimed deduction in <a href="references.html#bib-erh">[5]</a>; they do not independently verify its full construction. The source describes Alpöge’s separately announced arguments as independent and different <a href="references.html#bib-erh">[5, Section 1.2]</a>; the ATG mechanism explained here belongs to this OpenAI preprint.</p>
+<h2 class="unnumbered" id="exercises">Exercises</h2>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 17.1.</strong></p>
+<p><span id="ex:l10_matrix" label="ex:l10_matrix"></span> Replace <span class="math inline">\(p\)</span> in the lower-right increment of the matrix example by <span class="math inline">\(p^a\)</span>, with <span class="math inline">\(a\ge1\)</span>. Compute its determinant, its <span class="math inline">\(\Phi\)</span>-value, and its local functional value at <span class="math inline">\(p\)</span> for unit distance and <span class="math inline">\(\lambda=1\)</span>. Compare the growth of <span class="math inline">\(v_p(\det U)\)</span> with the limit of <span class="math inline">\(\Phi(U)-\mathcal P_p(U)\)</span> as <span class="math inline">\(a\to\infty\)</span>.</p>
+</div>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 17.2.</strong></p>
+<p><span id="ex:l10_coefficients" label="ex:l10_coefficients"></span> For <span class="math inline">\(p=3\)</span>, compute <span class="math inline">\(v_3(10!)\)</span> and <span class="math inline">\(v_3(\pi^{10}/10!)\)</span> when <span class="math inline">\(\pi^2=-3\)</span>. Compute the coefficients through degree three of <span class="math inline">\(\exp(\pi(T-T^3))\)</span> and verify Proposition <a href="erh.html#prop:l10_dwork">17.5</a> in these degrees. Explain why the uncorrected series <span class="math inline">\(\exp(\pi T)\)</span> admits no positive linear lower bound for the valuations of all its coefficients.</p>
+</div>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 17.3.</strong></p>
+<p><span id="ex:l10_binomial" label="ex:l10_binomial"></span> Show <span class="math inline">\(k!\ge(k/e)^k\)</span> for <span class="math inline">\(k\ge1\)</span>, for example by integrating <span class="math inline">\(\log t\)</span>. Deduce <span class="math inline">\(\binom\ell k\le(e\ell/k)^k\)</span>. If <span class="math inline">\(kR\le\log\binom\ell k\)</span> and <span class="math inline">\(k&gt;0\)</span>, prove <span class="math inline">\(k/\ell\le e^{1-R}\)</span>. Explain the distinction between this conclusion and the assertion <span class="math inline">\(k=0\)</span>.</p>
+</div>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 17.4.</strong></p>
+<p><span id="ex:l10_isolation" label="ex:l10_isolation"></span> With <span class="math inline">\(F(X)=1+pX+X^2\)</span>, prove for every <span class="math inline">\(m\ge1\)</span> that <span class="math display">\[[X^mY^{(3^m-1)/2}]\prod_{i=0}^{m-1}F(XY^{3^i})=p^m.\]</span> Use uniqueness of base-three expansions. What is the largest <span class="math inline">\(Y\)</span>-degree in the product? Explain why this exact coefficient isolation does not by itself solve the multiplicity and height problem of the ERH construction.</p>
+</div>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 17.5.</strong></p>
+<p><span id="ex:l10_digits" label="ex:l10_digits"></span> In Example <a href="erh.html#example:l10_digit">17.7</a>, fix <span class="math inline">\(q=3\)</span>, <span class="math inline">\(m=3\)</span>, <span class="math inline">\(u_0=2\)</span>, and <span class="math inline">\(c=1\)</span>. For <span class="math inline">\(v=0,1,2\)</span>, choose <span class="math inline">\(b\in\{0,1,2\}\)</span> with <span class="math inline">\(v-b\equiv c\pmod3\)</span> and compute <span class="math inline">\(y,z,w\)</span>. Check that all three values of <span class="math inline">\(w\)</span> have the same residue modulo <span class="math inline">\(81\)</span>, while the exact values of <span class="math inline">\(y\)</span> differ. Why cannot <span class="math inline">\(z\)</span> be omitted when working at a prime <span class="math inline">\(p\ne3\)</span>?</p>
+</div>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 17.6.</strong></p>
+<p><span id="ex:l10_frobenius" label="ex:l10_frobenius"></span> Suppose <span class="math inline">\(\mathop{\mathrm{Gal}}(K/{\mathbb{Q}})=S_3\)</span>. For an unramified prime with Frobenius a transposition, compute the residue degree, the number of places above the prime, and the total normalized local weight for one specified transposition. Repeat for a three-cycle and for the identity. Combine with the class densities to check that each normalized class weight has mean <span class="math inline">\(1/6\)</span>. Finally, using the imported cyclotomic factorization, explain why a hypothetical off-line zero of a primitive Dirichlet <span class="math inline">\(L\)</span>-function contradicts ERH.</p>
+</div>
+<p class="lecture-tools"><a href="solutions-erh.html">Solutions to Lecture 17</a> · <a href="downloads/ATG_Student_Notes.pdf">Student PDF</a></p>
+        </article>
+        <nav class="page-navigation" aria-label="Previous and next pages">
+          <a class="nav-card prev" rel="prev" href="prime-counting.html"><span class="nav-label">← Previous lecture</span><strong>16. Zeros, weighted prime counts, and auxiliary determinants</strong></a>
+<a class="nav-card next" rel="next" href="mordell.html"><span class="nav-label">Next lecture →</span><strong>18. From height inequalities to Mordell’s theorem</strong></a>
+        </nav>
+        <footer class="site-footer">
+          <p>Arithmetic Tensor Geometry · Lecture notes<br><span>Updated 16 December 2026</span></p>
+          <div><button class="theme-system" type="button" data-theme-system hidden>Use system theme</button><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source repository</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <dialog class="search-dialog" id="course-search" aria-labelledby="search-title">
+    <div class="search-dialog-heading"><h2 id="search-title">Search the notes</h2><button class="icon-button" type="button" data-search-close aria-label="Close search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <label class="search-label" for="course-search-input">Find a topic, definition, or example</label>
+    <input id="course-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Try Smith normal form or Plücker" aria-describedby="search-status">
+    <p class="search-status" id="search-status" role="status" aria-live="polite" aria-atomic="true">Search all lectures and reference pages.</p>
+    <ol class="search-results" id="search-results"></ol>
+    <p class="search-dialog-footnote"><kbd>Esc</kbd> to close · <kbd>Tab</kbd> to move through results</p>
+  </dialog>
+</body>
+</html>

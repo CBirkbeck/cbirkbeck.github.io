@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Solutions to Lecture 9. Undergraduate lecture notes on arithmetic tensor geometry, with examples, proofs and exercises.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+  <title>Solutions to Lecture 9 · Arithmetic Tensor Geometry</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      let preference = 'system';
+      try {
+        const saved = localStorage.getItem('atg-theme');
+        if (saved === 'light' || saved === 'dark') preference = saved;
+      } catch (_) {}
+      const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.documentElement.dataset.themePreference = preference;
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#131c23' : '#ffffff';
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/course.css?v=dark1">
+  <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],tags:"none"},svg:{fontCache:"local"},options:{enableMenu:false}};</script>
+  <script src="assets/mathjax/tex-svg.js" defer></script>
+  <script src="assets/course.js?v=dark1" defer></script>
+  <link rel="canonical" href="https://cbirkbeck.github.io/atg/solutions-arithmetic-construction.html">
+</head>
+<body id="top" data-page-kind="solutions">
+  <a class="skip-link" href="#main-content">Skip to the notes</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="course-navigation" aria-expanded="false" aria-label="Open course contents" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="index.html" aria-label="Arithmetic Tensor Geometry, course overview">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true"><rect width="40" height="40" rx="9" fill="currentColor"/><path d="m10 29 10-19 10 19H10Z" stroke="#fff" stroke-width="1.3" opacity=".75"/><path d="m20 10 0 19" stroke="#fff" stroke-width="1.3" opacity=".4"/><circle cx="10" cy="29" r="2.5" fill="#fff"/><circle cx="20" cy="10" r="2.5" fill="#fff"/><circle cx="30" cy="29" r="2.5" fill="#fff"/></svg>
+        <span class="brand-text"><strong>Arithmetic Tensor Geometry</strong><span>Lecture notes</span></span>
+      </a>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" hidden>
+          <svg data-theme-moon viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.7 13.3A8.7 8.7 0 0 1 10.7 3.3a8.8 8.8 0 1 0 10 10Z"/></svg>
+          <svg data-theme-sun viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></svg>
+          <span data-theme-label>Dark</span>
+        </button>
+        <button class="search-trigger" type="button" data-search-open aria-label="Search the notes" aria-haspopup="dialog" aria-controls="course-search" hidden>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <span>Search</span><kbd aria-hidden="true">/</kbd>
+        </button>
+        <details class="download-menu">
+          <summary aria-label="Downloads"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>Downloads</span></summary>
+          <div class="download-popover">
+            <a href="downloads/ATG_Student_Notes.pdf"><strong>Student edition</strong><span>Lectures and exercises · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes.pdf"><strong>Complete edition</strong><span>Includes the guide and solutions · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes_Source.zip"><strong>Editable sources</strong><span>LaTeX files for both editions · ZIP</span></a>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+  </header>
+  <div class="nav-backdrop" data-nav-backdrop hidden></div>
+  <div class="site-layout">
+    <aside class="sidebar" id="course-navigation" aria-label="Course contents">
+      <div class="sidebar-heading"><span>Course contents</span><button class="icon-button sidebar-close" type="button" data-menu-close aria-label="Close course contents" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <nav aria-label="Course contents"><a class="nav-overview" href="index.html">Course overview</a>
+<section class="nav-group"><h2>Part I · Arithmetic tensor geometry</h2><ol>
+<li><a href="arithmetic-size.html"><span class="nav-number">01</span><span>Arithmetic size and the product formula</span></a></li>
+<li><a href="matrices-and-tensors.html"><span class="nav-number">02</span><span>Matrices, tensors, and separate linear maps</span></a></li>
+<li><a href="geometric-functionals.html"><span class="nav-number">03</span><span>A geometric invariant of a placed tensor</span></a></li>
+<li><a href="arithmetic-stability.html"><span class="nav-number">04</span><span>Arithmetic stability: two kinds of error</span></a></li>
+<li><a href="adelic-comparison.html"><span class="nav-number">05</span><span>Local norms and a global tensor comparison</span></a></li>
+<li><a href="constructing-functionals.html"><span class="nav-number">06</span><span>How the tensor measurements are constructed</span></a></li>
+<li><a href="spectral-construction.html"><span class="nav-number">07</span><span>Constructing spectral assignments from tensor operations</span></a></li>
+<li><a href="euclidean-construction.html"><span class="nav-number">08</span><span>From spectral points to Euclidean tensor functionals</span></a></li>
+<li><a href="arithmetic-construction.html"><span class="nav-number">09</span><span>Constructing the arithmetic comparison</span></a></li>
+<li><a href="local-construction.html"><span class="nav-number">10</span><span>Constructing the local additive functionals</span></a></li>
+<li><a href="simultaneous-selection.html"><span class="nav-number">11</span><span>Choosing the local functionals simultaneously</span></a></li>
+<li><a href="clusters-and-tensors.html"><span class="nav-number">12</span><span>Cluster mutations, tensor diagrams, and root pictures</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part II · Applications to number theory</h2><ol>
+<li><a href="witt-and-jets.html"><span class="nav-number">13</span><span>Witt vectors, carries, and arithmetic jets</span></a></li>
+<li><a href="abc-arithmetic.html"><span class="nav-number">14</span><span>The arithmetic behind abc</span></a></li>
+<li><a href="abc-comparison.html"><span class="nav-number">15</span><span>How the tensor comparison closes the abc argument</span></a></li>
+<li><a href="prime-counting.html"><span class="nav-number">16</span><span>Zeros, weighted prime counts, and auxiliary determinants</span></a></li>
+<li><a href="erh.html"><span class="nav-number">17</span><span>How the tensor comparison enters the ERH argument</span></a></li>
+<li><a href="mordell.html"><span class="nav-number">18</span><span>From height inequalities to Mordell’s theorem</span></a></li>
+<li><a href="schanuel.html"><span class="nav-number">19</span><span>Schanuel’s conjecture: from periods to algebraic independence</span></a></li>
+<li><a href="consequences-and-synthesis.html"><span class="nav-number">20</span><span>Further consequences and a guide to the method</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Reference and teaching</h2><ol>
+<li><a href="about.html">How to use the notes</a></li>
+<li><a href="notation.html">Notation</a></li>
+<li><a href="solutions.html">Exercise solutions</a></li>
+<li><a href="teaching.html">Teaching guide</a></li>
+<li><a href="references.html">Bibliography</a></li>
+</ol></section></nav>
+      <div class="sidebar-bottom"><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source on GitHub <span aria-hidden="true">↗</span></a></div>
+    </aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="reading-column">
+        <header class="page-header">
+          <p class="eyebrow"><a href="index.html">Arithmetic Tensor Geometry</a></p>
+          <h1>Solutions to Lecture 9</h1>
+        </header>
+        <article class="content" id="lecture-content">
+          <p>Try the <a href="arithmetic-construction.html">exercises in Lecture 9</a> before opening a solution.</p><details class="solution">
+<summary class="env-heading"><strong>Exercise 9.1.</strong></summary>
+<p class="solution-backlink"><a href="arithmetic-construction.html#ex:l17_precision">Read the exercise statement</a></p><p>At input rate <span class="math inline">\(c\)</span>, the divisibility exponent after applying the map is at least <span class="math inline">\((c-3)n\)</span>, and the low error is at most <span class="math inline">\(2^{-(c-2-4)n}=2^{-(c-6)n}\)</span>. Thus both requirements hold when <span class="math display">\[c\ge7+3=10,\qquad c\ge7+6=13.\]</span> The rate <span class="math inline">\(c=13\)</span> suffices: it gives divisibility by <span class="math inline">\(2^{10n}\)</span> and low error at most <span class="math inline">\(2^{-7n}\)</span>. At rate fourteen these become <span class="math inline">\(2^{11n}\)</span> and <span class="math inline">\(2^{-8n}\)</span>, leaving four additional powers per copy in the high exponent and one in the low exponent relative to the target rates.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 9.2.</strong></summary>
+<p class="solution-backlink"><a href="arithmetic-construction.html#ex:l17_blocks">Read the exercise statement</a></p><p>In a common coarsening, the first partition forces <span class="math inline">\(1,2\)</span> into the same block. The second forces <span class="math inline">\(2,3\)</span> together, hence <span class="math inline">\(1,2,3\)</span> are together. The first then adjoins <span class="math inline">\(4\)</span>, the second adjoins <span class="math inline">\(5\)</span>, and the first adjoins <span class="math inline">\(6\)</span>. Thus every position lies in one block.</p>
+<p>On an even cycle, alternate the adjacent pairs between the two partitions. Their union contains every edge of the cycle and is connected. Any common coarsening must put the endpoints of each such edge together, hence all <span class="math inline">\(2k\)</span> positions together. The resulting block size is unbounded as <span class="math inline">\(k\)</span> grows.</p>
+<p>Blocked comparison does not compose independently chosen partitions in this way. Once the outer maps have chosen their bounded blocks, those blocks become the prescribed seeds of the inner comparison. The inner comparison is required to exist for that particular seed partition and to use unions of whole seeds. Its own block-size bound is uniform in the total number of copies. Consequently the composed maps act within those bounded inner blocks.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 9.3.</strong></summary>
+<p class="solution-backlink"><a href="arithmetic-construction.html#ex:l17_minimal">Read the exercise statement</a></p><p>Suppose <span class="math inline">\((s,1-s)\le(t,1-t)\)</span>. The first coordinate gives <span class="math inline">\(s\le t\)</span>, while the second gives <span class="math inline">\(1-s\le1-t\)</span>, hence <span class="math inline">\(s\ge t\)</span>. Therefore the points agree, and every point of <span class="math inline">\(\mathcal C\)</span> is minimal.</p>
+<p>A least member would lie below both <span class="math inline">\((0,1)\)</span> and <span class="math inline">\((1,0)\)</span>. Its two coordinates would then be at most zero. No point of <span class="math inline">\(\mathcal C\)</span>, whose coordinates sum to one, has this property. Thus there is no least member.</p>
+<p>Minimizing the first coordinate chooses <span class="math inline">\(t=0\)</span>, giving <span class="math inline">\((0,1)\)</span>. Minimizing the second coordinate first chooses <span class="math inline">\(t=1\)</span>, giving <span class="math inline">\((1,0)\)</span>. The construction of a minimal member can depend on the order of minimization.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 9.4.</strong></summary>
+<p class="solution-backlink"><a href="arithmetic-construction.html#ex:l17_balance">Read the exercise statement</a></p><p>For <span class="math inline">\(u=12^{-m}=2^{-2m}3^{-m}\)</span>, its three relevant absolute values are <span class="math display">\[|u|_\infty=12^{-m},\qquad |u|_2=2^{2m},\qquad |u|_3=3^m.\]</span> Multiplying the given norm bounds gives <span class="math display">\[12^{-m}6^m=2^{-m},\qquad
+ 2^{2m}2^{-3m}=2^{-m},\qquad
+ 3^m3^{-2m}=3^{-m}.\]</span> The product of the three scaling absolute values is one, as required by the product formula.</p>
+<p>For the second example, put <span class="math inline">\(k=\lfloor5m/2\rfloor\)</span>. At infinity the new logarithmic bound is <span class="math inline">\((2m-k)\log5\)</span>. Since <span class="math inline">\(k\ge5m/2-1\)</span>, <span class="math display">\[2m-k\le-m/2+1\le-m/4\qquad(m\ge4).\]</span> At five, <span class="math inline">\(|u|_5=5^k\)</span>, so the new bound is <span class="math inline">\((k-3m)\log5\le-(m/2)\log5\le-(m/4)\log5\)</span>. Both are therefore at most <span class="math inline">\(-\eta m\)</span>, for <span class="math inline">\(\eta=(\log5)/4\)</span>.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 9.5.</strong></summary>
+<p class="solution-backlink"><a href="arithmetic-construction.html#ex:l17_words">Read the exercise statement</a></p><p>The chosen threshold is <span class="math inline">\(\alpha=6/[2(6+4)]=0.3\)</span>. For <span class="math inline">\(t\le0.3\)</span>, <span class="math display">\[-(1-t)A+tB=-6+10t\le-3.\]</span> For <span class="math inline">\(t\ge0.3\)</span>, the structural excess over <span class="math inline">\(\Phi(T)\)</span> is <span class="math display">\[(1-t)C-t\gamma=1-21t\le1-6.3=-5.3.\]</span> This also implies the weaker bound with saving five.</p>
+<p>Monotonicity says that a restriction cannot increase any spectral functional. It gives a necessary condition for a restriction. The converse comparison theorem requires inequalities at every spectral point, and even then its usual conclusion concerns powers with a copy allowance. A single inequality involving the selected <span class="math inline">\(\Phi\)</span> therefore does not construct a restriction. The square and retained-factor comparison is the additional imported step that establishes the necessary simultaneous spectral bounds in this application.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 9.6.</strong></summary>
+<p class="solution-backlink"><a href="arithmetic-construction.html#ex:l17_trace_signs">Read the exercise statement</a></p><p>The conjugates of <span class="math inline">\(\omega\)</span> add to one. Therefore <span class="math display">\[\mathop{\mathrm{Tr}}_{{\mathbb{Q}}(\sqrt5)/{\mathbb{Q}}}(2^q\omega)=2^q,
+ \qquad
+ \frac12\mathop{\mathrm{Tr}}_{{\mathbb{Q}}(\sqrt5)/{\mathbb{Q}}}(2^q\omega)=2^{q-1}.\]</span> Normalization loses one power of two; when <span class="math inline">\(q=0\)</span>, it also loses integrality.</p>
+<p>With independent row signs <span class="math inline">\(\xi_1,\xi_2\)</span> and column signs <span class="math inline">\(\eta_1,\eta_2\)</span>, the matrix gives <span class="math display">\[Z=\xi_1\eta_1+2\xi_1\eta_2+3\xi_2\eta_1+4\xi_2\eta_2.\]</span> All cross terms have expectation zero, so <span class="math inline">\(\mathbb E|Z|^2=1^2+2^2+3^2+4^2=30\)</span>.</p>
+<p>Suppose first that <span class="math inline">\(B&gt;0\)</span>. For a nonnegative random variable <span class="math inline">\(X\)</span>, the inequality <span class="math inline">\(\mathbb E X\ge a\Pr(X&gt;a)\)</span> follows by restricting its average to the event <span class="math inline">\(X&gt;a\)</span>. Apply this with <span class="math inline">\(X=|Z_j|^2\)</span> and <span class="math inline">\(a=2NB^2\)</span>: <span class="math display">\[\Pr\bigl(|Z_j|&gt;\sqrt{2N}B\bigr)\le\frac1{2N}.\]</span> The probability that at least one of the <span class="math inline">\(N\)</span> bounds fails is at most the sum of these probabilities, hence at most <span class="math inline">\(1/2\)</span>. There is therefore a common choice for which every bound holds. Independence of the outputs <span class="math inline">\(Z_j\)</span> is unnecessary.</p>
+<p>If <span class="math inline">\(B=0\)</span>, every nonnegative variable <span class="math inline">\(|Z_j|^2\)</span> has expectation zero, hence equals zero with probability one. The intersection of these finitely many probability-one events still has probability one. In the finite sign probability space, every possible outcome has positive probability, so each output is identically zero there.</p>
+</details>
+
+        </article>
+        
+        <footer class="site-footer">
+          <p>Arithmetic Tensor Geometry · Lecture notes<br><span>Updated 16 December 2026</span></p>
+          <div><button class="theme-system" type="button" data-theme-system hidden>Use system theme</button><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source repository</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <dialog class="search-dialog" id="course-search" aria-labelledby="search-title">
+    <div class="search-dialog-heading"><h2 id="search-title">Search the notes</h2><button class="icon-button" type="button" data-search-close aria-label="Close search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <label class="search-label" for="course-search-input">Find a topic, definition, or example</label>
+    <input id="course-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Try Smith normal form or Plücker" aria-describedby="search-status">
+    <p class="search-status" id="search-status" role="status" aria-live="polite" aria-atomic="true">Search all lectures and reference pages.</p>
+    <ol class="search-results" id="search-results"></ol>
+    <p class="search-dialog-footnote"><kbd>Esc</kbd> to close · <kbd>Tab</kbd> to move through results</p>
+  </dialog>
+</body>
+</html>

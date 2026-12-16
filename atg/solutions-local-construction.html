@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Solutions to Lecture 10. Undergraduate lecture notes on arithmetic tensor geometry, with examples, proofs and exercises.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+  <title>Solutions to Lecture 10 · Arithmetic Tensor Geometry</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      let preference = 'system';
+      try {
+        const saved = localStorage.getItem('atg-theme');
+        if (saved === 'light' || saved === 'dark') preference = saved;
+      } catch (_) {}
+      const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.documentElement.dataset.themePreference = preference;
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#131c23' : '#ffffff';
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/course.css?v=dark1">
+  <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],tags:"none"},svg:{fontCache:"local"},options:{enableMenu:false}};</script>
+  <script src="assets/mathjax/tex-svg.js" defer></script>
+  <script src="assets/course.js?v=dark1" defer></script>
+  <link rel="canonical" href="https://cbirkbeck.github.io/atg/solutions-local-construction.html">
+</head>
+<body id="top" data-page-kind="solutions">
+  <a class="skip-link" href="#main-content">Skip to the notes</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="course-navigation" aria-expanded="false" aria-label="Open course contents" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="index.html" aria-label="Arithmetic Tensor Geometry, course overview">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true"><rect width="40" height="40" rx="9" fill="currentColor"/><path d="m10 29 10-19 10 19H10Z" stroke="#fff" stroke-width="1.3" opacity=".75"/><path d="m20 10 0 19" stroke="#fff" stroke-width="1.3" opacity=".4"/><circle cx="10" cy="29" r="2.5" fill="#fff"/><circle cx="20" cy="10" r="2.5" fill="#fff"/><circle cx="30" cy="29" r="2.5" fill="#fff"/></svg>
+        <span class="brand-text"><strong>Arithmetic Tensor Geometry</strong><span>Lecture notes</span></span>
+      </a>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" hidden>
+          <svg data-theme-moon viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.7 13.3A8.7 8.7 0 0 1 10.7 3.3a8.8 8.8 0 1 0 10 10Z"/></svg>
+          <svg data-theme-sun viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></svg>
+          <span data-theme-label>Dark</span>
+        </button>
+        <button class="search-trigger" type="button" data-search-open aria-label="Search the notes" aria-haspopup="dialog" aria-controls="course-search" hidden>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <span>Search</span><kbd aria-hidden="true">/</kbd>
+        </button>
+        <details class="download-menu">
+          <summary aria-label="Downloads"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>Downloads</span></summary>
+          <div class="download-popover">
+            <a href="downloads/ATG_Student_Notes.pdf"><strong>Student edition</strong><span>Lectures and exercises · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes.pdf"><strong>Complete edition</strong><span>Includes the guide and solutions · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes_Source.zip"><strong>Editable sources</strong><span>LaTeX files for both editions · ZIP</span></a>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+  </header>
+  <div class="nav-backdrop" data-nav-backdrop hidden></div>
+  <div class="site-layout">
+    <aside class="sidebar" id="course-navigation" aria-label="Course contents">
+      <div class="sidebar-heading"><span>Course contents</span><button class="icon-button sidebar-close" type="button" data-menu-close aria-label="Close course contents" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <nav aria-label="Course contents"><a class="nav-overview" href="index.html">Course overview</a>
+<section class="nav-group"><h2>Part I · Arithmetic tensor geometry</h2><ol>
+<li><a href="arithmetic-size.html"><span class="nav-number">01</span><span>Arithmetic size and the product formula</span></a></li>
+<li><a href="matrices-and-tensors.html"><span class="nav-number">02</span><span>Matrices, tensors, and separate linear maps</span></a></li>
+<li><a href="geometric-functionals.html"><span class="nav-number">03</span><span>A geometric invariant of a placed tensor</span></a></li>
+<li><a href="arithmetic-stability.html"><span class="nav-number">04</span><span>Arithmetic stability: two kinds of error</span></a></li>
+<li><a href="adelic-comparison.html"><span class="nav-number">05</span><span>Local norms and a global tensor comparison</span></a></li>
+<li><a href="constructing-functionals.html"><span class="nav-number">06</span><span>How the tensor measurements are constructed</span></a></li>
+<li><a href="spectral-construction.html"><span class="nav-number">07</span><span>Constructing spectral assignments from tensor operations</span></a></li>
+<li><a href="euclidean-construction.html"><span class="nav-number">08</span><span>From spectral points to Euclidean tensor functionals</span></a></li>
+<li><a href="arithmetic-construction.html"><span class="nav-number">09</span><span>Constructing the arithmetic comparison</span></a></li>
+<li><a href="local-construction.html"><span class="nav-number">10</span><span>Constructing the local additive functionals</span></a></li>
+<li><a href="simultaneous-selection.html"><span class="nav-number">11</span><span>Choosing the local functionals simultaneously</span></a></li>
+<li><a href="clusters-and-tensors.html"><span class="nav-number">12</span><span>Cluster mutations, tensor diagrams, and root pictures</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part II · Applications to number theory</h2><ol>
+<li><a href="witt-and-jets.html"><span class="nav-number">13</span><span>Witt vectors, carries, and arithmetic jets</span></a></li>
+<li><a href="abc-arithmetic.html"><span class="nav-number">14</span><span>The arithmetic behind abc</span></a></li>
+<li><a href="abc-comparison.html"><span class="nav-number">15</span><span>How the tensor comparison closes the abc argument</span></a></li>
+<li><a href="prime-counting.html"><span class="nav-number">16</span><span>Zeros, weighted prime counts, and auxiliary determinants</span></a></li>
+<li><a href="erh.html"><span class="nav-number">17</span><span>How the tensor comparison enters the ERH argument</span></a></li>
+<li><a href="mordell.html"><span class="nav-number">18</span><span>From height inequalities to Mordell’s theorem</span></a></li>
+<li><a href="schanuel.html"><span class="nav-number">19</span><span>Schanuel’s conjecture: from periods to algebraic independence</span></a></li>
+<li><a href="consequences-and-synthesis.html"><span class="nav-number">20</span><span>Further consequences and a guide to the method</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Reference and teaching</h2><ol>
+<li><a href="about.html">How to use the notes</a></li>
+<li><a href="notation.html">Notation</a></li>
+<li><a href="solutions.html">Exercise solutions</a></li>
+<li><a href="teaching.html">Teaching guide</a></li>
+<li><a href="references.html">Bibliography</a></li>
+</ol></section></nav>
+      <div class="sidebar-bottom"><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source on GitHub <span aria-hidden="true">↗</span></a></div>
+    </aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="reading-column">
+        <header class="page-header">
+          <p class="eyebrow"><a href="index.html">Arithmetic Tensor Geometry</a></p>
+          <h1>Solutions to Lecture 10</h1>
+        </header>
+        <article class="content" id="lecture-content">
+          <p>Try the <a href="local-construction.html">exercises in Lecture 10</a> before opening a solution.</p><details class="solution">
+<summary class="env-heading"><strong>Exercise 10.1.</strong></summary>
+<p class="solution-backlink"><a href="local-construction.html#ex:l18_soft">Read the exercise statement</a></p><p>Let <span class="math inline">\(A=\max_i a_i\)</span>. Then <span class="math display">\[e^{A/w}\le\sum_i e^{a_i/w}\le m e^{A/w}.\]</span> Apply <span class="math inline">\(w\log\)</span>. Replacing <span class="math inline">\(a_i\)</span> by <span class="math inline">\(a_i+b\)</span> multiplies the sum by <span class="math inline">\(e^{b/w}\)</span>, so it adds <span class="math inline">\(b\)</span> to the result.</p>
+<p>For the power inequality, if <span class="math inline">\(x+y=0\)</span> there is nothing to prove. Otherwise put <span class="math inline">\(t=x/(x+y)\)</span>. Since <span class="math inline">\(0\le t\le1\)</span> and <span class="math inline">\(0&lt;\alpha\le1\)</span>, we have <span class="math inline">\(t^\alpha\ge t\)</span> and <span class="math inline">\((1-t)^\alpha\ge1-t\)</span>. Adding and multiplying by <span class="math inline">\((x+y)^\alpha\)</span> gives <span class="math inline">\(x^\alpha+y^\alpha\ge(x+y)^\alpha\)</span>.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 10.2.</strong></summary>
+<p class="solution-backlink"><a href="local-construction.html#ex:l18_vector">Read the exercise statement</a></p><p>The lower and upper bounds coincide: <span class="math display">\[r_v(T)=p_v(T)=\lambda\log F_v(T).\]</span> At infinity <span class="math inline">\(F_\infty(3,4)=5\)</span>, giving <span class="math inline">\(2\log5\)</span>. At <span class="math inline">\(2\)</span>, the entry <span class="math inline">\(3\)</span> is a unit and the maximum coefficient norm is one. At <span class="math inline">\(3\)</span>, the entry <span class="math inline">\(4\)</span> is a unit. Thus both finite-place values are zero. There is no structural contribution when all factors are grouped at one point; the local quantity is exactly the coefficient norm in logarithmic units.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 10.3.</strong></summary>
+<p class="solution-backlink"><a href="local-construction.html#ex:l18_types">Read the exercise statement</a></p><p>Each word of the chosen type has cost <span class="math inline">\(jw\log3\)</span>. There are <span class="math inline">\(\binom nj\)</span> words, with equal structural value and norm. Their sum therefore has cost at most <span class="math display">\[jw\log3+w\log\binom nj
+        =w\log\left(\binom nj3^j\right).\]</span> The binomial identity <span class="math inline">\(\sum_{j=0}^n\binom nj3^j=4^n\)</span> shows that this is at most <span class="math inline">\(nw\log4\)</span>. The <span class="math inline">\(n+1\)</span> type sums give a decomposition of <span class="math inline">\(T^{\otimes n}\)</span> with a subexponential number of terms. The short-decomposition criterion implies <span class="math inline">\(p_v(T)\le w\log4\)</span>. This is an upper bound, not a proof of equality.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 10.4.</strong></summary>
+<p class="solution-backlink"><a href="local-construction.html#ex:l18_sublinear">Read the exercise statement</a></p><p>Write <span class="math inline">\(\ell_1(x,y)=2x+y\)</span> and <span class="math inline">\(\ell_2(x,y)=x+3y\)</span>. For <span class="math inline">\(t\ge0\)</span>, their linearity gives <span class="math inline">\(q(tu)=tq(u)\)</span>. For vectors <span class="math inline">\(u,v\)</span>, <span class="math display">\[q(u+v)=\max_i\bigl(\ell_i(u)+\ell_i(v)\bigr)
+              \le\max_i\ell_i(u)+\max_i\ell_i(v).\]</span> Homogeneity and this subadditivity imply convexity. The first function is larger when <span class="math inline">\(x&gt;2y\)</span>, where the gradient is <span class="math inline">\((2,1)\)</span>; the second is larger when <span class="math inline">\(x&lt;2y\)</span>, where the gradient is <span class="math inline">\((1,3)\)</span>. At an interior point of the line <span class="math inline">\(x=2y\)</span>, the gradients disagree, so <span class="math inline">\(q\)</span> is not differentiable there.</p>
+<p>A linear function attaining the two axis values would have to be <span class="math inline">\(2x+3y\)</span>. At <span class="math inline">\((1,1)\)</span> it equals five, whereas <span class="math inline">\(q(1,1)=4\)</span>. It is therefore not a linear function below <span class="math inline">\(q\)</span>.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 10.5.</strong></summary>
+<p class="solution-backlink"><a href="local-construction.html#ex:l18_variational">Read the exercise statement</a></p><p>On <span class="math inline">\(0&lt;t&lt;1\)</span>, the first and second derivatives of the objective are <span class="math display">\[a-b+w\log\frac{1-t}{t},\qquad
+       -\frac{w}{t(1-t)}&lt;0.\]</span> The first derivative tends to positive infinity at zero and negative infinity at one. There is a unique maximum, at <span class="math display">\[t_*=\frac{e^{a/w}}{e^{a/w}+e^{b/w}}.\]</span> Set <span class="math inline">\(Z=e^{a/w}+e^{b/w}\)</span>. Since <span class="math inline">\(\log t_*=a/w-\log Z\)</span> and <span class="math inline">\(\log(1-t_*)=b/w-\log Z\)</span>, substitution yields <span class="math inline">\(w\log Z\)</span>. For the specified numbers, <span class="math inline">\(t_*=2/5\)</span> and the value is <span class="math inline">\(2\log5\)</span>.</p>
+<p>When the gradient coordinates assigned to <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are <span class="math inline">\(a,b\)</span>, the mixed-exponent inequality bounds the coordinate assigned to <span class="math inline">\(A+B\)</span> by this maximum. It therefore supplies the ordinary-sum upper bound for the additive functional.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 10.6.</strong></summary>
+<p class="solution-backlink"><a href="local-construction.html#ex:l18_continuity">Read the exercise statement</a></p><p>The ordinary-sum inequality applied to <span class="math inline">\(T=U+(T-U)\)</span> gives <span class="math display">\[e^{P(T)/w}\le e^{P(U)/w}+e^{P(T-U)/w}.\]</span> Interchange <span class="math inline">\(T,U\)</span>. The scalar rule gives <span class="math inline">\(P(U-T)=P(T-U)\)</span>, because <span class="math inline">\(|-1|_v=1\)</span>. Hence the absolute difference of the first two exponentials is at most the third. The upper bound <span class="math inline">\(P(A)\le\Phi(A)+\lambda\log F_v(A)\)</span> now gives the required estimate, also for <span class="math inline">\(A=0\)</span> using <span class="math inline">\(e^{-\infty}=0\)</span>.</p>
+<p>If <span class="math inline">\(T_n\)</span> over <span class="math inline">\(K\)</span> converges coefficientwise to a tensor over <span class="math inline">\(K_v\)</span>, the estimate makes <span class="math inline">\(e^{P(T_n)/w}\)</span> a Cauchy sequence. The same estimate applied to two approximating sequences shows that their limits agree. Density of <span class="math inline">\(K\)</span> in <span class="math inline">\(K_v\)</span> gives a unique continuous extension. At a nonzero tensor choose a coefficient <span class="math inline">\(a\ne0\)</span>. The extraction lower bound <span class="math inline">\(e^{P(T_n)/w}\ge |a_n|_v^{\lambda/w}\)</span> keeps the limit positive. Its logarithm therefore defines a finite value of <span class="math inline">\(P\)</span> there. At zero the exponential tends to zero; its logarithm is naturally <span class="math inline">\(-\infty\)</span>, so requiring a finite value would be inappropriate.</p>
+</details>
+
+        </article>
+        
+        <footer class="site-footer">
+          <p>Arithmetic Tensor Geometry · Lecture notes<br><span>Updated 16 December 2026</span></p>
+          <div><button class="theme-system" type="button" data-theme-system hidden>Use system theme</button><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source repository</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <dialog class="search-dialog" id="course-search" aria-labelledby="search-title">
+    <div class="search-dialog-heading"><h2 id="search-title">Search the notes</h2><button class="icon-button" type="button" data-search-close aria-label="Close search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <label class="search-label" for="course-search-input">Find a topic, definition, or example</label>
+    <input id="course-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Try Smith normal form or Plücker" aria-describedby="search-status">
+    <p class="search-status" id="search-status" role="status" aria-live="polite" aria-atomic="true">Search all lectures and reference pages.</p>
+    <ol class="search-results" id="search-results"></ol>
+    <p class="search-dialog-footnote"><kbd>Esc</kbd> to close · <kbd>Tab</kbd> to move through results</p>
+  </dialog>
+</body>
+</html>

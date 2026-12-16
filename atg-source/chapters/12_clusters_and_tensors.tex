@@ -1,0 +1,460 @@
+\chapter{Cluster mutations, tensor diagrams, and root pictures}\label{chap:l20}
+
+Several pictures in tensor geometry resemble pictures from cluster theory: four boundary points, two possible internal connections, and an identity relating different diagrams. There is a precise algebraic meeting point. Determinants satisfy Pl\"ucker relations; these relations describe an elementary cluster mutation, and their valuations occur explicitly in the simultaneous adelic comparison paper. For configurations of roots, the same determinants are root differences.
+
+This lecture develops that meeting point through calculations. We will distinguish a coordinate change, an identity between tensors, and a change of the basis that maximizes a numerical score. These operations have different meanings even when their diagrams use the same four labels. The final goal is to understand what a cluster description could contribute to the construction of an ATG functional, and which additional properties would still need proof.
+
+\learningaims{Prove the four-vector Pl\"ucker identity and interpret its cluster exchange; calculate the structural values of the corresponding tensors; prove the exchange inequality for determinant weights; recover a root cluster picture from minors; and distinguish a tropical relation from a cancellation-free mutation formula.}
+
+\section{Four determinants and one cluster mutation}
+
+Let \(K\) be a field and let \(v_1,v_2,v_3,v_4\in K^2\) be column vectors. For \(i<j\), put
+\[
+ p_{ij}=\det(v_i,v_j).
+\]
+These six numbers are the \(2\)-by-\(2\) minors of the matrix with columns \(v_1,\ldots,v_4\). They cannot be prescribed independently.
+
+\begin{proposition}[The four-vector Pl\"ucker relation]\label{prop:l20_plucker}
+For every choice of the four vectors,
+\[
+ \boxed{p_{13}p_{24}=p_{12}p_{34}+p_{14}p_{23}.}
+\]
+\end{proposition}
+\begin{proof}
+The vector identity
+\[
+ p_{23}v_1-p_{13}v_2+p_{12}v_3=0
+\]
+follows by expanding its two coordinates. For example, writing \(v_i=(a_i,b_i)^{\mathsf T}\), its first coordinate is
+\[
+ a_1(a_2b_3-a_3b_2)-a_2(a_1b_3-a_3b_1)
+                  +a_3(a_1b_2-a_2b_1)=0.
+\]
+The second coordinate cancels in the same way. Taking the determinant of this vector identity with \(v_4\) gives
+\(p_{23}p_{14}-p_{13}p_{24}+p_{12}p_{34}=0\).
+No minor was assumed nonzero.
+\end{proof}
+
+If the two rows of the matrix are independent, they span a two-dimensional subspace of \(K^4\). The set of such subspaces is the \emph{Grassmannian} \(\operatorname{Gr}(2,4)\). Changing the row basis multiplies every \(p_{ij}\) by the same nonzero determinant, so these minors give homogeneous coordinates for that subspace. We will retain their common scale and work with the minors themselves. This is the coordinate algebra of the affine cone over the Grassmannian, the version used in this cluster example.
+
+Draw the labels \(1,2,3,4\) in cyclic order. Associate \(p_{ij}\) with the segment joining \(i\) and \(j\). The four side coordinates are
+\[
+ a=p_{12},\qquad b=p_{23},\qquad c=p_{34},\qquad d=p_{14}.
+\]
+One choice of diagonal supplies \(x=p_{13}\); the other supplies \(x'=p_{24}\). The relation is
+\[
+ xx'=ac+bd,\qquad x'=\frac{ac+bd}{x}.
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.92,line cap=round,line join=round]
+ \begin{scope}
+  \coordinate (A) at (0,0); \coordinate (B) at (2.1,0);
+  \coordinate (C) at (2.1,2.1); \coordinate (D) at (0,2.1);
+  \draw[gray] (A)--node[below] {\(a\)} (B)--node[right] {\(b\)}
+       (C)--node[above] {\(c\)} (D)--node[left] {\(d\)} (A);
+  \draw[courseblue,thick] (A)--node[above left,fill=white,inner sep=2pt] {\(x\)} (C);
+  \foreach \p/\lab/\pos in {A/1/below left,B/2/below right,C/3/above right,D/4/above left}
+   {\fill (\p) circle (1.5pt); \node[\pos] at (\p) {\(\lab\)};}
+ \end{scope}
+ \node at (3.55,1.05) {\(\longleftrightarrow\)};
+ \begin{scope}[xshift=5cm]
+  \coordinate (A) at (0,0); \coordinate (B) at (2.1,0);
+  \coordinate (C) at (2.1,2.1); \coordinate (D) at (0,2.1);
+  \draw[gray] (A)--node[below] {\(a\)} (B)--node[right] {\(b\)}
+       (C)--node[above] {\(c\)} (D)--node[left] {\(d\)} (A);
+  \draw[courseblue,thick] (B)--node[above right,fill=white,inner sep=2pt] {\(x'\)} (D);
+  \foreach \p/\lab/\pos in {A/1/below left,B/2/below right,C/3/above right,D/4/above left}
+   {\fill (\p) circle (1.5pt); \node[\pos] at (\p) {\(\lab\)};}
+ \end{scope}
+\end{tikzpicture}
+\caption{A cluster flip keeps the four side coordinates and exchanges the diagonal coordinate using \(xx'=ac+bd\). The lengths drawn here have no role in that coordinate identity.}
+\label{fig:l20_flip}
+\end{figure}
+
+A \emph{cluster seed} specifies a collection of algebraically independent coordinates, some designated mutable, together with rules for replacing a mutable coordinate. The remaining coordinates are called \emph{frozen}. In the present example there is one mutable coordinate \(x\), four frozen coordinates \(a,b,c,d\), and the displayed exchange rule. General seeds encode their rules in a matrix or directed graph; this single exchange can be studied entirely through its formula. It is the basic example in \cite[Sections 1.2 and 3.1]{clusterintro}.
+
+For a fully algebraic description, start with independent indeterminates \(a,b,c,d,x\) over \(\Q\), and work in the field \(\Q(a,b,c,d,x)\). Define \(x'=(ac+bd)/x\). Then
+\[
+ \Q(a,b,c,d,x)=\Q(a,b,c,d,x'),\qquad
+ x=\frac{ac+bd}{x'}.
+\]
+The replacement is an involution: applying the same rule a second time returns \(x\). At actual numerical points, both divisions require the corresponding denominators to be nonzero. Thus mutation is an invertible rational change of coordinates on an appropriate open set. Exercise~\ref{ex:l20_chart} realizes the five independent coordinates by four explicit vectors.
+
+\section{The same identity as an equality of tensors}
+
+We now keep the four inputs separate. At each of four labelled positions use a copy \(V_i=\Q^2\) with basis \(e_1,e_2\). Write
+\[
+ \varepsilon=e_1\otimes e_2-e_2\otimes e_1,
+ \qquad
+ [\varepsilon]=
+ \begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+Let \(\varepsilon_{ij}\) mean this tensor in positions \(i,j\). Products on disjoint pairs are regrouped into \(V_1\otimes V_2\otimes V_3\otimes V_4\). Define
+\[
+ X=\varepsilon_{13}\varepsilon_{24},\qquad
+ Y=\varepsilon_{12}\varepsilon_{34},\qquad
+ Z=\varepsilon_{14}\varepsilon_{23}.
+\]
+For example, the coefficient of \(X\) at \((a_1,a_2,a_3,a_4)\) is
+\(\det(e_{a_1},e_{a_3})\det(e_{a_2},e_{a_4})\).
+Applying Proposition~\ref{prop:l20_plucker} to these four basis vectors proves, coefficient by coefficient,
+\[
+ \boxed{X=Y+Z.}
+\]
+The plus sign here is ordinary addition in a fixed tensor product.
+
+This is an example of a \emph{tensor diagram identity}. A diagram records which indices are paired or contracted; its algebraic meaning is obtained by multiplying coefficients and summing over any internal indices. The tensor retains every external index. Pairing all external tensor factors with covectors gives a scalar, polynomial in the covector coordinates. Fomin and Pylyavskyy use such invariant tensor contractions and web diagrams to construct cluster structures in specified rings of \(\operatorname{SL}_3\)-invariant polynomials \cite{tensordiagrams,webclusters}. A general tensor diagram is not, solely by being drawn, a cluster seed.
+
+\subsection*{An exact ATG calculation on a square}
+
+Place positions \(1,2,3,4\) at \(x_1=(0,0)\), \(x_2=(1,0)\), \(x_3=(1,1)\), \(x_4=(0,1)\). This time the distances are part of the data. Since the matrix of \(\varepsilon\) has rank two, separate invertible row and column maps identify it with \(I_2\). The matrix rule from Lecture~\ref{chap:l15} and the Euclidean calibration give
+\[
+ \Phi(\varepsilon_{ij})=|x_i-x_j|\log2.
+\]
+The value of a product on disjoint pairs is the sum of the values of its two factors. Hence
+\[
+ \Phi(X)=2\sqrt2\log2,\qquad
+ \Phi(Y)=\Phi(Z)=2\log2.
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.9,line cap=round]
+ \foreach \x/\name in {0/X,3.4/Y,6.8/Z} {
+  \begin{scope}[xshift=\x cm]
+   \draw[gray!45,dashed] (0,0) rectangle (2,2);
+   \foreach \p/\lab/\pos in {(0,0)/1/below left,(2,0)/2/below right,(2,2)/3/above right,(0,2)/4/above left}
+    {\fill \p circle (1.5pt); \node[\pos] at \p {\(\lab\)};}
+   \node at (1,-.55) {\(\name\)};
+  \end{scope}
+ }
+ \draw[courseblue,thick] (0,0)--(2,2) (2,0)--(0,2);
+ \draw[courseblue,thick] (3.4,0)--(5.4,0) (3.4,2)--(5.4,2);
+ \draw[courseblue,thick] (6.8,0)--(6.8,2) (8.8,0)--(8.8,2);
+\end{tikzpicture}
+\caption{The three products in \(X=Y+Z\). A crossing of drawn segments is not an extra contraction point. Each product consists of two independent rank-two tensors.}
+\label{fig:l20_pairings}
+\end{figure}
+
+Thus
+\[
+ \Phi(Y+Z)>\max\{\Phi(Y),\Phi(Z)\}.
+\]
+This shows explicitly that the global structural value is not a tropical valuation on ordinary tensor sums. The calculation uses the matrix and tensor-product rules; it does not require an explicit formula for \(\Phi\) on arbitrary tensors.
+
+There is no conflict with the spectral direct-sum rule. The ordinary sum \(Y+Z\) uses two-dimensional spaces at the four positions. The direct sum \(Y\oplus Z\) uses two separate two-dimensional blocks at every position, hence four-dimensional spaces. For this square the half-perimeter is \(W=2\), so
+\[
+ \begin{split}
+ \Phi(Y+Z)&\le\Phi(Y\oplus Z)\\
+ &=2\log\!\left(e^{\Phi(Y)/2}+e^{\Phi(Z)/2}\right)
+   =4\log2 .
+ \end{split}
+\]
+The folding maps from the two blocks to the common output spaces prove the inequality. The exact equality for a direct sum and the inequality for an ordinary sum must remain separate when studying cluster exchanges.
+
+There is also a distinction between coefficient size and structural size. If all external inputs are evaluated, a nonzero \(p_{ij}\) is a scalar. The global functional assigns value zero to a nonzero scalar. The local scalar rule instead gives
+\[
+ P_{v,\lambda}(c)=\lambda\log|c|_v\qquad(c\ne0),
+\]
+as in Lecture~\ref{chap:l19}. Consequently a numerical determinant valuation should be compared with the local arithmetic measurements. To obtain a nontrivial global structural measurement, external tensor factors must remain.
+
+\subsection*{The crossing identity in the geometric construction}
+
+The Euclidean predecessor contains a further identity that also has four external positions. Its subsection \emph{The integral crossing identity} constructs a product of two identity-matrix tensors as an ordinary sum of two tensors. View a summand as a matrix by grouping its four factors into two pairs. The two summands use different such groupings, and their matrix ranks have quantitative bounds. The factor dimensions grow with a parameter; the rank estimates constrain the metric geometry in the construction of Lecture~\ref{chap:l16}.
+
+That result is the shifted crossing theorem in \cite[Theorem 4.1]{geometry}, stated as Imported theorem~\ref{deep:l16-crossing} above. Its growing-dimension construction and rank estimates are imported here. It provides a diagrammatic point of comparison with web identities, but it is not identified in the source with the coordinate mutation \(xx'=ac+bd\). To turn the resemblance into a theorem about cluster mutations one would need a correspondence that respects the actual tensors, their external factors, and the stated estimates.
+
+\section{Determinant weights and valuated matroids}
+
+The preceding connection was an identity between diagrams. We now reach a connection explicitly used in the December~14 companion paper: its local formulas maximize weights of determinants \cite[Appendix J.5]{simultaneous}. We develop the finite-dimensional calculation before stating its role there.
+
+Let \(K\) be a field with an additive nonarchimedean valuation
+\[
+ v:K^\times\longrightarrow\R,\qquad v(0)=+\infty.
+\]
+This means \(v(ab)=v(a)+v(b)\) and
+\(v(a+b)\ge\min\{v(a),v(b)\}\). For \(K=\Q_p\), our normalization is \(v(p)=1\). The elements with \(v(x)\ge0\) form the \emph{valuation ring}; its units have \(v(x)=0\). Let \(C\) be an \(m\)-by-\(n\) matrix of rank \(n\), with rows \(c_1,\ldots,c_m\). A set \(B\subseteq\{1,\ldots,m\}\) of \(n\) row indices is a \emph{basis} when the square submatrix \(C_B\) has nonzero determinant. The word refers to a basis of the \(n\)-dimensional row space, not to a basis of the entire matrix space.
+
+Choose a positive number \(\alpha\) and real row weights \(t_1,\ldots,t_m\). Give a basis the score
+\[
+ s_t(B)=\sum_{i\in B}t_i-\alpha v(\det C_B),
+ \qquad
+ M_C(t)=\max_{\substack{|B|=n\\ \det C_B\ne0}}s_t(B).
+\]
+A highly divisible determinant lowers the score. If the selected rows are integral linear forms, a determinant divisible by \(p\) signals that recovering the original coordinates can require a denominator. The score balances the weights of the selected measurements against this arithmetic loss.
+
+\begin{definition}[The maximum convention for a valuated matroid]\label{def:l20_valuated}
+On a finite index set, assign to every \(n\)-element subset \(B\) a number \(w(B)\in\R\cup\{-\infty\}\), with at least one finite value. These weights form a \emph{valuated matroid} if, whenever \(w(B)\) and \(w(D)\) are finite and \(e\in B\setminus D\), there is an \(f\in D\setminus B\) such that
+\[
+ w(B)+w(D)\le
+ w(B-e+f)+w(D-f+e).
+\]
+Here \(B-e+f\) abbreviates \((B\setminus\{e\})\cup\{f\}\). The inequality in particular requires that both new sets have finite weight.
+\end{definition}
+
+With only the distinction between finite and infinite weights, this is the familiar exchange property of bases. The numerical version controls the combined cost of exchanging one element between two bases. Some sources use the minimum convention, which reverses the inequality by changing the sign of every finite weight.
+
+\begin{proposition}[Determinants supply the exchange inequality]\label{prop:l20_exchange}
+Put \(w(B)=-\alpha v(\det C_B)\), with \(w(B)=-\infty\) when \(\det C_B=0\). These weights form a valuated matroid. Adding the row weights gives another such system: the scores \(s_t(B)\) obey the same exchange inequality.
+\end{proposition}
+\begin{proof}
+Fix bases \(B,D\) and an index \(e\in B\setminus D\). Express row \(c_e\) in the basis of rows indexed by \(D\). Cramer's rule gives
+\[
+ c_e=\sum_{f\in D}a_f c_f,\qquad
+ a_f=\pm\frac{\det C_{D-f+e}}{\det C_D}.
+\]
+The signs account for the order of rows in a determinant. Expand \(\det C_B\) in its row indexed by \(e\). For \(f\in B\cap D\), the corresponding determinant has a repeated row and vanishes. Multiplying by \(\det C_D\) therefore gives
+\[
+ \det C_B\,\det C_D
+ =
+ \sum_{f\in D\setminus B}
+ \pm\det C_{B-e+f}\,\det C_{D-f+e}.
+\]
+The left side is nonzero. The valuation inequality implies that at least one nonzero summand on the right has valuation no larger than that of the left side. For its index \(f\),
+\[
+ v(\det C_{B-e+f})+v(\det C_{D-f+e})
+ \le v(\det C_B)+v(\det C_D).
+\]
+Multiplication by \(-\alpha\) proves the required exchange inequality. The two pairs of sets, before and after exchange, contain exactly the same row indices with multiplicity. Hence
+\[
+ \sum_{i\in B}t_i+\sum_{i\in D}t_i
+ =
+ \sum_{i\in B-e+f}t_i+\sum_{i\in D-f+e}t_i.
+\]
+Adding this equality proves the assertion for the scores.
+\end{proof}
+
+\begin{example}[A maximum that changes its preferred basis]\label{eg:l20_max}
+Over \(\Q_p\), consider
+\[
+ C=
+ \begin{pmatrix}
+ 1&0\\
+ 0&1\\
+ 1&1\\
+ 1&1+p
+ \end{pmatrix},
+ \qquad (t_1,t_2,t_3,t_4)=(0,0,s,s),\quad s\ge0.
+\]
+Its rows are the linear forms \(x,y,x+y,x+(1+p)y\). The two coordinate rows guarantee that a basis is available. Every two-row determinant is a unit except
+\(\det C_{\{3,4\}}=p\). Thus the six scores fall into three groups:
+\[
+\begin{array}{c|c|c}
+ \text{selected rows}&v(\det C_B)&s_t(B)\\ \hline
+ \{1,2\}&0&0\\
+ \{1,3\},\{1,4\},\{2,3\},\{2,4\}&0&s\\
+ \{3,4\}&1&2s-\alpha
+\end{array}
+\]
+Consequently
+\[
+ M_C(t)=\max\{0,s,2s-\alpha\}
+ =
+ \begin{cases}
+ s,&0\le s\le\alpha,\\
+ 2s-\alpha,&s\ge\alpha.
+ \end{cases}
+\]
+The pair \(\{3,4\}\) becomes preferable once the extra row weight compensates for its determinant penalty. Subtracting its two measurements gives \(py\); solving for \(y\) requires division by \(p\). The break at \(s=\alpha\) records this cost.
+\end{example}
+
+For any fixed finite matrix \(C\), the function \(M_C(t)\) is a maximum of finitely many affine functions of \(t\). It is therefore continuous, convex, and affine on each region where a fixed basis maximizes the score. Changes of a maximizing basis explain why subdivisions and piecewise linear pictures naturally accompany determinant formulas.
+
+\subsection*{Where this appears in the ATG companion}
+
+Appendix~J.5 of \cite{simultaneous} treats simultaneous linear readings of variables. Its matrix \(C\) contains the coefficient rows of the specified linear forms \emph{and appended coordinate rows}. The coordinate rows mean that the original variables remain among the available measurements. In the source's local scaling notation, the relevant determinant maximum is
+\[
+ \boxed{\mathcal P(\xi)=
+ \max_{|B|=n}
+ \left(\sum_{i\in B}t_i(\xi)-\frac{k(\det C_B)}{r}\right).}
+\]
+Here \(\xi\) denotes the auxiliary local parameters, \(t_i(\xi)\) their row weights, \(r>0\) the scale, and \(k\) the rescaled valuation used in the source. A zero determinant contributes no finite candidate. We write \(\mathcal P\) to emphasize that this is the local determinant expression, not the global functional \(\Phi\).
+
+At a finite stage, before taking the source's scaling limits, the exponentiated basis weights have the form
+\[
+ \exp\!\left(\sum_{i\in B}t_i(\xi)
+          -\frac{b\,v(\det C_{B,b})}{r}\right).
+\]
+For a fixed stage \(b\), this is exactly the determinant scoring mechanism above, with \(\alpha=b/r\). The subscript \(b\) allows the coefficient matrix itself to vary along the scaling construction. The source explicitly identifies the exchange structure as a valuated matroid, through the Grassmann--Pl\"ucker relations.
+
+This is a precise link between ATG and the combinatorics of weighted bases. It does not equate a matroid basis exchange with a cluster mutation. In our rank-two example, a basis is a pair of rows. A cluster seed used five functions and replaced one function by a rational expression in the others. Nor does Proposition~\ref{prop:l20_exchange} prove the companion's local comparison theorem. The analytic and arithmetic hypotheses that connect the determinant maximum with its local tensor measurement, and the limiting and integral steps, are additional inputs from that paper.
+
+One computational point matters: determinants must be formed before reduction modulo the residue characteristic. Reducing the last two rows of Example~\ref{eg:l20_max} modulo \(p\) makes them equal and discards the distinction between determinant \(p\), determinant \(p^2\), and determinant zero. Their different penalties are part of the arithmetic information being measured.
+
+\section{Valuations of Pl\"ucker relations and root clusters}
+
+Suppose all six minors in Proposition~\ref{prop:l20_plucker} are nonzero and put \(q_{ij}=v(p_{ij})\). Taking valuations gives
+\[
+ q_{13}+q_{24}
+ \ge \min\{q_{12}+q_{34},\,q_{14}+q_{23}\}.
+\]
+There is equality when the two values on the right are different. Indeed, if \(v(u)<v(w)\) but \(v(u+w)>v(u)\), then
+\[
+ v(u)=v((u+w)-w)\ge\min\{v(u+w),v(w)\}>v(u),
+\]
+a contradiction. Equal valuations can instead allow cancellation.
+
+\begin{proposition}[The tropical Pl\"ucker condition]\label{prop:l20_tropical}
+The minimum of the three numbers
+\[
+ q_{12}+q_{34},\qquad q_{13}+q_{24},\qquad
+ q_{14}+q_{23}
+\]
+is attained at least twice.
+\end{proposition}
+\begin{proof}
+The three signed products in the Pl\"ucker relation sum to zero. If exactly one had the smallest valuation, the sum of the other two would have strictly larger valuation by the nonarchimedean inequality. It could not equal the negative of that unique smallest term.
+\end{proof}
+
+The word \emph{tropical} refers here to the passage from products to sums of valuations and from an algebraic relation to a condition on minima. One must retain the possible cancellation of terms having equal valuation. Proposition~\ref{prop:l20_tropical} is the condition furnished by this Pl\"ucker equation, not a claim that every algebraic sum has valuation equal to the minimum. The tropical Grassmannian studies such valuation constraints on Grassmannian coordinates \cite{tropicalgrassmannian}. For larger Grassmannians, the full system has further subtleties; this lecture needs only the displayed four-index relation.
+
+\subsection*{Root differences are minors}
+
+Let \(r_1,\ldots,r_m\) be distinct elements of a valued field containing all the roots under consideration. Form the matrix with columns
+\[
+ v_i=\begin{pmatrix}1\\r_i\end{pmatrix}.
+\]
+Its minors have the especially simple form
+\[
+ p_{ij}=\det(v_i,v_j)=r_j-r_i.
+\]
+Thus \(q_{ij}=v(r_j-r_i)\) measures how closely the two roots approach each other in the nonarchimedean metric. A large positive value means their difference is highly divisible by the prime, so they are close in that metric.
+
+\begin{definition}[Root clusters and depth]\label{def:l20_cluster}
+For a finite set of distinct roots \(R\), a \emph{cluster} is a nonempty subset of the form
+\[
+ \mathfrak s=R\cap D(z,d),\qquad
+ D(z,d)=\{x:v(x-z)\ge d\},
+\]
+where \(D(z,d)\) is a closed nonarchimedean ball. If \(\mathfrak s\) has at least two elements, its \emph{depth} is
+\[
+ d_{\mathfrak s}
+ =\min_{\substack{r,r'\in\mathfrak s\\r\ne r'}}v(r-r').
+\]
+A \emph{cluster picture} records these subsets, their inclusions, and their depths.
+\end{definition}
+
+This is the root-cluster terminology of \cite[Definition 1.1]{hyperellipticclusters}. These clusters have a different definition from the coordinate clusters of a cluster algebra.
+
+Two nonarchimedean balls that meet are nested. To prove this, let \(D(z_1,d_1)\) and \(D(z_2,d_2)\) meet at \(u\), with \(d_1\ge d_2\). Then
+\[
+ v(z_1-z_2)\ge\min\{v(z_1-u),v(u-z_2)\}\ge d_2.
+\]
+For \(x\in D(z_1,d_1)\), it follows that
+\[
+ v(x-z_2)\ge\min\{v(x-z_1),v(z_1-z_2)\}\ge d_2.
+\]
+Hence \(D(z_1,d_1)\subseteq D(z_2,d_2)\). Consequently root clusters are either disjoint or contained in one another. Their inclusions form a tree, which is why nested circles or branching diagrams are appropriate pictures.
+
+\begin{example}[Four roots over \(\Q_3\)]\label{eg:l20_roots}
+Take \(r_1=0,r_2=1,r_3=3,r_4=4\). The six minors and valuations are
+\[
+\begin{array}{c|rrrrrr}
+ ij&12&13&14&23&24&34\\ \hline
+ p_{ij}&1&3&4&2&3&1\\
+ q_{ij}&0&1&0&0&1&0
+\end{array}
+\]
+The roots \(0,3\) form a depth-one cluster; so do \(1,4\). A difference between these two clusters is a \(3\)-adic unit. The full root set has depth zero. Every single root is also a cluster.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[line width=.6pt]
+ \draw[gray] (2.25,0) ellipse (3.1cm and 1.05cm);
+ \draw[courseblue] (.6,0) ellipse (.95cm and .52cm);
+ \draw[courseblue] (3.9,0) ellipse (.95cm and .52cm);
+ \foreach \x/\lab in {0/0,1.2/3,3.3/1,4.5/4}
+  {\fill (\x,0) circle (2pt); \node[below=4pt] at (\x,0) {\(\lab\)};}
+ \node[above] at (.6,.52) {depth \(1\)};
+ \node[above] at (3.9,.52) {depth \(1\)};
+ \node[below] at (2.25,-1.05) {depth \(0\)};
+\end{tikzpicture}
+\caption{The root clusters for \(0,1,3,4\) over \(\Q_3\). Roots are grouped by their valuations of differences; their horizontal spacing does not represent ordinary real distance. The displayed depths are absolute depths.}
+\label{fig:l20_roots}
+\end{figure}
+
+For these roots the Pl\"ucker exchange reads
+\[
+ 3\cdot3=1\cdot1+4\cdot2,\qquad 9=1+8.
+\]
+Its two summands are units, but their sum has valuation two. The three quantities in Proposition~\ref{prop:l20_tropical} are therefore
+\[
+ 0,\qquad 2,\qquad 0.
+\]
+The minimum is attained twice, just as required. Replacing the exchange by the unconditional numerical equality
+\(q_{13}+q_{24}=\min(q_{12}+q_{34},q_{14}+q_{23})\)
+would give the wrong answer.
+
+Root clusters carry concrete information about arithmetic curves. For a squarefree monic polynomial \(f(x)=\prod_i(x-r_i)\), the polynomial discriminant satisfies
+\[
+ v(\operatorname{disc}(f))=
+ 2\sum_{i<j}v(r_j-r_i).
+\]
+The same pairwise minors thus record a discriminant valuation. The theory in \cite{hyperellipticclusters} uses root clusters, together with additional data and stated hypotheses, to study the reduction and arithmetic invariants of hyperelliptic curves \(y^2=f(x)\) over local fields of odd residue characteristic. Leading coefficients and the Galois action can matter. Our four-root calculation establishes the root picture and the cancellation example; it does not establish the curve-theoretic results. Exercise~\ref{ex:l20_sixroots} gives a six-root example with an explicit discriminant calculation.
+
+There is a direct comparison with the determinant discussion. Transpose the root matrix so that its rows are \((1,r_i)\). The two-row determinants in Proposition~\ref{prop:l20_exchange} are then these same root differences. To form the companion paper's actual joint-reading matrix, one must also append its coordinate rows and include their determinants in the maximum. The root-root minors are part of that larger matrix, not the entire local ATG formula.
+
+\section{What a connection to the functionals would require}
+
+We can now locate the overlap precisely. Determinants serve as cluster coordinates in the four-vector example. Valuations of determinants give weighted basis exchange in the local ATG companion. Determinants of root vectors give the distances used in a root cluster picture. Tensor identities retain external factors that scalar determinant evaluations discard. Each statement has an explicit algebraic calculation behind it.
+
+A cluster description by itself does not construct a structural tensor functional. To do so, one would need to specify a number for the relevant tensors, prove that it is independent of the chosen coordinate chart, and establish the properties required earlier in these notes. These include monotonicity under separate linear maps on tensor factors, additivity for tensor products, the appropriate direct-sum rule, consistency as the collection of positions is enlarged, and the matrix calibration determined by the placement geometry. An arithmetic version must also control norms, valuations, and denominators. An exchange equation addresses only part of this list.
+
+There is a further difference between the allowed operations. Cluster mutation is a rational change of coordinates: its formula divides by a coordinate, so it is defined on an open set. A tensor restriction applies specified linear maps to separate factors. Those maps may be noninvertible, and their monotonicity is part of what a structural functional measures. The operations cannot be identified by drawing the same quadrilateral.
+
+The auxiliary Euclidean plane used to place tensor factors is likewise different from the nonarchimedean tree of root clusters. The first prescribes geometric distances for the global matrix calibration. The second records valuations of actual arithmetic differences. Both are useful geometry, but no correspondence between them follows from their being pictures.
+
+The constructions in Lectures~\ref{chap:l16}--\ref{chap:l19} therefore remain substantial. The determinant maximum in Appendix~J.5 gives an explicit local formula with a valuated-matroid structure; it is an especially useful place to study the theory concretely. The universal functional and its global compatibility statements require the additional constructions and comparison theorems explained in those lectures. The source's finite auxiliary data, sometimes called a seed there, should also be distinguished from a cluster-algebra seed: a shared word supplies no exchange law.
+
+\sourceboundary{We proved the four-vector relation, its tensor identity, the determinant-weight exchange inequality, the tropical minimum condition, and the nesting property of root clusters. The square values use the previously imported ATG matrix, product, and direct-sum rules. The relation between the companion's determinant formula and its local arithmetic tensor measurements is imported from \cite[Appendix J.5]{simultaneous}; its general comparison theorem was not proved here. Cluster structures on invariant rings, the geometric crossing theorem, and arithmetic reduction theorems for curves are cited applications with their own hypotheses. No claim is made that cluster mutations construct the ATG functionals or prove the arithmetic conjectures studied in Part~II.}
+
+\section{Exercises}
+
+\begin{exercise}[An explicit coordinate chart]\label{ex:l20_chart}
+Let \(a,b,c,d,x\) be independent indeterminates over \(\Q\), and consider
+\[
+ v_1=\begin{pmatrix}1\\0\end{pmatrix},\quad
+ v_2=\begin{pmatrix}b/x\\a\end{pmatrix},\quad
+ v_3=\begin{pmatrix}0\\x\end{pmatrix},\quad
+ v_4=\begin{pmatrix}-c/x\\d\end{pmatrix}.
+\]
+Compute all six minors. Use this construction to prove that the five minor functions \(p_{12},p_{23},p_{34},p_{14},p_{13}\) are algebraically independent. Explain where this chart and its reverse mutation require nonvanishing, and why the polynomial Pl\"ucker identity still holds outside these charts.
+\end{exercise}
+
+\begin{exercise}[A rectangle and two kinds of sum]\label{ex:l20_rectangle}
+Use the tensors \(X,Y,Z\) defined in this lecture, with the four positions at
+\[
+ (0,0),\quad(a,0),\quad(a,b),\quad(0,b),\qquad a,b>0.
+\]
+Compute their three global structural values and prove
+\[
+ \Phi(X)>\max\{\Phi(Y),\Phi(Z)\}.
+\]
+For the unit square, compute \(\Phi(Y\oplus Z)\), check the upper bound on \(\Phi(Y+Z)\), and describe the local vector spaces and linear maps that distinguish these two sums.
+\end{exercise}
+
+\begin{exercise}[Changing rows and coordinates]\label{ex:l20_changes}
+In the determinant maximum \(M_C(t)\), multiply row \(i\) by \(u_i\in K^\times\). How should its weight change so that every basis score is unchanged? Next replace \(C\) by \(CG\) for \(G\in\operatorname{GL}_n(K)\), leaving the weights fixed. Determine how the maximum changes. Explain the special case in which \(\det G\) is a valuation unit.
+\end{exercise}
+
+\begin{exercise}[Regions of a determinant maximum]\label{ex:l20_chambers}
+In Example~\ref{eg:l20_max}, replace the last row by \((1,1+p^m)\), where \(m\ge1\). Give the last two rows weights \(a,b\ge0\) and the first two rows weight zero. Compute the maximum as a function of \(a,b\). Determine exactly when the last pair of rows attains the maximum, and explain the ties on the boundary of that region.
+\end{exercise}
+
+\begin{exercise}[A six-root cluster picture]\label{ex:l20_sixroots}
+Work over \(\Q_3\) with roots \(0,9,1,4,2,5\), in that order. List all clusters containing at least two roots and their depths. Determine which two-row minors of the matrix with rows \((1,r_i)\) have positive valuation. For the monic polynomial with these six roots, calculate the discriminant valuation using
+\(\operatorname{disc}(f)=\prod_{i<j}(r_j-r_i)^2\).
+Distinguish this polynomial discriminant calculation from a claim about a minimal model of a curve.
+\end{exercise}
+
+\begin{exercise}[How much information can cancellation lose?]\label{ex:l20_cancellation}
+Let \(p\) be an odd prime and \(N\ge1\). Take the four roots
+\[
+ r_1=0,\quad r_2=1,\quad r_3=p,\quad r_4=1+p^N.
+\]
+Compute the five seed valuations
+\((q_{12},q_{23},q_{34},q_{14},q_{13})\) and the mutated valuation \(q_{24}\). Verify the exchange equation and the tropical minimum condition. Deduce that, over valued fields with unrestricted cancellation, the five numerical seed valuations alone cannot determine the mutated valuation. What arithmetic information was discarded?
+\end{exercise}
