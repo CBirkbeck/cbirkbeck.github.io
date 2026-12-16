@@ -1,0 +1,132 @@
+\chapter{Notation and a reference sheet}\label{app:notation}
+
+The same letter can have different local roles in different application chapters. The entries below give the persistent conventions. A definition made inside an application takes precedence over a generic use of the symbol.
+
+\section{Arithmetic and heights}
+
+\begin{longtable}{@{}L{.23\textwidth}L{.68\textwidth}@{}}
+\toprule
+Notation & Meaning\\
+\midrule
+\endhead
+\(v_p(x)\) & Exponent of the prime \(p\) in a nonzero rational number; \(v_p(0)=+\infty\).\\
+\(|x|_p=p^{-v_p(x)}\) & The normalized \(p\)-adic absolute value.\\
+\(\Q_p,\Z_p\) & The completion of \(\Q\) for \(|\cdot|_p\), and its subring \(|x|_p\le1\). Equivalently \(\Z_p=\varprojlim_s\Z/p^s\Z\).\\
+\(v\mid p,\quad v\mid\infty\) & A finite place above \(p\), or an archimedean place, of a number field. These are arithmetic places, not the points in a tensor placement.\\
+\(n_v\) & The local weight \([K_v:\Q_{v_0}]/[K:\Q]\), with compatible absolute values.\\
+\(F_v(T)\) & Maximum coefficient norm at a finite place; Euclidean coefficient norm at an archimedean place, in the specified bases.\\
+\(h(P)\) & Absolute logarithmic projective height. Over \(\Q\), for primitive integral coordinates, \(h(P)=\log\max_i|x_i|\).\\
+\(h(T)=\sum_v n_v\log F_v(T)\) & The coefficient height using Euclidean archimedean norms. It differs from the maximum-norm projective height by a dimension-dependent bounded amount.\\
+\(\rad(n)\) & Product of the distinct prime divisors of a positive integer \(n\), with \(\rad(1)=1\).\\
+\(O(1),\ o(H)\) & A bounded quantity, or a quantity divided by \(H\) tending to zero. Always check which data are fixed in the surrounding statement.\\
+\bottomrule
+\end{longtable}
+
+The product formula and its most elementary consequence are
+\[
+ \sum_v n_v\log|x|_v=0\quad(x\in K^\times),
+ \qquad
+ 0\ne D\mid N\text{ in }\Z\Longrightarrow |N|\ge |D|.
+\]
+The field weights ensure that this formula survives extension of the number field. The distinction between a fixed field and points of unbounded degree is essential to Northcott finiteness.
+
+\section{Tensors and structural size}
+
+\begin{longtable}{@{}L{.23\textwidth}L{.68\textwidth}@{}}
+\toprule
+Notation & Meaning\\
+\midrule
+\endhead
+\(T\in\bigotimes_{i=1}^r V_i\) & A tensor with specified factors. After choosing bases it is an array with one index for each factor.\\
+\(T\rightsquigarrow S\) & A restriction: separate linear maps on the specified groups of factors send \(T\) to \(S\).\\
+Flattening & Group a subset of the factors on one side and the remaining factors on the other, and view the tensor as a matrix.\\
+Tensor rank & Least number of pure tensors whose sum is \(T\). It is not the geometric functional \(\Phi\).\\
+\(\widetilde R_F(T)\) & Asymptotic tensor rank: the limit of \(R_F(T^{\otimes n})^{1/n}\), where \(R_F\) denotes tensor rank over \(F\).\\
+\(\varphi(T)\) & A spectral point: a nonnegative assignment, monotone under restriction, additive under direct sums, and multiplicative under tensor products, with \(\varphi(\mathbf1)=1\).\\
+\(T\otimes S\) & Tensor product, with corresponding groups combined at each placement point.\\
+\(T\oplus S\) & Block direct sum at every factor. A label added at only one factor is a different construction.\\
+\(D_I(d)\) & The shared-index tensor \(\sum_{j=1}^d\bigotimes_{x\in I} e_j\), with factors at the points of \(I\).\\
+\(\Delta(I)\) & Half the perimeter of the convex hull of \(I\); for two points this is their distance.\\
+\(\Phi(T)\) & A chosen structural tensor functional compatible with the stated operations and comparisons. On \(D_I(d)\) it is \(\Delta(I)\log d\).\\
+\(W\) & The width in the direct-sum rule for the fixed placement. It is a geometric constant, not a valuation or a number of coefficients.\\
+\(P_{v,\lambda}(T)\) & A local arithmetic refinement, with scalar rule \(P_{v,\lambda}(cT)=P_{v,\lambda}(T)+\lambda\log|c|_v\). A distribution of such refinements may be required.\\
+\(p_v(T)\) & The regularized upper bound introduced in Lecture 13 and constructed in detail in Lecture 18. It is an envelope of additive local functionals and need only be subadditive on mixed tensor products.\\
+\bottomrule
+\end{longtable}
+
+The three schematic identities worth remembering are
+\[
+ \Phi(M)=\log\rank(M)
+ \quad\text{for a matrix at distance one},
+\]
+\[
+ \Phi(T\otimes S)=\Phi(T)+\Phi(S),
+ \qquad
+ \Phi(T\oplus S)=W\log\left(e^{\Phi(T)/W}+e^{\Phi(S)/W}\right).
+\]
+They refer to a compatible chosen functional and the prescribed placement; they are not statements about arbitrary functions of a tensor. In particular, taking a supremum of additive functions need not preserve additivity.
+
+\section{The construction sequence}
+
+Lectures 15--19 introduce some temporary notation for the successive construction steps. These symbols are not additional inputs to the application theorems.
+
+\begin{longtable}{@{}L{.23\textwidth}L{.68\textwidth}@{}}
+\toprule
+Notation or term & Meaning\\
+\midrule
+\endhead
+Finite feasibility & Every finite collection of the desired conditions has a solution. Compactness then gives one assignment satisfying all conditions, provided they are closed and the coordinate bounds are compact.\\
+Minimal system & An admissible system \(\Phi\) with no distinct admissible \(\Psi\le\Phi\) pointwise. This does not assert \(\Phi\le\Psi\) for every admissible system.\\
+\(c_v(T)\) & The initial upper bound \(\Phi(T)+\lambda\log F_v(T)\) before allowing decompositions or regularizing.\\
+\(r_v(T)\) & The infimum of the logarithmic cost of ordinary-sum decompositions of \(T\), with the width specified in Lecture 18.\\
+\(q(x)\) & A convex, positively homogeneous function recording regularized values of products with varying exponents. Supporting linear functions lead to additive local functionals.\\
+\(\mu_v,\ \mathbb E_{\mu_v}\) & A distribution on admissible local functionals and averaging with respect to that distribution. Lecture 19 explains why distributions at all places must be selected together.\\
+\bottomrule
+\end{longtable}
+
+\clearpage
+\section{Witt coordinates and jets}
+
+\begin{longtable}{@{}L{.23\textwidth}L{.68\textwidth}@{}}
+\toprule
+Notation & Meaning\\
+\midrule
+\endhead
+\(W_s(A)\) & The ring of length-\(s\), \(p\)-typical Witt vectors over a ring \(A\). Its underlying set is \(A^s\), with the Witt addition and multiplication laws.\\
+\(w_j\) & The ghost polynomial \(x_0^{p^j}+p x_1^{p^{j-1}}+\cdots+p^j x_j\).\\
+\([a]\) & The Teichm\"uller representative \((a,0,\ldots)\). This notation is unrelated to the divisor of a point in Lecture 11.\\
+\(V\) & Verschiebung, the coordinate shift \((a_0,a_1,\ldots)\mapsto(0,a_0,a_1,\ldots)\).\\
+\(\operatorname{wt}(x_j)=p^j\) & A polynomial bookkeeping weight. It does not assert that the scalar \(x_j\in A\) has valuation \(j\).\\
+\([u^J]f(u)\) & The coefficient of the monomial \(u^J\). Taylor coefficients are extracted formally; analytic convergence is not required.\\
+Jet of order \(r\) & The image of a polynomial or formal series modulo monomials of total degree at least \(r\), or the specified weighted analogue.\\
+\bottomrule
+\end{longtable}
+
+A formal polynomial identity over \(\F_p\) is stronger than equality of the induced functions on \(\F_p\). For example, \(X^p-X\) is a nonzero polynomial even though it vanishes at every element of \(\F_p\). Jet calculations use polynomial identities and coefficient rings, so this distinction cannot be discarded.
+
+\section{Application-specific quantities}
+
+In the \(abc\) chapters, \(H=\log c\) and \(R=\log\rad(abc)\). In the ERH chapters, \(X\) is a large prime-counting scale, \(q\) is a fixed auxiliary prime, and \(m=q^u\) is a multiplicity parameter. Neither \(H\) nor \(m\) denotes the functional \(\Phi\).
+
+In the curve chapter, \(K_C\) is a canonical divisor, \(g\) is the genus, and \(D\) is a reduced set of marks. The relation
+\[
+ \deg(K_C+D)=2g-2+\deg D
+\]
+explains why a height inequality on a curve of genus at least two can be useful even with no marks. The field discriminant term is written \(d(F)\), while \(d=\deg f\) is used locally for the degree of a Belyi map.
+
+\clearpage
+\section{Transcendence and field differentials}
+
+These symbols are introduced with examples in Lecture 14. The letter \(d\) in a differential denotes an algebraic operation; it is not a degree or a discriminant.
+
+\begin{longtable}{@{}L{.27\textwidth}L{.64\textwidth}@{}}
+\toprule
+Notation & Meaning\\
+\midrule
+\endhead
+\(\operatorname{trdeg}_{\Q}K\) & The transcendence degree: the size of a maximal set of elements of \(K\) satisfying no nonzero polynomial relation with rational coefficients.\\
+\(\Omega^1_{K/\Q}\) & The \(K\)-vector space generated by symbols \(da\), subject to additivity, the product rule, and \(dq=0\) for rational \(q\).\\
+\(w(z)=dz-d(e^z)/e^z\) & A field differential in \(\Omega^1_{\C/\Q}\). The exponential chain rule is not imposed in this vector space.\\
+\(\theta=2\pi i\) & The integral of \(du/u\) around one positive loop about zero; the basic loop period used in the Schanuel argument.\\
+\bottomrule
+\end{longtable}

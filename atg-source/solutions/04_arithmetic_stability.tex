@@ -1,0 +1,73 @@
+\section{Solutions to Lecture 4}
+
+\begin{solution}[Exercise~\ref{ex:l04_exact}]
+The equality gives \(Z=I_r-G\), so all its entries are integers. Reduction modulo \(2\) gives \(Z\equiv I_r\), hence
+\(\det Z\equiv1\pmod2\). In particular its determinant is nonzero and \(R=r\).
+The bound \(R\ge qr/(q+b)\) is at most \(r\), and can be strictly smaller when \(b>0\). In this exact setting the advertised denominators do not occur; a nonzero ordinary error is needed to allow them in the identity.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l04_minor}]
+Expand \(\det(Z+G)\) by choosing the source of each row. Any term containing more than \(R\) rows of \(Z\) vanishes by row dependence. A term containing \(j\le R\) rows of \(Z\) and \(s-j\) rows of \(G\) belongs to \(p^{q(s-j)-bj}\Z\). Since
+\[
+ q(s-j)-bj-\bigl(q(s-R)-bR\bigr)=(q+b)(R-j)\ge0,
+\]
+every term belongs to the asserted common subgroup of \(\Q\), and so does their sum.
+
+If the determinant is nonzero, this gives
+\(|\det A|\ge p^{q(s-R)-bR}\). Hadamard's inequality followed by the arithmetic--geometric mean inequality gives
+\[
+ |\det A|\le
+ \left(\frac{\lVert A\rVert_F}{\sqrt s}\right)^s
+ \le B^s.
+\]
+Taking natural logarithms and rearranging proves the bound. A negative right side causes no difficulty, since rank is nonnegative.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l04_example}]
+The displayed outer product equals \(Z\), so \(Z\) has rank one. Entrywise addition cancels the off-diagonal entries and leaves the identity. Its denominator \(M^{-1}=2^{-q}\) requires \(b=q\); the nonzero entry of \(G\) is divisible by \(2^q\).
+
+Since each error has exactly one nonzero entry,
+\[
+ \lVert G\rVert_F=2^q,\qquad \lVert L\rVert_F=2^{-q}.
+\]
+At the prime \(2\), the entrywise maximum norms are instead
+\[
+                    F_2(G)=2^{-q},\qquad F_2(L)=2^q.
+\]
+Thus the two errors exchange their size behavior at the two places. Relative to \(\lVert I_2\rVert_F=\sqrt2\), the ordinary error is
+\(\eps=2^{-q}/\sqrt2\).
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l04_distance}]
+On \(\ker A\), the map \(I_r-A\) is the identity. There are at least \(r-R\) orthonormal vectors in this kernel. Complete them to an orthonormal basis and sum the squared lengths of their images, giving
+\(\lVert I_r-A\rVert_F^2\ge r-R\).
+
+Equality is achieved by
+\(A=\diag(\underbrace{1,\ldots,1}_{R},
+\underbrace{0,\ldots,0}_{r-R})\). Its difference from \(I_r\) has exactly \(r-R\) nonzero entries, all equal to \(1\).
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l04_ranklimit}]
+For all sufficiently large \(n\), \(\eps_n<1\), so the theorem gives
+\[
+ \frac{\rank Z_n}{r_n}\ge
+ \frac{1-\eps_n^2}{1+b_n/q_n}
+ \left(1-
+ \frac{\log(1+\eps_n/\sqrt{1-\eps_n^2})}{q_n\log2}\right).
+\]
+The first factor tends to \(1\). The logarithm in the last factor tends to zero, while \(q_n\ge1\), so that factor also tends to \(1\). Thus the lower limit is at least \(1\). Since \(Z_n\) is an \(r_n\)-by-\(r_n\) matrix, its rank is at most \(r_n\); the ratios actually tend to \(1\).
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l04_many}]
+For a binary string \(\eta=(\eta_1,\ldots,\eta_n)\in\{0,1\}^n\), let
+\(e_\eta=e_{\eta_1}\otimes\cdots\otimes e_{\eta_n}\) in the factor at each point. After grouping factors at each point,
+\[
+                  D_S(2)^{\otimes n}
+                   =\sum_{\eta\in\{0,1\}^n}\bigotimes_{x\in S}e_\eta.
+\]
+There are \(2^n\) summands, each simple and hence of value zero. Their penalty is
+\(\Delta(S)\log(2^n)=n\Delta(S)\log2\), equal to the calibrated value of the left side.
+
+For \(m_n\le n^{100}\), the penalty divided by \(n\) is at most
+\(100\Delta(S)\log n/n\), which tends to zero. A polynomial number of summands therefore cannot explain away a fixed positive structural value per copy.
+\end{solution}

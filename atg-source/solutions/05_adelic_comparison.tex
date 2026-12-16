@@ -1,0 +1,113 @@
+\section{Solutions to Lecture 5}
+
+\begin{solution}[Exercise~\ref{ex:l05_smith}]
+The least valuation of an entry at \(2\) is \(1\), and
+\(\det M=16-24=-8\) has valuation \(3\). Thus \(a_1=1\) and \(a_2=2\). At every odd prime all entries are integral and the determinant is a unit, so both exponents are zero.
+
+The matrix has rank two. Consequently
+\[
+            \Phi(M)=\log2,\qquad
+            P_2(M)=\log(2^{-\lambda}+2^{-2\lambda}).
+\]
+Its ordinary Euclidean coefficient norm is
+\(\sqrt{4+16+36+64}=\sqrt{120}\). Its maximum norm at \(2\) is \(1/2\); at every odd prime its maximum norm is \(1\). Therefore
+\[
+                           h(M)=\log\sqrt{120}-\log2
+                                =\log\sqrt{30}.
+\]
+Equivalently, divide the entire matrix by \(2\) to obtain primitive integer coefficients \(1,2,3,4\), whose Euclidean norm is \(\sqrt{30}\).
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l05_slopes}]
+The finite sum defines a smooth function at \(\lambda=0\), where \(f(0)=\log r\). Differentiating gives
+\[
+ f'(\lambda)=
+ -\log p\,
+ \frac{\sum_ja_jp^{-\lambda a_j}}{\sum_jp^{-\lambda a_j}},
+ \qquad
+ f'(0)=-\frac{\log p}{r}\sum_ja_j.
+\]
+Thus the derivative at zero sees the average Smith exponent. For a full-rank square matrix this is \(-(\log p)v_p(\det M)/r\).
+
+If \(s>0\) exponents are zero, their terms tend to \(1\), while all other terms tend to zero. Hence \(f(\lambda)\to\log s\). This \(s\) is the rank of the reduction modulo \(p\). If all exponents are positive, the entire sum tends to zero and \(f(\lambda)\to-\infty\). More precisely, if \(a_1\) is the least exponent and it occurs \(t\) times, then \(f(\lambda)+\lambda a_1\log p\to\log t\).
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l05_vector}]
+At a finite place choose a coordinate \(x_k\) with
+\(|x_k|_p=F_p(x)\). The map \(\Q_p\to\Q_p^d\) sending \(z\) to
+\(z\,x/x_k\) has all entries in \(\Z_p\), hence is a contraction, and sends the scalar \(x_k\) to \(x\). Coordinate projection onto the \(k\)th entry is also a contraction and sends \(x\) back to \(x_k\). The two monotonicity inequalities give
+\(P_p(x)=P_p(x_k)=\lambda\log F_p(x)\).
+
+At the complex place put \(c=\lVert x\rVert_2>0\). The map
+\(z\mapsto zx/c\) is an isometry from \(\C\) to its image and sends the scalar \(c\) to \(x\). The linear functional
+\[
+                y\longmapsto \frac1c\sum_j\overline{x_j}y_j
+\]
+has operator norm \(1\), by Cauchy--Schwarz, and sends \(x\) to \(c\). Again both inequalities give \(P_\infty(x)=\lambda\log c\).
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l05_singlepower}]
+At \(2\), \(E_2=\diag(2,0)\) has \(F_2(E_2)=1/2\) and
+\(Z_2=\diag(0,3)\) has rank one. At \(3\), \(E_3=\diag(0,3)\) has \(F_3(E_3)=1/3\) and \(Z_3=\diag(2,0)\) has rank one. At infinity \(E_\infty=M\), whose coefficient norm is \(\sqrt{13}\), and \(Z_\infty=0\). At every other prime the residual is \(M\), of maximum norm one.
+
+Thus
+\[
+ \sum_{v\in\Sigma}a_v
+ =\tfrac12\log13-\log2-\log3
+ =\log(\sqrt{13}/6)<0.
+\]
+At unit separation \(\Phi(M)=\log2\), while
+\(\Phi(Z_2)=\Phi(Z_3)=0\) and \(\Phi(Z_\infty)=-\infty\).
+Choose \(\delta=\log2\). The structural inequalities then hold at \(m=1\).
+The obstruction only asserts impossibility for all sufficiently large \(m\), with these fixed rates. It does not forbid this single example. Taking tensor powers of the individual decompositions introduces mixed terms; simply tensoring the two residuals separately does not give a decomposition of the required form.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l05_budget}]
+Repeat the proof of the proposition. The bound on the maximum in \(a_v\) is now obtained from
+\[
+ \max\{\log F_v(E_v),\log^+F_v(Y_v)\}
+ \le\log^+F_v(E_v)+\log^+F_v(Y_v).
+\]
+Its weighted sum is at most \(2CB\). Consequently
+\[
+ \sum_v n_va_v
+ \le-(1-\alpha)\sigma B+2C\alpha B+\log2
+ =-\sigma B+\alpha(\sigma+2C)B+\log2.
+\]
+The proposed value of \(\alpha\) makes this
+\(-\sigma B/2+\log2<0\). All remaining steps, including the binomial estimate with \(1+3u\), are independent of \(C\). They give
+\(\Phi(X)\le\max_v\Phi(Y_v)+w\log(3/(2^\alpha-1))\).
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l05_matrixproduct}]
+At a prime \(p\), the arithmetic--geometric mean inequality gives
+\[
+ \sum_{j=1}^r p^{-\lambda a_{p,j}}
+ \ge r\,p^{-(\lambda/r)\sum_j a_{p,j}}.
+\]
+Taking logarithms,
+\[
+                 P_p(M)-\log r
+                 \ge-\frac{\lambda}{r}v_p(\det M)\log p.
+\]
+This holds even when some Smith exponents are negative.
+
+Put \(t=1+\lambda/2\). At infinity the same inequality gives
+\[
+ \sum_{j=1}^r\sigma_j^{\lambda/t}
+ \ge r\left(\prod_{j=1}^r\sigma_j\right)^{\lambda/(tr)}.
+\]
+Multiply the logarithm by \(t\) to obtain
+\[
+           P_\infty(M)-\log r
+              \ge\frac{\lambda}{2}\log r+
+                    \frac{\lambda}{r}\log|\det M|.
+\]
+Outside finitely many primes the matrix and its inverse are integral, all Smith exponents are zero, and \(P_p(M)=\log r\). Summing is therefore legitimate. The determinant terms cancel by
+\(\log|\det M|=\sum_pv_p(\det M)\log p\), leaving
+\[
+                 \sum_v(P_v(M)-\log r)
+                    \ge\frac{\lambda}{2}\log r.
+\]
+For \(I_r\), equality holds in this inequality.
+\end{solution}

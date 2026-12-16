@@ -1,0 +1,9 @@
+output/
+tmp/
+site/
+__pycache__/
+*.aux
+*.log
+*.out
+*.toc
+*.pdf

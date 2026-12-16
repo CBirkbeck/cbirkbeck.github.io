@@ -1,0 +1,293 @@
+\chapter{Zeros, weighted prime counts, and auxiliary determinants}\label{chap:prime-counting}
+
+This lecture builds the number-theoretic input to the tensor argument for the extended Riemann hypothesis. We prove a useful prime-counting inequality from a Vandermonde determinant, including its divisibility at every prime. We then state precisely the analytic result that an off-critical-line zero would supply. The determinant calculation is a complete elementary argument. The conversion of a zero into a persistent prime excess is an imported analytic theorem.
+
+\learningaims{Distinguish RH, Dirichlet GRH, and ERH; explain why a zero affects a weighted prime count; prove the Vandermonde divisibility estimate; understand the need for multiplicity and for one set of intervals to work under many rescalings.}
+
+\section{What the zeta functions say}
+
+Write a complex number as $s=\sigma+it$, where $\sigma=\Re s$ and $t=\Im s$ are real. For $n\ge1$, the expression $n^{-s}$ means $\exp(-s\log n)$, using the ordinary real logarithm of $n$. The Riemann zeta function is initially
+\[
+ \zeta(s)=\sum_{n=1}^{\infty}n^{-s}\qquad(\Re s>1).
+\]
+This series converges absolutely because $|n^{-s}|=n^{-\sigma}$ and the real series $\sum n^{-\sigma}$ converges when $\sigma>1$.
+
+\begin{proposition}[Euler product]\label{prop:l09_euler}
+For $\Re s>1$,
+\[
+ \zeta(s)=\prod_{p\ \mathrm{prime}}(1-p^{-s})^{-1},
+\]
+and $\zeta(s)\ne0$ in this half-plane.
+\end{proposition}
+\begin{proof}
+For a finite set of primes, expand each factor as a convergent geometric series. Unique factorization makes their product the sum of $n^{-s}$ over positive integers whose prime factors belong to that set. On enlarging the set to all primes, the omitted terms have total absolute value tending to zero, since $\sum n^{-\sigma}<\infty$. This proves the product formula.
+
+For nonvanishing, the series
+\[
+ F(s)=\sum_p\sum_{a\ge1}\frac{p^{-as}}a
+\]
+converges absolutely: its absolute value is bounded by
+$(1-2^{-\sigma})^{-1}\sum_{n\ge2}n^{-\sigma}$. The usual power-series identity $-\log(1-z)=\sum_{a\ge1}z^a/a$, first on finite products, gives $\zeta(s)=\exp F(s)$. An exponential is never zero.
+\end{proof}
+
+The half-plane $\Re s>1$ contains no zeros, so RH concerns values beyond the domain of the defining series. A function is \emph{holomorphic} on an open set if it is complex differentiable there; equivalently, it has a convergent power-series expansion near each point. A \emph{meromorphic} function is holomorphic except at isolated poles. A continuation extends a function while agreeing with its old values wherever both definitions apply.
+
+\begin{deepinput}[Analytic continuation and symmetry]\label{input:l09_continuation}
+The function $\zeta$ continues meromorphically to $\C$, with just one pole, a simple pole at $1$. Its functional equation and conjugation symmetry imply that if $\rho$ is a zero with $0<\Re\rho<1$, then $1-\rho$ and $\overline\rho$ are zeros too. The corresponding continuation and functional equations exist for primitive Dirichlet $L$-functions and Dedekind zeta functions. We import these analytic facts; see the analytic background used in \cite[Sections~1 and~3.2]{erh}.
+\end{deepinput}
+
+The \emph{open critical strip} is $0<\Re s<1$ and the \emph{critical line} is $\Re s=1/2$. RH asserts that every zero of $\zeta$ in this strip lies on that line. The familiar zeros at negative even integers are outside the strip. By the symmetry above, a failure of RH supplies a strip zero $\rho=\beta+i\gamma$ with $\beta>1/2$.
+
+A \emph{Dirichlet character modulo $N$} is a homomorphism $(\Z/N\Z)^\times\to\C^\times$, extended periodically to integers and assigned the value zero on integers not coprime to $N$. It is \emph{primitive} if it is not induced from a smaller modulus. Its function is
+\[
+ L(s,\chi)=\sum_{n\ge1}\frac{\chi(n)}{n^s}
+          =\prod_p(1-\chi(p)p^{-s})^{-1}\qquad(\Re s>1).
+\]
+\emph{Dirichlet GRH} asserts the critical-line statement for every primitive Dirichlet character. The qualifier specifies the class of $L$-functions: the phrase ``generalized Riemann hypothesis'' is also used for larger classes.
+
+For a number field $K$, let $\OO_K$ be its ring of algebraic integers. The norm of a nonzero ideal is $N\mathfrak a=|\OO_K/\mathfrak a|$. The Dedekind zeta function is
+\[
+ \zeta_K(s)=\sum_{\mathfrak a\ne0}(N\mathfrak a)^{-s}
+          =\prod_{\mathfrak p}(1-(N\mathfrak p)^{-s})^{-1}
+          \qquad(\Re s>1).
+\]
+Here $\mathfrak p$ ranges over nonzero prime ideals. The ideal factorization and convergence behind this formula are standard algebraic number theory, which we import. The \emph{extended Riemann hypothesis}, or ERH in \cite{erh}, asserts the critical-line statement for every $\zeta_K$. Taking $K=\Q$ gives RH. The deduction of Dirichlet GRH from ERH will be explained in the next lecture.
+
+\section{The auxiliary-object strategy}
+
+Stepanov's method counts points by making one nonzero function vanish at all the points being counted. For a polynomial $f\ne0$, the sum of the multiplicities of its distinct roots is at most $\deg f$: each root contributes a linear factor, and degrees add under multiplication.
+
+The analogous fact on a smooth projective algebraic curve uses orders of zeros and poles. Locally, an order $r$ zero means $f=t^r u$, where $t$ is a local parameter and $u$ is invertible; a pole has a negative order. A closed point has degree equal to the degree of its residue field over the ground field.
+
+\begin{deepinput}[Degree balance on a curve]\label{input:l09_divisors}
+For a nonzero rational function on a smooth projective curve, the total degree of its zeros equals the total degree of its poles, with orders and residue-field degrees included. Consequently, if $f$ vanishes to order at least $r$ at $N$ rational points and has total pole degree at most $D$, then $rN\le D$. This is the curve input in the Stepanov--Bombieri discussion of \cite[Section~1.3.1]{erh}.
+\end{deepinput}
+
+\begin{example}[The projective line]
+Over the finite field $\F_Q$, the polynomial $t^Q-t$ vanishes at every field element. Its derivative is $-1$, so these $Q$ roots are simple. Thus $(t^Q-t)^r$ has $Q$ roots of order $r$ and degree $rQ$. Viewed on the projective line, its sole pole is at infinity, of order $rQ$. The equality of the two degrees is visible directly.
+\end{example}
+
+For an integer $a\ne0$, recall that $v_p(a)$ is the exponent of $p$ in its factorization. The product formula gives the arithmetic counterpart
+\begin{equation}\label{eq:l09_scalar}
+ r\sum_{p\in\mathcal P}\log p
+ \le \sum_p v_p(a)\log p=\log|a|\le D
+\end{equation}
+if $p^r\mid a$ for every prime in a finite set $\mathcal P$, and $|a|\le e^D$. A prime contributes $\log p$ because divisibility by $p$ multiplies the minimum possible size of a nonzero integer by $p$. The zero integer would satisfy every divisibility condition, so nonvanishing is indispensable.
+
+The congruence $b^p-b\equiv0\pmod p$ is a tempting source of auxiliary integers. Its difficulty is that the integer $b^p-b$ changes with $p$. To sum local estimates we need the same object at all primes. A determinant solves this first difficulty.
+
+\section{One determinant, many local bases}
+
+Fix $M\ge2$ and distinct integers $y_0,\ldots,y_M$ in $[0,H]$. Define
+\[
+ V=(y_i^j)_{0\le i,j\le M},\qquad
+ A=\det V,\qquad D_M=1+2+\cdots+M=\frac{M(M+1)}2.
+\]
+The convention $y_i^0=1$ includes $y_i=0$.
+
+\begin{lemma}[Vandermonde determinant]\label{lem:l09_vandermonde}
+We have $A=\prod_{i<j}(y_j-y_i)\ne0$ and $|A|\le H^{D_M}$.
+\end{lemma}
+\begin{proof}
+As a polynomial in the $y_i$, the determinant changes sign when two variables are interchanged and vanishes when two are equal. Thus each $y_j-y_i$ divides it. These distinct linear polynomials are prime, so their product divides it. Both polynomials have total degree $D_M$. Comparing the coefficient of $y_0^0y_1^1\cdots y_M^M$ shows that the constant quotient is one. Distinctness proves nonvanishing, and each difference has absolute value at most $H$.
+\end{proof}
+
+\begin{proposition}[Divisibility from a local polynomial basis]\label{prop:l09_local_basis}
+For every prime $p$,
+\[
+ v_p(A)\ge\sum_{j=1}^M\left\lfloor\frac jp\right\rfloor.
+\]
+\end{proposition}
+\begin{proof}
+Write $j=ap+b$ with $0\le b<p$, and replace the monomial $t^j$ by
+\[
+ F_j(t)=(t^p-t)^a t^b.
+\]
+This is a monic integer polynomial of degree $j$. The change from $1,t,\ldots,t^M$ to $F_0,\ldots,F_M$ is triangular with diagonal entries one. Evaluating at the $y_i$ therefore leaves the determinant unchanged.
+
+Fermat's congruence gives $p\mid y_i^p-y_i$ for every integer $y_i$. Every entry in the new column $j$ is consequently divisible by $p^a$. Factoring $p^a$ from that column, for each $j$, proves the bound. We may choose a different polynomial basis for each prime: the integer determinant being bounded is always $A$.
+\end{proof}
+
+Combining these results with the scalar product formula yields
+\begin{equation}\label{eq:l09_normalized}
+ \sum_{p\le M} a_p(M)\log p
+ \le\frac{\log|A|}{D_M}\le\log H,
+ \qquad
+ a_p(M)=\frac1{D_M}\sum_{j=1}^M\left\lfloor\frac jp\right\rfloor.
+\end{equation}
+The floor inequalities give
+\begin{equation}\label{eq:l09_floor_error}
+ \frac1p-\frac M{D_M}\le a_p(M)\le\frac1p.
+\end{equation}
+This explains the weight $(\log p)/p$: it is the normalized multiplicity obtained from the columns of one determinant.
+
+The division by $D_M$ is essential. Column $j$ costs degree $j$ at infinity and supplies approximately $j/p$ factors of $p$. Summing both quantities gives approximately $D_M/p$ local factors at total degree expense $D_M$. Enlarging the matrix supplies more divisibility, but also more degree. The ratio remains approximately $1/p$. Thus this argument gives a useful first estimate without automatically creating the additional factor $m$ needed later.
+
+\begin{example}[Four evaluation points]
+For $y_i=i$ and $M=3$, the determinant is $1!\,2!\,3!=12$. At $2$ the new basis is $1,t,t^2-t,t(t^2-t)$, giving two factors of $2$. At $3$ the column $t^3$ is replaced by $t^3-t$, giving one factor of $3$. These local lower bounds recover $12=2^2\cdot3$. The evaluation matrix itself has full rank over $\Q$ throughout.
+\end{example}
+
+\section{An elementary weighted prime bound}
+
+For real $x\ge1$, put $\vartheta(x)=\sum_{p\le x}\log p$. We write $f(x)=O(g(x))$ if $|f(x)|\le Cg(x)$ eventually for a constant $C$, and $f(x)=o(g(x))$ if $f(x)/g(x)\to0$. The notation $f\asymp g$ means positive upper and lower constant bounds for $f/g$.
+
+\begin{lemma}[A sufficient Chebyshev bound]\label{lem:l09_chebyshev}
+For $x\ge2$, $\vartheta(x)\le4x\log2$.
+\end{lemma}
+\begin{proof}
+For an integer $n\ge1$, every prime $n<p\le2n$ divides $\binom{2n}{n}$. Therefore
+\[
+ \vartheta(2n)-\vartheta(n)
+ \le\log\binom{2n}{n}\le2n\log2,
+\]
+where the last inequality follows by summing all coefficients of $(1+1)^{2n}$. Choose $r$ with $2^{r-1}<x\le2^r$. Summing the preceding inequality for $n=2^{j-1}$, $1\le j\le r$, gives
+\[
+ \vartheta(x)\le\vartheta(2^r)
+ \le(2+4+\cdots+2^r)\log2<4x\log2.
+\]
+\end{proof}
+
+\begin{corollary}[Mertens-type upper bound]\label{cor:l09_mertens}
+For every integer $M\ge2$,
+\[
+ \sum_{p\le M}\frac{\log p}{p}\le\log M+8\log2.
+\]
+\end{corollary}
+\begin{proof}
+Take $y_i=i$, so that $H=M$, in \eqref{eq:l09_normalized}. By \eqref{eq:l09_floor_error}, the difference between the desired sum and the determinant's lower bound is at most
+\[
+ \frac M{D_M}\vartheta(M)
+ \le\frac{2}{M+1}\,4M\log2<8\log2.
+\]
+\end{proof}
+
+This proof does not establish the prime number theorem. For the sharper main term on a moving interval we import that theorem in the form $\vartheta(x)=x+o(x)$. Summation by parts then gives, for fixed $q>1$,
+\begin{align*}
+ \sum_{x<p\le qx}\frac{\log p}{p}
+ &=\frac{\vartheta(qx)}{qx}-\frac{\vartheta(x)}x
+   +\int_x^{qx}\frac{\vartheta(t)}{t^2}\,dt\\
+ &=\log q+o(1).
+\end{align*}
+The two boundary main terms cancel. The integral of $1/t$ is the logarithmic length $\log q$.
+
+\section{From zeros to a persistent excess}
+
+The analytic bridge is an \emph{explicit formula}. To explain its variables, for a smooth weight $W$ on the real line define
+\[
+ \widehat W(z)=\int_{\R}W(u)e^{zu}\,du.
+\]
+Here smooth means possessing derivatives of every order. Compact support means $W$ is zero outside a bounded interval. Such a function selects a smoothed interval on the logarithmic scale.
+
+There is a short calculation explaining why zeros can appear in a formula about primes. Differentiating the logarithmic Euler product gives
+\[
+ -\frac{\zeta'(s)}{\zeta(s)}
+ =\sum_p\sum_{\nu\ge1}(\log p)p^{-\nu s}
+ \qquad(\Re s>1),
+\]
+as proved in Exercise~\ref{ex:l09_logderivative}. On the other hand, near a zero $\rho$ of multiplicity $r$, write $\zeta(s)=(s-\rho)^r g(s)$ with $g(\rho)\ne0$. The quotient rule gives
+\[
+ -\frac{\zeta'(s)}{\zeta(s)}
+ =-\frac r{s-\rho}-\frac{g'(s)}{g(s)}.
+\]
+Thus the same function has a prime-power series in one region and poles recording zeros after continuation. The pole of $\zeta$ at $1$ instead gives residue $+1$ for $-\zeta'/\zeta$. Integrating this function with a suitable weight and shifting the line of integration relates these descriptions. That last analytic operation, including control of infinite sums, is the part being imported.
+
+\begin{deepinput}[A smoothed explicit formula]\label{input:l09_explicit}
+For smooth compactly supported $W$, the formula used in \cite[Section~3.2]{erh}, specialized to $K=\Q$, is
+\[
+ \sum_p\sum_{\nu\ge1}\frac{\log p}{p^\nu}
+ W(\nu\log p-t)
+ =\widehat W(0)-\sum_\rho m(\rho)\widehat W(\rho-1)e^{(\rho-1)t}
+   +\mathcal R_W(t).
+\]
+The sum is over distinct strip zeros and $m(\rho)$ is their multiplicity. For a fixed constant $B$, the remainder has a bound of the form
+\[
+ |\mathcal R_W(t)|\ll e^{-t}|\widehat W(-1)|
+ +e^{-3t/2}\int_{\R}(1+|v|)^B
+             |\widehat W(-3/2+iv)|\,dv.
+\]
+The notation $\ll$ means $O$ with the displayed right side as bound. The paper also uses suitable Gaussian-smoothed weights. We import the contour-integration argument and its convergence estimates.
+\end{deepinput}
+
+If $t=\log X$ and $\rho=\beta+i\gamma$, its exponential factor has absolute value $X^{\beta-1}$. A nonreal zero also produces oscillation through $e^{i\gamma\log X}$. Thus the formula does not assert a positive error at every scale. Nor may one assume that there is a rightmost zero. The paper smooths with a Gaussian whose variance grows with $\log X$, isolates a dominant contribution, and selects ranges of dilations on which its sign is favorable.
+
+The formula initially counts prime powers, not just primes. On $[X,cX]$, with $c>1$ fixed, its terms with $\nu\ge2$ can be bounded elementarily. We have $p\le\sqrt{cX}$ and $\nu\le\log(cX)/\log2$, so there are at most $O(\sqrt X\log X)$ pairs $(p,\nu)$, even counting all integers instead of primes. Each term $(\log p)/p^\nu$ is $O((\log X)/X)$. Their total is $O(X^{-1/2}\log^2X)$, which is $o(X^{\beta-1})$ when $\beta>1/2$. The paper also controls this removal on the wider, varying bands used below; that uniform estimate is part of the imported theorem.
+
+For a measurable set $E\subset\R_{>0}$, its logarithmic measure is $|E|_{\log}=\int_E dt/t$. Put
+\[
+ d_p=\frac{p-1}{p^2},\qquad
+ S(X,s;E)=\sum_{sp/X\in E}d_p\log p.
+\]
+The difference between $d_p$ and $1/p$ is $1/p^2$; it contributes a vanishing error on intervals tending to infinity. The precise weight $d_p$ is dictated by the local algebra in the next lecture.
+
+\begin{deepinput}[Persistent prime excess: the rational case]\label{input:l09_excess}
+Suppose RH fails. The specialization to $\Q$ of \cite[Lemma~3.3 and Definition~3.2]{erh} supplies $0<\delta<10^{-3}$ and arbitrarily large fixed primes $q$ with the following data. Set
+\[
+ a=\tfrac12-\delta,\qquad \xi=\delta/1000,
+ \qquad m=q^{\lfloor a\log X/\log q\rfloor}\asymp X^a.
+\]
+For all sufficiently large $X$ there are compact sets
+$L^\circ\subset L\subset[m^{-\xi},m^\xi]$ and
+$\mathcal H\subset[m^{-\xi},m^\xi]$ such that:
+\begin{enumerate}
+\item $L$ contains one representative of each orbit for multiplication by $q^{\Z}$, apart from endpoint overlaps. In particular $|L|_{\log}=\log q$.
+\item For a fixed $B$, the sets are unions of at most $m^B$ closed intervals, with lengths and intervening gaps at least $m^{-B}$. The trimmed core obeys
+\[
+ \operatorname{dist}(L^\circ,\R\setminus L)\ge m^{-B},
+ \qquad |L\setminus L^\circ|_{\log}\le m^{-3}.
+\]
+\item The set $\mathcal H$ has $\asymp\log m$ components whose logarithmic lengths and logarithmic gaps are bounded above and below by positive constants.
+\item The same $L^\circ$ satisfies, for every $s\in\mathcal H$,
+\begin{equation}\label{eq:l09_excess}
+ S(X,s;L^\circ)\ge\log q+m^{-1+\xi}.
+\end{equation}
+\end{enumerate}
+All constants are independent of $X$ after the fixed data have been chosen. The bands may change with $X$.
+\end{deepinput}
+
+To see the rescaling, the primes in this sum lie in $(X/s)L^\circ$. Changing $s$ moves all component intervals together. The set itself is fixed during this movement. For example, $[1,\sqrt2]\cup[2\sqrt2,4]$ is a fundamental domain for multiplication by $2^{\Z}$, up to endpoints: it is obtained from $[1,2]$ by multiplying its upper half by $2$. Its logarithmic measure remains $\log2$.
+
+In logarithmic coordinates this construction partitions $[0,\log q)$ and translates its pieces by integer multiples of $\log q$, preserving the total length. The analytic proof selects the translates using a smoothed weight, then proves that one choice works throughout the required dilation ranges. Also, $L^\circ,\mathcal H\subset[m^{-\xi},m^\xi]$ imply $Xm^{-2\xi}\le p\le Xm^{2\xi}$ for every counted prime. Thus the sets remain tied to the scale $X$ and have controlled lengths and gaps; these features are needed by the later finite algebraic construction.
+
+A condition at just one dilation would be weak: a finite set of selected prime locations has logarithmic measure zero. Persistence over whole intervals of $s$ prevents this type of selection. In the tensor argument, several degree comparisons use different dilations, so they need one common lower bound.
+
+The excess in \eqref{eq:l09_excess} tends to zero and is compatible with the prime number theorem. After multiplication by $m$ it becomes $m^\xi$, which tends to infinity:
+\[
+ mS(X,s;L^\circ)\ge m\log q+m^\xi.
+\]
+This is the desired amplification. Simply taking the $m$th power of our determinant multiplies its degree and its logarithmic size by the same factor, leaving the normalized inequality unchanged. The next lecture explains the stronger replacement supplied by ATG.
+
+\sourceboundary{We proved the Euler product, the complete determinant divisibility argument, the Chebyshev estimate, and the resulting weighted upper bound. The curve divisor identity, analytic continuation, the prime number theorem, the explicit formula, and the persistent-excess theorem are imported. The organization follows \cite[Sections~1--3]{erh}. None of the scalar models proves RH: the additional multiplicity and quantitative nonvanishing construction are the main research inputs still to come.}
+
+\clearpage
+\section*{Exercises}
+\begin{exercise}\label{ex:l09_logderivative}
+Define $\Lambda(n)=\log p$ if $n=p^r$ for some prime $p$ and $r\ge1$, and $\Lambda(n)=0$ otherwise. Show, for $\Re s>1$, that
+\[
+ -\frac{\zeta'(s)}{\zeta(s)}=\sum_{n\ge1}\frac{\Lambda(n)}{n^s}.
+\]
+Justify differentiating the absolutely convergent logarithmic Euler-product series on every smaller half-plane $\Re s\ge1+\eps$.
+\end{exercise}
+\begin{exercise}\label{ex:l09_vandermonde4}
+For the evaluation points $0,1,2,3,4$, compute the Vandermonde determinant, its valuations at $2$ and $3$, and the lower bounds supplied by Proposition~\ref{prop:l09_local_basis}. Write the five replacement polynomials for $p=2$. Explain why a lower bound can be strict.
+\end{exercise}
+\begin{exercise}\label{ex:l09_generalbasis}
+Let $F(t)\in\Z[t]$ be monic of degree $r\ge1$, and suppose $p\mid F(y_i)$ at all the evaluation points. Show
+\[
+ v_p\det(y_i^j)_{0\le i,j\le M}
+ \ge\sum_{j=1}^M\left\lfloor\frac jr\right\rfloor.
+\]
+If $F$ vanishes modulo $p$ at every integer, prove $r\ge p$. What does this say about improving the determinant argument using a single monic congruence?
+\end{exercise}
+\begin{exercise}\label{ex:l09_partial}
+Prove the summation-by-parts identity in the text directly by interchanging a finite sum and an integral. Assuming $\vartheta(t)=t+o(t)$, deduce the interval main term. Also show
+\[
+ \sum_{x<p\le qx}\left(\frac1p-d_p\right)\log p=o(1)
+\]
+for fixed $q>1$.
+\end{exercise}
+\begin{exercise}\label{ex:l09_exponents}
+Treat $X^{\beta-1}$ as a model for a positive prime excess, with $1/2<\beta<1$. Find all exponents $a$ for which $m=X^a$ satisfies both $mX^{\beta-1}\to\infty$ and $m^2/X\to0$. Give one choice when $\beta=3/4$, and explain why no such choice exists for $\beta=1/2$. This is an exponent calculation, not a replacement for Imported Theorem~\ref{input:l09_excess}.
+\end{exercise}
+\begin{exercise}\label{ex:l09_stability}
+Check the fundamental-domain claim for $[1,\sqrt2]\cup[2\sqrt2,4]$ and compute its logarithmic measure. Next let $E\subset\R_{>0}$ be finite and let $I$ be a nondegenerate compact interval in $\R_{>0}$. For fixed $X$, show that $S(X,s;E)=0$ for all but finitely many $s\in I$. Explain why this illustrates the role of persistence in the prime-excess theorem.
+\end{exercise}

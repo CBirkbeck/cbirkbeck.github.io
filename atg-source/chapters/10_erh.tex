@@ -1,0 +1,335 @@
+\chapter{How the tensor comparison enters the ERH argument}\label{chap:erh}
+
+The previous lecture produced the desired prime excess from a hypothetical off-line zero. We now examine the algebra that is meant to amplify it. We prove the coefficient estimate responsible for the weight $(p-1)/p^2$, explain the integer arrays to which the adelic comparison is applied, and identify the two imported bounds that finish the argument. The elementary calculations are complete; the large tensor construction and its uniform comparison theorem remain explicit research inputs.
+
+\learningaims{Locate the precise use of ATG; prove the relevant Artin--Hasse integrality and Dwork coefficient bound; distinguish a multiplicity model from the actual comparison; explain the two roles of the primes $p$ and $q$, the square-root scale, and the deduction of Dirichlet GRH from ERH.}
+
+\section{The global inequality and its local meaning}
+
+We retain $\Phi$ for the global structural tensor functional. The ERH paper denotes it by $H$; ordinary logarithmic size will be denoted by $h$ here. On a matrix with its two factors one unit apart, $\Phi$ is the logarithm of the rank. On tensors with more factors it is the invariant supplied by the earlier geometric and adelic comparison theorems, not an ordinary determinant or degree.
+
+Let $K$ be a number field. At a place $v$ above a place $v_0$ of $\Q$, use the absolute value extending the usual one on $\Q_{v_0}$ and the weight
+\[
+ n_v=\frac{[K_v:\Q_{v_0}]}{[K:\Q]}.
+\]
+The field $K_v$ is the completion at $v$. For a coefficient array $U$, let $F_v(U)$ be its maximum entry norm at a finite place and its Euclidean entry norm at an infinite place. At a finite place the comparison supplies arithmetic functionals $\mathcal P_v$ satisfying
+\[
+ \mathcal P_v(U)\le\Phi(U)+\lambda\log F_v(U),\qquad \lambda>0.
+\]
+They need not form a canonical choice. For the fixed $\Phi$ and $\lambda$, let $B_v(U)$ be the supremum of $\mathcal P_v(U)$ over all the compatible local functionals. The compatibility inequality must hold for every nonzero tensor, not just for $U$.
+
+\begin{deepinput}[The adelic comparison used in ERH]\label{input:l10_adelic}
+One can choose a single $\Phi$ over $\overline\Q$ so that, for every number field, every $\lambda>0$, and every nonzero integral tensor $U$,
+\begin{equation}\label{eq:l10_adelic}
+ 0\le\sum_{v\nmid\infty}n_v\bigl(\Phi(U)-B_v(U)\bigr)
+ \le\lambda\sum_{v\mid\infty}n_v\log F_v(U).
+\end{equation}
+Each finite-place summand is nonnegative. This is \cite[Theorem~4.2]{erh}, deduced there from \cite[Theorem~A.1]{adelic}. The same $\Phi$ works after the finite field extensions needed in the local arguments.
+\end{deepinput}
+
+For a scalar $a\ne0$, $\Phi(a)=0$ and the finite summand is $-\lambda\log|a|_v$. Thus \eqref{eq:l10_adelic} includes the scalar product formula. For arrays it detects congruences among entries even when the entries have no common divisor. A local upper bound must hold for every allowed $\mathcal P_v$ to bound their supremum $B_v$.
+
+\begin{example}[A hidden congruence]
+With the two indices one unit apart, take
+\[
+ U=\begin{pmatrix}1&1\\1&1+p\end{pmatrix}.
+\]
+Subtracting the first row from the second and then the first column from the second gives $\diag(1,p)$. The operations and their inverses are integral at $p$. The direct-sum rule, with $\lambda=1$, gives
+\[
+ \Phi(U)=\log2,
+ \qquad \mathcal P_p(U)=\log(1+p^{-1}).
+\]
+Every entry of the original matrix is a $p$-adic unit, but the local invariant is smaller than the characteristic-zero invariant. This is the example in \cite[Section~2.5]{erh}.
+\end{example}
+
+\section{The integer arrays being compared}
+
+The final arrays in the proof often have entries zero and one. Their coefficients alone do not exhibit the required divisibility. The arithmetic comparison first uses arrays containing powers of actual algebraic integers.
+
+For an integer $z$, translation $f(Y)\mapsto f(Y+z)$ on polynomials of degree at most $L$ has matrix entries
+\begin{equation}\label{eq:l10_translation}
+ A(z)_{j,\ell}=\binom{\ell}{j}z^{\ell-j}
+ \quad(0\le j\le\ell\le L),
+\end{equation}
+and zero entries when $j>\ell$. In a tensor product of such matrices, restrict to columns with total degree $c$ and rows with total degree $r$. Each remaining entry has total degree $k=c-r$ in the values $z$ being used. For example, the entries with $(\ell_1,\ell_2)=(2,1)$ and $(j_1,j_2)=(1,0)$ give $2z_1z_2$, of degree two. When the two values coincide this is $2z^2$.
+
+These fixed-degree pieces are finite integral tensors. Their degree indices can be assigned linear rewards, added to their $\Phi$-values, and optimized after dividing by the number of copies. This describes the optimization used in the paper without assigning an analytic meaning to the auxiliary variables. Notice that the whole translation matrix has determinant one. Its determinant alone would discard precisely the degree-by-degree distinctions the proof needs.
+
+The characteristic-zero optimization selects one piece for the global comparison. At every counted prime the proof estimates that same piece using local congruences. This is the tensor counterpart of choosing one Vandermonde determinant and then changing its polynomial basis separately at each prime \cite[Sections~2.6 and~11]{erh}.
+
+Thus the translation matrices provide the arithmetic coefficients, and the retained degree indices specify relations that the comparison must respect. Forming their tensor product does not establish the needed bounds. The congruence calculation and the construction that preserves independent choices establish them; the final lower and upper bounds concern the same construction.
+
+\section{A complete local calculation with formal exponentials}
+
+Recall $v_p(p)=1$, $v_p(ab)=v_p(a)+v_p(b)$, and $v_p(a+b)\ge\min(v_p(a),v_p(b))$, with $v_p(0)=+\infty$. The field $\Q_p$ is the completion of $\Q$ for $|a|_p=p^{-v_p(a)}$, and
+\[
+ \Z_p=\{a\in\Q_p:v_p(a)\ge0\}.
+\]
+Equivalently, an element of $\Z_p$ is a compatible sequence of residues modulo $p,p^2,p^3,\ldots$. It is a limit of ordinary nonnegative integers in the $p$-adic metric. We use the standard extension of this valuation to finite algebraic extensions of $\Q_p$.
+
+\begin{lemma}[Factorials and a formal exponential]\label{lem:l10_factorial}
+If $s_p(n)$ is the sum of the base-$p$ digits of $n$, then
+\[
+ v_p(n!)=\sum_{a\ge1}\left\lfloor\frac n{p^a}\right\rfloor
+        =\frac{n-s_p(n)}{p-1}.
+\]
+If $\pi^{p-1}=-p$, the coefficient $c_n=\pi^n/n!$ of $T^n$ in $\exp(\pi T)$ satisfies $v_p(c_n)=s_p(n)/(p-1)$.
+\end{lemma}
+\begin{proof}
+Multiples of $p$ in $1,\ldots,n$ each contribute one factor of $p$, multiples of $p^2$ another, and so on. This proves the sum of floors. Writing $n=\sum_j a_jp^j$ and summing the resulting geometric sums gives $(n-\sum_j a_j)/(p-1)$. Finally $v_p(\pi)=1/(p-1)$, so subtraction gives the coefficient valuation.
+\end{proof}
+
+All exponentials below are formal power series. No assertion about convergence at a particular $p$-adic number is required. The preceding coefficient bound is not linear in $n$: for $n=p^a$ its value is always $1/(p-1)$. A Frobenius correction improves it substantially.
+
+\begin{proposition}[Artin--Hasse integrality]\label{prop:l10_arthasse}
+The formal series
+\[
+ E_p(T)=\exp\left(\sum_{j\ge0}\frac{T^{p^j}}{p^j}\right)
+\]
+has coefficients in $\Z_p$.
+\end{proposition}
+\begin{proof}
+Let $\mu(n)$ be the M\"obius function: it is zero if a square of a prime divides $n$, and otherwise is $(-1)^r$ for a product of $r$ distinct primes. Unique factorization gives $\sum_{d\mid n}\mu(d)=0$ unless $n=1$, when the sum is one. Taking formal logarithms proves
+\begin{equation}\label{eq:l10_ahproduct}
+ E_p(T)=\prod_{p\nmid h}(1-T^h)^{-\mu(h)/h}.
+\end{equation}
+Indeed the coefficient of $T^n$ in the logarithm on the right is
+\[
+ \frac1n\sum_{\substack{h\mid n\\p\nmid h}}\mu(h),
+\]
+which is $1/n$ when $n$ is a power of $p$ and zero otherwise.
+
+For $a\in\Z_p$, every $\binom a r$ belongs to $\Z_p$. To see this, approximate $a$ by nonnegative integers $a_N\to a$. The polynomial $\binom Xr\in\Q_p[X]$ is continuous; its values at the $a_N$ are integers, and $\Z_p$ is closed. Since $\mu(h)/h\in\Z_p$ when $p\nmid h$, the binomial expansion of each factor of \eqref{eq:l10_ahproduct} is integral. Only finitely many factors contribute to any fixed coefficient. Their product is therefore integral too. This standard argument is the form of Artin--Hasse integrality used in \cite{ArtinHasse} and \cite[Section~9.2]{erh}.
+\end{proof}
+
+\begin{proposition}[The coefficient slope]\label{prop:l10_dwork}
+In an extension containing $\pi$ with $\pi^{p-1}=-p$, put
+\[
+ D_p(T)=\exp\bigl(\pi(T-T^p)\bigr),\qquad d_p=\frac{p-1}{p^2}.
+\]
+For every $n\ge0$,
+\begin{equation}\label{eq:l10_dwork}
+ v_p([T^n]D_p(T))\ge n d_p.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Because $\pi^p/p=-\pi$, the Artin--Hasse series gives the factorization
+\[
+ D_p(T)=E_p(\pi T)
+        \prod_{j\ge2}\exp\left(-\frac{\pi^{p^j}T^{p^j}}{p^j}\right).
+\]
+The first factor has coefficient valuation at least $n/(p-1)\ge nd_p$. In the $j$th factor, the coefficient of $T^{rp^j}$ is $(-\pi^{p^j}/p^j)^r/r!$. Lemma~\ref{lem:l10_factorial} gives its valuation at least
+\[
+ r\left(\frac{p^j-1}{p-1}-j\right)\ge rp^j d_p.
+\]
+For completeness, subtract $p^{j-2}(p-1)$ from the expression in parentheses. The difference is zero at $j=2$, and its increase from $j$ to $j+1$ is $(2p-1)p^{j-2}-1\ge0$. This proves the second inequality.
+
+If two series have valuation at least $d_p$ times the degree coefficientwise, so does their product: every term contributing to degree $n$ has valuation at least $nd_p$, and addition cannot decrease that bound. In each degree the displayed infinite product uses only finitely many factors, proving \eqref{eq:l10_dwork}. This is the precise Dwork estimate used in \cite[Section~9.2]{erh}; compare \cite{Dwork}.
+\end{proof}
+
+For example, when $p=3$ and $\pi^2=-3$, the coefficients in degrees one, two, and three are $\pi,-3/2,-3\pi/2$. Their valuations are $1/2,1,3/2$, each at least the corresponding multiple of $d_3=2/9$.
+
+Suppose now that integral quantities satisfy $x^p\equiv z\pmod p$. Let $S$ be a formal degree variable and $\eta$ another integral quantity; the following valuations are taken coefficientwise in $S$. Inserting the correction $\exp(-\pi S^pz\eta^p)$ into $\exp(\pi Sx\eta)$ gives
+\[
+ D_p(Sx\eta)\,
+ \exp\bigl(\pi S^p(x^p-z)\eta^p\bigr).
+\]
+The first factor has the slope just proved. In the second, the degree-$pr$ coefficient has valuation at least $r$, which is at least $pr d_p$. Thus the Frobenius congruence supplies a coefficientwise saving even if $x$ and $z$ themselves are units.
+
+\begin{deepinput}[From coefficients to a local tensor comparison]\label{input:l10_local}
+The local certificate theorem of \cite[Theorem~9.2 and Section~10]{erh} converts these estimates into a comparison of the optimized fixed-degree pieces. Under its integral certificate and strict separation hypotheses, a certificate with $j$ units of multiplicity permits decreasing the characteristic-zero reward per output power by $j d_p\log p$, in product-formula units, while still bounding every compatible local functional. The theorem requires $1\le j\le m<p$ and uses the same $\Phi$ over the extensions containing $\pi$.
+\end{deepinput}
+
+The passage in this imported theorem is substantial. Proposition~\ref{prop:l10_dwork} alone does not supply arbitrary multiplicity, or a global inequality for any chosen array. The certificate rules must survive sums, products, and every permitted splitting of the degree.
+
+\section{Two Frobenius operations and the multiplicity problem}
+
+The counted primes are denoted by $p$. A different prime $q$ is fixed once and for all for the digit construction, and $m=q^u$. For every integer $b$,
+\[
+ b^m\equiv b\pmod q.
+\]
+This follows by iterating Frobenius on $\F_q$. Thus a high-degree expression can preserve a freely chosen residue modulo $q$. At a counted prime $p\ne q$, however, powers of $q$ are units and cannot be discarded as small errors.
+
+\begin{example}[Preserving a digit while changing its expression]\label{example:l10_digit}
+Let $0\le u_0<q^m$ and $0\le v,b<q$. Write
+\[
+ y=u_0+q^m v=w+z,
+ \qquad z=q^m b^m,\qquad w=y-z.
+\]
+Modulo $q^{m+1}$,
+\[
+ w\equiv u_0+q^m(v-b).
+\]
+For fixed $u_0$ and fixed $c=(v-b)\bmod q$, every value of $v$ is still possible: take $b=v-c$ modulo $q$. Specifying this residue of $w$ therefore leaves $q$ possible exact values of $y$. To use the identity at another prime, the construction needs adequate multiplicity for both $w$ and $z$.
+\end{example}
+
+Taking a product of $m$ factors does not by itself add $m$ local savings. Consider
+\[
+ F(X)=1+pX+X^2.
+\]
+Although the middle coefficient is divisible by $p$,
+\[
+ [X^2]F(X)^2=1+p^2+1.
+\]
+The unwanted degree splittings $2=0+2$ and $2=2+0$ remain. A second degree can exclude them:
+\[
+ [X^2]F(XY)F(X)=1+p^2Y+Y^2,
+ \qquad [X^2Y]F(XY)F(X)=p^2.
+\]
+The exponent pair $(2,1)$ forces one unit of $X$-degree from each factor. This is the paper's elementary explanation of why planar degree constraints enter \cite[Section~2.7]{erh}.
+
+The actual construction repeatedly restricts possible degree splittings so that all required factors contribute. It must also prove that the restriction preserves enough independent $q$-adic digits, with small total height expense. The extra degree in this example illustrates the first requirement; it proves neither of the latter two.
+
+\section{The actual pair of bounds}
+
+We first describe the rational specialization, so that the height main term is $m\log q$. Fix the regular bands from Imported Theorem~\ref{input:l09_excess}. Fix one global $\Phi$ and an associated geometric functional $J$ over $\F_q$, obtained by reduction in the adelic comparison. In particular,
+\[
+ J(\overline U)\le\Phi(U)
+\]
+for integral arrays. These functionals are chosen once and kept fixed in both bounds.
+
+The construction uses a finite set $E$ and arrays of the form
+\[
+ T=\sum_{e\in E}e_e\otimes\bigotimes_a e_{f_a(e)}.
+\]
+The first factor is placed at $O=(0,0)$, and the others at specified plane points. A function on $E$ is \emph{available} at a point if it is determined by the grouped basis indices there. It is available on a polytope if it is available at all its vertices. This is an ordinary statement about functions of a finite set.
+
+There are integral auxiliary functions $x_i$ available on polytopes $K_i$ containing $O$, and integral output functions $y_1,\ldots,y_n$, with $n\ge1$. Put $D=(1,0)$ and assign each auxiliary residue a point $V_i=v_iD$, $v_i>0$. The array $T^+$ appends the residues $x_i\bmod q$ at their points and the exact values $y_j$ at $D/100$. Reduction of coefficients modulo $q$ does not identify the basis vectors indexed by, for example, the integers $0$ and $q$. Such an identification would be an additional linear map.
+
+For a compact set $K$ let $W(K)$ be half the perimeter of its convex hull, with $W(\{a,b\})=|a-b|$. The full allowance for appending the auxiliary residues is
+\[
+ \mathcal B_{\mathrm{aux}}=(\log q)\sum_i
+       \bigl(W(K_i\cup\{V_i\})-W(K_i)\bigr).
+\]
+Define the quantity actually compared by
+\begin{equation}\label{eq:l10_excess}
+ e(T)=\frac{J(T^+)-\Phi(T)-\mathcal B_{\mathrm{aux}}}{n}.
+\end{equation}
+It measures an increase in a tensor invariant after the entire permitted contribution of the auxiliary residues has been subtracted. It is not just the increase from appending exact outputs: the reduction loss $\Phi(T)-J(\overline T)$ must also be accounted for.
+
+\paragraph{The hypotheses called admissibility.}
+The word \emph{admissible} in the following imported result means the full conditions of \cite[Section~5, especially Definition~5.3]{erh}. It is not a claim about all arrays of small height. The outputs satisfy, uniformly over their values,
+\begin{equation}\label{eq:l10_outputheight}
+ \log|y_j|\le m\log q+o(\log m),\qquad \log0=-\infty.
+\end{equation}
+The auxiliary functions have log size bounds $h_i$. Each has a positive frequency band $S_i$ that is a fundamental domain for multiplication by $q^{\Z}$, with $\inf S_i\ge s_i>0$. Counts per output, heights, geometric sizes, band data, and the relevant reciprocals have bounds $\exp((\log m)^C)$ for a fixed $C$.
+
+There is also a precise integrated budget. Write a real degree-weight vector as $P=(s,r)$, let $d\mu$ be half arc length on the unit circle, and let $h_K(P)=\max_{x\in K}x\cdot P$. Then
+\begin{equation}\label{eq:l10_budget}
+ \sum_i\frac{1+h_i}{s_i}
+ \int_{\{P:s>0,\ 2V_i\cdot P\ge h_{K_i}(P)\}}s\,d\mu(P)
+ \le n m^{2+50\xi}.
+\end{equation}
+Finally, a universal local multiplicity test is imposed at every prime $p\ge X/m^{5\xi}$ and every allowed dilation. It must force multiplicity $m$ for each output at normalized horizontal degree one, using the given auxiliary functions. The test must hold in every filtered residue algebra permitted by \cite[Definitions~5.1 and~5.3]{erh}, hence for every possible splitting of a product's degree. This last condition is a research-level algebraic certificate requirement; we import it with the construction rather than replacing it by the assertion that the output is an $m$th power. At these prime scales $p>m$ for large $X$, as the local comparison requires.
+
+\begin{deepinput}[The two bounds, with their quantifiers]\label{input:l10_twobounds}
+Fix the same regular data and the same pair $\Phi,J$ throughout.
+\begin{enumerate}
+\item If the persistent prime-excess inequality \eqref{eq:l09_excess} holds, every admissible family satisfies
+\[
+ J(T^+)\le\Phi(T)+\mathcal B_{\mathrm{aux}}+o(n),
+ \qquad\text{or equivalently } e(T)\le o(1).
+\]
+This is the rational specialization of \cite[Theorem~5.5]{erh}.
+\item For sufficiently large fixed $q$, regularity of the bands alone supplies one admissible family with
+\[
+ e(T)\ge\frac{\Delta\log q}{100}A-o(A),
+ \quad A=\lfloor\sqrt{\log m}\rfloor,
+ \quad\Delta=\frac12\int_2^3\frac{dt}{(1+t^2)^{3/2}}>0.
+\]
+This is \cite[Theorem~5.6]{erh}. The threshold for $q$ is chosen before the bands, and this construction assumes no prime excess.
+\end{enumerate}
+\end{deepinput}
+
+Why should the arithmetic estimate have this form? For one power $y^k$, multiplicity $m$ gives finite saving approximately $kmS$, whereas its archimedean size costs at most $k(m\log q+o(\log m))$. There are also binomial coefficients in \eqref{eq:l10_translation}. In a one-variable model the remaining inequality is
+\[
+ kR\le\log\binom\ell k\le k\log(e\ell/k),
+ \qquad R=m^\xi/2,
+\]
+which implies $k/\ell\le e^{1-R}$. Thus the part of the degree used by the output becomes extremely small. This calculation explains the role of the excess; the actual theorem proves a simultaneous estimate across all degree pieces and scales, and then uses interpolation to recover the exact output indices. It does not literally force a scalar auxiliary integer to vanish.
+
+The construction in the second bound preserves $A$ extra independent digits, even after subtracting the auxiliary allowance and the possible loss under reduction. Their height expense is $O(A)=o(\log m)$, permitted by \eqref{eq:l10_outputheight}. Their contribution to \eqref{eq:l10_excess} is a fixed positive constant times $A$. This quantitative lower bound replaces the bare statement that an auxiliary determinant is nonzero.
+
+\begin{proof}[Deduction of RH from the imported bounds]
+If RH fails, choose the prime $q$ in Imported Theorem~\ref{input:l09_excess} large enough for the construction. Fix $\Phi,J$, and take the family from the second part of Imported Theorem~\ref{input:l10_twobounds}. The first part applies to that very family and those very functionals. It yields
+\[
+ \frac{\Delta\log q}{100}A-o(A)\le e(T)\le o(1).
+\]
+The left side tends to infinity because $A\to\infty$, whereas the upper limit on the right is zero. This is impossible. This is the deduction in \cite[Section~5.4 and the concluding proof of the main theorem]{erh}; the two imported estimates contain the substantial construction and comparison work.
+\end{proof}
+
+\section{Why the critical exponent is one half}
+
+The useful heuristic is an interval of exponents. A zero with real part $\beta>1/2$ suggests an excess of scale $X^{\beta-1}$. To amplify it while keeping a quadratic construction cost below $X$, choose
+\[
+ m\asymp X^a,\qquad 1-\beta<a<1/2.
+\]
+Then $mX^{\beta-1}\to\infty$ and $m^2=o(X)$. Such an $a$ exists precisely when $\beta>1/2$. Oscillation and uniformity mean that this heuristic cannot replace the stable prime-excess theorem.
+
+The rigorous parameters are $m\asymp X^{1/2-\delta}$ and $\xi=\delta/1000$. Testing degree contributions at scale $1/m$ already costs order $m$ for each of $m$ contributions. The proof leaves slack around this quadratic expense:
+\[
+ m^2=o(m^{2+50\xi}),\qquad m^{2+50\xi}=o(X).
+\]
+Indeed $(2+50\xi)(1/2-\delta)<1$. The construction bounds its budget by $nm^{2+12\xi}$, and the arithmetic argument bounds its related archimedean expense by $nm^{2+60\xi}=o(nX)$; see \cite[Section~5.4]{erh}. Meanwhile the amplified prime surplus is at least $m^\xi$, which dominates the permitted $o(\log m)$ extra height.
+
+\section{Frobenius classes and the passage to ERH and GRH}
+
+For a Galois extension $K/\Q$ of degree $d$, an unramified prime $p$ has residue fields $\OO_K/v$ of sizes $p^f$. Unramified means that no prime ideal above $p$ occurs with exponent greater than one in $p\OO_K$. The arithmetic Frobenius at $v$ is the automorphism characterized by
+\[
+ \operatorname{Frob}_v(a)\equiv a^p\pmod v.
+\]
+Its order is $f$, and the different choices of $v$ give one conjugacy class. The elementary congruence needed in the construction is
+\[
+ h(a)^p\equiv a\pmod v
+ \quad\text{when }\operatorname{Frob}_v=h^{-1}.
+\]
+The inverse is dictated by this equation.
+
+For the conjugacy class $C$ of $h^{-1}$, normalized local degrees give
+\begin{equation}\label{eq:l10_classweight}
+ \sum_{\substack{v\mid p\\\operatorname{Frob}_v=h^{-1}}}
+ \frac{[K_v:\Q_p]}d
+ =\frac{\mathbf1_C(\operatorname{Frob}_p)}{|C|}.
+\end{equation}
+For example, among $d$ embeddings into an algebraic closure of the residue field, the fraction conjugating a given Frobenius element to $h^{-1}$ is $|Z_G(h^{-1})|/d=1/|C|$. Grouping these embeddings by their place gives the left side. This is the counting argument in \cite[Section~3.1]{erh}.
+
+The Chebotarev density theorem, imported here, gives the class density $|C|/d$. The weight in \eqref{eq:l10_classweight} therefore has mean $1/d$. Accordingly the prime-excess main term becomes $(\log q)/d$. The fixed digit prime $q$ splits completely and has a principal prime $(\alpha)$ above it. The unit theorem permits representatives modulo $\alpha^j$ with
+\[
+ \log|\sigma(a)|\le j\frac{\log q}{d}+O_K(1)
+\]
+at every embedding $\sigma$; this balancing result is imported from \cite[Section~3.6]{erh}. The height main term and the prime-sum main term therefore still match. The two comparison theorems hold with these normalized heights and Frobenius weights. The same contradiction proves the paper's ERH statement for Dedekind zeta functions. Passage from an arbitrary field to its Galois normal closure uses \cite[Proposition~3.4]{erh}, also imported.
+
+Finally, the standard abelian factorization for a cyclotomic field is
+\[
+ \zeta_{\Q(\zeta_N)}(s)=\prod_{\chi\bmod N}L(s,\chi^*),
+\]
+where $\zeta_N$ is a primitive $N$th root of unity and $\chi^*$ is the primitive character inducing $\chi$. We import this factorization, including its Euler factors at ramified primes. Every factor is holomorphic in the open strip. A strip zero of a primitive Dirichlet factor is therefore a zero of the Dedekind zeta function, with no cancellation by a pole. ERH implies Dirichlet GRH.
+
+The same argument covers finite-order Hecke characters. These are finite-image characters of ideal class groups with congruence conditions: ideals prime to a fixed modulus are identified when their quotient has a generator congruent to one at that modulus, with positivity at any specified real embeddings. Their $L$-series are the ideal-theoretic counterparts of Dirichlet series with characters. An Artin $L$-function is attached to a representation of a finite Galois group on a complex vector space; at an unramified rational prime its Euler factor is $\det(1-\rho(\operatorname{Frob}_p)p^{-s})^{-1}$. The paper locates strip zeros and poles of these Artin functions on the critical line; it does not exclude poles there \cite[Corollary~1.2 and its proof]{erh}.
+
+\sourceboundary{We proved the factorial formula, Artin--Hasse integrality, the Dwork coefficient slope, and the elementary examples explaining degree isolation and digits. The global tensor product formula, the conversion of local certificates into comparisons, the two bounds for admissible families, the prime-excess result, and the stated number-field inputs are imported. Thus these notes explain the claimed deduction in \cite{erh}; they do not independently verify its full construction. The source describes Alp\"oge's separately announced arguments as independent and different \cite[Section~1.2]{erh}; the ATG mechanism explained here belongs to this OpenAI preprint.}
+
+\clearpage
+\section*{Exercises}
+\begin{exercise}\label{ex:l10_matrix}
+Replace $p$ in the lower-right increment of the matrix example by $p^a$, with $a\ge1$. Compute its determinant, its $\Phi$-value, and its local functional value at $p$ for unit distance and $\lambda=1$. Compare the growth of $v_p(\det U)$ with the limit of $\Phi(U)-\mathcal P_p(U)$ as $a\to\infty$.
+\end{exercise}
+\begin{exercise}\label{ex:l10_coefficients}
+For $p=3$, compute $v_3(10!)$ and $v_3(\pi^{10}/10!)$ when $\pi^2=-3$. Compute the coefficients through degree three of $\exp(\pi(T-T^3))$ and verify Proposition~\ref{prop:l10_dwork} in these degrees. Explain why the uncorrected series $\exp(\pi T)$ admits no positive linear lower bound for the valuations of all its coefficients.
+\end{exercise}
+\begin{exercise}\label{ex:l10_binomial}
+Show $k!\ge(k/e)^k$ for $k\ge1$, for example by integrating $\log t$. Deduce $\binom\ell k\le(e\ell/k)^k$. If $kR\le\log\binom\ell k$ and $k>0$, prove $k/\ell\le e^{1-R}$. Explain the distinction between this conclusion and the assertion $k=0$.
+\end{exercise}
+\begin{exercise}\label{ex:l10_isolation}
+With $F(X)=1+pX+X^2$, prove for every $m\ge1$ that
+\[
+ [X^mY^{(3^m-1)/2}]\prod_{i=0}^{m-1}F(XY^{3^i})=p^m.
+\]
+Use uniqueness of base-three expansions. What is the largest $Y$-degree in the product? Explain why this exact coefficient isolation does not by itself solve the multiplicity and height problem of the ERH construction.
+\end{exercise}
+\begin{exercise}\label{ex:l10_digits}
+In Example~\ref{example:l10_digit}, fix $q=3$, $m=3$, $u_0=2$, and $c=1$. For $v=0,1,2$, choose $b\in\{0,1,2\}$ with $v-b\equiv c\pmod3$ and compute $y,z,w$. Check that all three values of $w$ have the same residue modulo $81$, while the exact values of $y$ differ. Why cannot $z$ be omitted when working at a prime $p\ne3$?
+\end{exercise}
+\begin{exercise}\label{ex:l10_frobenius}
+Suppose $\Gal(K/\Q)=S_3$. For an unramified prime with Frobenius a transposition, compute the residue degree, the number of places above the prime, and the total normalized local weight for one specified transposition. Repeat for a three-cycle and for the identity. Combine with the class densities to check that each normalized class weight has mean $1/6$. Finally, using the imported cyclotomic factorization, explain why a hypothetical off-line zero of a primitive Dirichlet $L$-function contradicts ERH.
+\end{exercise}

@@ -1,0 +1,269 @@
+\chapter{Arithmetic stability: two kinds of error}\label{chap:l04}
+A rational number can be small in the usual absolute value, or it can be divisible by a large power of a prime. These are different conditions. This lecture studies an approximation with one error of each kind. We first prove a matrix version using determinants. We then state the tensor theorem that replaces matrix rank by the numerical quantities \(\Phi(T)\) of the previous lecture, and prove its consequence for many copies of a tensor. Recall that a \emph{functional} here simply means a rule assigning a real number to each nonzero tensor; it need not be a linear map. The rules imposed on \(\Phi\), rather than the word itself, determine what it can measure.
+
+\learningaims{Follow the determinant argument that converts divisibility into a rank bound; see exactly why denominators must be controlled; distinguish the elementary matrix argument from the imported tensor theorem; and interpret its conclusion as a lower bound per tensor power.}
+
+\section{A determinant as a nonzero arithmetic witness}
+
+Fix integers \(q\ge1\) and \(b\ge0\). Write \(\Mat_r(\Z)\) for the \(r\)-by-\(r\) integer matrices. A matrix in \(2^{-b}\Z\) means that every entry has denominator dividing \(2^b\). A matrix in \(2^q\Z\) has every entry divisible by \(2^q\). The prime \(2\) is chosen for the statement; the elementary determinant argument works at any prime.
+
+Suppose first that
+\[
+                         I_r=Z+G,\qquad
+ Z\in 2^{-b}\Mat_r(\Z),\quad G\in 2^q\Mat_r(\Z).
+\]
+Let \(R=\rank Z\). Expanding the determinant by multilinearity in the rows chooses, for each row, either a row of \(Z\) or a row of \(G\). A term using more than \(R\) rows from \(Z\) vanishes: those rows are linearly dependent even before the remaining rows are considered.
+
+A term using exactly \(j\le R\) rows from \(Z\) is an integer multiple of
+\[
+                            2^{q(r-j)-bj}.
+\]
+We factor \(2^{-b}\) out of each chosen \(Z\)-row and \(2^q\) out of every chosen \(G\)-row. Since \(q+b>0\), all surviving terms belong to
+\(2^{q(r-R)-bR}\Z\). Their sum is the nonzero number \(\det I_r=1\). Therefore
+\[
+                    1\ge 2^{q(r-R)-bR},\qquad
+                    R\ge \frac{qr}{q+b}.
+\]
+
+There is a useful qualification. In this exact identity \(Z=I_r-G\) is actually integral, regardless of the advertised denominator allowance. Moreover \(Z\equiv I_r\pmod2\), so \(\det Z\) is odd and \(R=r\). Thus the displayed estimate is deliberately weaker here. Its value is the method: the same row expansion survives when a small ordinary error is added, and then \(Z\) can genuinely have denominators.
+
+For a more general nonzero minor \(D\) of \(Z+G\), the argument gives a lower bound for \(|D|\). An independent ordinary norm estimate will give an upper bound. This is the matrix analogue of the scalar product-formula strategy from \cref{chap:arithmetic}: a nonzero arithmetic quantity cannot be too divisible and too small simultaneously.
+
+\section{How a small error controls rank}
+
+For a real or complex matrix \(A=(a_{ij})\), its Frobenius norm is
+\[
+                         \lVert A\rVert_F
+                              =\left(\sum_{i,j}|a_{ij}|^2\right)^{1/2}.
+\]
+It is the ordinary Euclidean norm of the coefficient vector. It is unchanged by unitary changes of row or column coordinates, meaning changes that preserve the usual inner product, and satisfies
+\(\lVert A\otimes B\rVert_F=\lVert A\rVert_F\lVert B\rVert_F\).
+The latter identity follows by multiplying the two sums of squared entries.
+
+\begin{lemma}\label{lem:l04_rank_error}
+If \(B=I_r-L\) and \(\lVert L\rVert_F\le\eps\sqrt r\), then
+\[
+                            \rank B\ge(1-\eps^2)r.
+\]
+\end{lemma}
+\begin{proof}
+On \(\ker B\), the map \(L\) is the identity. Choose an orthonormal basis of \(\ker B\) and extend it to an orthonormal basis of the whole space. In that basis the sum of the squared lengths of the images under \(L\), which is \(\lVert L\rVert_F^2\), is at least \(\dim\ker B\). Thus
+\(r-\rank B\le\lVert L\rVert_F^2\le\eps^2r\).
+\end{proof}
+
+This is already a robust rank statement: lowering the rank of an identity matrix requires a definite error. The divisible error below complicates the situation, because it can have arbitrarily large ordinary norm and full rank.
+
+In the next decomposition, \(Z\) is the approximation whose rank we want to bound, \(G\) is the error small in the \(2\)-adic absolute value, and \(L\) is the error small in the ordinary Euclidean norm. The parameter \(q\) measures divisibility, \(b\) limits denominators, and \(\eps\) measures relative ordinary error. The conclusion says that \(Z\) retains nearly all \(r\) independent directions when \(b/q\) and \(\eps\) are small. Setting \(\eps=0\) in the displayed bound recovers \(qr/(q+b)\); the additional logarithm records the cost of allowing a nonzero ordinary error.
+
+\begin{theorem}[An elementary two-error matrix bound]\label{thm:l04_matrix}
+Suppose
+\[
+ I_r=Z+G+L,\qquad
+ Z\in2^{-b}\Mat_r(\Z),\quad G\in2^q\Mat_r(\Z),\quad
+ \lVert L\rVert_F\le\eps\sqrt r,
+\]
+where \(b\ge0\), \(q\ge1\), and \(0\le\eps<1\). Then
+\[
+ \rank Z\ge
+ \frac{(1-\eps^2)r}{(q+b)\log2}
+ \left(q\log2-
+  \log\left(1+\frac{\eps}{\sqrt{1-\eps^2}}\right)\right).
+\]
+\end{theorem}
+
+\begin{proof}
+Put \(B=Z+G=I_r-L\), \(s=\rank B\), and \(R=\rank Z\).
+The lemma gives \(s\ge(1-\eps^2)r>0\). Choose a nonzero minor \(D\) of order \(s\) in \(B\). Assume initially that \(R\le s\). The row expansion used above now gives
+\[
+                            |D|\ge 2^{q(s-R)-bR}.
+\]
+Indeed, \(D\) is a nonzero integer multiple of the displayed power of \(2\), even if that power has negative exponent.
+
+For the upper bound, the chosen submatrix of \(I_r\) has Frobenius norm at most \(\sqrt s\), and the chosen submatrix of \(L\) has norm at most \(\eps\sqrt r\). Therefore the submatrix whose determinant is \(D\) has norm at most
+\(\sqrt s+\eps\sqrt r\). Hadamard's inequality bounds a determinant by the product of its row lengths. The arithmetic--geometric mean inequality applied to their squares then gives
+\[
+              |D|\le
+              \left(\frac{\sqrt s+\eps\sqrt r}{\sqrt s}\right)^s
+              =(1+\eps\sqrt{r/s})^s.
+\]
+Comparing the two bounds and taking natural logarithms yields
+\[
+ R\ge
+ \frac{s}{(q+b)\log2}
+       \left(q\log2-\log(1+\eps\sqrt{r/s})\right).
+\]
+If the parenthesis in the theorem is positive, use
+\(s\ge(1-\eps^2)r\) both outside the parenthesis and to bound
+\(\sqrt{r/s}\le1/\sqrt{1-\eps^2}\) inside it. If that parenthesis is nonpositive, the theorem follows from \(R\ge0\). Finally, if \(R>s\), the claimed bound is at most \((1-\eps^2)r\le s<R\), so that case also follows.
+\end{proof}
+
+The proof has three distinct steps. A small ordinary error leaves a large-rank matrix \(B\). A nonzero minor of \(B\) inherits divisibility unless many of its rows come from \(Z\). Its ordinary size is bounded because \(B\) is close to an identity. Comparing the last two facts forces \(Z\) to retain much of the rank.
+
+This proves the identity-matrix case of \cite[Theorem 2.1]{atg}. For a flattening of a product of diagonals, the source identifies disjoint identity blocks, selects one on which the relative error is small, and applies precisely this argument. That extension still concerns matrix ranks.
+
+\begin{example}[Reading the numerical bound]
+Suppose \(r=100\), \(q=10\), \(b=1\), and \(\eps=1/10\). The divisible matrix has every entry a multiple of \(1024\), the approximation has half-integral entries, and the ordinary error has Frobenius norm at most \(1\). The target has Frobenius norm \(10\), so this is a ten-percent relative error.
+
+The theorem yields
+\[
+ R\ge
+ \frac{99}{11}
+ \left(10-\frac{\log(1+1/\sqrt{99})}{\log2}\right)
+ >88.
+\]
+For the last inequality, \(1+1/\sqrt{99}<1.11\), so its binary logarithm is less than \(2/9\): indeed \(1.11^9<4\). It follows that
+\(R>(99/11)(10-2/9)=88\).
+Since rank is an integer, \(R\ge89\). A matrix of rank fifty cannot satisfy these three simultaneous requirements, no matter how large the divisible error becomes at infinity.
+
+The bound is not meant to be sharp for every finite set of parameters. Its useful feature is its dependence on the ratios: it approaches the full target rank when the relative ordinary error tends to zero and the denominator allowance becomes negligible compared with the congruence precision. Both limits have visible roles in the proof.
+\end{example}
+
+\section{Why the denominator hypothesis matters}
+
+\begin{example}[A rank-one approximation with two errors]\label{exm:l04_denominators}
+Put \(M=2^q\) and consider
+\[
+ Z=\begin{pmatrix}1&M^{-1}\\M&1\end{pmatrix}
+   =\begin{pmatrix}1\\M\end{pmatrix}
+     \begin{pmatrix}1&M^{-1}\end{pmatrix},
+ \quad
+ G=\begin{pmatrix}0&0\\-M&0\end{pmatrix},
+ \quad
+ L=\begin{pmatrix}0&-M^{-1}\\0&0\end{pmatrix}.
+\]
+Then \(I_2=Z+G+L\), \(\rank Z=1\),
+\(G\in2^q\Mat_2(\Z)\), and \(\lVert L\rVert_F=2^{-q}\).
+The ordinary error tends to zero and the divisibility tends to infinity. Nevertheless the rank remains one.
+
+The denominator exponent is \(b=q\), so the precision gained at \(2\) is matched by the allowed denominator. In the matrix theorem the limiting lower bound is only \(r/2=1\), consistent with the example. It would be false to conclude that increasing \(q\) and decreasing the ordinary error alone force the full rank to survive.
+\end{example}
+
+The errors also cannot be merged into a single harmless term. The entry \(-M\) is very small in the \(2\)-adic absolute value but very large in the ordinary absolute value. The entry \(-M^{-1}\) has the opposite behavior. We must retain both estimates and account for denominators when relating them.
+
+It is also essential that all terms refer to one common target identity. Choosing a favorable minor of one matrix at the real place and a different minor of an unrelated matrix at the prime does not give the two bounds on the same number \(D\). In the proof of \cref{thm:l04_matrix}, the minor is chosen only after forming the single matrix \(B=I_r-L=Z+G\). Its nonvanishing, its ordinary bound, and its divisibility then concern that exact same determinant. The tensor theorem below provides a replacement for this common witness when a single determinant does not capture enough of the algebraic structure.
+
+\section{The tensor stability theorem}
+
+We now ask for the same persistence when there are several tensor factors and the ranks of their matrix flattenings do not retain enough structure. Place tensors at a fixed finite set \(S\subset\R^2\). These points specify which factors may be acted on together; they do not denote primes. Recall that \(D_I(d)\) shares one index \(j\in\{1,\ldots,d\}\) among the factors at the points of \(I\), and that \(\Delta(I)\) is half the perimeter of their convex hull. Write
+\[
+                       Y=\bigotimes_\nu D_{I_\nu}(d_\nu),
+ \qquad
+                       w(Y)=\sum_\nu\Delta(I_\nu)\log d_\nu.
+\]
+Every function \(\Phi\) satisfying the preceding lecture's compatible structural rules assigns this same explicit number \(w(Y)\) to \(Y\). For an arbitrary tensor define
+\[
+                           \mathcal P(T)=\sup_\Phi\Phi(T),
+\]
+where the supremum is over all those compatible systems of functions on tensors with complex coefficients, at all finite placements in the plane. A supremum means the least upper bound of their values on the particular tensor \(T\). Thus \(\mathcal P\) is defined from the family of functions; it is not an additional choice of one of them. Their existence was an imported theorem in \cref{chap:l03}. They need not agree on a general \(T\), and we impose no extra requirement on their behavior when all distances in the plane are rescaled.
+
+The Frobenius norm of a tensor means the Euclidean norm of all its coefficients in the specified bases. Let \(D_Y\) be the total number of coefficient positions, including zero entries. For instance, a \(2\)-by-\(2\) identity matrix has \(D_Y=4\), although only two entries are nonzero. Write \(\operatorname{diam}(S)\) for the largest distance between two points of \(S\). These geometric quantities depend on the chosen placement, whereas \(D_Y\) depends on the dimensions of the coefficient array.
+
+The next result bounds the loss \(w(Y)-\mathcal P(Z)\) under the same two kinds of error. Its two dimensionless parameters have separate jobs: \(\alpha\) comes from the ordinary error, and \(\beta\) comes from the permitted denominators. The inequality is useful when their sum is less than one. It is a theorem about the previously defined quantities, not their definition.
+
+\begin{deepinput}[The planar two-error estimate]\label{deep:l04_stability}
+Suppose
+\[
+ Y=Z+G+L,\qquad Z\in2^{-b}\Z,\quad G\in2^q\Z
+ \quad\hbox{entrywise},
+\]
+where \(b\ge0\) and \(q\ge1\) are integers. Set
+\[
+ \eps=\frac{\lVert L\rVert_F}{\lVert Y\rVert_F},
+ \qquad
+ \alpha=\frac{\log(1+3\eps)}{\log2},
+ \qquad \beta=\frac{b}{b+q}.
+\]
+If \(\alpha+\beta<1\), then
+\[
+ (1-\alpha-\beta)\bigl(w(Y)-\mathcal P(Z)\bigr)
+ \le
+ (\alpha+\beta)\operatorname{diam}(S)\log D_Y+\Delta(S)\log3.
+\]
+\end{deepinput}
+
+This is \cite[Theorem 1.1]{atg}, converted to natural logarithms. The factor \(\log2\) in the definition of \(\alpha\) must remain: it is a dimensionless correction proportion, not a structural value being rescaled.
+
+The theorem supplies more than applying the matrix estimate to every cut. The tensors \(U_d,Y_d\) in \cref{chap:l03} have the same cut ranks and different structural bounds. The tensor theorem controls the distinctions retained by \(\Phi\) even when all those matrix ranks agree. Its proof uses the existence and comparison constructions in \cite[Sections 5--8]{atg}; the determinant argument by itself does not establish it.
+
+\section{What tensor powers accomplish}
+
+Tensor powers repeat the same tensor, grouping all repeated factors at each point. The following consequence removes the fixed additive constant in the theorem.
+
+Here a lower limit \(\liminf a_n\ge a\) means that, for every \(\tau>0\), eventually \(a_n\ge a-\tau\). Also, \(u_n=o(n)\) means \(u_n/n\to0\). These notations express a bound per copy while allowing an error whose proportion tends to zero. No rate of convergence is asserted.
+
+\begin{corollary}[A lower bound per copy]\label{cor:l04_percopy}
+For the fixed tensor \(Y\), suppose that for every \(n\ge1\)
+\[
+                         Y^{\otimes n}=Z_n+G_n+L_n
+\]
+satisfies the entrywise conditions with integers \(b_n\ge0,q_n\ge1\). If
+\[
+              \frac{b_n}{q_n}\longrightarrow0,\qquad
+              \frac{\lVert L_n\rVert_F}{\lVert Y\rVert_F^n}
+                         \longrightarrow0,
+\]
+then
+\[
+                         \liminf_{n\to\infty}
+                         \frac{\mathcal P(Z_n)}n\ge w(Y).
+\]
+If \(Z_n\) is a sum of \(m_n\) restrictions of products of pairwise diagonals on \(S\), and \(\log m_n=o(n)\), the largest value of those products is at least \(nw(Y)-o(n)\).
+\end{corollary}
+
+\begin{proof}
+Use \(\mathcal P(Y^{\otimes n})=nw(Y)\),
+\(D_{Y^{\otimes n}}=D_Y^n\), and
+\(\lVert Y^{\otimes n}\rVert_F=\lVert Y\rVert_F^n\).
+The hypotheses imply \(\alpha_n,\beta_n\to0\). Divide the imported estimate by \(n\), obtaining
+\[
+ (1-\alpha_n-\beta_n)
+ \left(w(Y)-\frac{\mathcal P(Z_n)}n\right)
+ \le
+ (\alpha_n+\beta_n)\operatorname{diam}(S)\log D_Y+
+ \frac{\Delta(S)\log3}{n}.
+\]
+The right side tends to zero, proving the first assertion.
+
+Let \(c_n\) be the largest explicit value of the pairwise-diagonal products used to form \(Z_n\). The ordinary sum bound gives
+\(\mathcal P(Z_n)\le c_n+\Delta(S)\log m_n\), uniformly over the systems in the supremum. Combine this with the first conclusion.
+\end{proof}
+
+Notice that \(q_n\to\infty\) is not required: no denominator allowance, \(b_n=0\), and fixed positive congruence precision already satisfy \(b_n/q_n\to0\). The small-error assumption is relative to the norm of the target, which may itself grow exponentially.
+
+For the size-two diagonal on a unit triangle, \(w(Y)=\tfrac32\log2\). The corollary says that the largest pairwise-diagonal product in such an approximation must have weighted logarithmic dimension at least \(\tfrac32n\log2-o(n)\). This is an asymptotic obstruction to a specified family of constructions. It neither constructs an optimal finite representation nor says that its number of local arithmetic operations is this value.
+
+The restriction on \(m_n\) is essential. The tensor \(D_S(2)^{\otimes n}\) is a diagonal of size \(2^n\), and hence a sum of \(2^n\) simple tensors. Each simple tensor has structural value zero. There is no contradiction: the sum bound includes
+\(\Delta(S)\log(2^n)=n\Delta(S)\log2\), exactly the scale of the target. Exponentially many summands can consume the entire lower bound.
+
+\sourceboundary{The matrix argument is proved here and follows the identity-block proof in \cite[Theorem 2.1]{atg}. The planar comparison is imported from \cite[Theorem 1.1; Sections 5--8]{atg}. Its tensor-power consequence is \cite[Corollary 1.2]{atg}, with a complete derivation above. The example with \(b=q\) establishes the necessity of controlling denominators; it is not an approximation satisfying the corollary's hypotheses.}
+
+\section*{Exercises}
+
+\begin{exercise}\label{ex:l04_exact}
+In the exact identity \(I_r=Z+G\) with \(G\in2^q\Mat_r(\Z)\), prove that \(Z\) is integral and that \(\det Z\) is odd. Explain why this is stronger than \(R\ge qr/(q+b)\).
+\end{exercise}
+
+\begin{exercise}\label{ex:l04_minor}
+Let \(A=Z+G\) be a rational square matrix of size \(s\), with \(Z\in p^{-b}\Mat_s(\Z)\), \(G\in p^q\Mat_s(\Z)\), and \(\rank Z\le R\le s\). For a prime \(p\), prove that \(\det A\in p^{q(s-R)-bR}\Z\). If \(A\ne0\) has nonzero determinant and \(\lVert A\rVert_F\le B\sqrt s\), deduce
+\[
+                  R\ge\frac{s(q\log p-\log B)}{(q+b)\log p}.
+\]
+\end{exercise}
+
+\begin{exercise}\label{ex:l04_example}
+Verify every assertion of \cref{exm:l04_denominators}. Compute the entrywise maximum \(2\)-adic norms of \(G\) and \(L\), normalized by \(|2|_2=1/2\), and their Frobenius norms at the real place.
+\end{exercise}
+
+\begin{exercise}\label{ex:l04_distance}
+Prove that a matrix \(A\) of rank at most \(R\le r\) satisfies
+\(\lVert I_r-A\rVert_F\ge\sqrt{r-R}\). Find a matrix achieving equality.
+\end{exercise}
+
+\begin{exercise}\label{ex:l04_ranklimit}
+Apply \cref{thm:l04_matrix} to a sequence of identities of sizes \(r_n\), with errors \(\eps_n\to0\) and \(b_n/q_n\to0\). Prove that
+\(\liminf_n\rank(Z_n)/r_n\ge1\), without assuming \(q_n\to\infty\).
+\end{exercise}
+
+\begin{exercise}\label{ex:l04_many}
+Write \(D_S(2)^{\otimes n}\) explicitly as a sum of \(2^n\) simple tensors by using binary strings as indices. Verify that the logarithmic summand penalty in the structural sum bound is its exact structural value. Explain why a polynomial number \(m_n\le n^{100}\) behaves differently.
+\end{exercise}

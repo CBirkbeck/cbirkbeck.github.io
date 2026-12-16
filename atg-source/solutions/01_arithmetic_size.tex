@@ -1,0 +1,19 @@
+\section{Arithmetic size and the product formula}
+\begin{solution}[Exercise~\ref{ex:l01_norms}]
+The valuations are $v_2(3/50)=-1$, $v_5(3/50)=-2$, and $v_3(3/50)=1$. Hence the finite terms are $\log2$, $2\log5$, and $-\log3$. The real term is $\log3-\log50$, and the sum is zero. The height is $\log50$, because the reduced denominator is $50$ and exceeds the numerator $3$. Height measures numerator and denominator simultaneously, whereas the real absolute value measures their ratio.
+\end{solution}
+\begin{solution}[Exercise~\ref{ex:l01_height}]
+Multiplication by $30$ gives the primitive integer vector $(20,25,21)$, so the height is $\log25$. Scaling any vector by $10$ adds $\log|10|_v$ to its local log norm. These increments are $\log10$ at infinity, $-\log2$ at $2$, and $-\log5$ at $5$, with total zero.
+\end{solution}
+\begin{solution}[Exercise~\ref{ex:l01_min}]
+At infinity the contribution is $\log\min(a,b)$. Since the integers are coprime, at a prime dividing $a$ the minimum is $-v_p(a)\log p$, and similarly for $b$. Thus the finite contribution is $-\log a-\log b$. The total is $-\log\max(a,b)$, which is negative unless $a=b=1$ (excluded). Local minima have selected different global objects.
+\end{solution}
+\begin{solution}[Exercise~\ref{ex:l01_hadamard}]
+A rank-at-most-one matrix over $\F_{101}$ has a rank-at-most-one lift over $\Z$: write it as a column times a row, lift their entries to integers, and take their product. The difference from $M$ is divisible by $101$. Formula~\eqref{eq:local-determinant-loss} gives $101^2\mid\det M$. Each real column has length at most $10\sqrt3$, so $|\det M|\le(10\sqrt3)^3=3000\sqrt3<101^2$. Therefore the determinant is zero. Many small integer matrices, including $I_3$, have nonzero determinant; the congruence information is essential.
+\end{solution}
+\begin{solution}[Exercise~\ref{ex:l01_heightpowers}]
+Write $x=a/b$ in lowest terms. For $n\ge0$, $a^n$ and $b^n$ remain coprime, and their maximum is $\max(|a|,b)^n$. Inversion exchanges numerator and denominator, giving negative $n$. For products, multiply reduced representatives: before cancellation the numerator and denominator have maximum at most $\max(|a|,b)\max(|c|,d)$. Cancellation only decreases it. For example $x=2$ and $y=1/2$ give $h(xy)=0<2\log2$.
+\end{solution}
+\begin{solution}[Exercise~\ref{ex:l01_rankcounter}]
+The norms of the residuals are $1/2$ at $2$, $1/3$ at $3$, $3$ at infinity, and $1$ elsewhere. Their product is $1/2$. The correction has rank one at $2$ and $3$ and rank zero at infinity. Nevertheless the displayed decompositions plainly exist. A determinant comparison counts how many directions are small and also controls the remaining directions. The tensor comparison likewise has quantitative complexity and height hypotheses; it is not a rule forbidding every negative residual norm sum.
+\end{solution}

@@ -1,0 +1,352 @@
+\chapter{The arithmetic behind \texorpdfstring{$abc$}{abc}}\label{chap:abc-arithmetic}
+
+This lecture identifies the arithmetic quantity that the tensor argument must detect. We first prove the polynomial analogue of \(abc\), where an ordinary derivative supplies exactly the required cancellation. We then construct the integer Taylor matrices used in the preprint. The divisibility and size calculations are accessible with undergraduate algebra. Relating the different matrices is the additional task of the next lecture.
+
+\learningaims{Understand the quantifiers in \(abc\); prove Mason--Stothers in characteristic zero; calculate the prime-power saving in a Taylor matrix; distinguish a collection of small local norms from a product formula for one number.}
+
+\section{Radicals, height, and the quantifiers}
+
+For a positive integer \(n=\prod_\ell\ell^{e_\ell}\), define
+\[
+ \rad(n)=\prod_{e_\ell>0}\ell,\qquad \rad(1)=1.
+\]
+The radical remembers the prime divisors and forgets their multiplicities. Throughout this lecture \(\ell\) denotes a prime dividing an integer under study; \(p\) will later denote an independently chosen prime used for a polynomial certificate. All logarithms are natural.
+
+A positive triple \(a+b=c\) is \emph{primitive} if \(\gcd(a,b,c)=1\). In this situation the three entries are pairwise coprime: a prime dividing any two divides their sum or difference and therefore all three. Write
+\[
+ H=\log c,\qquad R=\log\rad(abc).
+\]
+Here \(H\) is an ordinary arithmetic size, not the geometric tensor functional \(\Phi\).
+
+\begin{definition}[The classical \(abc\) assertion]\label{def:abc-statement}
+For every real \(\eps>0\), there exists a constant \(K_\eps>0\) such that every primitive positive triple \(a+b=c\) satisfies
+\[
+ c\le K_\eps\rad(abc)^{1+\eps}.
+\]
+The constant may depend on \(\eps\), but must be independent of the triple.
+\end{definition}
+
+The order of the quantifiers is essential. A constant chosen separately for each triple would give no restriction. Primitivity is also essential: the triples \(2^m+2^m=2^{m+1}\) have radical \(2\), although their largest entry tends to infinity.
+
+\begin{example}
+Both \(2+3=5\) and \(3+125=128\) have \(\rad(abc)=30\). For the second triple,
+\[
+ \frac{H}{R}=\frac{\log128}{\log30}\simeq1.427.
+\]
+Thus a proposed inequality \(c\le\rad(abc)\) already fails. The conjecture permits examples of this kind; for each fixed positive tolerance it restricts their size and number.
+\end{example}
+
+\begin{proposition}[An equivalent finiteness formulation]\label{prop:abc-finite-exceptions}
+Definition~\ref{def:abc-statement} is equivalent to the following assertion: for every \(0<\eta<1\), only finitely many primitive positive triples satisfy
+\[
+ R\le(1-\eta)H.
+\]
+\end{proposition}
+\begin{proof}
+Assume \(abc\), and apply it with
+\(\eps'=\eta/(2(1-\eta))\). For a triple in the displayed set,
+\[
+ H\le(1+\eps')R+\log K_{\eps'}
+ \le(1-\eta/2)H+\log K_{\eps'}.
+\]
+Consequently \(H\le2\log K_{\eps'}/\eta\). A bounded positive integer \(c\) has only finitely many decompositions \(a+b=c\).
+
+Conversely, given \(\eps>0\), put \(\eta=\eps/(1+\eps)\). Outside the finite exceptional set, \(H<(1+\eps)R\). Choose \(K_\eps\) to be the maximum of \(1\) and the finitely many ratios \(c/\rad(abc)^{1+\eps}\) in that set.
+\end{proof}
+
+An infinite set of exceptional triples therefore has unbounded heights. Given any prescribed length \(M\), first-height threshold \(H_{\min}\), and ratio \(\Lambda>1\), one can successively choose
+\[
+ H_1\ge H_{\min},\qquad H_{i+1}\ge\Lambda H_i.
+\]
+This elementary selection is how failure of \(abc\) produces the input to the finite obstruction in the next lecture.
+
+The finiteness formulation also explains what the assertion says about a fixed set of allowed primes. If every prime dividing \(abc\) belongs to a finite set \(S\), then \(\rad(abc)\le\prod_{\ell\in S}\ell\). Applying \(abc\) with, say, \(\eps=1\) bounds \(c\) by \(K_1(\prod_{\ell\in S}\ell)^2\). Hence there are finitely many primitive triples made from those primes. The example with radical \(30\) asks how large such triples can be for \(S=\{2,3,5\}\).
+
+Notice the distinction between controlling the set of primes and controlling its product. The radical can grow while still being much smaller than a power of \(c\). The exceptional condition \(R\le(1-\eta)H\) is designed for exactly this situation: it compares two logarithmic sizes instead of requiring a fixed set \(S\). The constant \(\eta\) is held fixed while the height grows.
+
+\section{A complete polynomial model}
+
+Let \(k\) be a field of characteristic zero. For a nonzero polynomial \(F\in k[t]\), its radical is the product of its distinct monic irreducible factors. After passing to an algebraic closure, \(\deg\rad(F)\) counts its distinct roots.
+
+\begin{theorem}[Mason--Stothers]\label{thm:mason-course}
+Suppose \(f,g,h\in k[t]\) are nonzero, \(f+g=h\), \(\gcd(f,g)=1\), and at least one is nonconstant. Then
+\[
+ \max(\deg f,\deg g,\deg h)\le\deg\rad(fgh)-1.
+\]
+\end{theorem}
+\begin{proof}
+We may extend \(k\) to its algebraic closure without changing degrees or coprimality. Consider
+\[
+ W=f'g-fg'.
+\]
+This polynomial is nonzero. Indeed, if \(W=0\), coprimality gives \(f\mid f'\). A nonconstant polynomial cannot divide its derivative in characteristic zero, so \(f\) is constant. The equation \(fg'=0\) then makes \(g\), and hence \(h\), constant, a contradiction.
+
+The three polynomials are pairwise coprime. Let \(\alpha\) be a root of multiplicity \(m\) of their product. It belongs to exactly one factor. If it belongs to \(f\), both terms defining \(W\) are divisible by \((t-\alpha)^{m-1}\); the same argument applies to \(g\). If it belongs to \(h\), use
+\[
+ W=h'g-hg'.
+\]
+Thus every root contributes at least its multiplicity minus one to the order of vanishing of \(W\). If \(r=\deg\rad(fgh)\), then
+\[
+ \deg f+\deg g+\deg h-r\le\deg W
+ \le\deg f+\deg g-1.
+\]
+Cancelling gives \(\deg h\le r-1\). Finally,
+\[
+ W=f'h-fh'=h'g-hg'
+\]
+provides degree bounds using the other two pairs, giving the same inequality for \(g\) and \(f\).
+\end{proof}
+
+\begin{example}
+Take \(f=t^n\), \(g=1-t^n\), and \(h=1\), with \(n\ge1\). The product has the root \(0\) and the \(n\) distinct roots of \(1-t^n\), so \(r=n+1\). The inequality is an equality.
+\end{example}
+
+The derivative explains the missing first occurrence of each root: differentiating \((t-\alpha)^m\) leaves \(m-1\) copies. The nonzero polynomial \(W\) simultaneously has these divisibilities and a controlled degree. This simultaneity is the useful feature to seek over the integers.
+
+There is no corresponding ordinary derivative on \(\Z\). Any additive map \(D:\Z\to M\) satisfying the Leibniz rule has \(D(1)=D(1)+D(1)\), hence \(D(1)=0\), and additivity gives \(D(n)=0\). Arithmetic replacements must therefore carry additional structure. The Witt polynomials studied earlier are one such structure; they do not turn \(\Z\) into a polynomial ring with a nonzero usual derivation.
+
+One can see the change in algebra already in the integer-valued function
+\[
+ \delta_p(n)=\frac{n-n^p}{p}.
+\]
+Fermat's congruence makes this an integer. Expanding a binomial gives
+\[
+ \delta_p(x+y)=\delta_p(x)+\delta_p(y)
+       -\sum_{i=1}^{p-1}\frac{\binom pi}{p}x^iy^{p-i}.
+\]
+The coefficients in the correction are integers, since \(p\) divides \(\binom pi\) for \(0<i<p\). Similarly, substitute \(x=x^p+p\delta_p(x)\) and \(y=y^p+p\delta_p(y)\) into their product to obtain
+\[
+ \delta_p(xy)=x^p\delta_p(y)+y^p\delta_p(x)
+                         +p\delta_p(x)\delta_p(y).
+\]
+For \(p=2\), \(\delta_2(1)=0\) but \(\delta_2(2)=-1\), so additivity already fails on \(1+1\). These are related to the correction polynomials in Witt addition. They explain why an arithmetic substitute for differentiation has extra terms to control. They do not supply a nonzero integer Wronskian with all three desired divisibilities; the simultaneous polynomial construction remains necessary.
+
+\section{The desired cancellation, and its limitation}
+
+For a nonzero rational number \(u\), put
+\[
+ |u|_\ell=\ell^{-\ord_\ell(u)},\qquad |u|_\infty=|u|.
+\]
+Unique factorization gives the product formula
+\[
+ \log|u|_\infty+\sum_\ell\log|u|_\ell=0.
+\]
+For an integer, divisibility increases its size at infinity and decreases its size at the corresponding finite primes.
+
+\begin{example}[A hypothetical scalar construction]\label{exm:abc-scalar-model}
+Assume \(a\le b\), and imagine that, for an even integer \(T\), one could produce \(N\ne0\) satisfying
+\[
+ \frac{\log|N|}{T}\le\frac{H+\log a}{2}+C_0,\qquad
+ \prod_{x\in\{a,b,c\}}\left(\frac{x}{\rad(x)}\right)^{T/2}\mid N,
+\]
+where \(C_0\) is absolute. The second condition and pairwise coprimality would give
+\[
+ \frac{\log|N|}{T}\ge
+ \frac{\log a+\log b+\log c-R}{2}.
+\]
+The terms \(\log a\) cancel, leaving \(R\ge\log b-2C_0\). Since \(b\ge c/2\), this would imply
+\[
+ c\le2e^{2C_0}\rad(abc).
+\]
+This is a model of the cancellation, not an available construction.
+\end{example}
+
+In fact the last conclusion is too strong for all triples. Set \(m=2^j\), \(j\ge1\), and use
+\[
+ 1+(3^m-1)=3^m.
+\]
+Repeated squaring gives \(\ord_2(3^{2^j}-1)=j+2\): the initial valuation is \(3\), and each subsequent factor \(3^{2^j}+1\) has valuation \(1\). Therefore
+\[
+ \rad\bigl(3^m(3^m-1)\bigr)
+ \le\frac{3(3^m-1)}{2^{j+1}},
+ \qquad
+ \frac{3^m}{\rad(3^m(3^m-1))}>\frac{2^{j+1}}3.
+\]
+No absolute multiplier works at exponent one. The actual proof allows small errors proportional to \(H\), fixes a positive \(\eta\), and excludes a sufficiently long separated list of violations. It does not exclude every small exceptional triple.
+
+The preprint realizes the scalar model's estimates on \emph{different matrices}. For a matrix \(S\), let \(\lVert S\rVert_v\) be its largest entry norm. At each place one chooses the most useful matrix. The resulting sum can be negative without violating any product formula.
+
+\begin{example}\label{exm:local-minimum-compatible}
+For \(M>1\), take \(S_1=(1,0)^{\mathsf t}\) and \(S_2=(0,M)^{\mathsf t}\). Each matrix has rank one and its own sum of logarithmic norms is zero. However,
+\[
+ \sum_v\min\{\log\lVert S_1\rVert_v,\log\lVert S_2\rVert_v\}
+ =-\log M.
+\]
+At infinity choose \(S_1\), and at each prime dividing \(M\) choose \(S_2\). No single nonzero entry is being followed through all the places.
+\end{example}
+
+For any nonzero integer matrix \(S\), there is a useful exact description of its own global size. Let \(g\) be the positive gcd of its entries. At a finite prime,
+\[
+ \log\lVert S\rVert_\ell=-\ord_\ell(g)\log\ell,
+ \qquad
+ \sum_v\log\lVert S\rVert_v
+       =\log\frac{\max_{i,j}|S_{ij}|}{g}\ge0.
+\]
+The first equality holds because the largest absolute value corresponds to the smallest valuation of an entry. The second follows by summing the prime factorization of \(g\). Thus each matrix individually obeys an elementary nonnegativity inequality. A minimum taken across different matrices at different places need not obey it.
+
+This is the exact logical gap that the tensor comparison will address. It must use a relationship among the matrices that is stronger than their having the same dimensions or full rank. The common polynomial matrix on all the prescribed jets is that additional relationship.
+
+\section{Taylor coefficients retain prime powers}
+
+For \(f\) variables, a multi-index is \(I=(i_1,\ldots,i_f)\in\N^f\); write \(t^I=\prod t_\nu^{i_\nu}\) and \(|I|=\sum i_\nu\). The notation \([u^J]F\) means the coefficient of \(u^J\) in a polynomial \(F\).
+
+\begin{lemma}[Undifferentiated factors]\label{lem:abc-taylor-divisibility}
+Let \(g_e\in\Z[t_1,\ldots,t_f]\), \(b_e\ge0\), and
+\(h=\prod_e g_e^{b_e}\). Fix \(z\in\Z^f\) with every \(g_e(z)\ne0\). Every Taylor coefficient
+\[
+ [u^J]\bigl(h(z+u)(z+u)^I\bigr),\qquad |J|\le J_0,
+\]
+is divisible by
+\[
+ \prod_e g_e(z)^{\max(b_e-J_0,0)}.
+\]
+\end{lemma}
+\begin{proof}
+Expand the product one factor at a time, treating the \(b_e\) copies of \(g_e\) separately. A copy contributing a nonconstant term uses at least one unit of total \(u\)-degree. In a contribution to a coefficient of degree at most \(J_0\), at most \(J_0\) copies can do so. For each \(e\), at least \(\max(b_e-J_0,0)\) copies therefore contribute the constant \(g_e(z)\). Every summand has the asserted divisor, so their sum does too. This argument does not require the integers \(g_e(z)\) to be coprime.
+\end{proof}
+
+Choose \(L\ge J_0\) and form the integer matrix
+\[
+ S[I,J]=[u^J]\bigl(h(z+u)(z+u)^I\bigr),
+ \quad |I|\le L,\quad |J|\le J_0.
+\]
+It has \(d=\binom{J_0+f}{f}\) columns and rank \(d\) over \(\Q\). To prove this, work in the finite-dimensional algebra
+\(\Q[u]/(u^J:|J|>J_0)\). The translates \((z+u)^I\), \(|I|\le J_0\), form a basis because translation is invertible. Multiplication by \(h(z+u)\) is invertible because its constant term \(h(z)\) is nonzero. Indeed its inverse is a finite geometric series after factoring out that constant. Hence the rows span the full Taylor coefficient space.
+
+\begin{example}\label{exm:abc-taylor-matrix}
+With one variable, \(h(t)=t^3\), \(z=2\), and \(L=J_0=1\),
+\[
+ S=\begin{pmatrix}
+ [u^0](2+u)^3&[u^1](2+u)^3\\
+ [u^0](2+u)^4&[u^1](2+u)^4
+ \end{pmatrix}
+ =\begin{pmatrix}8&12\\16&32\end{pmatrix}.
+\]
+Its determinant is \(64\), and the gcd of its entries is \(4=2^{3-1}\). Full rank and a substantial common divisor coexist.
+\end{example}
+
+Taylor coefficients are preferable here to ordinary derivative values divided afterward by factorials. The coefficient \([u^J]F(z+u)\) is integral from its definition, including at primes dividing \(J!\). Over \(\Q\) it equals \(\partial^JF(z)/J!\), but no division in a residue field is needed to construct it. The same array can therefore be reduced at every prime.
+
+The inverse used in the rank proof is also explicit. In the truncated algebra write \(h(z+u)=h(z)(1+q(u))\), where \(q\) has zero constant term. Since \(q^{J_0+1}=0\), its inverse is
+\[
+ h(z)^{-1}\bigl(1-q+q^2-\cdots+(-q)^{J_0}\bigr).
+\]
+This is a rational inverse, not necessarily an integral inverse at a prime dividing \(h(z)\). That distinction is exactly compatible with a full-rank matrix whose entries are highly divisible at such a prime. At an auxiliary prime avoiding \(h(z)\), the same proof works over the residue field.
+
+\section{The three matrices attached to a triple}
+
+Here are the actual formulas from \cite[Section~4, Integral probes and the balance of norms]{abc}. Fix \(0<\eta<1\), put \(\epsilon=\eta/1000\), and choose \(E=\lceil3/\epsilon\rceil\). Factor each \(A_\ell\in\{a,b,c\}\) as
+\[
+ A_\ell=\prod_{e=1}^E G_{\ell e}^{\,e},
+ \qquad
+ R\le\sum_{\ell,e}\log G_{\ell e}\le R+3H/E.
+\]
+To construct these factors, write each prime exponent as \(qE+r\), \(0\le r<E\), place its \(q\)-th power in \(G_{\ell E}\), and, when \(r>0\), one copy in \(G_{\ell r}\). The excess contribution beyond one copy of the prime is at most its original exponent divided by \(E\), proving the upper bound.
+
+Choose a large integer \(k\), and write every \(G_{\ell e}\) in base \(B=\lceil e^{H/k}\rceil\). Collect the base and digits in \(z\). Each coordinate is at most \(2e^{H/k}\). On a collection with fixed digit counts, the same polynomials
+\[
+ g_{\ell e}(t)=\sum_{j=0}^{n_{\ell e}-1}t_{\ell e j}t_B^j,\qquad
+ a_\ell(t)=\prod_e g_{\ell e}(t)^e
+\]
+recover all the entries. If \(U_0=E(E+1)/2\), their degrees satisfy
+\[
+ k_\ell:=\deg a_\ell\le k\frac{\log A_\ell}{H}+U_0,\qquad
+ k_*:=\max_\ell k_\ell\le k+U_0.
+\]
+The inequality follows from \(n_{\ell e}\le1+\log G_{\ell e}/\log B\). In particular, a small \(a\) has a smaller degree cost.
+
+The two encoding choices solve different problems. The fixed bound \(E\) prevents the list of factor types from growing with the largest prime exponent. The growing base \(B\) prevents the number of digits from growing with \(H\). The result is a bounded number of integer coordinates, each with logarithmic size about \(H/k\). Making \(k\) large makes each coordinate cheap to use in the subsequent rational interpolation, although the permitted number of coordinates grows with \(k\).
+
+The digit polynomials have another useful property. Over any field, \(g_{\ell e}\) is monic linear in its own units-digit variable \(t_{\ell e0}\), which does not occur in any other \(g\). Quotienting the polynomial ring by \(g_{\ell e}\) simply substitutes a polynomial for this variable and leaves a polynomial ring in the remaining variables. The quotient is a domain, so \(g_{\ell e}\) is prime. Two different such factors cannot be associates, because one depends on its own units-digit variable and the other does not. Their formal polynomial divisibilities can therefore be combined even when some integer values \(G_{\ell e}\) share prime factors.
+
+The polynomials \(a_1,a_2,a_3\) need not satisfy \(a_1+a_2=a_3\) identically. They satisfy it only at the encoded triples \(z_i\). This distinction is why the later construction expands in the discrepancy \(a_1+a_2-a_3\) and works on formal jets at those centers. Replacing an identity at selected integer points by a global polynomial identity would introduce a false hypothesis.
+
+The simultaneous Witt construction, imported in the next lecture, supplies a small fixed \(\rho>0\). For sufficiently large allowed \(T\), put
+\[
+ \begin{split}
+ J_0&=\lfloor\rho T\rfloor,\\
+ b_e&=\left\lfloor T\max\left(0,\frac{e-1}{2}-2\epsilon e\right)\right\rfloor,
+ \qquad b'_e=\max(0,b_e-2J_0),\\
+ h_\ell(t)&=\prod_e g_{\ell e}(t)^{b'_e}.
+ \end{split}
+\]
+Use \(\mu_1=k_*-(k_*-k_1)(1/2-\epsilon)\) and \(\mu_2=\mu_3=k_*\), and set
+\[
+ L_\ell=\lceil\mu_\ell T\rceil+T-\deg h_\ell.
+\]
+The three probes have a common column set \(|J|\le J_0\), disjoint row blocks, and entries
+\[
+ S_{i,\ell}[(\ell,I),J]
+ =[u^J]\bigl(h_\ell(z_i+u)(z_i+u)^I\bigr),
+ \qquad |I|\le L_\ell;
+\]
+entries outside block \(\ell\) are zero. The preceding rank proof applies.
+
+The lemma leaves exponents
+\[
+ v_e=\max(0,b'_e-J_0),\qquad
+ \frac{v_e}{T}\ge\frac{e-1}{2}-3\epsilon e
+\]
+when \(3\rho+1/T\le\epsilon\). Thus the sum of finite-place savings is at least
+\[
+ -\frac1T\sum_{\ell'\ {\rm prime}}\min_\ell
+       \log\lVert S_{i,\ell}\rVert_{\ell'}
+ \ge\frac{\log a+\log b+\log c-R}{2}-10\epsilon H.
+\]
+The prime sets for \(a,b,c\) are disjoint, so their contributions add.
+
+At infinity the sum of absolute coefficients of \(h_\ell t^I\) is at most
+\((k+1)^{U_0T}\). Substituting \(t=z_i+u\) multiplies this bound by at most
+\((3e^{H/k})^{\deg(h_\ell t^I)}\). The choice of \(\mu_1\) therefore gives, after choosing \(k\) and the initial height large enough,
+\[
+ \frac1T\log\lVert S_{i,1}\rVert_\infty
+ \le\frac{H+\log a}{2}+3\epsilon H,
+ \qquad
+ \frac1T\log\max_\ell\lVert S_{i,\ell}\rVert_\infty\le3H.
+\]
+Subtracting the finite-place saving cancels \(\log a/2\) exactly:
+\[
+ \frac1T\sum_v\min_\ell\log\lVert S_{i,\ell}\rVert_v
+ \le\frac{R-H}{2}+13\epsilon H+\frac{\log2}{2}
+ \le-\frac{\eta H}{4}
+\]
+for exceptional triples of sufficiently large height. This is the required negative local sum. Example~\ref{exm:local-minimum-compatible} explains why it is not yet a contradiction.
+
+The three probe matrices are already two-factor tensors. Different matrices provide the favourable estimate at different primes. What is still missing is a relation strong enough to compare those estimates on one constructed object. The next lecture supplies a polynomial matrix satisfying simultaneous identities and uses those identities to build and test a larger tensor. The force of the argument comes from those identities and their quantitative bounds.
+
+\begin{example}[The arithmetic budget for \(3+125=128\)]
+If \(E\ge7\), the nontrivial grouped factors can be chosen as \(G_{1,1}=3\), \(G_{2,3}=5\), and \(G_{3,7}=2\). Their logarithms sum to \(R=\log30\), with no grouping loss. The total excess multiplicity is
+\[
+ \sum_{\ell,e}(e-1)\log G_{\ell e}
+ =2\log5+6\log2=\log1600.
+\]
+The scalar model's archimedean allowance per unit of \(T\) would be \(\frac12\log384\), whereas its finite saving would be \(\frac12\log1600\). Their difference is \(\frac12\log(30/125)<0\). This calculation exhibits the intended cancellation numerically. It does not construct the hypothetical integer \(N\), nor does it put this small triple beyond the height threshold for the actual finite-list argument.
+\end{example}
+
+\sourceboundary{The Wronskian proof and Taylor divisibility and rank arguments above are complete. The probe formulas and estimates follow \cite[Introduction and Section~4]{abc}. The simultaneous Witt vanishing theorem that justifies the degree allocations, and the ATG obstruction that relates the probes, remain deep inputs. A certificate prime \(p\) is chosen after the integer data; it can avoid every prime dividing the finitely many relevant nonzero entries and determinants. It is distinct in role from the primes \(\ell\mid abc\) whose valuations supply the saving.}
+
+\section*{Exercises}
+
+\begin{exercise}\label{ex:abc-quantifiers}
+Fix \(\eps>0\). Assuming \(abc\) for the exponent \(1+\eps/2\), give an explicit bound in terms of \(K_{\eps/2}\) for the heights of triples satisfying \(c\ge\rad(abc)^{1+\eps}\). Explain why a bound on the \emph{number} of occupied height intervals need not locate the last occupied interval.
+\end{exercise}
+
+\begin{exercise}\label{ex:abc-mason-charp}
+In characteristic \(p>0\), consider \(f=t^{p^r}\), \(g=1-t^{p^r}\), \(h=1\). Calculate the radical degree and the Wronskian, and identify precisely the failed step of Theorem~\ref{thm:mason-course}.
+\end{exercise}
+
+\begin{exercise}\label{ex:abc-exponent-one}
+Prove by induction that \(\ord_2(3^{2^j}-1)=j+2\) for \(j\ge1\), and finish the proof that no fixed \(K\) satisfies \(c\le K\rad(abc)\) for all primitive positive triples.
+\end{exercise}
+
+\begin{exercise}\label{ex:abc-taylor-general}
+For one variable, \(h(t)=t^b\), \(z=q\ne0\), and \(L=J_0=J\), show that the Taylor matrix has determinant \(q^{b(J+1)}\). Show directly that every entry is divisible by \(q^{\max(b-J,0)}\).
+\end{exercise}
+
+\begin{exercise}\label{ex:abc-factorization}
+Apply the grouped-exponent construction with \(E=3\) to \(x=2^8 3^4 5\). Compute \(G_1,G_2,G_3\), \(\sum_e\log G_e\), and \(\sum_e(e-1)\log G_e\). Compare the last sum with \(\log x-\log\rad(x)\).
+\end{exercise}
+
+\begin{exercise}\label{ex:abc-three-probes}
+Let \(S_1=(1,0,0)^{\mathsf t}\), \(S_2=(0,M,0)^{\mathsf t}\), and \(S_3=(0,0,1)^{\mathsf t}\), where \(M>1\). Compute the sum of local minimum log norms. For \(p\nmid M\), find a constant row \(G\) over \(\F_p\) with \(GS_1=GS_2=GS_3=1\). Explain why one label cannot supply the obstruction needed for \(abc\).
+\end{exercise}

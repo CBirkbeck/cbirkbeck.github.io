@@ -1,0 +1,93 @@
+\section{Spectral assignments and tensor operations}
+
+\begin{solution}[Exercise~\ref{ex:l15_diagonals}]
+At each of the three factors, concatenate the basis \(e_1,e_2\) of the first summand with the basis \(f_1,f_2,f_3\) of the second, and send them respectively to \(g_1,g_2,g_3,g_4,g_5\). The direct-sum tensor becomes
+\(\sum_{a=1}^5g_a\otimes g_a\otimes g_a=D_3(5)\).
+These are invertible separate identifications, proving mutual restriction.
+
+For the product, each factor has basis \(e_i\otimes f_j\), with
+\(1\le i\le2\), \(1\le j\le3\). Send this basis vector to
+\(g_{3(i-1)+j}\) at every factor. The six product summands become the six diagonal summands of \(D_3(6)\).
+
+To restrict \(D_3(3)\) to \(D_3(2)\), at every factor send the first two basis vectors to themselves and the third to zero. Across the cut \(1\mid23\), \(D_3(3)\) has matrix rank three, while \(D_3(2)\) has rank two. Since a restriction cannot increase this rank, the reverse direction is impossible.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l15_cuts}]
+The ranks are
+\[
+ \begin{array}{c|rrrr}
+ \text{cut}&A&B&A\oplus B&A\otimes B\\ \hline
+ 12\mid34&1&4&5&4\\
+ 13\mid24&6&1&7&6\\
+ 14\mid23&6&4&10&24
+ \end{array}
+\]
+For \(A\), its two independent indices are shared by the pairs
+\(\{1,2\}\) and \(\{3,4\}\), of dimensions two and three. Across
+\(12\mid34\), its coefficient matrix is an outer product of two nonzero vectors, so has rank one. Across \(13\mid24\), the row and column labels are both \((i,j)\), and the matrix is \(I_6\). Across \(14\mid23\), they are again the same pair \((i,j)\), up to a change of ordering, so the rank is six.
+
+For \(B\), the independent indices are shared by \(\{1,3\}\) and
+\(\{2,4\}\), both of dimension two. Across \(13\mid24\), the two shared pairs stay on their respective sides, so the matrix is an outer product and has rank one. Across either other cut, both indices cross and the row and column pairs match. The resulting matrix is \(I_4\), possibly after permuting columns, so its rank is four.
+
+Direct-sum ranks add, and grouped-product ranks multiply, by Proposition~\ref{prop:l15_flattening}. This proves the last two columns. No claim about additivity of ordinary tensor rank was used.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l15_averages}]
+The two shared indices give
+\[
+ (\varphi(U),\psi(U))=(1,2),\qquad
+ (\varphi(V),\psi(V))=(2,1).
+\]
+The first cut keeps the two endpoints of \(U\) together but separates those of \(V\); the second cut reverses those roles.
+
+Let \(a=(\varphi+\psi)/2\). Then \(a(U)=a(V)=3/2\), whereas
+\[
+ a(U\otimes V)=\tfrac12(1\cdot2+2\cdot1)=2\ne\tfrac94.
+\]
+Thus multiplicativity fails. Normalization, monotonicity, and direct-sum additivity still hold because they are preserved by taking this arithmetic average.
+
+Let \(b=\sqrt{\varphi\psi}\). Then \(b(U)=b(V)=\sqrt2\), while
+\[
+ b(U\oplus V)=\sqrt{(1+2)(2+1)}=3\ne2\sqrt2.
+\]
+This assignment is normalized and monotone, and it is multiplicative because
+\[
+ \sqrt{\varphi(T\otimes Z)\psi(T\otimes Z)}
+ =\sqrt{\varphi(T)\psi(T)}\sqrt{\varphi(Z)\psi(Z)}.
+\]
+Neither average is therefore a spectral point in general, even though both are built from spectral points.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l15_pointwise}]
+For a fixed \(j\), every \(n\ge j\) has \(x_j^{(n)}=1\). Thus the pointwise limit is \(x=(1,1,\ldots)\). Its distance from \(x^{(n)}\) in the first metric is
+\[
+ d(x^{(n)},x)=\sum_{j=n+1}^{\infty}2^{-j}=2^{-n},
+\]
+which tends to zero. In the supremum metric the distance is always one, because there is always a coordinate \(j>n\) at which the values differ by one.
+
+A fixed spectral product identity uses only the three coordinates corresponding to \(T,Z,T\otimes Z\). Convergence at those three coordinates and continuity of multiplication of real numbers pass
+\(\varphi_n(T\otimes Z)=\varphi_n(T)\varphi_n(Z)\)
+to the limit. Uniform control over the remaining tensor classes is unnecessary for this identity.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l15_closedness}]
+For a finite list, let \(N\) be the largest denominator index that appears. The choice \(x=1/(N+1)\) is positive and at most \(1/n\) for every listed \(n\). Yet the entire list implies \(x\le1/n\) for arbitrarily large \(n\), hence \(x\le0\), contradicting \(x>0\).
+
+The condition \(x>0\) is not closed: positive numbers can tend to zero. Replacing it by \(x\ge0\) makes every condition closed, and the full intersection is precisely \(\{0\}\), in agreement with the finite-feasibility principle.
+
+On \(\R\), each finite list of conditions \(x\ge n\) is satisfied by its largest listed integer. All these conditions are closed, but no real number is at least every positive integer. The candidates no longer lie in a fixed closed bounded interval, and a sequence of finite solutions can escape to infinity rather than have a convergent subsequence. This is why the uniform coordinate bounds in \(\mathcal B\) matter.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l15_incomparable}]
+Apply the flattening \(13\mid24\) to a proposed restriction of powers of \(A\) from \(k_n\) copies of powers of \(B\). The ranks in Exercise~\ref{ex:l15_cuts} and the product and direct-sum rules give
+\[
+ 6^n\le k_n\cdot1^n=k_n.
+\]
+Consequently \(\log k_n/n\ge\log6\), so these multiplicities cannot be subexponential. Hence \mbox{\(A\not\preceq_{\mathrm{as}}B\)}.
+
+For the reverse direction, use the cut \(12\mid34\). A restriction of \(B^{\otimes n}\) from \(k'_n\) copies of \(A^{\otimes n}\) requires
+\[
+ 4^n\le k'_n\cdot1^n=k'_n.
+\]
+Thus \(B\not\preceq_{\mathrm{as}}A\) as well. These obstructions use only the rank inequality for matrices \(CMD^{\mathsf T}\). That inequality holds for all rational matrices \(C,D\), independently of their entry sizes or denominators. Choosing larger coefficients cannot change either conclusion.
+\end{solution}

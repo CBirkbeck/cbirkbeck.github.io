@@ -1,0 +1,24 @@
+\section{Witt vectors, carries, and arithmetic jets}
+\begin{solution}[Exercise~\ref{ex:l06_binary}]
+In characteristic two, the product formula gives $(1,1)^2=(1,1+1)=(1,0)$, so $(1,1)$ is its own inverse. Its sum with itself is $(0,1+1+1)=(0,1)$. Under the correspondence with $\Z/4\Z$, these are the identities $3^2=1$, $3^{-1}=3$, and $3+3=2$.
+\end{solution}
+\begin{solution}[Exercise~\ref{ex:l06_ternary}]
+Here $C_3(X,Y)=X^2Y+XY^2$. Thus $[1]+[1]=(2,-2)=(2,1)$. The Teichmuller lift of $2\in\F_3$ is the root of $u^2=1$ congruent to $2$, namely $8=-1$ modulo $9$. Verschiebung of $[1]$ corresponds to $3$, so $(2,1)=[2]+V[1]$ corresponds to $8+3=2$ modulo $9$. Witt coordinates are not ordinary ternary digits.
+\end{solution}
+\begin{solution}[Exercise~\ref{ex:l06_firstjet}]
+In characteristic $p$, $(a+u)^p-(a+u)=u^p-u$. Modulo $u^2$ this is $-u$ for every prime $p$. Its square has no constant or linear term, so its jet through order one is zero. Both polynomials vanish as functions on $\F_p$, but their first-order behavior is different. A jet condition asserts equality of formal coefficients, not merely equality at finitely many points.
+\end{solution}
+\begin{solution}[Exercise~\ref{ex:l06_inverse}]
+Multiplication shows that the inverse is $1-2u+3u^2$. Modulo $2$ both the original polynomial and its inverse become $1+u^2$, whose square is $1$ modulo $u^3$. A nonzero constant term gives a unit by Lemma~\ref{lem:jet-unit}. Conversely, evaluation at zero is a ring homomorphism to the field. It sends any unit to a nonzero element, so a unit cannot have constant term zero.
+\end{solution}
+\begin{solution}[Exercise~\ref{ex:l06_power}]
+Write $X=A+B$ with $A=[x_0]$ and $B=V[x_1]$. Since $B^2=0$, the binomial expansion has only $A^e+eA^{e-1}B$. Formula~\eqref{eq:witt-pure-product} identifies the second term with $V[\overline e\,x_0^{p(e-1)}x_1]$. Its degree is $p(e-1)+p=ep$, and its auxiliary weight is $0+p=p$. If $p\mid e$, it is zero; a degree or energy upper bound remains valid, but an equality for the degree of a nonzero polynomial is then inapplicable.
+\end{solution}
+\begin{solution}[Exercise~\ref{ex:l06_matrix}]
+The inverse is
+\[
+ S^{-1}=\frac1{64}\begin{pmatrix}32&-12\\-16&8\end{pmatrix}
+ =\begin{pmatrix}1/2&-3/16\\-1/4&1/8\end{pmatrix}.
+\]
+Reduction has full rank at every odd prime, since $\det S=2^6$, and is zero at $2$. The constant term of $(2+u)^3$ is $8$, a unit modulo every odd prime. Multiplication by this polynomial is therefore invertible on the corresponding jet space. Modulo $2$, the expansion begins in order three and is zero in jets through order one.
+\end{solution}

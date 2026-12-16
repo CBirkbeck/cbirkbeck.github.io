@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Notation reference. Undergraduate lecture notes on arithmetic tensor geometry, with examples, proofs and exercises.">
+  <meta name="theme-color" content="#173e52">
+  <meta name="color-scheme" content="light">
+  <title>Notation reference · Arithmetic Tensor Geometry</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/course.css">
+  <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],tags:"none"},svg:{fontCache:"local"},options:{enableMenu:false}};</script>
+  <script src="assets/mathjax/tex-svg.js" defer></script>
+  <script src="assets/course.js" defer></script>
+</head>
+<body id="top" data-page-kind="reference">
+  <a class="skip-link" href="#main-content">Skip to the notes</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="course-navigation" aria-expanded="false" aria-label="Open course contents" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="index.html" aria-label="Arithmetic Tensor Geometry, course overview">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true"><rect width="40" height="40" rx="9" fill="currentColor"/><path d="m10 29 10-19 10 19H10Z" stroke="#fff" stroke-width="1.3" opacity=".75"/><path d="m20 10 0 19" stroke="#fff" stroke-width="1.3" opacity=".4"/><circle cx="10" cy="29" r="2.5" fill="#fff"/><circle cx="20" cy="10" r="2.5" fill="#fff"/><circle cx="30" cy="29" r="2.5" fill="#fff"/></svg>
+        <span class="brand-text"><strong>Arithmetic Tensor Geometry</strong><span>Lecture notes</span></span>
+      </a>
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search the notes" aria-haspopup="dialog" aria-controls="course-search" hidden>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <span>Search</span><kbd aria-hidden="true">/</kbd>
+        </button>
+        <details class="download-menu">
+          <summary aria-label="Downloads"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>Downloads</span></summary>
+          <div class="download-popover">
+            <a href="downloads/ATG_Student_Notes.pdf"><strong>Student edition</strong><span>Lectures and exercises · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes.pdf"><strong>Complete edition</strong><span>Includes the guide and solutions · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes_Source.zip"><strong>Editable sources</strong><span>LaTeX files for both editions · ZIP</span></a>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+  </header>
+  <div class="nav-backdrop" data-nav-backdrop hidden></div>
+  <div class="site-layout">
+    <aside class="sidebar" id="course-navigation" aria-label="Course contents">
+      <div class="sidebar-heading"><span>Course contents</span><button class="icon-button sidebar-close" type="button" data-menu-close aria-label="Close course contents" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <nav aria-label="Course contents"><a class="nav-overview" href="index.html">Course overview</a>
+<section class="nav-group"><h2>Part I · Arithmetic and multilinear algebra</h2><ol>
+<li><a href="lecture-01.html"><span class="nav-number">01</span><span>Arithmetic size and the product formula</span></a></li>
+<li><a href="lecture-02.html"><span class="nav-number">02</span><span>Matrices, tensors, and separate linear maps</span></a></li>
+<li><a href="lecture-03.html"><span class="nav-number">03</span><span>A geometric invariant of a placed tensor</span></a></li>
+<li><a href="lecture-04.html"><span class="nav-number">04</span><span>Arithmetic stability: two kinds of error</span></a></li>
+<li><a href="lecture-05.html"><span class="nav-number">05</span><span>Local norms and a global tensor comparison</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part II · Witt coordinates and the abc argument</h2><ol>
+<li><a href="lecture-06.html"><span class="nav-number">06</span><span>Witt vectors, carries, and arithmetic jets</span></a></li>
+<li><a href="lecture-07.html"><span class="nav-number">07</span><span>The arithmetic behind abc</span></a></li>
+<li><a href="lecture-08.html"><span class="nav-number">08</span><span>How the tensor comparison closes the abc argument</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part III · Prime counts and rational points</h2><ol>
+<li><a href="lecture-09.html"><span class="nav-number">09</span><span>Zeros, weighted prime counts, and auxiliary determinants</span></a></li>
+<li><a href="lecture-10.html"><span class="nav-number">10</span><span>How the tensor comparison enters the ERH argument</span></a></li>
+<li><a href="lecture-11.html"><span class="nav-number">11</span><span>From height inequalities to Mordell’s theorem</span></a></li>
+<li><a href="lecture-12.html"><span class="nav-number">12</span><span>Further consequences and a guide to the method</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part IV · Constructing the functionals and transcendence</h2><ol>
+<li><a href="lecture-13.html"><span class="nav-number">13</span><span>How the tensor measurements are constructed</span></a></li>
+<li><a href="lecture-14.html"><span class="nav-number">14</span><span>Schanuel’s conjecture: from periods to algebraic independence</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part V · Building the functionals step by step</h2><ol>
+<li><a href="lecture-15.html"><span class="nav-number">15</span><span>Constructing spectral assignments from tensor operations</span></a></li>
+<li><a href="lecture-16.html"><span class="nav-number">16</span><span>From spectral points to Euclidean tensor functionals</span></a></li>
+<li><a href="lecture-17.html"><span class="nav-number">17</span><span>Constructing the arithmetic comparison</span></a></li>
+<li><a href="lecture-18.html"><span class="nav-number">18</span><span>Constructing the local additive functionals</span></a></li>
+<li><a href="lecture-19.html"><span class="nav-number">19</span><span>Choosing the local functionals simultaneously</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part VI · Cluster connections and tensor pictures</h2><ol>
+<li><a href="lecture-20.html"><span class="nav-number">20</span><span>Cluster mutations, tensor diagrams, and root pictures</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Reference and teaching</h2><ol>
+<li><a href="about.html">How to use the notes</a></li>
+<li><a href="notation.html" class="current" aria-current="page">Notation</a></li>
+<li><a href="solutions.html">Exercise solutions</a></li>
+<li><a href="teaching.html">Teaching guide</a></li>
+<li><a href="references.html">Bibliography</a></li>
+</ol></section></nav>
+      <div class="sidebar-bottom"><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source on GitHub <span aria-hidden="true">↗</span></a></div>
+    </aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="reading-column">
+        <header class="page-header">
+          <p class="eyebrow"><a href="index.html">Arithmetic Tensor Geometry</a></p>
+          <h1>Notation reference</h1>
+        </header>
+        <article class="content" id="lecture-content">
+          <span id="app:notation" class="chapter-anchor"></span>
+<nav class="toc" aria-label="On this page"><p><strong>On this page</strong></p><ol><li><a href="#a.1-arithmetic-and-heights">A.1 Arithmetic and heights</a></li><li><a href="#a.2-tensors-and-structural-size">A.2 Tensors and structural size</a></li><li><a href="#a.3-the-construction-sequence">A.3 The construction sequence</a></li><li><a href="#a.4-witt-coordinates-and-jets">A.4 Witt coordinates and jets</a></li><li><a href="#a.5-application-specific-quantities">A.5 Application-specific quantities</a></li><li><a href="#a.6-transcendence-and-field-differentials">A.6 Transcendence and field differentials</a></li></ol></nav><p>The same letter can have different local roles in different application chapters. The entries below give the persistent conventions. A definition made inside an application takes precedence over a generic use of the symbol.</p>
+<h2 id="a.1-arithmetic-and-heights">A.1 Arithmetic and heights</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Notation</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(v_p(x)\)</span></td>
+<td style="text-align: left;">Exponent of the prime <span class="math inline">\(p\)</span> in a nonzero rational number; <span class="math inline">\(v_p(0)=+\infty\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(|x|_p=p^{-v_p(x)}\)</span></td>
+<td style="text-align: left;">The normalized <span class="math inline">\(p\)</span>-adic absolute value.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbb Q_p,\mathbb Z_p\)</span></td>
+<td style="text-align: left;">The completion of <span class="math inline">\(\mathbb Q\)</span> for <span class="math inline">\(|\cdot|_p\)</span>, and its subring <span class="math inline">\(|x|_p\le1\)</span>. Equivalently <span class="math inline">\(\mathbb Z_p=\varprojlim_s\mathbb Z/p^s\mathbb Z\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(v\mid p,\quad v\mid\infty\)</span></td>
+<td style="text-align: left;">A finite place above <span class="math inline">\(p\)</span>, or an archimedean place, of a number field. These are arithmetic places, not the points in a tensor placement.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(n_v\)</span></td>
+<td style="text-align: left;">The local weight <span class="math inline">\([K_v:\mathbb Q_{v_0}]/[K:\mathbb Q]\)</span>, with compatible absolute values.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(F_v(T)\)</span></td>
+<td style="text-align: left;">Maximum coefficient norm at a finite place; Euclidean coefficient norm at an archimedean place, in the specified bases.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(h(P)\)</span></td>
+<td style="text-align: left;">Absolute logarithmic projective height. Over <span class="math inline">\(\mathbb Q\)</span>, for primitive integral coordinates, <span class="math inline">\(h(P)=\log\max_i|x_i|\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(h(T)=\sum_v n_v\log F_v(T)\)</span></td>
+<td style="text-align: left;">The coefficient height using Euclidean archimedean norms. It differs from the maximum-norm projective height by a dimension-dependent bounded amount.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathop{\mathrm{rad}}(n)\)</span></td>
+<td style="text-align: left;">Product of the distinct prime divisors of a positive integer <span class="math inline">\(n\)</span>, with <span class="math inline">\(\mathop{\mathrm{rad}}(1)=1\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(O(1),\ o(H)\)</span></td>
+<td style="text-align: left;">A bounded quantity, or a quantity divided by <span class="math inline">\(H\)</span> tending to zero. Always check which data are fixed in the surrounding statement.</td>
+</tr>
+</tbody>
+</table>
+</div><p>The product formula and its most elementary consequence are <span class="math display">\[\sum_v n_v\log|x|_v=0\quad(x\in K^\times),
+ \qquad
+ 0\ne D\mid N\text{ in }\mathbb Z\Longrightarrow |N|\ge |D|.\]</span> The field weights ensure that this formula survives extension of the number field. The distinction between a fixed field and points of unbounded degree is essential to Northcott finiteness.</p>
+<h2 id="a.2-tensors-and-structural-size">A.2 Tensors and structural size</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Notation</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(T\in\bigotimes_{i=1}^r V_i\)</span></td>
+<td style="text-align: left;">A tensor with specified factors. After choosing bases it is an array with one index for each factor.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(T\rightsquigarrow S\)</span></td>
+<td style="text-align: left;">A restriction: separate linear maps on the specified groups of factors send <span class="math inline">\(T\)</span> to <span class="math inline">\(S\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Flattening</td>
+<td style="text-align: left;">Group a subset of the factors on one side and the remaining factors on the other, and view the tensor as a matrix.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tensor rank</td>
+<td style="text-align: left;">Least number of pure tensors whose sum is <span class="math inline">\(T\)</span>. It is not the geometric functional <span class="math inline">\(\Phi\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\widetilde R_F(T)\)</span></td>
+<td style="text-align: left;">Asymptotic tensor rank: the limit of <span class="math inline">\(R_F(T^{\otimes n})^{1/n}\)</span>, where <span class="math inline">\(R_F\)</span> denotes tensor rank over <span class="math inline">\(F\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\varphi(T)\)</span></td>
+<td style="text-align: left;">A spectral point: a nonnegative assignment, monotone under restriction, additive under direct sums, and multiplicative under tensor products, with <span class="math inline">\(\varphi(\mathbf1)=1\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(T\otimes S\)</span></td>
+<td style="text-align: left;">Tensor product, with corresponding groups combined at each placement point.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(T\oplus S\)</span></td>
+<td style="text-align: left;">Block direct sum at every factor. A label added at only one factor is a different construction.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(D_I(d)\)</span></td>
+<td style="text-align: left;">The shared-index tensor <span class="math inline">\(\sum_{j=1}^d\bigotimes_{x\in I} e_j\)</span>, with factors at the points of <span class="math inline">\(I\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\Delta(I)\)</span></td>
+<td style="text-align: left;">Half the perimeter of the convex hull of <span class="math inline">\(I\)</span>; for two points this is their distance.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\Phi(T)\)</span></td>
+<td style="text-align: left;">A chosen structural tensor functional compatible with the stated operations and comparisons. On <span class="math inline">\(D_I(d)\)</span> it is <span class="math inline">\(\Delta(I)\log d\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(W\)</span></td>
+<td style="text-align: left;">The width in the direct-sum rule for the fixed placement. It is a geometric constant, not a valuation or a number of coefficients.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(P_{v,\lambda}(T)\)</span></td>
+<td style="text-align: left;">A local arithmetic refinement, with scalar rule <span class="math inline">\(P_{v,\lambda}(cT)=P_{v,\lambda}(T)+\lambda\log|c|_v\)</span>. A distribution of such refinements may be required.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(p_v(T)\)</span></td>
+<td style="text-align: left;">The regularized upper bound introduced in Lecture 13 and constructed in detail in Lecture 18. It is an envelope of additive local functionals and need only be subadditive on mixed tensor products.</td>
+</tr>
+</tbody>
+</table>
+</div><p>The three schematic identities worth remembering are <span class="math display">\[\Phi(M)=\log\mathop{\mathrm{rank}}(M)
+ \quad\text{for a matrix at distance one},\]</span> <span class="math display">\[\Phi(T\otimes S)=\Phi(T)+\Phi(S),
+ \qquad
+ \Phi(T\oplus S)=W\log\left(e^{\Phi(T)/W}+e^{\Phi(S)/W}\right).\]</span> They refer to a compatible chosen functional and the prescribed placement; they are not statements about arbitrary functions of a tensor. In particular, taking a supremum of additive functions need not preserve additivity.</p>
+<h2 id="a.3-the-construction-sequence">A.3 The construction sequence</h2>
+<p>Lectures 15–19 introduce some temporary notation for the successive construction steps. These symbols are not additional inputs to the application theorems.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Notation or term</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Finite feasibility</td>
+<td style="text-align: left;">Every finite collection of the desired conditions has a solution. Compactness then gives one assignment satisfying all conditions, provided they are closed and the coordinate bounds are compact.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Minimal system</td>
+<td style="text-align: left;">An admissible system <span class="math inline">\(\Phi\)</span> with no distinct admissible <span class="math inline">\(\Psi\le\Phi\)</span> pointwise. This does not assert <span class="math inline">\(\Phi\le\Psi\)</span> for every admissible system.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(c_v(T)\)</span></td>
+<td style="text-align: left;">The initial upper bound <span class="math inline">\(\Phi(T)+\lambda\log F_v(T)\)</span> before allowing decompositions or regularizing.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(r_v(T)\)</span></td>
+<td style="text-align: left;">The infimum of the logarithmic cost of ordinary-sum decompositions of <span class="math inline">\(T\)</span>, with the width specified in Lecture 18.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(q(x)\)</span></td>
+<td style="text-align: left;">A convex, positively homogeneous function recording regularized values of products with varying exponents. Supporting linear functions lead to additive local functionals.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\mu_v,\ \mathbb E_{\mu_v}\)</span></td>
+<td style="text-align: left;">A distribution on admissible local functionals and averaging with respect to that distribution. Lecture 19 explains why distributions at all places must be selected together.</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="a.4-witt-coordinates-and-jets">A.4 Witt coordinates and jets</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Notation</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(W_s(A)\)</span></td>
+<td style="text-align: left;">The ring of length-<span class="math inline">\(s\)</span>, <span class="math inline">\(p\)</span>-typical Witt vectors over a ring <span class="math inline">\(A\)</span>. Its underlying set is <span class="math inline">\(A^s\)</span>, with the Witt addition and multiplication laws.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(w_j\)</span></td>
+<td style="text-align: left;">The ghost polynomial <span class="math inline">\(x_0^{p^j}+p x_1^{p^{j-1}}+\cdots+p^j x_j\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\([a]\)</span></td>
+<td style="text-align: left;">The Teichmüller representative <span class="math inline">\((a,0,\ldots)\)</span>. This notation is unrelated to the divisor of a point in Lecture 11.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(V\)</span></td>
+<td style="text-align: left;">Verschiebung, the coordinate shift <span class="math inline">\((a_0,a_1,\ldots)\mapsto(0,a_0,a_1,\ldots)\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\operatorname{wt}(x_j)=p^j\)</span></td>
+<td style="text-align: left;">A polynomial bookkeeping weight. It does not assert that the scalar <span class="math inline">\(x_j\in A\)</span> has valuation <span class="math inline">\(j\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\([u^J]f(u)\)</span></td>
+<td style="text-align: left;">The coefficient of the monomial <span class="math inline">\(u^J\)</span>. Taylor coefficients are extracted formally; analytic convergence is not required.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Jet of order <span class="math inline">\(r\)</span></td>
+<td style="text-align: left;">The image of a polynomial or formal series modulo monomials of total degree at least <span class="math inline">\(r\)</span>, or the specified weighted analogue.</td>
+</tr>
+</tbody>
+</table>
+</div><p>A formal polynomial identity over <span class="math inline">\(\mathbb F_p\)</span> is stronger than equality of the induced functions on <span class="math inline">\(\mathbb F_p\)</span>. For example, <span class="math inline">\(X^p-X\)</span> is a nonzero polynomial even though it vanishes at every element of <span class="math inline">\(\mathbb F_p\)</span>. Jet calculations use polynomial identities and coefficient rings, so this distinction cannot be discarded.</p>
+<h2 id="a.5-application-specific-quantities">A.5 Application-specific quantities</h2>
+<p>In the <span class="math inline">\(abc\)</span> chapters, <span class="math inline">\(H=\log c\)</span> and <span class="math inline">\(R=\log\mathop{\mathrm{rad}}(abc)\)</span>. In the ERH chapters, <span class="math inline">\(X\)</span> is a large prime-counting scale, <span class="math inline">\(q\)</span> is a fixed auxiliary prime, and <span class="math inline">\(m=q^u\)</span> is a multiplicity parameter. Neither <span class="math inline">\(H\)</span> nor <span class="math inline">\(m\)</span> denotes the functional <span class="math inline">\(\Phi\)</span>.</p>
+<p>In the curve chapter, <span class="math inline">\(K_C\)</span> is a canonical divisor, <span class="math inline">\(g\)</span> is the genus, and <span class="math inline">\(D\)</span> is a reduced set of marks. The relation <span class="math display">\[\deg(K_C+D)=2g-2+\deg D\]</span> explains why a height inequality on a curve of genus at least two can be useful even with no marks. The field discriminant term is written <span class="math inline">\(d(F)\)</span>, while <span class="math inline">\(d=\deg f\)</span> is used locally for the degree of a Belyi map.</p>
+<h2 id="a.6-transcendence-and-field-differentials">A.6 Transcendence and field differentials</h2>
+<p>These symbols are introduced with examples in Lecture 14. The letter <span class="math inline">\(d\)</span> in a differential denotes an algebraic operation; it is not a degree or a discriminant.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Notation</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\operatorname{trdeg}_{\mathbb Q}K\)</span></td>
+<td style="text-align: left;">The transcendence degree: the size of a maximal set of elements of <span class="math inline">\(K\)</span> satisfying no nonzero polynomial relation with rational coefficients.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\Omega^1_{K/\mathbb Q}\)</span></td>
+<td style="text-align: left;">The <span class="math inline">\(K\)</span>-vector space generated by symbols <span class="math inline">\(da\)</span>, subject to additivity, the product rule, and <span class="math inline">\(dq=0\)</span> for rational <span class="math inline">\(q\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(w(z)=dz-d(e^z)/e^z\)</span></td>
+<td style="text-align: left;">A field differential in <span class="math inline">\(\Omega^1_{\mathbb C/\mathbb Q}\)</span>. The exponential chain rule is not imposed in this vector space.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\theta=2\pi i\)</span></td>
+<td style="text-align: left;">The integral of <span class="math inline">\(du/u\)</span> around one positive loop about zero; the basic loop period used in the Schanuel argument.</td>
+</tr>
+</tbody>
+</table>
+</div>
+        </article>
+        
+        <footer class="site-footer">
+          <p>Arithmetic Tensor Geometry · Lecture notes<br><span>Updated 16 December 2026</span></p>
+          <div><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source repository</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <dialog class="search-dialog" id="course-search" aria-labelledby="search-title">
+    <div class="search-dialog-heading"><h2 id="search-title">Search the notes</h2><button class="icon-button" type="button" data-search-close aria-label="Close search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <label class="search-label" for="course-search-input">Find a topic, definition, or example</label>
+    <input id="course-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Try Smith normal form or Plücker" aria-describedby="search-status">
+    <p class="search-status" id="search-status" role="status" aria-live="polite" aria-atomic="true">Search all lectures and reference pages.</p>
+    <ol class="search-results" id="search-results"></ol>
+    <p class="search-dialog-footnote"><kbd>Esc</kbd> to close · <kbd>Tab</kbd> to move through results</p>
+  </dialog>
+</body>
+</html>

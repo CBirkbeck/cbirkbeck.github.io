@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lecture 2. Matrices, tensors, and separate linear maps. Undergraduate lecture notes on arithmetic tensor geometry, with examples, proofs and exercises.">
+  <meta name="theme-color" content="#173e52">
+  <meta name="color-scheme" content="light">
+  <title>Lecture 2. Matrices, tensors, and separate linear maps · Arithmetic Tensor Geometry</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/course.css">
+  <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],tags:"none"},svg:{fontCache:"local"},options:{enableMenu:false}};</script>
+  <script src="assets/mathjax/tex-svg.js" defer></script>
+  <script src="assets/course.js" defer></script>
+</head>
+<body id="top" data-page-kind="lecture">
+  <a class="skip-link" href="#main-content">Skip to the notes</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="course-navigation" aria-expanded="false" aria-label="Open course contents" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="index.html" aria-label="Arithmetic Tensor Geometry, course overview">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true"><rect width="40" height="40" rx="9" fill="currentColor"/><path d="m10 29 10-19 10 19H10Z" stroke="#fff" stroke-width="1.3" opacity=".75"/><path d="m20 10 0 19" stroke="#fff" stroke-width="1.3" opacity=".4"/><circle cx="10" cy="29" r="2.5" fill="#fff"/><circle cx="20" cy="10" r="2.5" fill="#fff"/><circle cx="30" cy="29" r="2.5" fill="#fff"/></svg>
+        <span class="brand-text"><strong>Arithmetic Tensor Geometry</strong><span>Lecture notes</span></span>
+      </a>
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search the notes" aria-haspopup="dialog" aria-controls="course-search" hidden>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <span>Search</span><kbd aria-hidden="true">/</kbd>
+        </button>
+        <details class="download-menu">
+          <summary aria-label="Downloads"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>Downloads</span></summary>
+          <div class="download-popover">
+            <a href="downloads/ATG_Student_Notes.pdf"><strong>Student edition</strong><span>Lectures and exercises · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes.pdf"><strong>Complete edition</strong><span>Includes the guide and solutions · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes_Source.zip"><strong>Editable sources</strong><span>LaTeX files for both editions · ZIP</span></a>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+  </header>
+  <div class="nav-backdrop" data-nav-backdrop hidden></div>
+  <div class="site-layout">
+    <aside class="sidebar" id="course-navigation" aria-label="Course contents">
+      <div class="sidebar-heading"><span>Course contents</span><button class="icon-button sidebar-close" type="button" data-menu-close aria-label="Close course contents" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <nav aria-label="Course contents"><a class="nav-overview" href="index.html">Course overview</a>
+<section class="nav-group"><h2>Part I · Arithmetic and multilinear algebra</h2><ol>
+<li><a href="lecture-01.html"><span class="nav-number">01</span><span>Arithmetic size and the product formula</span></a></li>
+<li><a href="lecture-02.html" class="current" aria-current="page"><span class="nav-number">02</span><span>Matrices, tensors, and separate linear maps</span></a></li>
+<li><a href="lecture-03.html"><span class="nav-number">03</span><span>A geometric invariant of a placed tensor</span></a></li>
+<li><a href="lecture-04.html"><span class="nav-number">04</span><span>Arithmetic stability: two kinds of error</span></a></li>
+<li><a href="lecture-05.html"><span class="nav-number">05</span><span>Local norms and a global tensor comparison</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part II · Witt coordinates and the abc argument</h2><ol>
+<li><a href="lecture-06.html"><span class="nav-number">06</span><span>Witt vectors, carries, and arithmetic jets</span></a></li>
+<li><a href="lecture-07.html"><span class="nav-number">07</span><span>The arithmetic behind abc</span></a></li>
+<li><a href="lecture-08.html"><span class="nav-number">08</span><span>How the tensor comparison closes the abc argument</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part III · Prime counts and rational points</h2><ol>
+<li><a href="lecture-09.html"><span class="nav-number">09</span><span>Zeros, weighted prime counts, and auxiliary determinants</span></a></li>
+<li><a href="lecture-10.html"><span class="nav-number">10</span><span>How the tensor comparison enters the ERH argument</span></a></li>
+<li><a href="lecture-11.html"><span class="nav-number">11</span><span>From height inequalities to Mordell’s theorem</span></a></li>
+<li><a href="lecture-12.html"><span class="nav-number">12</span><span>Further consequences and a guide to the method</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part IV · Constructing the functionals and transcendence</h2><ol>
+<li><a href="lecture-13.html"><span class="nav-number">13</span><span>How the tensor measurements are constructed</span></a></li>
+<li><a href="lecture-14.html"><span class="nav-number">14</span><span>Schanuel’s conjecture: from periods to algebraic independence</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part V · Building the functionals step by step</h2><ol>
+<li><a href="lecture-15.html"><span class="nav-number">15</span><span>Constructing spectral assignments from tensor operations</span></a></li>
+<li><a href="lecture-16.html"><span class="nav-number">16</span><span>From spectral points to Euclidean tensor functionals</span></a></li>
+<li><a href="lecture-17.html"><span class="nav-number">17</span><span>Constructing the arithmetic comparison</span></a></li>
+<li><a href="lecture-18.html"><span class="nav-number">18</span><span>Constructing the local additive functionals</span></a></li>
+<li><a href="lecture-19.html"><span class="nav-number">19</span><span>Choosing the local functionals simultaneously</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part VI · Cluster connections and tensor pictures</h2><ol>
+<li><a href="lecture-20.html"><span class="nav-number">20</span><span>Cluster mutations, tensor diagrams, and root pictures</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Reference and teaching</h2><ol>
+<li><a href="about.html">How to use the notes</a></li>
+<li><a href="notation.html">Notation</a></li>
+<li><a href="solutions.html">Exercise solutions</a></li>
+<li><a href="teaching.html">Teaching guide</a></li>
+<li><a href="references.html">Bibliography</a></li>
+</ol></section></nav>
+      <div class="sidebar-bottom"><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source on GitHub <span aria-hidden="true">↗</span></a></div>
+    </aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="reading-column">
+        <header class="page-header">
+          <p class="eyebrow"><a href="index.html">Arithmetic Tensor Geometry</a></p>
+          <h1>Lecture 2. Matrices, tensors, and separate linear maps</h1>
+        </header>
+        <article class="content" id="lecture-content">
+          <span id="chap:l02" class="chapter-anchor"></span>
+<nav class="toc" aria-label="On this page"><p><strong>In this lecture</strong></p><ol><li><a href="#a-matrix-is-already-a-tensor">2.1 A matrix is already a tensor</a></li><li><a href="#the-complete-answer-for-two-factors">2.2 The complete answer for two factors</a></li><li><a href="#tensor-rank-and-diagonal-tensors">2.3 Tensor rank and diagonal tensors</a></li><li><a href="#flattening-a-controlled-return-to-matrices">2.4 Flattening: a controlled return to matrices</a></li><li><a href="#tensor-products-and-independent-indices">2.5 Tensor products and independent indices</a></li><li><a href="#direct-sums-and-ordinary-sums">2.6 Direct sums and ordinary sums</a></li><li><a href="#sec:l02_matrix_family">2.7 Keeping a family of matrices in one tensor</a></li><li><a href="#a-multiplication-tensor-from-commutative-algebra">2.8 A multiplication tensor from commutative algebra</a></li><li><a href="#exercises">Exercises</a></li></ol></nav><p>Start with an ordinary matrix <span class="math inline">\(M=(m_{ij})\)</span>. We can change its rows and columns separately, obtaining <span class="math inline">\(AMB^{\mathsf T}\)</span>. For an array <span class="math inline">\(T_{ijk}\)</span> with three indices, the corresponding operation uses one matrix on each of <span class="math inline">\(i,j,k\)</span>. This lecture makes that rule precise and asks which tensors can be obtained from which others by those operations. Matrix rank completely answers this question for two indices. We will see what it still tells us, and what it misses, when there are three or more.</p>
+<p id="learning-aims." class="paragraph-heading"><strong>Learning aims.</strong></p>
+<p>Interpret tensors as coefficient arrays and multilinear maps; distinguish a change of basis from a restriction; compute flattening ranks; and understand tensor products, diagonal tensors, and direct sums.</p>
+<h2 id="a-matrix-is-already-a-tensor">2.1 A matrix is already a tensor</h2>
+<p>Let <span class="math inline">\(F\)</span> be a field, and let <span class="math inline">\(V,W\)</span> be finite-dimensional <span class="math inline">\(F\)</span>-vector spaces with bases <span class="math inline">\(e_1,\ldots,e_a\)</span> and <span class="math inline">\(f_1,\ldots,f_b\)</span>. The tensor <span class="math display">\[T=\sum_{i=1}^a\sum_{j=1}^b m_{ij}e_i\otimes f_j\]</span> has coefficient matrix <span class="math inline">\(M=(m_{ij})\)</span>. Let <span class="math inline">\(W^\vee=\mathop{\mathrm{Hom}}_F(W,F)\)</span>, the vector space of linear maps from <span class="math inline">\(W\)</span> to <span class="math inline">\(F\)</span>. Such a map is called a linear functional, or covector. The tensor <span class="math inline">\(T\)</span> defines the linear map <span class="math display">\[W^\vee\longrightarrow V,\qquad
+ \ell\longmapsto\sum_{i,j}m_{ij}\ell(f_j)e_i.\]</span> Applying <span class="math inline">\(\ell\)</span> in this way is called contraction of the second factor. For example, the coordinate functional that is <span class="math inline">\(1\)</span> on <span class="math inline">\(f_j\)</span> and <span class="math inline">\(0\)</span> on the other basis vectors extracts the <span class="math inline">\(j\)</span>th column of <span class="math inline">\(M\)</span>. Matrix rank is the dimension of the image of this map.</p>
+<p>If <span class="math inline">\(A:V\to V'\)</span> and <span class="math inline">\(B:W\to W'\)</span>, then <span class="math inline">\((A\otimes B)T\)</span> has matrix <span class="math display">\[A M B^{\mathsf T}.\]</span> The transpose appears because we are applying <span class="math inline">\(B\)</span> to the second tensor factor. This formula is not a similarity transformation: the two maps can have different dimensions and need not be invertible.</p>
+<div class="definition">
+<p class="env-heading"><strong>Definition 2.1 (Restriction).</strong></p>
+<p><span id="def:l02_restriction" label="def:l02_restriction"></span> For tensors <span class="math inline">\(S\in\bigotimes_{i=1}^r U_i\)</span> and <span class="math inline">\(T\in\bigotimes_{i=1}^r V_i\)</span>, write <span class="math inline">\(S\preccurlyeq T\)</span> if there are linear maps <span class="math inline">\(A_i:V_i\to U_i\)</span> with <span class="math display">\[S=(A_1\otimes\cdots\otimes A_r)T.\]</span> We call this a tensor restriction. Two tensors are mutually restricted if each is a restriction of the other.</p>
+</div>
+<p>Here <em>restriction</em> is the name for applying separate linear maps; it does not mean only restricting a function to a smaller domain. The direction matters: <span class="math inline">\(S\preccurlyeq T\)</span> means that the maps take <span class="math inline">\(T\)</span> to <span class="math inline">\(S\)</span>. A projection can discard coordinates, while an inclusion can add zero coordinates. An invertible change of basis can be undone, so it gives mutual restriction. The relation is reflexive and transitive by the identity maps and composition.</p>
+<p>For a three-index array the definition reads <span class="math display">\[S_{abc}=\sum_{i,j,k} A_{ai}B_{bj}C_{ck}T_{ijk}.\]</span> Each matrix acts on its own index. An arbitrary linear map on the vector space <span class="math inline">\(V_1\otimes V_2\otimes V_3\)</span> is much more general. Indeed, an arbitrary linear map could send any one nonzero tensor to any other. The requirement of separate maps is what makes the theory substantial.</p>
+<h2 id="the-complete-answer-for-two-factors">2.2 The complete answer for two factors</h2>
+<div class="proposition">
+<p class="env-heading"><strong>Proposition 2.2 (Matrix normal form).</strong></p>
+<p><span id="prop:l02_matrix_normal" label="prop:l02_matrix_normal"></span> A matrix <span class="math inline">\(M\)</span> of rank <span class="math inline">\(s\)</span> is mutually restricted with the <span class="math inline">\(s\)</span>-by-<span class="math inline">\(s\)</span> identity matrix <span class="math inline">\(I_s\)</span>. Consequently, <span class="math inline">\(N\preccurlyeq M\)</span> as two-factor tensors if and only if <span class="math inline">\(\mathop{\mathrm{rank}}N\le \mathop{\mathrm{rank}}M\)</span>.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Choose a basis of the domain beginning with vectors whose images form a basis of the image, and complete these vectors by a basis of the kernel. Choose a basis of the codomain beginning with those images. In these bases the matrix is <span class="math display">\[\begin{pmatrix}I_s&amp;0\\0&amp;0\end{pmatrix}.\]</span> Coordinate projections recover <span class="math inline">\(I_s\)</span>; coordinate inclusions recover the displayed matrix from <span class="math inline">\(I_s\)</span>. Undoing the changes of basis proves mutual restriction.</p>
+<p>Any matrix <span class="math inline">\(AMB^{\mathsf T}\)</span> has rank at most <span class="math inline">\(\mathop{\mathrm{rank}}M\)</span>. Conversely, if <span class="math inline">\(\mathop{\mathrm{rank}}N=t\le s\)</span>, projecting <span class="math inline">\(I_s\)</span> onto its first <span class="math inline">\(t\)</span> coordinates gives <span class="math inline">\(I_t\)</span>, from which the normal form construction produces <span class="math inline">\(N\)</span>. ◻</p>
+</div>
+<p>Thus ordinary rank completely answers the restriction question for matrices. It does not record the size of entries or their prime divisibility. For example, over <span class="math inline">\(\mathbb Q\)</span>, the matrices <span class="math inline">\(I_2\)</span> and <span class="math inline">\(\mathop{\mathrm{diag}}(1,10^{100})\)</span> are mutually restricted: multiply the second row by <span class="math inline">\(10^{100}\)</span>, or by <span class="math inline">\(10^{-100}\)</span> to reverse the operation. Later we will also keep track of the sizes and denominators of the entries of such maps.</p>
+<div class="example">
+<p class="env-heading"><strong>Example 2.3 (A rank increase that separate maps cannot produce).</strong></p>
+<p>Over <span class="math inline">\(\mathbb Q\)</span>, the matrices <span class="math display">\[\begin{pmatrix}1&amp;0\\1&amp;0\end{pmatrix},
+       \qquad
+       \begin{pmatrix}1&amp;0\\1&amp;7\end{pmatrix}\]</span> have ranks one and two. The first is a restriction of the second by setting its second column to zero. No separate row and column maps can reverse this operation. The obstruction is rank, even though only one displayed entry changed.</p>
+</div>
+<h2 id="tensor-rank-and-diagonal-tensors">2.3 Tensor rank and diagonal tensors</h2>
+<p>A nonzero tensor of the form <span class="math inline">\(v_1\otimes\cdots\otimes v_r\)</span> is called simple. The tensor rank <span class="math inline">\(R_F(T)\)</span> is the least number of simple tensors whose sum is <span class="math inline">\(T\)</span>; put <span class="math inline">\(R_F(0)=0\)</span>. Expanding in a tensor-product basis shows that this number is finite.</p>
+<p>For <span class="math inline">\(r\ge2\)</span>, define <span class="math display">\[D_r(d)=\sum_{j=1}^d e_j\otimes\cdots\otimes e_j
+                 \in (F^d)^{\otimes r}.\]</span> It is a diagonal tensor: its coefficient is one when all indices agree and zero otherwise. For example, <span class="math display">\[D_3(2)=e_1\otimes e_1\otimes e_1+e_2\otimes e_2\otimes e_2\]</span> has only two nonzero coefficients, at <span class="math inline">\((1,1,1)\)</span> and <span class="math inline">\((2,2,2)\)</span>. The same summation index is used in all three factors. With two factors <span class="math inline">\(D_2(d)=I_d\)</span>. Contracting the three factors of <span class="math inline">\(D_3(d)\)</span> with covectors <span class="math inline">\(x,y,z\)</span> gives the trilinear expression <span class="math inline">\(\sum_jx(e_j)y(e_j)z(e_j)\)</span>.</p>
+<div class="proposition">
+<p class="env-heading"><strong>Proposition 2.4 (Rank as a restriction from a diagonal).</strong></p>
+<p><span id="prop:l02_rank_diagonal" label="prop:l02_rank_diagonal"></span> For <span class="math inline">\(r\ge2\)</span>, <span class="math inline">\(R_F(T)\le d\)</span> if and only if <span class="math inline">\(T\preccurlyeq D_r(d)\)</span>.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> If <span class="math inline">\(T=\sum_{j=1}^d v_{1j}\otimes\cdots\otimes v_{rj}\)</span>, allowing zero summands, define <span class="math inline">\(A_i(e_j)=v_{ij}\)</span>. Their tensor product sends <span class="math inline">\(D_r(d)\)</span> to <span class="math inline">\(T\)</span>. Conversely, applying separate maps to the displayed <span class="math inline">\(d\)</span> simple summands of <span class="math inline">\(D_r(d)\)</span> gives a decomposition with at most <span class="math inline">\(d\)</span> simple summands. ◻</p>
+</div>
+<p>It follows that restrictions cannot increase tensor rank. The later arguments need more: a number assigned to each tensor that adds exactly under tensor products and obeys a specified rule for direct sums. Ordinary tensor rank does not come with those rules. The next lecture introduces an assignment that does.</p>
+<p>Sometimes only a nonempty subset <span class="math inline">\(I\)</span> of the factors shares an index. Write <span class="math display">\[D_I(d)=\sum_{j=1}^d\bigotimes_{i\in I}e_j\]</span> and put a one-dimensional factor <span class="math inline">\(F\)</span>, carrying the vector <span class="math inline">\(1\)</span>, at every remaining position. We call such a factor <em>trivial</em>: the identification <span class="math inline">\(V\otimes F\to V\)</span>, <span class="math inline">\(v\otimes a\mapsto av\)</span>, sends <span class="math inline">\(v\otimes1\)</span> back to <span class="math inline">\(v\)</span>. If <span class="math inline">\(I\)</span> is a singleton, <span class="math inline">\(D_I(d)\)</span> is just a nonzero vector, so its tensor rank is one. If <span class="math inline">\(|I|\ge2\)</span>, its tensor rank is <span class="math inline">\(d\)</span>, as the next section proves.</p>
+<h2 id="flattening-a-controlled-return-to-matrices">2.4 Flattening: a controlled return to matrices</h2>
+<p>Choose a partition of the factor positions into nonempty sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>. Associativity of tensor products gives <span class="math display">\[T\in V_A\otimes V_B,\qquad
+ V_A=\bigotimes_{i\in A}V_i,\quad
+ V_B=\bigotimes_{i\in B}V_i.\]</span> The resulting matrix is the flattening across <span class="math inline">\(A\mid B\)</span>. For a three-index array <span class="math inline">\(T_{ijk}\)</span>, flattening across <span class="math inline">\(1\mid23\)</span> means using <span class="math inline">\(i\)</span> as the row index and the pair <span class="math inline">\((j,k)\)</span> as the column index. No coefficients change; only their arrangement as a matrix changes. We also call the partition a <em>cut</em>, and denote its matrix rank by <span class="math inline">\(r_{A\mid B}(T)\)</span>.</p>
+<div class="proposition">
+<p class="env-heading"><strong>Proposition 2.5 (Flattening bounds).</strong></p>
+<p><span id="prop:l02_flattening" label="prop:l02_flattening"></span> For every nontrivial partition, <span class="math display">\[r_{A\mid B}(S)\le r_{A\mid B}(T)\quad\hbox{if }S\preccurlyeq T,
+ \qquad
+ r_{A\mid B}(T)\le R_F(T).\]</span> If <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> both meet <span class="math inline">\(I\)</span>, then <span class="math inline">\(r_{A\mid B}(D_I(d))=d\)</span>. Otherwise that rank is one.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Separate maps on the factors induce one map on <span class="math inline">\(V_A\)</span> and one on <span class="math inline">\(V_B\)</span>, so the first assertion is matrix-rank monotonicity. A simple tensor becomes a matrix of rank at most one, and the rank of a sum of <span class="math inline">\(d\)</span> such matrices is at most <span class="math inline">\(d\)</span>.</p>
+<p>For the diagonal, if both groups meet <span class="math inline">\(I\)</span>, the vectors <span class="math inline">\(\bigotimes_{i\in A\cap I}e_j\)</span>, as <span class="math inline">\(j\)</span> varies, are distinct basis vectors, as are their counterparts on the other side. The corresponding submatrix is <span class="math inline">\(I_d\)</span>, and all other entries are zero. If <span class="math inline">\(I\)</span> lies entirely on one side, the other side has a fixed vector, so the flattening is simple. ◻</p>
+</div>
+<p>Taking a partition that separates two members of <span class="math inline">\(I\)</span> proves <span class="math inline">\(R_F(D_I(d))\ge d\)</span>; the displayed sum gives the reverse inequality.</p>
+<p>Flattening permits more operations than the original tensor problem. A map on <span class="math inline">\(V_2\otimes V_3\)</span> need not be a tensor product of a map on <span class="math inline">\(V_2\)</span> and a map on <span class="math inline">\(V_3\)</span>. Thus a flattening-rank inequality is a necessary condition for restriction, not a reason to identify the two problems.</p>
+<div class="example">
+<p class="env-heading"><strong>Example 2.6 (Adding a third copy).</strong></p>
+<p>The tensor <span class="math inline">\(D_{\{1,2\}}(d)\)</span> can be obtained from <span class="math inline">\(D_{\{1,2,3\}}(d)\)</span> by applying the covector <span class="math inline">\(e_j\mapsto1\)</span> at position three. For <span class="math inline">\(d&gt;1\)</span>, the reverse restriction is impossible. Across the partition <span class="math inline">\(3\mid\{1,2\}\)</span>, the first tensor has rank one and the second has rank <span class="math inline">\(d\)</span>.</p>
+</div>
+<div class="example">
+<p class="env-heading"><strong>Example 2.7 (The first difference from matrix classification).</strong></p>
+<p><span id="exm:l02_rank_three" label="exm:l02_rank_three"></span> In three copies of <span class="math inline">\(F^2\)</span>, with basis <span class="math inline">\(e_0,e_1\)</span>, consider <span class="math display">\[W=e_1\otimes e_0\otimes e_0+
+   e_0\otimes e_1\otimes e_0+
+   e_0\otimes e_0\otimes e_1.\]</span> Every flattening has rank two. For the first flattening, one row is supported on the column <span class="math inline">\((0,0)\)</span>, and the other on <span class="math inline">\((1,0),(0,1)\)</span>; they are independent. Symmetry gives the other cases. Nevertheless <span class="math inline">\(R_F(W)=3\)</span>, over every field.</p>
+<p>Here is an elementary proof of the lower bound. Regard a three-factor tensor as a list of matrices, one for each basis vector at its first factor. The two matrices for <span class="math inline">\(W\)</span> are <span class="math display">\[A=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix},\qquad
+ B=\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}.\]</span> Every matrix in their two-dimensional span has determinant <span class="math display">\[\det(\lambda A+\mu B)=-\lambda^2.\]</span> Its nonzero rank-one matrices therefore all lie on the single line <span class="math inline">\(F B\)</span>.</p>
+<p>Suppose <span class="math inline">\(W\)</span> were a sum of two simple tensors. Since the first flattening has rank two, the two first-factor vectors would be independent. Changing the basis at that factor would then make its two matrix slices the two rank-one matrices supplied by the decomposition. They would be independent, since the slice space has dimension two. This contradicts the calculation that its rank-one matrices span only one line. Thus rank two is impossible, and the displayed three summands prove rank three.</p>
+<p>Compare <span class="math inline">\(W\)</span> with <span class="math inline">\(D_3(2)\)</span>, whose three cut ranks are also two but whose tensor rank is two. They cannot be mutually restricted. Matrix ranks extracted from a tensor do not completely classify its separate-map behavior, already in dimension two at each factor.</p>
+</div>
+<h2 id="tensor-products-and-independent-indices">2.5 Tensor products and independent indices</h2>
+<p>For tensors <span class="math inline">\(T\in\bigotimes_i V_i\)</span> and <span class="math inline">\(U\in\bigotimes_i W_i\)</span>, we always regroup their tensor product by position: <span class="math display">\[T\otimes U\in\bigotimes_i(V_i\otimes W_i).\]</span> At each position, a new linear map may act jointly on <span class="math inline">\(V_i\otimes W_i\)</span>. It need not split into separate maps on <span class="math inline">\(V_i\)</span> and <span class="math inline">\(W_i\)</span>. The tensor power <span class="math inline">\(T^{\otimes n}\)</span> repeats this operation <span class="math inline">\(n\)</span> times, grouping the <span class="math inline">\(n\)</span> copies at each original position.</p>
+<p>The Kronecker product of matrices is the two-factor case: its row index is a pair <span class="math inline">\((i,k)\)</span>, its column index is a pair <span class="math inline">\((j,\ell)\)</span>, and its entry there is <span class="math inline">\(M_{ij}N_{k\ell}\)</span>. If <span class="math inline">\(M\)</span> and <span class="math inline">\(N\)</span> have ranks <span class="math inline">\(s,t\)</span>, their normal forms show <span class="math display">\[\mathop{\mathrm{rank}}(M\otimes N)=st.\]</span> Indeed, tensoring their identity blocks gives <span class="math inline">\(I_{st}\)</span>, with zeros elsewhere. The same argument proves the next assertion.</p>
+<div class="proposition">
+<p class="env-heading"><strong>Proposition 2.8.</strong></p>
+<p><span id="prop:l02_flat_product" label="prop:l02_flat_product"></span> For a fixed partition, <span class="math display">\[r_{A\mid B}(T\otimes U)=r_{A\mid B}(T)r_{A\mid B}(U).\]</span> In contrast, from decompositions into simple tensors we obtain only the general upper bound <span class="math display">\[R_F(T\otimes U)\le R_F(T)R_F(U).\]</span></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The flattening of the grouped tensor product is the Kronecker product of the two flattenings, up to reordering basis vectors. For the tensor-rank bound, tensor every summand in a rank decomposition of <span class="math inline">\(T\)</span> with every summand in one of <span class="math inline">\(U\)</span>. ◻</p>
+</div>
+<p>Consider a product of independent diagonal tensors, <span class="math display">\[Y=\bigotimes_{\nu=1}^h D_{I_\nu}(d_\nu).\]</span> Each factor introduces an independent index. Applying the proposition to every factor gives the exact formula <span class="math display">\[r_{A\mid B}(Y)=
+ \prod_{\substack{\nu:\ I_\nu\cap A\ne\varnothing\\
+                         I_\nu\cap B\ne\varnothing}}d_\nu.\]</span> An index contributes precisely when it occurs on both sides of the partition. Taking natural logarithms turns the product into a sum. This calculation will be the elementary prototype for the geometric value of <span class="math inline">\(Y\)</span>.</p>
+<h2 id="direct-sums-and-ordinary-sums">2.6 Direct sums and ordinary sums</h2>
+<p>Suppose <span class="math inline">\(T\in\bigotimes_i V_i\)</span> and <span class="math inline">\(U\in\bigotimes_i W_i\)</span>. Their tensor direct sum is <span class="math display">\[T\oplus U\in\bigotimes_i(V_i\oplus W_i),\]</span> obtained by placing <span class="math inline">\(T\)</span> in the all-<span class="math inline">\(V\)</span> block and <span class="math inline">\(U\)</span> in the all-<span class="math inline">\(W\)</span> block. Every mixed block is zero. With two factors this is the usual block-diagonal matrix.</p>
+<p>This operation differs from adding two tensors already in the same spaces. If <span class="math inline">\(T,U\in\bigotimes_i V_i\)</span>, the ordinary sum <span class="math inline">\(T+U\)</span> is a restriction of <span class="math inline">\(T\oplus U\)</span>: at every position apply <span class="math display">\[V_i\oplus V_i\longrightarrow V_i,\qquad
+                    (v,w)\longmapsto v+w.\]</span> The mixed blocks were already zero, so folding the two blocks produces exactly <span class="math inline">\(T+U\)</span>.</p>
+<p>We must also distinguish a direct sum from recording a choice at only one position. For matrices, the direct sum of <span class="math inline">\(M,N\)</span> puts them on the diagonal; placing them in two row blocks gives <span class="math inline">\(\begin{pmatrix}M\\N\end{pmatrix}\)</span>. These matrices can have very different ranks. The distinction will become crucial when an arithmetic argument needs a new label in the row space while retaining the same column space.</p>
+<h2 id="sec:l02_matrix_family">2.7 Keeping a family of matrices in one tensor</h2>
+<p>Suppose we have matrices <span class="math inline">\(M_1,\ldots,M_h\)</span>, all with the same row and column spaces <span class="math inline">\(V,W\)</span>. A single tensor can retain their entries and their labels: <span class="math display">\[\mathcal M=\sum_{\alpha=1}^h e_\alpha\otimes M_\alpha
+ =\sum_{\alpha,i,j}(M_\alpha)_{ij}
+                e_\alpha\otimes v_i\otimes w_j
+ \in F^h\otimes V\otimes W.\]</span> The three indices now mean “which matrix”, “which row”, and “which column”. This is one elementary reason tensors appear when studying matrices: the collection has an additional index worth preserving.</p>
+<p>A common row map <span class="math inline">\(A:V\to V'\)</span> acts by <span class="math display">\[(\mathop{\mathrm{id}}\otimes A\otimes\mathop{\mathrm{id}})\mathcal M
+       =\sum_\alpha e_\alpha\otimes(AM_\alpha).\]</span> It performs the same operation on every matrix. Choosing a different row map <span class="math inline">\(A_\alpha\)</span> for each label requires the map <span class="math display">\[e_\alpha\otimes v\longmapsto
+                        e_\alpha\otimes A_\alpha(v).\]</span> This acts jointly on the label and row spaces. It is permitted if <span class="math inline">\(F^h\otimes V\)</span> is treated as one factor, but need not be a product of separate maps on <span class="math inline">\(F^h\)</span> and <span class="math inline">\(V\)</span>. The grouping therefore specifies whether one common row operation is required for the whole collection.</p>
+<div class="example">
+<p class="env-heading"><strong>Example 2.9 (A label preserves an independent direction).</strong></p>
+<p>Over <span class="math inline">\(\mathbb Q\)</span>, take <span class="math display">\[M_1=\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix},\qquad
+ M_2=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}.\]</span> Apply the row map <span class="math inline">\((1\ \ 0)\)</span> to <span class="math inline">\(\mathcal M\)</span>, and remove the resulting trivial factor. The tensor left in the label and column spaces is <span class="math display">\[e_1\otimes w_1+e_2\otimes w_2,\]</span> a rank-two identity. If we had first discarded the label by adding the matrices, we would instead have <span class="math display">\[M_1+M_2=\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix},\]</span> which has rank one. Remembering which matrix supplied a coefficient can therefore preserve a distinction that addition loses.</p>
+</div>
+<p>The application chapters use more elaborate versions of this construction. Their further indices record Taylor coefficients, degrees, or positions in a tensor power. The arithmetic estimates still concern the original matrix entries. The extra indices make it possible to impose and detect simultaneous relations among those entries. A tensor is thus an organized multilinear object built from the arithmetic data; simply rewriting a matrix as an array does not by itself prove a new estimate.</p>
+<h2 id="a-multiplication-tensor-from-commutative-algebra">2.8 A multiplication tensor from commutative algebra</h2>
+<p>Let <span class="math inline">\(V=F[t]_{\le1}\)</span> and <span class="math inline">\(W=F[t]_{\le2}\)</span>. Polynomial multiplication is a bilinear map <span class="math inline">\(V\times V\to W\)</span>, hence a tensor in <span class="math inline">\(V^\vee\otimes V^\vee\otimes W\)</span>. On coefficients it sends <span class="math display">\[(a_0,a_1),(b_0,b_1)
+ \longmapsto (a_0b_0,\ a_0b_1+a_1b_0,\ a_1b_1).\]</span> The output flattening has rank three because the products <span class="math inline">\(1\cdot1\)</span>, <span class="math inline">\(1\cdot t\)</span>, and <span class="math inline">\(t\cdot t\)</span> span <span class="math inline">\(W\)</span>. Consequently its tensor rank is at least three.</p>
+<p>There is a decomposition using three products: <span class="math display">\[P_0=a_0b_0,\quad P_1=a_1b_1,\quad
+ P_2=(a_0+a_1)(b_0+b_1),\]</span> followed by <span class="math display">\[ab=P_0(1-t)+P_1(t^2-t)+P_2t.\]</span> Each <span class="math inline">\(P_i\)</span> is the product of one linear form in the first input and one in the second, multiplied by a fixed output vector. Thus the tensor rank is exactly three, over every field. No division by two was used.</p>
+<p>This example explains why tensors arise naturally from familiar algebra. A polynomial multiplication law, a coefficient-extraction map, or a bilinear pairing already has several independent indices. Arithmetic tensor geometry studies invariants that respect the separate operations on those indices.</p>
+<p id="sources-and-proof-boundary." class="paragraph-heading"><strong>Sources and proof boundary.</strong></p>
+<p>All rank, restriction, and normal-form results in this lecture were proved directly. The use of restrictions in tensor lower bounds is standard in Strassen’s theory <a href="references.html#bib-Strassen">[18]</a>; the conventions used in ATG are recalled in <a href="references.html#bib-atg">[2, Section 3, <em>Restrictions and spectral points</em>]</a>. We have not asserted that flattening ranks classify higher-order tensors, or that ordinary tensor rank is multiplicative. The next lecture introduces a real-valued assignment to tensors with stronger product and sum rules.</p>
+<h2 class="unnumbered" id="exercises">Exercises</h2>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 2.1.</strong></p>
+<p><span id="ex:l02_normal" label="ex:l02_normal"></span> Let <span class="math inline">\(M,N\)</span> be matrices, possibly of different dimensions, over <span class="math inline">\(F\)</span>. Prove that they are mutually restricted exactly when they have the same rank. Explain separately what happens for the zero matrix.</p>
+</div>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 2.2.</strong></p>
+<p><span id="ex:l02_diagonal" label="ex:l02_diagonal"></span> Let <span class="math inline">\(d\ge2\)</span>. Compute every flattening rank of <span class="math inline">\(D_{\{1,2,3\}}(d)\)</span>, and compare it with those of <span class="math inline">\(D_{\{1,2\}}(d)\)</span> with a trivial third factor. Give explicit maps for the restriction in the possible direction.</p>
+</div>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 2.3.</strong></p>
+<p><span id="ex:l02_shared" label="ex:l02_shared"></span> At four positions consider <span class="math display">\[Y=D_{\{1,2,3\}}(2)\otimes D_{\{2,4\}}(3)
+                         \otimes D_{\{1,4\}}(5).\]</span> Compute the ranks across <span class="math inline">\(12\mid34\)</span>, <span class="math inline">\(1\mid234\)</span>, and <span class="math inline">\(13\mid24\)</span>. Compute the corresponding ranks for <span class="math inline">\(Y^{\otimes n}\)</span>.</p>
+</div>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 2.4.</strong></p>
+<p><span id="ex:l02_stacks" label="ex:l02_stacks"></span> For an <span class="math inline">\(a\)</span>-by-<span class="math inline">\(b\)</span> matrix <span class="math inline">\(M\)</span> of rank <span class="math inline">\(s\)</span>, compare the ranks of <span class="math inline">\(M\oplus M\)</span> and <span class="math inline">\(\begin{pmatrix}M\\M\end{pmatrix}\)</span>. Construct restrictions in both directions between the second matrix and <span class="math inline">\(M\)</span>.</p>
+</div>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 2.5.</strong></p>
+<p><span id="ex:l02_extension" label="ex:l02_extension"></span> Let <span class="math inline">\(E/F\)</span> be a field extension and <span class="math inline">\(T\)</span> a tensor over <span class="math inline">\(F\)</span>. Scalar extension means regarding its coefficients as elements of <span class="math inline">\(E\)</span>, and allowing linear maps and decompositions with coefficients in <span class="math inline">\(E\)</span>. Prove that this preserves every flattening rank and that <span class="math inline">\(R_E(T)\le R_F(T)\)</span>. Explain why these two facts do not prove equality of tensor ranks over the two fields.</p>
+</div>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 2.6 (A change of field can change tensor rank).</strong></p>
+<p><span id="ex:l02_complex" label="ex:l02_complex"></span> Regard multiplication in <span class="math inline">\(\mathbb C\)</span> as an <span class="math inline">\(\mathbb R\)</span>-bilinear map on <span class="math inline">\(\mathbb R^2\)</span>. Show that its tensor rank is three over <span class="math inline">\(\mathbb R\)</span>, and two after scalar extension to <span class="math inline">\(\mathbb C\)</span>. For the real lower bound, observe that multiplication by every nonzero complex number is an invertible real linear map.</p>
+</div>
+<p class="lecture-tools"><a href="solutions-02.html">Solutions to Lecture 2</a> · <a href="downloads/ATG_Student_Notes.pdf">Student PDF</a></p>
+        </article>
+        <nav class="page-navigation" aria-label="Previous and next pages">
+          <a class="nav-card prev" rel="prev" href="lecture-01.html"><span class="nav-label">← Previous lecture</span><strong>1. Arithmetic size and the product formula</strong></a>
+<a class="nav-card next" rel="next" href="lecture-03.html"><span class="nav-label">Next lecture →</span><strong>3. A geometric invariant of a placed tensor</strong></a>
+        </nav>
+        <footer class="site-footer">
+          <p>Arithmetic Tensor Geometry · Lecture notes<br><span>Updated 16 December 2026</span></p>
+          <div><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source repository</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <dialog class="search-dialog" id="course-search" aria-labelledby="search-title">
+    <div class="search-dialog-heading"><h2 id="search-title">Search the notes</h2><button class="icon-button" type="button" data-search-close aria-label="Close search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <label class="search-label" for="course-search-input">Find a topic, definition, or example</label>
+    <input id="course-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Try Smith normal form or Plücker" aria-describedby="search-status">
+    <p class="search-status" id="search-status" role="status" aria-live="polite" aria-atomic="true">Search all lectures and reference pages.</p>
+    <ol class="search-results" id="search-results"></ol>
+    <p class="search-dialog-footnote"><kbd>Esc</kbd> to close · <kbd>Tab</kbd> to move through results</p>
+  </dialog>
+</body>
+</html>

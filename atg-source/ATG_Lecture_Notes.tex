@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper,oneside]{book}
+\input{preamble}
+\renewcommand{\chaptername}{Lecture}
+\renewcommand{\bibname}{Bibliography}
+\hypersetup{pdftitle={Arithmetic Tensor Geometry: Undergraduate Lecture Notes},pdfauthor={Teaching notes prepared for Chris Birkbeck},pdfsubject={Tensor functionals, arithmetic comparison, abc, ERH, Mordell, and Schanuel}}
+\begin{document}
+\frontmatter
+\input{frontmatter}
+\mainmatter
+\part{Arithmetic and multilinear algebra}
+\input{chapters/01_arithmetic_size}
+\input{chapters/02_matrices_and_tensors}
+\input{chapters/03_geometric_functionals}
+\input{chapters/04_arithmetic_stability}
+\input{chapters/05_adelic_comparison}
+\part{Witt coordinates and the abc argument}
+\input{chapters/06_witt_and_jets}
+\input{chapters/ch07_abc_arithmetic}
+\input{chapters/ch08_abc_comparison}
+\part{Prime counts and rational points}
+\input{chapters/09_prime_counting}
+\input{chapters/10_erh}
+\input{chapters/ch11_mordell}
+\input{chapters/12_consequences_and_synthesis}
+\part{Constructing the functionals and transcendence}
+\input{chapters/13_constructing_functionals}
+\input{chapters/14_schanuel}
+\part{Building the functionals step by step}
+\input{chapters/15_spectral_construction}
+\input{chapters/16_euclidean_construction}
+\input{chapters/17_arithmetic_construction}
+\input{chapters/18_local_construction}
+\input{chapters/19_simultaneous_selection}
+\part{Cluster connections and tensor pictures}
+\input{chapters/20_clusters_and_tensors}
+\appendix
+\renewcommand{\chaptername}{Appendix}
+\input{notation}
+\ifdefined\studentedition
+\else
+\input{teaching_guide}
+\chapter{Solutions to the exercises}\label{app:solutions}
+\input{solutions/01_arithmetic_size}
+\input{solutions/02_matrices_and_tensors}
+\input{solutions/03_geometric_functionals}
+\input{solutions/04_arithmetic_stability}
+\input{solutions/05_adelic_comparison}
+\input{solutions/06_witt_and_jets}
+\input{solutions/ch07_abc_arithmetic}
+\input{solutions/ch08_abc_comparison}
+\input{solutions/09_prime_counting}
+\input{solutions/10_erh}
+\input{solutions/ch11_mordell}
+\input{solutions/12_consequences_and_synthesis}
+\input{solutions/13_constructing_functionals}
+\input{solutions/14_schanuel}
+\input{solutions/15_spectral_construction}
+\input{solutions/16_euclidean_construction}
+\input{solutions/17_arithmetic_construction}
+\input{solutions/18_local_construction}
+\input{solutions/19_simultaneous_selection}
+\input{solutions/20_clusters_and_tensors}
+\fi
+\backmatter
+\input{bibliography}
+\end{document}

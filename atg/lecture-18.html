@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lecture 18. Constructing the local additive functionals. Undergraduate lecture notes on arithmetic tensor geometry, with examples, proofs and exercises.">
+  <meta name="theme-color" content="#173e52">
+  <meta name="color-scheme" content="light">
+  <title>Lecture 18. Constructing the local additive functionals · Arithmetic Tensor Geometry</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/course.css">
+  <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],tags:"none"},svg:{fontCache:"local"},options:{enableMenu:false}};</script>
+  <script src="assets/mathjax/tex-svg.js" defer></script>
+  <script src="assets/course.js" defer></script>
+</head>
+<body id="top" data-page-kind="lecture">
+  <a class="skip-link" href="#main-content">Skip to the notes</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="course-navigation" aria-expanded="false" aria-label="Open course contents" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="index.html" aria-label="Arithmetic Tensor Geometry, course overview">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true"><rect width="40" height="40" rx="9" fill="currentColor"/><path d="m10 29 10-19 10 19H10Z" stroke="#fff" stroke-width="1.3" opacity=".75"/><path d="m20 10 0 19" stroke="#fff" stroke-width="1.3" opacity=".4"/><circle cx="10" cy="29" r="2.5" fill="#fff"/><circle cx="20" cy="10" r="2.5" fill="#fff"/><circle cx="30" cy="29" r="2.5" fill="#fff"/></svg>
+        <span class="brand-text"><strong>Arithmetic Tensor Geometry</strong><span>Lecture notes</span></span>
+      </a>
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search the notes" aria-haspopup="dialog" aria-controls="course-search" hidden>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <span>Search</span><kbd aria-hidden="true">/</kbd>
+        </button>
+        <details class="download-menu">
+          <summary aria-label="Downloads"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>Downloads</span></summary>
+          <div class="download-popover">
+            <a href="downloads/ATG_Student_Notes.pdf"><strong>Student edition</strong><span>Lectures and exercises · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes.pdf"><strong>Complete edition</strong><span>Includes the guide and solutions · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes_Source.zip"><strong>Editable sources</strong><span>LaTeX files for both editions · ZIP</span></a>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+  </header>
+  <div class="nav-backdrop" data-nav-backdrop hidden></div>
+  <div class="site-layout">
+    <aside class="sidebar" id="course-navigation" aria-label="Course contents">
+      <div class="sidebar-heading"><span>Course contents</span><button class="icon-button sidebar-close" type="button" data-menu-close aria-label="Close course contents" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <nav aria-label="Course contents"><a class="nav-overview" href="index.html">Course overview</a>
+<section class="nav-group"><h2>Part I · Arithmetic and multilinear algebra</h2><ol>
+<li><a href="lecture-01.html"><span class="nav-number">01</span><span>Arithmetic size and the product formula</span></a></li>
+<li><a href="lecture-02.html"><span class="nav-number">02</span><span>Matrices, tensors, and separate linear maps</span></a></li>
+<li><a href="lecture-03.html"><span class="nav-number">03</span><span>A geometric invariant of a placed tensor</span></a></li>
+<li><a href="lecture-04.html"><span class="nav-number">04</span><span>Arithmetic stability: two kinds of error</span></a></li>
+<li><a href="lecture-05.html"><span class="nav-number">05</span><span>Local norms and a global tensor comparison</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part II · Witt coordinates and the abc argument</h2><ol>
+<li><a href="lecture-06.html"><span class="nav-number">06</span><span>Witt vectors, carries, and arithmetic jets</span></a></li>
+<li><a href="lecture-07.html"><span class="nav-number">07</span><span>The arithmetic behind abc</span></a></li>
+<li><a href="lecture-08.html"><span class="nav-number">08</span><span>How the tensor comparison closes the abc argument</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part III · Prime counts and rational points</h2><ol>
+<li><a href="lecture-09.html"><span class="nav-number">09</span><span>Zeros, weighted prime counts, and auxiliary determinants</span></a></li>
+<li><a href="lecture-10.html"><span class="nav-number">10</span><span>How the tensor comparison enters the ERH argument</span></a></li>
+<li><a href="lecture-11.html"><span class="nav-number">11</span><span>From height inequalities to Mordell’s theorem</span></a></li>
+<li><a href="lecture-12.html"><span class="nav-number">12</span><span>Further consequences and a guide to the method</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part IV · Constructing the functionals and transcendence</h2><ol>
+<li><a href="lecture-13.html"><span class="nav-number">13</span><span>How the tensor measurements are constructed</span></a></li>
+<li><a href="lecture-14.html"><span class="nav-number">14</span><span>Schanuel’s conjecture: from periods to algebraic independence</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part V · Building the functionals step by step</h2><ol>
+<li><a href="lecture-15.html"><span class="nav-number">15</span><span>Constructing spectral assignments from tensor operations</span></a></li>
+<li><a href="lecture-16.html"><span class="nav-number">16</span><span>From spectral points to Euclidean tensor functionals</span></a></li>
+<li><a href="lecture-17.html"><span class="nav-number">17</span><span>Constructing the arithmetic comparison</span></a></li>
+<li><a href="lecture-18.html" class="current" aria-current="page"><span class="nav-number">18</span><span>Constructing the local additive functionals</span></a></li>
+<li><a href="lecture-19.html"><span class="nav-number">19</span><span>Choosing the local functionals simultaneously</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part VI · Cluster connections and tensor pictures</h2><ol>
+<li><a href="lecture-20.html"><span class="nav-number">20</span><span>Cluster mutations, tensor diagrams, and root pictures</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Reference and teaching</h2><ol>
+<li><a href="about.html">How to use the notes</a></li>
+<li><a href="notation.html">Notation</a></li>
+<li><a href="solutions.html">Exercise solutions</a></li>
+<li><a href="teaching.html">Teaching guide</a></li>
+<li><a href="references.html">Bibliography</a></li>
+</ol></section></nav>
+      <div class="sidebar-bottom"><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source on GitHub <span aria-hidden="true">↗</span></a></div>
+    </aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="reading-column">
+        <header class="page-header">
+          <p class="eyebrow"><a href="index.html">Arithmetic Tensor Geometry</a></p>
+          <h1>Lecture 18. Constructing the local additive functionals</h1>
+        </header>
+        <article class="content" id="lecture-content">
+          <span id="chap:l18" class="chapter-anchor"></span>
+<nav class="toc" aria-label="On this page"><p><strong>In this lecture</strong></p><ol><li><a href="#fixing-the-data-and-the-first-upper-bound">18.1 Fixing the data and the first upper bound</a></li><li><a href="#minimizing-over-decompositions">18.2 Minimizing over decompositions</a></li><li><a href="#regularization-the-value-per-copy">18.3 Regularization: the value per copy</a></li><li><a href="#why-short-decompositions-matter">18.4 Why short decompositions matter</a></li><li><a href="#which-local-assignments-are-permitted">18.5 Which local assignments are permitted?</a></li><li><a href="#varying-several-tensor-exponents">18.6 Varying several tensor exponents</a></li><li><a href="#from-finite-lists-to-a-functional-on-every-tensor">18.7 From finite lists to a functional on every tensor</a></li><li><a href="#exercises">Exercises</a></li></ol></nav><p>The height obstruction from the previous lecture concerns one specially chosen structural functional <span class="math inline">\(\Phi\)</span>. We now turn it into local measurements. There are two distinct operations. First, we allow a tensor to be written as a sum and minimize the cost of that description. Second, we pass to large powers. This produces a useful bound <span class="math inline">\(p_v\)</span>, but does not by itself make that bound additive on products. Exact additivity will come from differentiating a function of several tensor exponents. We will prove the algebraic estimates and explain precisely the real-analysis input to that last step.</p>
+<p id="learning-aims." class="paragraph-heading"><strong>Learning aims.</strong></p>
+<p>Construct the decomposition cost and its regularization; prove their norm and product bounds; use short decompositions to transfer linear-map estimates; and derive additive local assignments from mixed exponents, including their ordinary-sum inequality.</p>
+<h2 id="fixing-the-data-and-the-first-upper-bound">18.1 Fixing the data and the first upper bound</h2>
+<p>Fix the totally imaginary number field <span class="math inline">\(K\)</span> and the particular <span class="math inline">\(\Phi\)</span> of Lecture <a href="lecture-17.html#chap:l17">17</a>. Thus <span class="math inline">\(\Phi\)</span> has the geometric rules and satisfies <a href="lecture-17.html#deep:l17_height">Imported theorem 17.6</a>; we are not choosing an arbitrary spectral functional. Fix a place <span class="math inline">\(v\)</span> and a real number <span class="math inline">\(\lambda&gt;0\)</span>. Initially all tensor coefficients and maps lie in <span class="math inline">\(K\)</span>. Extension to the completion <span class="math inline">\(K_v\)</span> comes in the next lecture.</p>
+<p>Let <span class="math inline">\(S\)</span> be a finite nonempty set of factor positions, and write <span class="math display">\[W=\Delta(S),\qquad w=W+\lambda&gt;0.\]</span> Here <span class="math inline">\(\Delta(S)\)</span> is half the perimeter of its convex hull, with a segment counted twice. In particular <span class="math inline">\(W=0\)</span> for a singleton. Recall that <span class="math inline">\(F_v\)</span> is the Euclidean coefficient norm at an infinite place and the maximum coefficient norm at a finite place. For both, <span class="math display">\[F_v(T\otimes U)=F_v(T)F_v(U),\qquad
+ F_v(T+U)\le F_v(T)+F_v(U).\]</span> At a finite place the stronger maximum bound also holds.</p>
+<p>For a nonzero tensor define <span class="math display">\[c_v(T)=\Phi(T)+\lambda\log F_v(T).\]</span> This is a definition of an upper bound, not yet a construction of the desired additive local functional. It is additive on tensor products, since both terms are. On an ordinary sum it can increase for two reasons: <span class="math inline">\(\Phi\)</span> can pay <span class="math inline">\(W\log M\)</span> for <span class="math inline">\(M\)</span> equal-value terms, and the triangle inequality can pay another <span class="math inline">\(\lambda\log M\)</span>. This explains the safe parameter <span class="math inline">\(w=W+\lambda\)</span>. It is not the sharper direct-sum parameter that will eventually be proved at infinity.</p>
+<p>For real <span class="math inline">\(a_1,\ldots,a_m\)</span>, abbreviate <span class="math display">\[\operatorname{soft}_w(a_1,\ldots,a_m)
+       =w\log\left(\sum_{i=1}^m e^{a_i/w}\right).\]</span> It lies between <span class="math inline">\(\max_i a_i\)</span> and <span class="math inline">\(\max_i a_i+w\log m\)</span>. Its useful feature is that exponentiating turns it into an ordinary sum of positive numbers.</p>
+<h2 id="minimizing-over-decompositions">18.2 Minimizing over decompositions</h2>
+<div class="definition">
+<p class="env-heading"><strong>Definition 18.1.</strong></p>
+<p><span id="def:l18_cost" label="def:l18_cost"></span> For <span class="math inline">\(T\ne0\)</span>, set <span class="math display">\[r_v(T)=\inf_{T=\sum_{i=1}^m T_i}
+       \operatorname{soft}_w\bigl(c_v(T_1),\ldots,c_v(T_m)\bigr).\]</span> The infimum is over finite decompositions over <span class="math inline">\(K\)</span>, in the same tensor spaces and bases as <span class="math inline">\(T\)</span>. Zero summands are omitted. Set <span class="math inline">\(r_v(0)=-\infty\)</span>. We suppress <span class="math inline">\(v\)</span> when no confusion is possible.</p>
+</div>
+<p>These are ordinary sums of coefficient arrays. They are different from direct sums, which put the terms into separate blocks at every position. A decomposition need not consist of simple tensors.</p>
+<div class="proposition">
+<p class="env-heading"><strong>Proposition 18.2.</strong></p>
+<p><span id="prop:l18_rbounds" label="prop:l18_rbounds"></span> For nonzero tensors, and for <span class="math inline">\(a\in K^\times\)</span>, <span class="math display">\[\begin{gathered}
+ \lambda\log F_v(T)\le r(T)\le c_v(T),\\
+ r(T\otimes U)\le r(T)+r(U),\qquad
+ r(aT)=r(T)+\lambda\log|a|_v,\\
+ r(T+U)\le\operatorname{soft}_w(r(T),r(U)).
+\end{gathered}\]</span> In the last line zero tensors are interpreted by <span class="math inline">\(e^{-\infty}=0\)</span>.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The one-term decomposition proves the upper bound. For the lower bound, put <span class="math inline">\(\alpha=\lambda/w\)</span>, so <span class="math inline">\(0&lt;\alpha\le1\)</span>. For every decomposition, <span class="math inline">\(\Phi(T_i)\ge0\)</span>, and hence <span class="math display">\[\sum_i e^{c_v(T_i)/w}
+ \ge\sum_i F_v(T_i)^\alpha
+ \ge\left(\sum_i F_v(T_i)\right)^\alpha
+ \ge F_v(T)^\alpha .\]</span> The middle inequality follows from <span class="math inline">\((x+y)^\alpha\le x^\alpha+y^\alpha\)</span> for <span class="math inline">\(x,y\ge0\)</span>; iteration gives the finite-sum version. Taking <span class="math inline">\(w\log\)</span> proves the claim. Thus the infimum is finite for <span class="math inline">\(T\ne0\)</span>.</p>
+<p>If <span class="math inline">\(T=\sum_i A_i\)</span> and <span class="math inline">\(U=\sum_j B_j\)</span>, then <span class="math inline">\(T\otimes U=\sum_{i,j}A_i\otimes B_j\)</span>. Additivity of <span class="math inline">\(c_v\)</span> gives <span class="math display">\[\sum_{i,j}e^{c_v(A_i\otimes B_j)/w}
+ =\left(\sum_i e^{c_v(A_i)/w}\right)
+  \left(\sum_j e^{c_v(B_j)/w}\right).\]</span> Taking near-minimizing decompositions proves product subadditivity. Multiplication by <span class="math inline">\(a\)</span> gives a bijection between decompositions of <span class="math inline">\(T\)</span> and of <span class="math inline">\(aT\)</span>, shifting every cost by <span class="math inline">\(\lambda\log|a|_v\)</span>; this proves the scalar rule. Finally, concatenate near-minimizing decompositions of <span class="math inline">\(T\)</span> and <span class="math inline">\(U\)</span>. Their exponential costs add, giving the ordinary-sum bound. ◻</p>
+</div>
+<div class="example">
+<p class="env-heading"><strong>Example 18.3 (A rank decomposition need not be economical).</strong></p>
+<p>Put the two indices of <span class="math inline">\(I_2\)</span> one unit apart and take <span class="math inline">\(\lambda=2\)</span>. At infinity, <span class="math display">\[c_\infty(I_2)=\log2+2\log\sqrt2=2\log2.\]</span> Its two rank-one diagonal summands each have <span class="math inline">\(c_\infty=0\)</span>. Using that decomposition costs <span class="math inline">\(w\log2=3\log2\)</span>, more than the one-term description. Minimizing over decompositions is therefore not the instruction to choose as many rank-one terms as possible. This comparison of two descriptions does not yet determine the infimum.</p>
+</div>
+<h2 id="regularization-the-value-per-copy">18.3 Regularization: the value per copy</h2>
+<div class="proposition">
+<p class="env-heading"><strong>Proposition 18.4.</strong></p>
+<p><span id="prop:l18_regularization" label="prop:l18_regularization"></span> For <span class="math inline">\(T\ne0\)</span>, the limit <span class="math display">\[p_v(T)=\lim_{n\to\infty}\frac{r_v(T^{\otimes n})}{n}
+       =\inf_{n\ge1}\frac{r_v(T^{\otimes n})}{n}\]</span> exists and is finite. It satisfies <span class="math display">\[\begin{gathered}
+ \lambda\log F_v(T)\le p_v(T)\le c_v(T),\\
+ p_v(T\otimes U)\le p_v(T)+p_v(U),\\
+ p_v(T^{\otimes m})=m p_v(T),\qquad
+ p_v(aT)=p_v(T)+\lambda\log|a|_v .
+\end{gathered}\]</span> In particular <span class="math inline">\(p_v(a)=\lambda\log|a|_v\)</span> on scalars.</p>
+</div>
+<p>We also set <span class="math inline">\(p_v(0)=-\infty\)</span>, so estimates with zero output are automatic.</p>
+<div class="proof">
+<p><em>Proof.</em> Write <span class="math inline">\(a_n=r_v(T^{\otimes n})\)</span> and <span class="math inline">\(a_0=0\)</span>. Product subadditivity gives <span class="math inline">\(a_{n+m}\le a_n+a_m\)</span>, while <span class="math inline">\(a_n\ge n\lambda\log F_v(T)\)</span>. For fixed <span class="math inline">\(k\)</span>, write <span class="math inline">\(n=qk+t\)</span>, where <span class="math inline">\(0\le t&lt;k\)</span>. Then <span class="math display">\[\frac{a_n}{n}\le\frac{q a_k+a_t}{n}.\]</span> The finitely many possible <span class="math inline">\(a_t\)</span> are bounded. Therefore the limit superior is at most <span class="math inline">\(a_k/k\)</span>; taking the infimum over <span class="math inline">\(k\)</span> proves convergence to the stated infimum. The two-sided bounds follow from those for <span class="math inline">\(r_v\)</span>.</p>
+<p>Apply product subadditivity to <span class="math inline">\(T^{\otimes n}\)</span> and <span class="math inline">\(U^{\otimes n}\)</span> and divide by <span class="math inline">\(n\)</span>. Passing along the subsequence <span class="math inline">\(mn\)</span> gives exact homogeneity on powers. The scalar rule follows by applying the rule for <span class="math inline">\(r_v\)</span> to <span class="math inline">\(a^nT^{\otimes n}\)</span>. For a scalar, <span class="math inline">\(\Phi(a)=0\)</span>, so the two bounds already agree. ◻</p>
+</div>
+<p>This procedure is called <em>regularization</em>. It discards costs whose ratio to <span class="math inline">\(n\)</span> tends to zero. It has proved exact additivity for repeated copies of one tensor, but only an inequality for two different tensors. We must not replace that inequality by equality.</p>
+<h2 id="why-short-decompositions-matter">18.4 Why short decompositions matter</h2>
+<div class="lemma">
+<p class="env-heading"><strong>Lemma 18.5 (Short decompositions).</strong></p>
+<p><span id="lem:l18_short" label="lem:l18_short"></span> Every nonzero <span class="math inline">\(T\)</span> has decompositions <span class="math display">\[T^{\otimes n}=\sum_{j=1}^{N_n} A_{n,j},\qquad
+ \log N_n=o(n),\qquad
+ \max_j c_v(A_{n,j})\le n p_v(T)+o(n).\]</span> Here <span class="math inline">\(o(n)\)</span> means a quantity whose ratio to <span class="math inline">\(n\)</span> tends to zero. Conversely, decompositions with these bounds and <span class="math inline">\(p_v(T)\)</span> replaced by a number <span class="math inline">\(b\)</span>, even along an unbounded subsequence of powers, imply <span class="math inline">\(p_v(T)\le b\)</span>.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Fix <span class="math inline">\(\varepsilon&gt;0\)</span>. Choose a power <span class="math inline">\(k\)</span> and a finite decomposition <span class="math inline">\(T^{\otimes k}=\sum_{i=1}^{l}B_i\)</span> whose logarithmic soft cost <span class="math inline">\(b_0\)</span> satisfies <span class="math inline">\(b_0\le k(p_v(T)+2\varepsilon)\)</span>. Raise the decomposition to the <span class="math inline">\(q\)</span>th power. Group its words by their multiplicities <span class="math inline">\(\nu_1,\ldots,\nu_l\)</span>, with <span class="math inline">\(\sum_i\nu_i=q\)</span>. There are at most <span class="math inline">\((q+1)^l\)</span> types.</p>
+<p>A type contains <span class="math inline">\(M_\nu=q!/\prod_i\nu_i!\)</span> words. They have the same structural value and norm, since permuting copies separately at each position identifies them. If <span class="math inline">\(B_\nu\)</span> is their sum, the structural ordinary-sum bound and the norm triangle inequality give <span class="math display">\[c_v(B_\nu)\le
+       \sum_i\nu_i c_v(B_i)+w\log M_\nu
+       \le q b_0.\]</span> For the last inequality, its exponential is one term of the multinomial expansion <span class="math display">\[\left(\sum_i e^{c_v(B_i)/w}\right)^q
+     =\sum_{\nu}M_\nu e^{\sum_i\nu_i c_v(B_i)/w}.\]</span> For <span class="math inline">\(n=qk+t\)</span>, tensor the type sums with <span class="math inline">\(T^{\otimes t}\)</span>; the bounded remainder adds a bounded cost.</p>
+<p>For this fixed <span class="math inline">\(\varepsilon\)</span> the number of terms is polynomial in <span class="math inline">\(n\)</span>, and their costs are at most <span class="math inline">\(n(p_v(T)+2\varepsilon)+O(1)\)</span>. Now let <span class="math inline">\(\varepsilon\)</span> decrease to zero sufficiently slowly with <span class="math inline">\(n\)</span>. Explicitly, for <span class="math inline">\(\varepsilon=1/j\)</span> choose a threshold beyond which the logarithm of the number of terms and the remainder cost are both at most <span class="math inline">\(n/j\)</span>, and use this construction until the next threshold. This gives the stated <span class="math inline">\(o(n)\)</span> bounds.</p>
+<p>Conversely, <span class="math display">\[r_v(T^{\otimes n})
+ \le \max_j c_v(A_{n,j})+w\log N_n.\]</span> Divide by <span class="math inline">\(n\)</span> and use the infimum formula for <span class="math inline">\(p_v\)</span>. ◻</p>
+</div>
+<p>This lemma also removes the apparent dependence on the ambient set <span class="math inline">\(S\)</span>. Adding unused positions changes <span class="math inline">\(w\)</span>, but does not change decompositions, <span class="math inline">\(c_v\)</span>, or the condition <span class="math inline">\(\log N_n=o(n)\)</span>. The characterization therefore gives the same <span class="math inline">\(p_v(T)\)</span>.</p>
+<div class="proposition">
+<p class="env-heading"><strong>Proposition 18.6 (Inheritance of map bounds).</strong></p>
+<p><span id="prop:l18_inherit" label="prop:l18_inherit"></span> Suppose a nonzero <span class="math inline">\(K\)</span>-linear operation <span class="math inline">\(L\)</span> has a uniform structural increase at most <span class="math inline">\(a\)</span>: <span class="math display">\[\Phi((L\otimes\mathop{\mathrm{id}})A)\le\Phi(A)+a\]</span> whenever the output is nonzero, allowing arbitrary extra factors on which <span class="math inline">\(L\)</span> acts as the identity. Then <span class="math display">\[p_v((L\otimes\mathop{\mathrm{id}})T)
+ \le p_v(T)+a+\lambda\log\lVert L\rVert_v.\]</span></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Apply <span class="math inline">\(L\)</span> to every copy in a short decomposition of <span class="math inline">\(T^{\otimes n}\)</span>. The structural increase is at most <span class="math inline">\(na\)</span>; the coefficient norm increases by at most <span class="math inline">\(\lVert L\rVert_v^n\)</span>. These operator-norm bounds remain valid with extra identity factors for our Euclidean and maximum norms. Discard any zero outputs and use the converse of <a href="lecture-18.html#lem:l18_short">Lemma 18.5</a>. ◻</p>
+</div>
+<p>In particular, a map at one point has <span class="math inline">\(a=0\)</span>, and a contraction there cannot increase <span class="math inline">\(p_v\)</span>. Movement of a factor inherits its structural distance bound. The phrase <em>uniform increase</em> is important: the estimate must still hold after other tensors have been multiplied onto the input.</p>
+<h2 id="which-local-assignments-are-permitted">18.5 Which local assignments are permitted?</h2>
+<div class="definition">
+<p class="env-heading"><strong>Definition 18.7.</strong></p>
+<p><span id="def:l18_admissible" label="def:l18_admissible"></span> On tensors placed in <span class="math inline">\(S\)</span>, an <em>admissible local functional</em> is a finite real-valued assignment <span class="math inline">\(P\)</span> on nonzero tensors, with <span class="math inline">\(P(0)=-\infty\)</span>, satisfying:</p>
+<ol>
+<li><p><span class="math inline">\(P(T\otimes U)=P(T)+P(U)\)</span>, and <span class="math inline">\(P(aT)=P(T)+\lambda\log|a|_v\)</span>.</p></li>
+<li><p>Every uniform map estimate in <a href="lecture-18.html#prop:l18_inherit">Proposition 18.6</a> holds with <span class="math inline">\(P\)</span> in place of <span class="math inline">\(p_v\)</span>.</p></li>
+<li><p><span class="math inline">\(P(T)\le p_v(T)\)</span>.</p></li>
+<li><p>For an ordinary sum in fixed tensor spaces, <span class="math display">\[P\left(\sum_i T_i\right)
+       \le\operatorname{soft}_w\bigl(P(T_i)\bigr).\]</span></p></li>
+</ol>
+</div>
+<p>These conditions specify the assignments we seek; they do not prove that any exist. Product additivity forces <span class="math inline">\(P(1)=0\)</span>. Extracting a nonzero coefficient <span class="math inline">\(a\)</span> by coordinate projections of norm one gives <span class="math display">\[\lambda\log|a|_v\le P(T)\le p_v(T).\]</span> Thus every coordinate <span class="math inline">\(P(T)\)</span> belongs to a fixed compact interval. Every listed condition is closed under pointwise limits: it involves finitely many evaluations and continuous functions of their values. The permitted assignments therefore form a closed subset of the product of these intervals.</p>
+<p>On fixed finite <span class="math inline">\(S\)</span>, tensors over the countable field <span class="math inline">\(K\)</span> form a countable collection, up to their based formats. Compactness here can be understood by the diagonal subsequence argument: first make the value on tensor one converge, then tensor two, and continue; the diagonal subsequence converges on every tensor. Existence still requires consistency of all the constraints.</p>
+<h2 id="varying-several-tensor-exponents">18.6 Varying several tensor exponents</h2>
+<p>Take a finite list of nonzero tensors <span class="math inline">\(A_1,\ldots,A_l\)</span>. For a vector of nonnegative integers <span class="math inline">\(m=(m_1,\ldots,m_l)\)</span>, put <span class="math display">\[q(m)=p_v\left(\bigotimes_{i=1}^{l}A_i^{\otimes m_i}\right).\]</span> Homogeneity on powers gives a well-defined extension to rational exponents: clear a common denominator, evaluate, then divide by that denominator. These exponents describe numerical values; we are not defining fractional tensor powers.</p>
+<p>Choose a nonzero coefficient <span class="math inline">\(a_i\)</span> of each <span class="math inline">\(A_i\)</span>, and let <span class="math inline">\(e_i\)</span> be the <span class="math inline">\(i\)</span>th coordinate vector. Product subadditivity and coordinate extraction give, for <span class="math inline">\(u\ge0\)</span>, <span id="eq:l18_lipschitz" class="equation-anchor"></span><span class="math display">\[
+ u\lambda\log|a_i|_v
+ \le q(x+ue_i)-q(x)\le u p_v(A_i).
+\tag{18.1}\]</span> First prove this for integer exponents; clearing denominators gives rational exponents. The lower bound extracts <span class="math inline">\(a_i\)</span> in every added copy, leaving a scalar multiple of the original product. These bounds make <span class="math inline">\(q\)</span> Lipschitz: changing the exponents by a small amount changes its value by at most a fixed constant times that amount. It therefore extends continuously to <span class="math inline">\(\mathbb R_{\ge0}^{l}\)</span>.</p>
+<p>It is positively homogeneous and subadditive: <span class="math display">\[q(tx)=tq(x),\qquad q(x+y)\le q(x)+q(y).\]</span> These imply convexity, since <span class="math inline">\(q(tx+(1-t)y)\le tq(x)+(1-t)q(y)\)</span> for <span class="math inline">\(0\le t\le1\)</span>. Such a function is called <em>sublinear</em>.</p>
+<div class="deepinput">
+<p class="env-heading"><strong>Imported theorem 18.8 (The real-analysis fact used here).</strong></p>
+<p><span id="deep:l18_diff" label="deep:l18_diff"></span> A finite convex Lipschitz function on an open convex subset of <span class="math inline">\(\mathbb R^l\)</span> is differentiable on a dense set of points. At a differentiability point <span class="math inline">\(x\)</span>, its gradient <span class="math inline">\(g\)</span> satisfies <span class="math display">\[q(y)\ge q(x)+g\cdot(y-x).\]</span> For a positively homogeneous convex function on the positive orthant, <span class="math inline">\(g\cdot x=q(x)\)</span>, so <span class="math inline">\(g\cdot y\le q(y)\)</span>.</p>
+</div>
+<p>Dense differentiability is a standard theorem of real analysis, used in <a href="references.html#bib-adelic">[3, Section A7]</a>; its proof is outside these notes. The supporting inequality follows by applying convexity along the segment from <span class="math inline">\(x\)</span> to <span class="math inline">\(y\)</span> and taking its one-sided derivative. Differentiating <span class="math inline">\(q(tx)=tq(x)\)</span> at <span class="math inline">\(t=1\)</span> gives <span class="math inline">\(g\cdot x=q(x)\)</span>.</p>
+<p>Assign <span class="math inline">\(g_i\)</span> as the tentative value of <span class="math inline">\(A_i\)</span>. Include in the list every tensor occurring in each rule we want to enforce. If <span class="math inline">\(C=A\otimes B\)</span> is also listed, the identity <span class="math display">\[q(x+u e_C)=q(x+u e_A+u e_B)\]</span> gives <span class="math inline">\(g_C=g_A+g_B\)</span> on differentiation at <span class="math inline">\(u=0\)</span>. Likewise, a uniform map estimate from <span class="math inline">\(A\)</span> to <span class="math inline">\(B\)</span> with cost <span class="math inline">\(b\)</span> gives <span class="math display">\[q(x+u e_B)\le q(x+u e_A)+ub,\qquad g_B\le g_A+b.\]</span> Uniformity with extra factors is what permits the background product represented by <span class="math inline">\(x\)</span>.</p>
+<h3 class="unnumbered" id="the-derivative-for-an-ordinary-sum">The derivative for an ordinary sum</h3>
+<p>The remaining condition is nonlinear. Suppose <span class="math inline">\(C=A+B\ne0\)</span>. Let <span class="math display">\[H(t)=-t\log t-(1-t)\log(1-t),\qquad 0\log0=0 .\]</span> This explicit function appears because binomial coefficients count the words in an expansion. Expanding a large power of <span class="math inline">\(A+B\)</span>, grouping by the number of <span class="math inline">\(A\)</span>’s, and applying the ordinary-sum bound for <span class="math inline">\(r_v\)</span> gives <span id="eq:l18_mixedsum" class="equation-anchor"></span><span class="math display">\[
+ q(x+u e_C)\le
+ \max_{0\le t\le1}
+ \left\{q(x+ut e_A+u(1-t)e_B)+wuH(t)\right\}.
+\tag{18.2}\]</span> Here is the limiting argument. At scale <span class="math inline">\(N\)</span>, there are <span class="math inline">\(Nu+1\)</span> types, and type <span class="math inline">\(j\)</span> has multiplicity <span class="math inline">\(\binom{Nu}{j}\)</span>. Its logarithm is at most <span class="math inline">\(NuH(j/(Nu))\)</span>: the corresponding term in <span class="math inline">\((t+(1-t))^{Nu}=1\)</span>, with <span class="math inline">\(t=j/(Nu)\)</span>, proves this. The extra cost for taking the maximum over types is <span class="math inline">\(w\log(Nu+1)\)</span>, which vanishes after division by <span class="math inline">\(N\)</span>. For fixed rational exponents, <span class="math inline">\(r_v/N\)</span> converges to <span class="math inline">\(q\)</span>. The extraction and product bounds also hold for <span class="math inline">\(r_v\)</span>, with <span class="math inline">\(r_v(A_i)\)</span> as the upper increment bound. They allow approximation of varying exponents by rational rays. A convergent subsequence of the maximizing frequencies therefore proves <a href="lecture-18.html#eq:l18_mixedsum">equation 18.2</a>. Continuity handles real <span class="math inline">\(x,u\)</span>.</p>
+<p>At an interior differentiability point, subtract <span class="math inline">\(q(x)\)</span>, divide by <span class="math inline">\(u\)</span>, and let <span class="math inline">\(u\)</span> decrease to zero. The differentiation error is uniform over the compact set of directions indexed by <span class="math inline">\(t\)</span>. Thus <span class="math display">\[g_C\le\max_{0\le t\le1}
+       \{t g_A+(1-t)g_B+wH(t)\}
+       =w\log(e^{g_A/w}+e^{g_B/w}).\]</span> The last equality follows by differentiation: the maximizer is <span class="math display">\[t=\frac{e^{g_A/w}}{e^{g_A/w}+e^{g_B/w}}.\]</span> Substituting gives the stated value. Iteration proves the finite-sum bound after including intermediate nonzero sums in the list; zero partial sums can be omitted.</p>
+<h2 id="from-finite-lists-to-a-functional-on-every-tensor">18.7 From finite lists to a functional on every tensor</h2>
+<div class="theorem">
+<p class="env-heading"><strong>Theorem 18.9 (The local envelope).</strong></p>
+<p><span id="thm:l18_envelope" label="thm:l18_envelope"></span> For every nonzero tensor <span class="math inline">\(T\)</span> on <span class="math inline">\(S\)</span>, <span class="math display">\[p_v(T)=\max_{P\text{ admissible}}P(T).\]</span> The admissible <span class="math inline">\(P\)</span>’s form one compact family used for all tensors. The member attaining the maximum may depend on <span class="math inline">\(T\)</span>.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Fix a target <span class="math inline">\(T\)</span> and any finite collection of the desired conditions. Put every tensor occurring in these conditions, and <span class="math inline">\(T\)</span>, into the exponent list. Gradients at interior differentiability points satisfy all its product identities, map inequalities and ordinary-sum inequalities, as just proved. Their coordinates lie in the fixed intervals supplied by <a href="lecture-18.html#eq:l18_lipschitz">equation 18.1</a>.</p>
+<p>Let differentiability points approach <span class="math inline">\(e_T\)</span> from the interior. Since <span class="math inline">\(q(e_T)=p_v(T)\)</span> and <span class="math inline">\(g\cdot x=q(x)\)</span>, boundedness of the other gradient coordinates implies <span class="math inline">\(g_T\to p_v(T)\)</span>. Take a convergent subsequence of these finite gradient vectors. The closed constraints persist, and the target value is attained. Every finite set of constraints, together with <span class="math inline">\(P(T)=p_v(T)\)</span>, is therefore consistent.</p>
+<p>Compactness of the product of coordinate intervals now imposes all constraints at once. Equivalently, enumerate the constraints, choose coordinate assignments satisfying the first <span class="math inline">\(n\)</span>, and take a diagonal limit. Bounds with arbitrary real constants can be imposed using rational upper approximations. This constructs an admissible <span class="math inline">\(P\)</span> attaining the target value. The reverse inequality <span class="math inline">\(P(T)\le p_v(T)\)</span> is part of admissibility. ◻</p>
+</div>
+<div class="example">
+<p class="env-heading"><strong>Example 18.10 (A maximum need not be additive).</strong></p>
+<p>The elementary sublinear function <span class="math display">\[q(x,y)=\max(2x+y,\;x+3y)\]</span> has <span class="math inline">\(q(1,0)=2\)</span>, <span class="math inline">\(q(0,1)=3\)</span>, and <span class="math inline">\(q(1,1)=4\)</span>. Its two linear functions maximize different tests. Their maximum fails to add although each linear function adds. This is an example about convex functions, not a claim that these numbers occur for particular tensors. It explains why replacing the family by its envelope can lose the exact product rule.</p>
+</div>
+<p>We have constructed local additive assignments, but have not yet linked their choices at different places. Maximizing at one tensor separately at every place does not give a family usable for all tensors. The next lecture makes that simultaneous choice and proves the sharper direct-sum rule.</p>
+<p id="sources-and-proof-boundary." class="paragraph-heading"><strong>Sources and proof boundary.</strong></p>
+<p>The construction and mixed-exponent argument are from <a href="references.html#bib-adelic">[3, Section A7, especially the paragraphs on short decompositions and additive local functionals for mixed products]</a>, which adapts <a href="references.html#bib-matrixexponent">[12, Section 5.2, proof of Theorem 5.1]</a>. The algebraic and limiting steps are proved here, conditional on the structural system from Lecture <a href="lecture-17.html#chap:l17">17</a>. Dense differentiability of convex functions is the imported real-analysis input. The arithmetic height obstruction has not been reproved or replaced by this local construction.</p>
+<h2 class="unnumbered" id="exercises">Exercises</h2>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 18.1.</strong></p>
+<p><span id="ex:l18_soft" label="ex:l18_soft"></span> Prove <span class="math inline">\(\max_i a_i\le\operatorname{soft}_w(a_i)\le\max_i a_i+w\log m\)</span>. Show that adding a constant to every <span class="math inline">\(a_i\)</span> adds that constant to the result. Prove <span class="math inline">\((x+y)^\alpha\le x^\alpha+y^\alpha\)</span> for <span class="math inline">\(0&lt;\alpha\le1\)</span>, as used in <a href="lecture-18.html#prop:l18_rbounds">Proposition 18.2</a>.</p>
+</div>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 18.2.</strong></p>
+<p><span id="ex:l18_vector" label="ex:l18_vector"></span> If all positions coincide, then <span class="math inline">\(\Phi(T)=0\)</span> for <span class="math inline">\(T\ne0\)</span>. Determine <span class="math inline">\(r_v(T)\)</span> and <span class="math inline">\(p_v(T)\)</span> from their two-sided bounds. For <span class="math inline">\(T=(3,4)\)</span>, compute them at infinity, at <span class="math inline">\(2\)</span>, and at <span class="math inline">\(3\)</span>, with <span class="math inline">\(\lambda=2\)</span>.</p>
+</div>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 18.3.</strong></p>
+<p><span id="ex:l18_types" label="ex:l18_types"></span> Suppose <span class="math inline">\(T=A+B\ne0\)</span>, with <span class="math inline">\(c_v(A)=0\)</span> and <span class="math inline">\(c_v(B)=w\log3\)</span>. In the expansion of <span class="math inline">\(T^{\otimes n}\)</span>, bound the cost of the sum of words containing exactly <span class="math inline">\(j\)</span> copies of <span class="math inline">\(B\)</span>. Show that every such type has cost at most <span class="math inline">\(nw\log4\)</span> and that there are only <span class="math inline">\(n+1\)</span> types. What upper bound for <span class="math inline">\(p_v(T)\)</span> follows?</p>
+</div>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 18.4.</strong></p>
+<p><span id="ex:l18_sublinear" label="ex:l18_sublinear"></span> For <span class="math inline">\(q(x,y)=\max(2x+y,x+3y)\)</span> on the nonnegative quadrant, prove positive homogeneity, subadditivity and convexity. Find its gradients where they exist. Show that no single linear function below <span class="math inline">\(q\)</span> attains both <span class="math inline">\(q(1,0)\)</span> and <span class="math inline">\(q(0,1)\)</span>.</p>
+</div>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 18.5.</strong></p>
+<p><span id="ex:l18_variational" label="ex:l18_variational"></span> For <span class="math inline">\(w&gt;0\)</span>, find <span class="math display">\[\max_{0\le t\le1}\{t a+(1-t)b+wH(t)\}\]</span> by differentiation, including verification that it is a maximum. Evaluate the maximizing <span class="math inline">\(t\)</span> and the value when <span class="math inline">\(w=2\)</span>, <span class="math inline">\(a=2\log2\)</span>, and <span class="math inline">\(b=2\log3\)</span>. Explain which tensor inequality this supplies.</p>
+</div>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 18.6.</strong></p>
+<p><span id="ex:l18_continuity" label="ex:l18_continuity"></span> Let an admissible <span class="math inline">\(P\)</span> be defined on a fixed tensor format, and suppose <span class="math inline">\(\Phi(A)\le B\)</span> for every nonzero tensor in that format. Prove <span class="math display">\[\left|e^{P(T)/w}-e^{P(U)/w}\right|
+   \le e^{B/w}F_v(T-U)^{\lambda/w}.\]</span> Use it to explain why the exponentiated assignment extends uniquely from <span class="math inline">\(K\)</span> to <span class="math inline">\(K_v\)</span>. Why do we extend the exponential first, rather than demand that <span class="math inline">\(P\)</span> be finite at zero?</p>
+</div>
+<p class="lecture-tools"><a href="solutions-18.html">Solutions to Lecture 18</a> · <a href="downloads/ATG_Student_Notes.pdf">Student PDF</a></p>
+        </article>
+        <nav class="page-navigation" aria-label="Previous and next pages">
+          <a class="nav-card prev" rel="prev" href="lecture-17.html"><span class="nav-label">← Previous lecture</span><strong>17. Constructing the arithmetic comparison</strong></a>
+<a class="nav-card next" rel="next" href="lecture-19.html"><span class="nav-label">Next lecture →</span><strong>19. Choosing the local functionals simultaneously</strong></a>
+        </nav>
+        <footer class="site-footer">
+          <p>Arithmetic Tensor Geometry · Lecture notes<br><span>Updated 16 December 2026</span></p>
+          <div><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source repository</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <dialog class="search-dialog" id="course-search" aria-labelledby="search-title">
+    <div class="search-dialog-heading"><h2 id="search-title">Search the notes</h2><button class="icon-button" type="button" data-search-close aria-label="Close search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <label class="search-label" for="course-search-input">Find a topic, definition, or example</label>
+    <input id="course-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Try Smith normal form or Plücker" aria-describedby="search-status">
+    <p class="search-status" id="search-status" role="status" aria-live="polite" aria-atomic="true">Search all lectures and reference pages.</p>
+    <ol class="search-results" id="search-results"></ol>
+    <p class="search-dialog-footnote"><kbd>Esc</kbd> to close · <kbd>Tab</kbd> to move through results</p>
+  </dialog>
+</body>
+</html>

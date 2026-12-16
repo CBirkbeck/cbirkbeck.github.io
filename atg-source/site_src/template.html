@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{META_DESCRIPTION}}">
+  <meta name="theme-color" content="#173e52">
+  <meta name="color-scheme" content="light">
+  <title>{{PAGE_TITLE}} · Arithmetic Tensor Geometry</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/course.css">
+  {{MATH_CONFIG}}
+  {{MATH_SCRIPT}}
+  <script src="assets/course.js" defer></script>
+</head>
+<body id="top" data-page-kind="{{PAGE_KIND}}">
+  <a class="skip-link" href="#main-content">Skip to the notes</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="course-navigation" aria-expanded="false" aria-label="Open course contents" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="index.html" aria-label="Arithmetic Tensor Geometry, course overview">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true"><rect width="40" height="40" rx="9" fill="currentColor"/><path d="m10 29 10-19 10 19H10Z" stroke="#fff" stroke-width="1.3" opacity=".75"/><path d="m20 10 0 19" stroke="#fff" stroke-width="1.3" opacity=".4"/><circle cx="10" cy="29" r="2.5" fill="#fff"/><circle cx="20" cy="10" r="2.5" fill="#fff"/><circle cx="30" cy="29" r="2.5" fill="#fff"/></svg>
+        <span class="brand-text"><strong>Arithmetic Tensor Geometry</strong><span>Lecture notes</span></span>
+      </a>
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search the notes" aria-haspopup="dialog" aria-controls="course-search" hidden>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <span>Search</span><kbd aria-hidden="true">/</kbd>
+        </button>
+        <details class="download-menu">
+          <summary aria-label="Downloads"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>Downloads</span></summary>
+          <div class="download-popover">
+            <a href="downloads/ATG_Student_Notes.pdf"><strong>Student edition</strong><span>Lectures and exercises · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes.pdf"><strong>Complete edition</strong><span>Includes the guide and solutions · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes_Source.zip"><strong>Editable sources</strong><span>LaTeX files for both editions · ZIP</span></a>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+  </header>
+  <div class="nav-backdrop" data-nav-backdrop hidden></div>
+  <div class="site-layout">
+    <aside class="sidebar" id="course-navigation" aria-label="Course contents">
+      <div class="sidebar-heading"><span>Course contents</span><button class="icon-button sidebar-close" type="button" data-menu-close aria-label="Close course contents" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      {{SIDEBAR}}
+      <div class="sidebar-bottom"><a href="{{REPO_URL}}">Source on GitHub <span aria-hidden="true">↗</span></a></div>
+    </aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="reading-column">
+        <header class="page-header">
+          <p class="eyebrow"><a href="index.html">Arithmetic Tensor Geometry</a></p>
+          <h1>{{PAGE_TITLE}}</h1>
+        </header>
+        <article class="content" id="lecture-content">
+          {{CONTENT}}
+        </article>
+        <nav class="page-navigation" aria-label="Previous and next pages">
+          {{PREV_NEXT}}
+        </nav>
+        <footer class="site-footer">
+          <p>Arithmetic Tensor Geometry · Lecture notes<br><span>Updated {{UPDATED_DATE}}</span></p>
+          <div><a href="{{REPO_URL}}">Source repository</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <dialog class="search-dialog" id="course-search" aria-labelledby="search-title">
+    <div class="search-dialog-heading"><h2 id="search-title">Search the notes</h2><button class="icon-button" type="button" data-search-close aria-label="Close search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <label class="search-label" for="course-search-input">Find a topic, definition, or example</label>
+    <input id="course-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Try Smith normal form or Plücker" aria-describedby="search-status">
+    <p class="search-status" id="search-status" role="status" aria-live="polite" aria-atomic="true">Search all lectures and reference pages.</p>
+    <ol class="search-results" id="search-results"></ol>
+    <p class="search-dialog-footnote"><kbd>Esc</kbd> to close · <kbd>Tab</kbd> to move through results</p>
+  </dialog>
+</body>
+</html>

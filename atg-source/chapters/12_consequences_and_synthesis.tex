@@ -1,0 +1,162 @@
+\chapter{Further consequences and a guide to the method}\label{chap:synthesis}
+
+We finish by deriving a concrete consequence of $abc$, locating Beal's conjecture among the applications, and comparing the proof mechanisms studied in the course. The aim is to make the logical dependencies visible. A broad theorem is useful only after its hypotheses have been matched to the arithmetic problem at hand.
+
+\learningaims{Derive finiteness for generalized Fermat equations from $abc$; distinguish finiteness, effective bounds, and nonexistence; identify the global object and the local estimates in an ATG argument; explain which parts of the applications are proved in these notes and which are imported.}
+
+\section{A consequence of \texorpdfstring{$abc$}{abc} that we can prove completely}
+
+Fix positive integers $r,s,t\ge2$ and consider
+\[
+ A^r+B^s=C^t,\qquad A,B,C\in\Z_{>0}.
+\]
+Call a solution primitive if $\gcd(A,B,C)=1$. In this equation primitivity implies pairwise coprimality: a prime dividing any two bases also divides the third.
+
+\begin{theorem}[Hyperbolic exponent triples]\label{thm:generalized-fermat}
+Assume the $abc$ inequality. If
+\[
+ \sigma=\frac1r+\frac1s+\frac1t<1,
+\]
+then the displayed equation has only finitely many primitive positive integer solutions for these fixed exponents.
+\end{theorem}
+\begin{proof}
+Put $M=C^t=A^r+B^s$. Apply $abc$ to the coprime triple $(A^r,B^s,C^t)$. Since taking a positive power does not change the radical,
+\[
+ M\le K_\eps\rad(ABC)^{1+\eps}
+ \le K_\eps(ABC)^{1+\eps}.
+\]
+The inequalities $A^r<M$, $B^s<M$, and $C^t=M$ give $ABC\le M^\sigma$. Choose $\eps>0$ with $(1+\eps)\sigma<1$. Then
+\[
+ M^{1-(1+\eps)\sigma}\le K_\eps.
+\]
+The exponent is positive, so $M$ is bounded. Each of $A,B,C$ is bounded, leaving only finitely many integer triples. For example $\eps=(1-\sigma)/(2\sigma)$ gives $M\le K_\eps^{2/(1-\sigma)}$.
+\end{proof}
+
+For $r=s=t=n$, the condition is $n>3$. This proves a finiteness consequence for the Fermat equations of exponent at least four. It does not, by itself, prove that the finite set is empty. Fermat's Last Theorem is a stronger statement. Likewise failure of the inequality $\sigma<1$ does not prove that infinitely many primitive solutions exist; it only means that this particular height comparison does not give a bound.
+
+The proof displays a general pattern. An equation gives a height on the left, a radical estimate gives a multiple of that height on the right, and a strict inequality between the coefficients forces bounded height. In the Mordell chapter, the positivity of the canonical divisor supplies the corresponding strict coefficient.
+
+\section{Why Beal's conjecture asks for more}
+
+Beal's conjecture states that if
+\[
+ A^r+B^s=C^t,\qquad r,s,t\ge3,
+\]
+then $A,B,C$ have a common prime factor. In other words, there are no primitive positive solutions.
+
+For every fixed exponent triple other than $(3,3,3)$, Theorem~\ref{thm:generalized-fermat} applies. Moreover, among triples with $r,s,t\ge3$ and at least one exponent at least four,
+\[
+ \frac1r+\frac1s+\frac1t\le\frac13+\frac13+\frac14=\frac{11}{12}.
+\]
+Thus one fixed sufficiently small $\eps$ gives a bound uniform over these exponent triples. If an explicit value of $K_\eps$ is available, this becomes a finite search in principle, supplemented by the all-cubes case. For a base at least two, its exponent is at most $\log M/\log2$; a base equal to one contributes the same power for every exponent and is treated separately. The size of the bound, and the proof that every case below it has been handled, are separate mathematical issues.
+
+The December 2026 Beal paper \cite{beal} uses additional explicit height inequalities to obtain useful finite bounds. It studies local approximation to marked points on the projective line, including first-order arithmetic lift data. The quantitative strength of those estimates is part of the proof; mere existence of an $abc$ constant does not supply its numerical calculation.
+
+\begin{remark}[Three different conclusions]
+Keep the following assertions distinct:
+\begin{enumerate}
+\item Only finitely many solutions exist.
+\item Every solution has height at most a specified computable constant.
+\item No solutions exist.
+\end{enumerate}
+The second implies the first. The third normally needs an additional argument after a height bound, or a direct structural obstruction. A finite search is a proof only when both its range and its verification are justified.
+\end{remark}
+
+\section{Optional outlook: first-order arithmetic lifts}
+
+The ordinary derivative of $t^e$ is $et^{e-1}$, so differentiation retains all but one copy of a repeated factor. We saw this in the polynomial $abc$ theorem and in Taylor coefficient matrices. A related first-order phenomenon occurs in the later arithmetic height inequalities.
+
+In ordinary commutative algebra, the ring $R[\epsilon]/(\epsilon^2)$ records a value and one infinitesimal correction. If two lifts of an element agree modulo $\epsilon$, their difference divided by $\epsilon$ is a well-defined first-order quantity.
+
+Write $\C_p$ for the completion of an algebraic closure of $\Q_p$, and $\OO_{\C_p}$ for its elements of $p$-adic absolute value at most one. The local construction in \cite{absolute} uses Fontaine's period ring
+\[
+ A_{\inf}=W(\OO_{\C_p}^{\flat}),\qquad
+ \theta:A_{\inf}\longrightarrow\OO_{\C_p},\qquad
+ \ker\theta=(\xi).
+\]
+Constructing the tilt $\OO_{\C_p}^{\flat}$ and this ring is beyond our prerequisites. For the present discussion, the important feature is the evaluation map and its first-order thickening $A_{\inf}[1/p]/(\xi^2)$. Choose compatible $p$-power roots and normalize the generator by $\xi=p-\langle p\rangle$. For an integral algebraic $t\in\C_p$, compare the lift $\widetilde t$ solving its minimal polynomial over $\Q_p$ with a multiplicative lift $\langle t\rangle$, both evaluating to $t$. Their first-order difference is
+\[
+ \partial t=\theta\left(\frac{\widetilde t-\langle t\rangle}{\xi}\right).
+\]
+This compares two kinds of lift; it is not an ordinary $\Q_p$-linear derivation on an algebraic extension of $\Q_p$.
+
+At an unramified place, for $t=p^m u$ with $m>0$ and $u$ a unit, choose $\langle t\rangle=\langle p\rangle^m\langle u\rangle$. With this normalization the source obtains
+\[
+ \partial t=mp^{m-1}u+p^m\partial u.
+\]
+The expression contains the same multiplicity-minus-one pattern. The global height theorem bounds sums of such local contributions, with additional terms describing the interaction of the tests. This is one way the finite-place calculations can be written in the language of Witt vectors and infinitesimal algebra. The global comparison with archimedean height remains an additional theorem.
+
+\section{Mordell and higher-dimensional statements}
+
+For a smooth projective curve of genus at least two over a fixed number field, Mordell's theorem says that its rational points form a finite set. Chapter~\ref{chap:mordell} explains the deduction from a height inequality and Northcott's theorem. It also explains the older route from number-field $abc$ through a Belyi map.
+
+In higher dimension, an exceptional closed subset can itself have positive dimension. This changes the conclusion. A height inequality outside a proper closed set can prove finiteness of rational points outside that set, while the exceptional set may still contain infinitely many rational points. Thus the terms ``not Zariski dense,'' ``finite outside an exceptional set,'' and ``finite'' cannot be interchanged.
+
+For a variety of general type, Bombieri--Lang concerns the sparsity of rational points. The stronger statements in \cite{vojta} use geometric exceptional loci and additional positivity results. The simple curve deduction does not prove these higher-dimensional assertions: on a curve a proper closed subset is finite, and this special fact does essential work.
+
+\section{A common proof architecture}
+
+The applications use different arithmetic constructions, but one can ask the same sequence of questions in each.
+
+\paragraph{What is the global object?}
+In an elementary determinant argument it is a single integer or a matrix over a number field. In the ATG applications it is a specified tensor, often assembled from coefficient matrices and auxiliary linear maps. The local estimates must ultimately refer to this common object. Choosing unrelated objects at different primes gives no product-formula contradiction.
+
+\paragraph{Where do the finite-place contributions come from?}
+For $abc$, low Taylor order preserves powers beyond the radical. Witt polynomial identities relate the different probes. For ERH, Frobenius congruences and a Dwork coefficient estimate give local multiplicity. In the later explicit height inequalities, first-order period-ring jets supply refined local contact contributions.
+
+\paragraph{What pays for them at infinity?}
+Degree and coefficient bounds control ordinary archimedean norms. The global comparison theorem limits the total local discrepancy by these norms or by the corresponding height. A cost hidden in an auxiliary matrix must be included in this budget.
+
+\paragraph{What prevents the construction from becoming trivial?}
+Classical arguments prove a polynomial or determinant nonzero. Here a strict lower bound on a structural invariant is often needed. The $abc$ certificate recovers an identity at a selected triple, and the ERH construction preserves extra independent output variation. Nonzero alone can be too weak.
+
+\paragraph{Which theorem permits the comparison?}
+Write the theorem actually being used, with its hypotheses. For $abc$ one can use the finite obstruction theorem. For ERH the two central assertions are the arithmetic upper bound and the geometric lower construction for the same invariants. A reference to ``information'' or ``geometry'' does not replace either assertion.
+
+The next two lectures take up the questions left by this overview. Lecture~\ref{chap:l13} explains how compatible functionals are constructed and distinguishes the earlier spectral theory from the additional geometric and arithmetic results. Lecture~\ref{chap:schanuel} follows a different application: the comparison controls vanishing orders of period equations, and a differential-independence theorem then gives Schanuel's bound on transcendence degree.
+
+\section{A compact dictionary for reading the sources}
+
+\begin{longtable}{@{}p{.26\textwidth}p{.67\textwidth}@{}}
+\toprule
+Source terminology & Mathematical meaning used in these notes\\
+\midrule
+\endhead
+Register or leg & A specified vector-space factor, with a basis when coefficients matter.\\
+Placed tensor & A tensor whose factors have been assigned to groups at auxiliary Euclidean points.\\
+Wire & An identity tensor $\sum e_i\otimes e_i$ between two groups.\\
+Shared label & A diagonal tensor $\sum e_i^{\otimes r}$ across several groups.\\
+Local saving & An inequality in a local arithmetic functional, often produced by divisibility or a congruence after integral changes of basis.\\
+Information or geometric value & A specified invariant $\Phi$ with stated rules; not automatically Shannon entropy or ordinary tensor rank.\\
+Witt jet & A polynomial expansion under Witt addition, truncated by a specified weighted degree.\\
+Target in the $abc$ argument & One chosen integer triple at which the common polynomial certificate is normalized to recover an identity.\\
+Multiplicity in the ERH argument & A certified local gain per polynomial degree, obtained from Frobenius and the Dwork coefficient bound.\\
+\bottomrule
+\end{longtable}
+
+\section{Reading and presenting the deep inputs}
+
+The elementary arguments in these notes prove the product formula over $\Q$, several determinant and tensor consequences, polynomial $abc$, and the deductions from the stated arithmetic inputs. The construction of the geometric functional, its arithmetic stability, the simultaneous Witt auxiliary polynomial, the ERH admissible family, and the general Vojta inequality require the cited research arguments.
+
+A useful seminar presentation should mark the boundary at each such input. For instance, in the ERH lecture the Artin--Hasse estimate has a manageable coefficient proof, while converting it into every required local tensor estimate is a further theorem. In the Mordell lecture the deduction from the stated height inequality is short, while proving that inequality is not. Keeping these boundaries explicit lets students understand a complete logical implication without being asked to accept a sketch as a proof of every intermediate assertion.
+
+The notes explain the cited December 2026 preprints. They do not provide an independent verification of their complete proofs or of any associated Lean developments. Classical Mordell is already Faltings' theorem; the application here concerns another route to that conclusion and stronger related height statements.
+
+\sourceboundary{The generalized Fermat consequence is proved here from $abc$. The Beal and first-order lift discussion describes inputs and methods of \cite{beal,absolute,simultaneous}. Higher-dimensional exceptional-locus assertions belong to \cite{vojta}. The three main application chapters identify the imported results precisely enough to make their deductions reviewable.}
+
+\section*{Exercises}
+\begin{exercise}\label{ex:l12_exponents}
+Apply Theorem~\ref{thm:generalized-fermat} to $(r,s,t)=(2,3,7)$. Compute $\sigma$ and a permissible explicit $\eps$. What height bound in terms of $K_\eps$ follows from the proof? Explain why the same calculation gives no positive exponent for $(2,3,6)$.
+\end{exercise}
+\begin{exercise}\label{ex:l12_bealbound}
+Assume $abc$ with $\eps=1/24$. Show that all primitive solutions with exponents at least three and one exponent at least four have a uniform bound on $M=C^t$ in terms of $K_{1/24}$. Does this prove Beal's conjecture?
+\end{exercise}
+\begin{exercise}\label{ex:l12_exception}
+Prove that a proper closed subset of $\PP^1$ over a field has finitely many geometric points. Exhibit a proper closed subset of $\PP^2$ with infinitely many rational points over $\Q$. Explain the relevance to the Mordell deduction.
+\end{exercise}
+\begin{exercise}\label{ex:l12_half}
+Let $\beta>1/2$. Find an exponent $a$ satisfying $1-\beta<a<1/2$ and verify that, for $m=X^a$, both $mX^{\beta-1}\to\infty$ and $m^2/X\to0$. Explain why this calculation alone does not prove RH.
+\end{exercise}
+\begin{exercise}\label{ex:l12_derivation}
+Let $L/K$ be an algebraic extension of characteristic zero. Show that every $K$-linear derivation $D:L\to L$ vanishes. Why must the first-order quantity $\partial t$ discussed above be interpreted as a comparison of lifts rather than such a derivation?
+\end{exercise}

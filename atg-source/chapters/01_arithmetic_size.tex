@@ -1,0 +1,242 @@
+\chapter{Arithmetic size and the product formula}\label{chap:arithmetic}
+
+We begin with an elementary fact: a nonzero integer divisible by a large positive integer must itself have large absolute value. We will express prime divisibility numerically, explain how to measure both the numerator and denominator of a fraction, and apply these measurements to determinants. These calculations provide the number-theoretic starting point for the later tensor arguments.
+
+\learningaims{Compute prime exponents; measure the size of numerators and denominators; prove the product formula over $\Q$; compare divisibility with an ordinary absolute-value bound on the same integer; explain why estimates on different integers cannot automatically be combined.}
+
+\section{Prime exponents as absolute values}
+
+For a prime $p$ and $x\in\Q^\times$, write $x=p^a u/v$, where $a\in\Z$ and neither integer $u$ nor $v$ is divisible by $p$. Define
+\[
+ v_p(x)=a,\qquad |x|_p=p^{-a}.
+\]
+The exponent $v_p(x)$ is called the \emph{$p$-adic valuation} of $x$. It counts factors of $p$ in the numerator minus those in the denominator, so it can be negative. Set $v_p(0)=+\infty$ and $|0|_p=0$. A number divisible by a large power of $p$ is therefore small for $|\cdot|_p$. For instance,
+\[
+ |72|_2=2^{-3},\quad |72|_3=3^{-2},\quad
+ |72|_5=1,\quad |1/72|_2=2^3.
+\]
+We also use the usual real absolute value, denoted $|\cdot|_\infty$. A \emph{place of $\Q$} in these notes means one of $\infty,2,3,5,\ldots$: it tells us which absolute value to use. The letter $v$ will often range over this list. A statement \emph{at infinity}, or at the \emph{archimedean place}, concerns the ordinary absolute value. A \emph{finite place} means one of the primes. A \emph{local} calculation concerns one chosen place; a \emph{global} comparison combines information from the places.
+
+A rational number is \emph{$p$-integral} if its reduced denominator is not divisible by $p$, equivalently if $|x|_p\le1$. It is a \emph{unit at $p$} if neither its numerator nor its denominator is divisible by $p$, equivalently if $|x|_p=1$. For example, $6/5$ is $2$-integral but is not a unit at $2$, while $3/5$ is a unit at $2$. These terms concern one chosen prime; $6/5$ is not an integer.
+
+\begin{proposition}\label{prop:padic-basic}
+For rational numbers $x,y$,
+\[
+ |xy|_p=|x|_p|y|_p,
+ \qquad |x+y|_p\le\max(|x|_p,|y|_p).
+\]
+If $|x|_p\ne |y|_p$, equality holds in the second formula.
+\end{proposition}
+\begin{proof}
+The cases with a zero input are immediate. Prime exponents add under multiplication. For addition with nonzero inputs, let $a=\min(v_p(x),v_p(y))$ and factor out $p^a$. Both remaining terms have denominator prime to $p$, so their sum is either zero or has nonnegative valuation. If the two original valuations differ, precisely one of the remaining terms has numerator divisible by $p$, and their sum has numerator prime to $p$. Thus its valuation is zero.
+\end{proof}
+
+The second inequality is called the \emph{ultrametric inequality}. It explains why at a finite place a sum of many integral terms is still integral, with no factor equal to the number of terms. At the real place we instead have $|x+y|\le |x|+|y|$. This difference will account for several small error terms later.
+
+\section{The product formula}
+
+\begin{theorem}[Product formula over $\Q$]\label{thm:product-formula-q}
+For $x\in\Q^\times$,
+\[
+ |x|_\infty\prod_p|x|_p=1,
+ \qquad\text{equivalently}\qquad
+ \sum_v\log|x|_v=0.
+\]
+Only finitely many terms in the sum over primes are nonzero.
+\end{theorem}
+\begin{proof}
+Unique factorization gives $x=\pm\prod_p p^{a_p}$ with finitely many nonzero integers $a_p$. Thus $\log|x|_\infty=\sum_p a_p\log p$, while $\log|x|_p=-a_p\log p$. The terms cancel.
+\end{proof}
+
+For an integer $N\ne0$, this becomes
+\begin{equation}\label{eq:integer-product-formula}
+ \log|N|=\sum_p v_p(N)\log p.
+\end{equation}
+The right side counts prime factors with their multiplicities. If positive integers $D_1,\ldots,D_s$ are pairwise coprime and each divides $N$, then
+\[
+ \log|N|\ge\sum_{j=1}^s\log D_j.
+\]
+An upper bound for $\log|N|$ can conflict with this lower bound. Proving that $N$ is nonzero is indispensable: zero is divisible by every positive integer.
+
+\begin{example}[A complete auxiliary-integer argument]
+Suppose an integer $N$ satisfies $2^5\mid N$, $3^3\mid N$, and $|N|<864$. Since $2^5\cdot3^3=864$, either $N=0$ or $|N|\ge864$. Hence $N=0$. The arithmetic estimates prove vanishing; to obtain a contradiction one would need an independent reason why $N\ne0$.
+\end{example}
+
+\section{Measuring a fraction: logarithmic height}
+
+The ordinary absolute value makes $1/10^6$ look small, but writing this fraction requires a large denominator. In arguments about rational solutions of equations, we often need to bound both the numerator and the denominator. The following definition measures exactly that.
+
+\begin{definition}
+Write $x=a/b$ in lowest terms, with $a,b\in\Z$ and $b>0$. Its \emph{logarithmic height} is
+\[
+ h(x)=\log\max(|a|,b).
+\]
+\end{definition}
+Thus
+\[
+ h(3/50)=\log50,\qquad h(50/3)=\log50,\qquad h(7)=\log7.
+\]
+We must reduce the fraction first: $6/100=3/50$, so its height is $\log50$, not $\log100$. The word \emph{height} is the name for the quantity just defined. The logarithm is convenient because it turns products into sums.
+
+Already this definition has a useful consequence. If $h(a/b)\le B$, then both $|a|\le e^B$ and $b\le e^B$. There are only finitely many pairs of integers satisfying these bounds. Consequently a uniform height bound on a collection of rational numbers proves that the collection is finite.
+
+\subsection*{Several coordinates}
+
+For equations with several variables we also need tuples of coordinates. A \emph{projective point} over $\Q$ is a nonzero tuple $(x_0,\ldots,x_n)$ of rational numbers, where tuples obtained from one another by multiplying every coordinate by the same nonzero rational number are regarded as equivalent. We write the point as $[x_0:\cdots:x_n]$, or $[x]$ for short. For example, $[1:2]=[3:6]$. The set of these points is denoted $\PP^n(\Q)$.
+
+This convention is useful for homogeneous equations: if every monomial in a polynomial has degree $d$, scaling all coordinates by $c$ scales its value by $c^d$, so it preserves the condition that the value is zero.
+
+Clear the denominators of the coordinates and then divide by their greatest common divisor. This gives a \emph{primitive integer representative} $(a_0,\ldots,a_n)$: its coordinates are integers with greatest common divisor $1$. It is unique up to multiplying all coordinates by $-1$. Define
+\[
+ h([x_0:\cdots:x_n])=\log\max_i|a_i|.
+\]
+For a fraction in lowest terms this gives $h(a/b)=h([a:b])$.
+
+For a nonzero vector $x=(x_0,\ldots,x_n)\in\Q^{n+1}$ put
+\[
+ \lVert x\rVert_v=\max_i|x_i|_v.
+\]
+There is a second way to calculate the height, using these absolute values.
+
+\begin{proposition}\label{prop:height-primitive}
+For any nonzero rational coordinate vector $x$,
+\[
+ h([x])=\sum_v\log\lVert x\rVert_v.
+\]
+The sum is unchanged by rational scaling of the coordinates, and the height is nonnegative.
+\end{proposition}
+\begin{proof}
+Replacing $x$ by $cx$ adds $\sum_v\log|c|_v=0$ to the displayed sum, by the product formula. We may therefore calculate it on a primitive integer representative. At every prime, at least one coordinate is a unit at that prime and all coordinates are $p$-integral, so the maximum $p$-adic norm is $1$. Only the ordinary absolute-value term remains. It is $\log\max_i|a_i|$, as required. At least one nonzero integer coordinate has absolute value at least $1$, proving nonnegativity.
+\end{proof}
+
+\begin{example}
+The projective points $[1/2:1/3:1/5]$ and $[15:10:6]$ agree. The integer coordinates are primitive, so their height is $\log15$. At the prime $2$, the coordinate $15$ has absolute value $1$; at $3$, the coordinate $10$ does; at $5$, the coordinate $6$ does. Thus the coordinate giving the maximum can change with the prime.
+\end{example}
+
+\begin{theorem}[Bounded-height finiteness over $\Q$]\label{thm:northcott-q}
+For fixed $n$ and $B$, there are finitely many points of $\PP^n(\Q)$ of height at most $B$.
+\end{theorem}
+\begin{proof}
+Every such point has a primitive integer representative with $|a_i|\le e^B$. There are only finitely many integer vectors in this box. Passing to projective equivalence can only decrease their number.
+\end{proof}
+
+This is the elementary principle behind the Mordell chapter: a height bound becomes a finiteness theorem. Lecture 11 explains the corresponding result when coordinates lie in a number field, meaning a field extension of $\Q$ of finite degree.
+
+\section{Norms on coefficient arrays}
+
+A matrix or tensor has a finite list of coefficients $T_I$. Here $I$ denotes the tuple of indices: for a matrix it is a pair $(i,j)$, and for a three-factor tensor it is a triple $(i,j,k)$. At a prime $p$ use the largest $p$-adic absolute value of a coefficient:
+\[
+ \lVert T\rVert_p=\max_I|T_I|_p.
+\]
+For ordinary absolute values we can use either the largest coefficient or the Euclidean length of the whole list,
+\[
+ \lVert T\rVert_{\mathrm{Euc}}=\left(\sum_I|T_I|^2\right)^{1/2}.
+\]
+For example, the matrix $\diag(3,4)$ has largest ordinary coefficient $4$, Euclidean coefficient length $5$, and $2$-adic coefficient norm $1$. These are different measurements of the same matrix. For $s$ coefficients,
+\begin{equation}\label{eq:norm-comparison}
+ \max_I|T_I|\le\lVert T\rVert_{\mathrm{Euc}}
+ \le\sqrt{s}\max_I|T_I|.
+\end{equation}
+Indeed, the sum of squares contains the largest square and is at most $s$ times that square. Thus the two logarithmic sizes differ by at most $\frac12\log s$. We will say which norm is being used at infinity. The notation $\mathrm{Euc}$ keeps Euclidean length distinct from the absolute value at the prime $2$.
+
+\begin{proposition}\label{prop:array-product-inequality}
+For every nonzero rational coefficient array $T$,
+\[
+ \sum_v\log\lVert T\rVert_v\ge0,
+\]
+using either the maximum or Euclidean norm at infinity and the maximum norm at finite places.
+\end{proposition}
+\begin{proof}
+Choose one nonzero coefficient $t$. At every place $\lVert T\rVert_v\ge|t|_v$. Sum the inequalities and apply the scalar product formula to $t$.
+\end{proof}
+
+We call $\sum_v\log\lVert T\rVert_v$ the \emph{logarithmic coefficient height} of the array, with the chosen norm at infinity understood. With the maximum norm it is exactly the projective height of the coefficient list defined above. Notice that the inequality applies to any list of numbers; it does not use the way the coefficients are arranged into a tensor. ATG will also use the separate groups of indices.
+
+\begin{proposition}\label{prop:norm-tensor-product}
+For coefficient arrays $T,U$, with the norms just specified,
+\[
+ \lVert T\otimes U\rVert_v=\lVert T\rVert_v\lVert U\rVert_v.
+\]
+Consequently logarithmic coefficient heights add under tensor products.
+\end{proposition}
+\begin{proof}
+Every coefficient is a product $T_IU_J$. A maximum of these absolute values is the product of the maxima. At infinity,
+\[
+ \sum_{I,J}|T_IU_J|^2=
+ \left(\sum_I|T_I|^2\right)\left(\sum_J|U_J|^2\right).
+\]
+Taking square roots gives the assertion.
+\end{proof}
+
+\section{Why different local choices cause a problem}
+
+Consider the three nonzero integers $1,2,3$. Each separately satisfies the product formula. Nevertheless,
+\[
+ \sum_v\min\{\log|1|_v,\log|2|_v,\log|3|_v\}
+ =-\log2-\log3<0.
+\]
+At infinity choose $1$, at $2$ choose $2$, and at $3$ choose $3$. We have combined estimates for different integers. No contradiction follows.
+
+This precise issue occurs in the $abc$ application. One matrix is useful at infinity and another at a prime dividing a different entry of the triple. The main comparison theorem needs additional relations among them. It does not assert that every negative sum of local minima is impossible.
+
+\section{A matrix model: divisibility of a determinant}
+
+Let $M$ be an integral $d\times d$ matrix with nonzero determinant. If its $j$th column is divisible by an integer $D_j$, multilinearity gives
+\[
+ \prod_jD_j\mid\det M.
+\]
+If its columns have Euclidean lengths at most $B_j$, Hadamard's inequality gives
+\[
+ |\det M|\le\prod_jB_j.
+\]
+Here is a proof of the latter inequality. If the columns are dependent, the determinant is zero. Otherwise apply Gram--Schmidt: subtract suitable multiples of earlier columns to obtain orthogonal columns $u_1,\ldots,u_d$. These operations preserve the determinant and do not increase the length of a column. For the matrix $U$ with these columns, $U^{\mathsf T}U$ is diagonal with entries $\lVert u_j\rVert^2$. Taking determinants gives $|\det M|=\prod_j\lVert u_j\rVert\le\prod_j B_j$.
+
+These estimates can be compared because they concern the same nonzero integer $\det M$.
+
+There is a useful extension where the local approximation can vary with the prime. Suppose, at a prime $p$,
+\[
+ M=Y_p+E_p,\qquad \rank Y_p\le r_p\le d,
+\]
+where $q_p\ge0$ is an integer and $Y_p,E_p$ are rational matrices whose entries are $p$-integral. Assume that every entry of $E_p$ has $p$-valuation at least $q_p$; this is what divisibility by $p^{q_p}$ means here. Expand $\det M$ by multilinearity in columns. A term with more than $r_p$ columns from $Y_p$ vanishes. Every surviving term uses at least $d-r_p$ columns from $E_p$. Therefore
+\begin{equation}\label{eq:local-determinant-loss}
+ v_p(\det M)\ge q_p(d-r_p).
+\end{equation}
+
+For a real matrix $A$, its \emph{operator norm} is the largest possible length of $Au$ when $u$ has Euclidean length $1$:
+\[
+ \lVert A\rVert_{\mathrm{op}}=\sup_{\lVert u\rVert=1}\lVert Au\rVert.
+\]
+Thus an operator norm bound $\lVert A\rVert_{\mathrm{op}}\le B$ means that $\lVert Au\rVert\le B\lVert u\rVert$ for every vector $u$.
+
+At infinity suppose $M=Y_\infty+E_\infty$, where $\rank Y_\infty\le r_\infty\le d$, the operator norm of $E_\infty$ is at most $\epsilon$, and that of $M$ is at most $B$. Choose an orthonormal basis containing $d-r_\infty$ vectors in $\ker Y_\infty$. Their images under $M$ have length at most $\epsilon$, and all other images have length at most $B$. Changing the domain to an orthonormal basis preserves the absolute value of the determinant. Hadamard's inequality gives
+\begin{equation}\label{eq:adelic-determinant-model}
+ \prod_p p^{q_p(d-r_p)}
+ \le |\det M|\le B^{r_\infty}\epsilon^{d-r_\infty}.
+\end{equation}
+Only the specified primes occur in the product. The low-rank corrections $Y_p$ need not agree. A single determinant still combines their consequences. The later tensor theorem serves a related purpose for objects with more than two distinguished factors.
+
+\sourceboundary{Everything proved in this lecture is elementary linear algebra and unique factorization. The matrix model explains the arithmetic purpose of the comparison theorem; it is not a substitute for that theorem. The introduction to \cite{adelic} starts from the same relation between determinant valuations, local rank loss, and height. For general height theory see \cite{BombieriGubler}.}
+
+\section*{Exercises}
+\begin{exercise}\label{ex:l01_norms}
+Compute all nonzero terms in $\sum_v\log|3/50|_v$. Compute $h(3/50)$ and explain why it differs from $\log|3/50|_\infty$.
+\end{exercise}
+\begin{exercise}\label{ex:l01_height}
+Compute the height of $[2/3:5/6:7/10]$. Show directly from the local definition that replacing these coordinates by ten times themselves does not change the answer.
+\end{exercise}
+\begin{exercise}\label{ex:l01_min}
+Let $a,b$ be distinct positive coprime integers. Compute
+\[
+ \sum_v\min(\log|a|_v,\log|b|_v).
+\]
+What does the answer say about applying the product formula after choosing the better of two estimates at each place?
+\end{exercise}
+\begin{exercise}\label{ex:l01_hadamard}
+Suppose $M\in\Mat_{3\times3}(\Z)$ has entries of absolute value at most $10$. If $M$ has rank at most one modulo $101$, show that $\det M=0$. Explain why the size of the entries alone would not prove this.
+\end{exercise}
+\begin{exercise}\label{ex:l01_heightpowers}
+Prove $h(x^n)=|n|h(x)$ for $x\in\Q^\times$ and $n\in\Z$. Prove $h(xy)\le h(x)+h(y)$. Give an example where the latter inequality is strict.
+\end{exercise}
+\begin{exercise}\label{ex:l01_rankcounter}
+Put $M=\diag(2,3)$. At $2$ write $M=\diag(2,0)+\diag(0,3)$; at $3$ reverse the two summands; at infinity use $M=M+0$. At every other prime use $M=M+0$. Call the first summand $E_v$ and the second $Y_v$. Compute $\prod_v\lVert E_v\rVert_v$, using the real operator norm at infinity. Explain why a negative sum of residual log norms, even with $\rank Y_v<2$, is not alone a contradiction.
+\end{exercise}

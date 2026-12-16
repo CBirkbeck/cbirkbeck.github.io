@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lecture 12. Further consequences and a guide to the method. Undergraduate lecture notes on arithmetic tensor geometry, with examples, proofs and exercises.">
+  <meta name="theme-color" content="#173e52">
+  <meta name="color-scheme" content="light">
+  <title>Lecture 12. Further consequences and a guide to the method · Arithmetic Tensor Geometry</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/course.css">
+  <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],tags:"none"},svg:{fontCache:"local"},options:{enableMenu:false}};</script>
+  <script src="assets/mathjax/tex-svg.js" defer></script>
+  <script src="assets/course.js" defer></script>
+</head>
+<body id="top" data-page-kind="lecture">
+  <a class="skip-link" href="#main-content">Skip to the notes</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="course-navigation" aria-expanded="false" aria-label="Open course contents" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="index.html" aria-label="Arithmetic Tensor Geometry, course overview">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true"><rect width="40" height="40" rx="9" fill="currentColor"/><path d="m10 29 10-19 10 19H10Z" stroke="#fff" stroke-width="1.3" opacity=".75"/><path d="m20 10 0 19" stroke="#fff" stroke-width="1.3" opacity=".4"/><circle cx="10" cy="29" r="2.5" fill="#fff"/><circle cx="20" cy="10" r="2.5" fill="#fff"/><circle cx="30" cy="29" r="2.5" fill="#fff"/></svg>
+        <span class="brand-text"><strong>Arithmetic Tensor Geometry</strong><span>Lecture notes</span></span>
+      </a>
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search the notes" aria-haspopup="dialog" aria-controls="course-search" hidden>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <span>Search</span><kbd aria-hidden="true">/</kbd>
+        </button>
+        <details class="download-menu">
+          <summary aria-label="Downloads"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>Downloads</span></summary>
+          <div class="download-popover">
+            <a href="downloads/ATG_Student_Notes.pdf"><strong>Student edition</strong><span>Lectures and exercises · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes.pdf"><strong>Complete edition</strong><span>Includes the guide and solutions · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes_Source.zip"><strong>Editable sources</strong><span>LaTeX files for both editions · ZIP</span></a>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+  </header>
+  <div class="nav-backdrop" data-nav-backdrop hidden></div>
+  <div class="site-layout">
+    <aside class="sidebar" id="course-navigation" aria-label="Course contents">
+      <div class="sidebar-heading"><span>Course contents</span><button class="icon-button sidebar-close" type="button" data-menu-close aria-label="Close course contents" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <nav aria-label="Course contents"><a class="nav-overview" href="index.html">Course overview</a>
+<section class="nav-group"><h2>Part I · Arithmetic and multilinear algebra</h2><ol>
+<li><a href="lecture-01.html"><span class="nav-number">01</span><span>Arithmetic size and the product formula</span></a></li>
+<li><a href="lecture-02.html"><span class="nav-number">02</span><span>Matrices, tensors, and separate linear maps</span></a></li>
+<li><a href="lecture-03.html"><span class="nav-number">03</span><span>A geometric invariant of a placed tensor</span></a></li>
+<li><a href="lecture-04.html"><span class="nav-number">04</span><span>Arithmetic stability: two kinds of error</span></a></li>
+<li><a href="lecture-05.html"><span class="nav-number">05</span><span>Local norms and a global tensor comparison</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part II · Witt coordinates and the abc argument</h2><ol>
+<li><a href="lecture-06.html"><span class="nav-number">06</span><span>Witt vectors, carries, and arithmetic jets</span></a></li>
+<li><a href="lecture-07.html"><span class="nav-number">07</span><span>The arithmetic behind abc</span></a></li>
+<li><a href="lecture-08.html"><span class="nav-number">08</span><span>How the tensor comparison closes the abc argument</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part III · Prime counts and rational points</h2><ol>
+<li><a href="lecture-09.html"><span class="nav-number">09</span><span>Zeros, weighted prime counts, and auxiliary determinants</span></a></li>
+<li><a href="lecture-10.html"><span class="nav-number">10</span><span>How the tensor comparison enters the ERH argument</span></a></li>
+<li><a href="lecture-11.html"><span class="nav-number">11</span><span>From height inequalities to Mordell’s theorem</span></a></li>
+<li><a href="lecture-12.html" class="current" aria-current="page"><span class="nav-number">12</span><span>Further consequences and a guide to the method</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part IV · Constructing the functionals and transcendence</h2><ol>
+<li><a href="lecture-13.html"><span class="nav-number">13</span><span>How the tensor measurements are constructed</span></a></li>
+<li><a href="lecture-14.html"><span class="nav-number">14</span><span>Schanuel’s conjecture: from periods to algebraic independence</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part V · Building the functionals step by step</h2><ol>
+<li><a href="lecture-15.html"><span class="nav-number">15</span><span>Constructing spectral assignments from tensor operations</span></a></li>
+<li><a href="lecture-16.html"><span class="nav-number">16</span><span>From spectral points to Euclidean tensor functionals</span></a></li>
+<li><a href="lecture-17.html"><span class="nav-number">17</span><span>Constructing the arithmetic comparison</span></a></li>
+<li><a href="lecture-18.html"><span class="nav-number">18</span><span>Constructing the local additive functionals</span></a></li>
+<li><a href="lecture-19.html"><span class="nav-number">19</span><span>Choosing the local functionals simultaneously</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part VI · Cluster connections and tensor pictures</h2><ol>
+<li><a href="lecture-20.html"><span class="nav-number">20</span><span>Cluster mutations, tensor diagrams, and root pictures</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Reference and teaching</h2><ol>
+<li><a href="about.html">How to use the notes</a></li>
+<li><a href="notation.html">Notation</a></li>
+<li><a href="solutions.html">Exercise solutions</a></li>
+<li><a href="teaching.html">Teaching guide</a></li>
+<li><a href="references.html">Bibliography</a></li>
+</ol></section></nav>
+      <div class="sidebar-bottom"><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source on GitHub <span aria-hidden="true">↗</span></a></div>
+    </aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="reading-column">
+        <header class="page-header">
+          <p class="eyebrow"><a href="index.html">Arithmetic Tensor Geometry</a></p>
+          <h1>Lecture 12. Further consequences and a guide to the method</h1>
+        </header>
+        <article class="content" id="lecture-content">
+          <span id="chap:synthesis" class="chapter-anchor"></span>
+<nav class="toc" aria-label="On this page"><p><strong>In this lecture</strong></p><ol><li><a href="#a-consequence-of-abc-that-we-can-prove-completely">12.1 A consequence of  \(abc\)  that we can prove completely</a></li><li><a href="#why-beals-conjecture-asks-for-more">12.2 Why Beal’s conjecture asks for more</a></li><li><a href="#optional-outlook-first-order-arithmetic-lifts">12.3 Optional outlook: first-order arithmetic lifts</a></li><li><a href="#mordell-and-higher-dimensional-statements">12.4 Mordell and higher-dimensional statements</a></li><li><a href="#a-common-proof-architecture">12.5 A common proof architecture</a></li><li><a href="#a-compact-dictionary-for-reading-the-sources">12.6 A compact dictionary for reading the sources</a></li><li><a href="#reading-and-presenting-the-deep-inputs">12.7 Reading and presenting the deep inputs</a></li><li><a href="#exercises">Exercises</a></li></ol></nav><p>We finish by deriving a concrete consequence of <span class="math inline">\(abc\)</span>, locating Beal’s conjecture among the applications, and comparing the proof mechanisms studied in the course. The aim is to make the logical dependencies visible. A broad theorem is useful only after its hypotheses have been matched to the arithmetic problem at hand.</p>
+<p id="learning-aims." class="paragraph-heading"><strong>Learning aims.</strong></p>
+<p>Derive finiteness for generalized Fermat equations from <span class="math inline">\(abc\)</span>; distinguish finiteness, effective bounds, and nonexistence; identify the global object and the local estimates in an ATG argument; explain which parts of the applications are proved in these notes and which are imported.</p>
+<h2 id="a-consequence-of-abc-that-we-can-prove-completely">12.1 A consequence of <span class="math inline">\(abc\)</span> that we can prove completely</h2>
+<p>Fix positive integers <span class="math inline">\(r,s,t\ge2\)</span> and consider <span class="math display">\[A^r+B^s=C^t,\qquad A,B,C\in\mathbb Z_{&gt;0}.\]</span> Call a solution primitive if <span class="math inline">\(\gcd(A,B,C)=1\)</span>. In this equation primitivity implies pairwise coprimality: a prime dividing any two bases also divides the third.</p>
+<div class="theorem">
+<p class="env-heading"><strong>Theorem 12.1 (Hyperbolic exponent triples).</strong></p>
+<p><span id="thm:generalized-fermat" label="thm:generalized-fermat"></span> Assume the <span class="math inline">\(abc\)</span> inequality. If <span class="math display">\[\sigma=\frac1r+\frac1s+\frac1t&lt;1,\]</span> then the displayed equation has only finitely many primitive positive integer solutions for these fixed exponents.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Put <span class="math inline">\(M=C^t=A^r+B^s\)</span>. Apply <span class="math inline">\(abc\)</span> to the coprime triple <span class="math inline">\((A^r,B^s,C^t)\)</span>. Since taking a positive power does not change the radical, <span class="math display">\[M\le K_\varepsilon\mathop{\mathrm{rad}}(ABC)^{1+\varepsilon}
+ \le K_\varepsilon(ABC)^{1+\varepsilon}.\]</span> The inequalities <span class="math inline">\(A^r&lt;M\)</span>, <span class="math inline">\(B^s&lt;M\)</span>, and <span class="math inline">\(C^t=M\)</span> give <span class="math inline">\(ABC\le M^\sigma\)</span>. Choose <span class="math inline">\(\varepsilon&gt;0\)</span> with <span class="math inline">\((1+\varepsilon)\sigma&lt;1\)</span>. Then <span class="math display">\[M^{1-(1+\varepsilon)\sigma}\le K_\varepsilon.\]</span> The exponent is positive, so <span class="math inline">\(M\)</span> is bounded. Each of <span class="math inline">\(A,B,C\)</span> is bounded, leaving only finitely many integer triples. For example <span class="math inline">\(\varepsilon=(1-\sigma)/(2\sigma)\)</span> gives <span class="math inline">\(M\le K_\varepsilon^{2/(1-\sigma)}\)</span>. ◻</p>
+</div>
+<p>For <span class="math inline">\(r=s=t=n\)</span>, the condition is <span class="math inline">\(n&gt;3\)</span>. This proves a finiteness consequence for the Fermat equations of exponent at least four. It does not, by itself, prove that the finite set is empty. Fermat’s Last Theorem is a stronger statement. Likewise failure of the inequality <span class="math inline">\(\sigma&lt;1\)</span> does not prove that infinitely many primitive solutions exist; it only means that this particular height comparison does not give a bound.</p>
+<p>The proof displays a general pattern. An equation gives a height on the left, a radical estimate gives a multiple of that height on the right, and a strict inequality between the coefficients forces bounded height. In the Mordell chapter, the positivity of the canonical divisor supplies the corresponding strict coefficient.</p>
+<h2 id="why-beals-conjecture-asks-for-more">12.2 Why Beal’s conjecture asks for more</h2>
+<p>Beal’s conjecture states that if <span class="math display">\[A^r+B^s=C^t,\qquad r,s,t\ge3,\]</span> then <span class="math inline">\(A,B,C\)</span> have a common prime factor. In other words, there are no primitive positive solutions.</p>
+<p>For every fixed exponent triple other than <span class="math inline">\((3,3,3)\)</span>, Theorem <a href="lecture-12.html#thm:generalized-fermat">12.1</a> applies. Moreover, among triples with <span class="math inline">\(r,s,t\ge3\)</span> and at least one exponent at least four, <span class="math display">\[\frac1r+\frac1s+\frac1t\le\frac13+\frac13+\frac14=\frac{11}{12}.\]</span> Thus one fixed sufficiently small <span class="math inline">\(\varepsilon\)</span> gives a bound uniform over these exponent triples. If an explicit value of <span class="math inline">\(K_\varepsilon\)</span> is available, this becomes a finite search in principle, supplemented by the all-cubes case. For a base at least two, its exponent is at most <span class="math inline">\(\log M/\log2\)</span>; a base equal to one contributes the same power for every exponent and is treated separately. The size of the bound, and the proof that every case below it has been handled, are separate mathematical issues.</p>
+<p>The December 2026 Beal paper <a href="references.html#bib-beal">[7]</a> uses additional explicit height inequalities to obtain useful finite bounds. It studies local approximation to marked points on the projective line, including first-order arithmetic lift data. The quantitative strength of those estimates is part of the proof; mere existence of an <span class="math inline">\(abc\)</span> constant does not supply its numerical calculation.</p>
+<div class="remark">
+<p class="env-heading"><strong>Remark 12.2 (Three different conclusions).</strong></p>
+<p>Keep the following assertions distinct:</p>
+<ol>
+<li><p>Only finitely many solutions exist.</p></li>
+<li><p>Every solution has height at most a specified computable constant.</p></li>
+<li><p>No solutions exist.</p></li>
+</ol>
+<p>The second implies the first. The third normally needs an additional argument after a height bound, or a direct structural obstruction. A finite search is a proof only when both its range and its verification are justified.</p>
+</div>
+<h2 id="optional-outlook-first-order-arithmetic-lifts">12.3 Optional outlook: first-order arithmetic lifts</h2>
+<p>The ordinary derivative of <span class="math inline">\(t^e\)</span> is <span class="math inline">\(et^{e-1}\)</span>, so differentiation retains all but one copy of a repeated factor. We saw this in the polynomial <span class="math inline">\(abc\)</span> theorem and in Taylor coefficient matrices. A related first-order phenomenon occurs in the later arithmetic height inequalities.</p>
+<p>In ordinary commutative algebra, the ring <span class="math inline">\(R[\epsilon]/(\epsilon^2)\)</span> records a value and one infinitesimal correction. If two lifts of an element agree modulo <span class="math inline">\(\epsilon\)</span>, their difference divided by <span class="math inline">\(\epsilon\)</span> is a well-defined first-order quantity.</p>
+<p>Write <span class="math inline">\(\mathbb C_p\)</span> for the completion of an algebraic closure of <span class="math inline">\(\mathbb Q_p\)</span>, and <span class="math inline">\(\mathcal O_{\mathbb C_p}\)</span> for its elements of <span class="math inline">\(p\)</span>-adic absolute value at most one. The local construction in <a href="references.html#bib-absolute">[8]</a> uses Fontaine’s period ring <span class="math display">\[A_{\inf}=W(\mathcal O_{\mathbb C_p}^{\flat}),\qquad
+ \theta:A_{\inf}\longrightarrow\mathcal O_{\mathbb C_p},\qquad
+ \ker\theta=(\xi).\]</span> Constructing the tilt <span class="math inline">\(\mathcal O_{\mathbb C_p}^{\flat}\)</span> and this ring is beyond our prerequisites. For the present discussion, the important feature is the evaluation map and its first-order thickening <span class="math inline">\(A_{\inf}[1/p]/(\xi^2)\)</span>. Choose compatible <span class="math inline">\(p\)</span>-power roots and normalize the generator by <span class="math inline">\(\xi=p-\langle p\rangle\)</span>. For an integral algebraic <span class="math inline">\(t\in\mathbb C_p\)</span>, compare the lift <span class="math inline">\(\widetilde t\)</span> solving its minimal polynomial over <span class="math inline">\(\mathbb Q_p\)</span> with a multiplicative lift <span class="math inline">\(\langle t\rangle\)</span>, both evaluating to <span class="math inline">\(t\)</span>. Their first-order difference is <span class="math display">\[\partial t=\theta\left(\frac{\widetilde t-\langle t\rangle}{\xi}\right).\]</span> This compares two kinds of lift; it is not an ordinary <span class="math inline">\(\mathbb Q_p\)</span>-linear derivation on an algebraic extension of <span class="math inline">\(\mathbb Q_p\)</span>.</p>
+<p>At an unramified place, for <span class="math inline">\(t=p^m u\)</span> with <span class="math inline">\(m&gt;0\)</span> and <span class="math inline">\(u\)</span> a unit, choose <span class="math inline">\(\langle t\rangle=\langle p\rangle^m\langle u\rangle\)</span>. With this normalization the source obtains <span class="math display">\[\partial t=mp^{m-1}u+p^m\partial u.\]</span> The expression contains the same multiplicity-minus-one pattern. The global height theorem bounds sums of such local contributions, with additional terms describing the interaction of the tests. This is one way the finite-place calculations can be written in the language of Witt vectors and infinitesimal algebra. The global comparison with archimedean height remains an additional theorem.</p>
+<h2 id="mordell-and-higher-dimensional-statements">12.4 Mordell and higher-dimensional statements</h2>
+<p>For a smooth projective curve of genus at least two over a fixed number field, Mordell’s theorem says that its rational points form a finite set. Chapter <a href="lecture-11.html#chap:mordell">11</a> explains the deduction from a height inequality and Northcott’s theorem. It also explains the older route from number-field <span class="math inline">\(abc\)</span> through a Belyi map.</p>
+<p>In higher dimension, an exceptional closed subset can itself have positive dimension. This changes the conclusion. A height inequality outside a proper closed set can prove finiteness of rational points outside that set, while the exceptional set may still contain infinitely many rational points. Thus the terms “not Zariski dense,” “finite outside an exceptional set,” and “finite” cannot be interchanged.</p>
+<p>For a variety of general type, Bombieri–Lang concerns the sparsity of rational points. The stronger statements in <a href="references.html#bib-vojta">[6]</a> use geometric exceptional loci and additional positivity results. The simple curve deduction does not prove these higher-dimensional assertions: on a curve a proper closed subset is finite, and this special fact does essential work.</p>
+<h2 id="a-common-proof-architecture">12.5 A common proof architecture</h2>
+<p>The applications use different arithmetic constructions, but one can ask the same sequence of questions in each.</p>
+<p id="what-is-the-global-object" class="paragraph-heading"><strong>What is the global object?</strong></p>
+<p>In an elementary determinant argument it is a single integer or a matrix over a number field. In the ATG applications it is a specified tensor, often assembled from coefficient matrices and auxiliary linear maps. The local estimates must ultimately refer to this common object. Choosing unrelated objects at different primes gives no product-formula contradiction.</p>
+<p id="where-do-the-finite-place-contributions-come-from" class="paragraph-heading"><strong>Where do the finite-place contributions come from?</strong></p>
+<p>For <span class="math inline">\(abc\)</span>, low Taylor order preserves powers beyond the radical. Witt polynomial identities relate the different probes. For ERH, Frobenius congruences and a Dwork coefficient estimate give local multiplicity. In the later explicit height inequalities, first-order period-ring jets supply refined local contact contributions.</p>
+<p id="what-pays-for-them-at-infinity" class="paragraph-heading"><strong>What pays for them at infinity?</strong></p>
+<p>Degree and coefficient bounds control ordinary archimedean norms. The global comparison theorem limits the total local discrepancy by these norms or by the corresponding height. A cost hidden in an auxiliary matrix must be included in this budget.</p>
+<p id="what-prevents-the-construction-from-becoming-trivial" class="paragraph-heading"><strong>What prevents the construction from becoming trivial?</strong></p>
+<p>Classical arguments prove a polynomial or determinant nonzero. Here a strict lower bound on a structural invariant is often needed. The <span class="math inline">\(abc\)</span> certificate recovers an identity at a selected triple, and the ERH construction preserves extra independent output variation. Nonzero alone can be too weak.</p>
+<p id="which-theorem-permits-the-comparison" class="paragraph-heading"><strong>Which theorem permits the comparison?</strong></p>
+<p>Write the theorem actually being used, with its hypotheses. For <span class="math inline">\(abc\)</span> one can use the finite obstruction theorem. For ERH the two central assertions are the arithmetic upper bound and the geometric lower construction for the same invariants. A reference to “information” or “geometry” does not replace either assertion.</p>
+<p>The next two lectures take up the questions left by this overview. Lecture <a href="lecture-13.html#chap:l13">13</a> explains how compatible functionals are constructed and distinguishes the earlier spectral theory from the additional geometric and arithmetic results. Lecture <a href="lecture-14.html#chap:schanuel">14</a> follows a different application: the comparison controls vanishing orders of period equations, and a differential-independence theorem then gives Schanuel’s bound on transcendence degree.</p>
+<h2 id="a-compact-dictionary-for-reading-the-sources">12.6 A compact dictionary for reading the sources</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Source terminology</th>
+<th style="text-align: left;">Mathematical meaning used in these notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Register or leg</td>
+<td style="text-align: left;">A specified vector-space factor, with a basis when coefficients matter.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Placed tensor</td>
+<td style="text-align: left;">A tensor whose factors have been assigned to groups at auxiliary Euclidean points.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Wire</td>
+<td style="text-align: left;">An identity tensor <span class="math inline">\(\sum e_i\otimes e_i\)</span> between two groups.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Shared label</td>
+<td style="text-align: left;">A diagonal tensor <span class="math inline">\(\sum e_i^{\otimes r}\)</span> across several groups.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Local saving</td>
+<td style="text-align: left;">An inequality in a local arithmetic functional, often produced by divisibility or a congruence after integral changes of basis.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Information or geometric value</td>
+<td style="text-align: left;">A specified invariant <span class="math inline">\(\Phi\)</span> with stated rules; not automatically Shannon entropy or ordinary tensor rank.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Witt jet</td>
+<td style="text-align: left;">A polynomial expansion under Witt addition, truncated by a specified weighted degree.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Target in the <span class="math inline">\(abc\)</span> argument</td>
+<td style="text-align: left;">One chosen integer triple at which the common polynomial certificate is normalized to recover an identity.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Multiplicity in the ERH argument</td>
+<td style="text-align: left;">A certified local gain per polynomial degree, obtained from Frobenius and the Dwork coefficient bound.</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="reading-and-presenting-the-deep-inputs">12.7 Reading and presenting the deep inputs</h2>
+<p>The elementary arguments in these notes prove the product formula over <span class="math inline">\(\mathbb Q\)</span>, several determinant and tensor consequences, polynomial <span class="math inline">\(abc\)</span>, and the deductions from the stated arithmetic inputs. The construction of the geometric functional, its arithmetic stability, the simultaneous Witt auxiliary polynomial, the ERH admissible family, and the general Vojta inequality require the cited research arguments.</p>
+<p>A useful seminar presentation should mark the boundary at each such input. For instance, in the ERH lecture the Artin–Hasse estimate has a manageable coefficient proof, while converting it into every required local tensor estimate is a further theorem. In the Mordell lecture the deduction from the stated height inequality is short, while proving that inequality is not. Keeping these boundaries explicit lets students understand a complete logical implication without being asked to accept a sketch as a proof of every intermediate assertion.</p>
+<p>The notes explain the cited December 2026 preprints. They do not provide an independent verification of their complete proofs or of any associated Lean developments. Classical Mordell is already Faltings’ theorem; the application here concerns another route to that conclusion and stronger related height statements.</p>
+<p id="sources-and-proof-boundary." class="paragraph-heading"><strong>Sources and proof boundary.</strong></p>
+<p>The generalized Fermat consequence is proved here from <span class="math inline">\(abc\)</span>. The Beal and first-order lift discussion describes inputs and methods of <a href="references.html#bib-beal">[7]</a>, <a href="references.html#bib-absolute">[8]</a>, <a href="references.html#bib-simultaneous">[9]</a>. Higher-dimensional exceptional-locus assertions belong to <a href="references.html#bib-vojta">[6]</a>. The three main application chapters identify the imported results precisely enough to make their deductions reviewable.</p>
+<h2 class="unnumbered" id="exercises">Exercises</h2>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 12.1.</strong></p>
+<p><span id="ex:l12_exponents" label="ex:l12_exponents"></span> Apply Theorem <a href="lecture-12.html#thm:generalized-fermat">12.1</a> to <span class="math inline">\((r,s,t)=(2,3,7)\)</span>. Compute <span class="math inline">\(\sigma\)</span> and a permissible explicit <span class="math inline">\(\varepsilon\)</span>. What height bound in terms of <span class="math inline">\(K_\varepsilon\)</span> follows from the proof? Explain why the same calculation gives no positive exponent for <span class="math inline">\((2,3,6)\)</span>.</p>
+</div>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 12.2.</strong></p>
+<p><span id="ex:l12_bealbound" label="ex:l12_bealbound"></span> Assume <span class="math inline">\(abc\)</span> with <span class="math inline">\(\varepsilon=1/24\)</span>. Show that all primitive solutions with exponents at least three and one exponent at least four have a uniform bound on <span class="math inline">\(M=C^t\)</span> in terms of <span class="math inline">\(K_{1/24}\)</span>. Does this prove Beal’s conjecture?</p>
+</div>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 12.3.</strong></p>
+<p><span id="ex:l12_exception" label="ex:l12_exception"></span> Prove that a proper closed subset of <span class="math inline">\(\mathbb P^1\)</span> over a field has finitely many geometric points. Exhibit a proper closed subset of <span class="math inline">\(\mathbb P^2\)</span> with infinitely many rational points over <span class="math inline">\(\mathbb Q\)</span>. Explain the relevance to the Mordell deduction.</p>
+</div>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 12.4.</strong></p>
+<p><span id="ex:l12_half" label="ex:l12_half"></span> Let <span class="math inline">\(\beta&gt;1/2\)</span>. Find an exponent <span class="math inline">\(a\)</span> satisfying <span class="math inline">\(1-\beta&lt;a&lt;1/2\)</span> and verify that, for <span class="math inline">\(m=X^a\)</span>, both <span class="math inline">\(mX^{\beta-1}\to\infty\)</span> and <span class="math inline">\(m^2/X\to0\)</span>. Explain why this calculation alone does not prove RH.</p>
+</div>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 12.5.</strong></p>
+<p><span id="ex:l12_derivation" label="ex:l12_derivation"></span> Let <span class="math inline">\(L/K\)</span> be an algebraic extension of characteristic zero. Show that every <span class="math inline">\(K\)</span>-linear derivation <span class="math inline">\(D:L\to L\)</span> vanishes. Why must the first-order quantity <span class="math inline">\(\partial t\)</span> discussed above be interpreted as a comparison of lifts rather than such a derivation?</p>
+</div>
+<p class="lecture-tools"><a href="solutions-12.html">Solutions to Lecture 12</a> · <a href="downloads/ATG_Student_Notes.pdf">Student PDF</a></p>
+        </article>
+        <nav class="page-navigation" aria-label="Previous and next pages">
+          <a class="nav-card prev" rel="prev" href="lecture-11.html"><span class="nav-label">← Previous lecture</span><strong>11. From height inequalities to Mordell’s theorem</strong></a>
+<a class="nav-card next" rel="next" href="lecture-13.html"><span class="nav-label">Next lecture →</span><strong>13. How the tensor measurements are constructed</strong></a>
+        </nav>
+        <footer class="site-footer">
+          <p>Arithmetic Tensor Geometry · Lecture notes<br><span>Updated 16 December 2026</span></p>
+          <div><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source repository</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <dialog class="search-dialog" id="course-search" aria-labelledby="search-title">
+    <div class="search-dialog-heading"><h2 id="search-title">Search the notes</h2><button class="icon-button" type="button" data-search-close aria-label="Close search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <label class="search-label" for="course-search-input">Find a topic, definition, or example</label>
+    <input id="course-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Try Smith normal form or Plücker" aria-describedby="search-status">
+    <p class="search-status" id="search-status" role="status" aria-live="polite" aria-atomic="true">Search all lectures and reference pages.</p>
+    <ol class="search-results" id="search-results"></ol>
+    <p class="search-dialog-footnote"><kbd>Esc</kbd> to close · <kbd>Tab</kbd> to move through results</p>
+  </dialog>
+</body>
+</html>

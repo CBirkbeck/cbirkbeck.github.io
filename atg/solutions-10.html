@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Solutions to Lecture 10. Undergraduate lecture notes on arithmetic tensor geometry, with examples, proofs and exercises.">
+  <meta name="theme-color" content="#173e52">
+  <meta name="color-scheme" content="light">
+  <title>Solutions to Lecture 10 · Arithmetic Tensor Geometry</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/course.css">
+  <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],tags:"none"},svg:{fontCache:"local"},options:{enableMenu:false}};</script>
+  <script src="assets/mathjax/tex-svg.js" defer></script>
+  <script src="assets/course.js" defer></script>
+</head>
+<body id="top" data-page-kind="solutions">
+  <a class="skip-link" href="#main-content">Skip to the notes</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="course-navigation" aria-expanded="false" aria-label="Open course contents" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="index.html" aria-label="Arithmetic Tensor Geometry, course overview">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true"><rect width="40" height="40" rx="9" fill="currentColor"/><path d="m10 29 10-19 10 19H10Z" stroke="#fff" stroke-width="1.3" opacity=".75"/><path d="m20 10 0 19" stroke="#fff" stroke-width="1.3" opacity=".4"/><circle cx="10" cy="29" r="2.5" fill="#fff"/><circle cx="20" cy="10" r="2.5" fill="#fff"/><circle cx="30" cy="29" r="2.5" fill="#fff"/></svg>
+        <span class="brand-text"><strong>Arithmetic Tensor Geometry</strong><span>Lecture notes</span></span>
+      </a>
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search the notes" aria-haspopup="dialog" aria-controls="course-search" hidden>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <span>Search</span><kbd aria-hidden="true">/</kbd>
+        </button>
+        <details class="download-menu">
+          <summary aria-label="Downloads"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>Downloads</span></summary>
+          <div class="download-popover">
+            <a href="downloads/ATG_Student_Notes.pdf"><strong>Student edition</strong><span>Lectures and exercises · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes.pdf"><strong>Complete edition</strong><span>Includes the guide and solutions · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes_Source.zip"><strong>Editable sources</strong><span>LaTeX files for both editions · ZIP</span></a>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+  </header>
+  <div class="nav-backdrop" data-nav-backdrop hidden></div>
+  <div class="site-layout">
+    <aside class="sidebar" id="course-navigation" aria-label="Course contents">
+      <div class="sidebar-heading"><span>Course contents</span><button class="icon-button sidebar-close" type="button" data-menu-close aria-label="Close course contents" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <nav aria-label="Course contents"><a class="nav-overview" href="index.html">Course overview</a>
+<section class="nav-group"><h2>Part I · Arithmetic and multilinear algebra</h2><ol>
+<li><a href="lecture-01.html"><span class="nav-number">01</span><span>Arithmetic size and the product formula</span></a></li>
+<li><a href="lecture-02.html"><span class="nav-number">02</span><span>Matrices, tensors, and separate linear maps</span></a></li>
+<li><a href="lecture-03.html"><span class="nav-number">03</span><span>A geometric invariant of a placed tensor</span></a></li>
+<li><a href="lecture-04.html"><span class="nav-number">04</span><span>Arithmetic stability: two kinds of error</span></a></li>
+<li><a href="lecture-05.html"><span class="nav-number">05</span><span>Local norms and a global tensor comparison</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part II · Witt coordinates and the abc argument</h2><ol>
+<li><a href="lecture-06.html"><span class="nav-number">06</span><span>Witt vectors, carries, and arithmetic jets</span></a></li>
+<li><a href="lecture-07.html"><span class="nav-number">07</span><span>The arithmetic behind abc</span></a></li>
+<li><a href="lecture-08.html"><span class="nav-number">08</span><span>How the tensor comparison closes the abc argument</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part III · Prime counts and rational points</h2><ol>
+<li><a href="lecture-09.html"><span class="nav-number">09</span><span>Zeros, weighted prime counts, and auxiliary determinants</span></a></li>
+<li><a href="lecture-10.html"><span class="nav-number">10</span><span>How the tensor comparison enters the ERH argument</span></a></li>
+<li><a href="lecture-11.html"><span class="nav-number">11</span><span>From height inequalities to Mordell’s theorem</span></a></li>
+<li><a href="lecture-12.html"><span class="nav-number">12</span><span>Further consequences and a guide to the method</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part IV · Constructing the functionals and transcendence</h2><ol>
+<li><a href="lecture-13.html"><span class="nav-number">13</span><span>How the tensor measurements are constructed</span></a></li>
+<li><a href="lecture-14.html"><span class="nav-number">14</span><span>Schanuel’s conjecture: from periods to algebraic independence</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part V · Building the functionals step by step</h2><ol>
+<li><a href="lecture-15.html"><span class="nav-number">15</span><span>Constructing spectral assignments from tensor operations</span></a></li>
+<li><a href="lecture-16.html"><span class="nav-number">16</span><span>From spectral points to Euclidean tensor functionals</span></a></li>
+<li><a href="lecture-17.html"><span class="nav-number">17</span><span>Constructing the arithmetic comparison</span></a></li>
+<li><a href="lecture-18.html"><span class="nav-number">18</span><span>Constructing the local additive functionals</span></a></li>
+<li><a href="lecture-19.html"><span class="nav-number">19</span><span>Choosing the local functionals simultaneously</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part VI · Cluster connections and tensor pictures</h2><ol>
+<li><a href="lecture-20.html"><span class="nav-number">20</span><span>Cluster mutations, tensor diagrams, and root pictures</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Reference and teaching</h2><ol>
+<li><a href="about.html">How to use the notes</a></li>
+<li><a href="notation.html">Notation</a></li>
+<li><a href="solutions.html">Exercise solutions</a></li>
+<li><a href="teaching.html">Teaching guide</a></li>
+<li><a href="references.html">Bibliography</a></li>
+</ol></section></nav>
+      <div class="sidebar-bottom"><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source on GitHub <span aria-hidden="true">↗</span></a></div>
+    </aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="reading-column">
+        <header class="page-header">
+          <p class="eyebrow"><a href="index.html">Arithmetic Tensor Geometry</a></p>
+          <h1>Solutions to Lecture 10</h1>
+        </header>
+        <article class="content" id="lecture-content">
+          <p>Try the <a href="lecture-10.html">exercises in Lecture 10</a> before opening a solution.</p><details class="solution">
+<summary class="env-heading"><strong>Exercise 10.1.</strong></summary>
+<p class="solution-backlink"><a href="lecture-10.html#ex:l10_matrix">Read the exercise statement</a></p><p>For <span class="math display">\[U_a=\begin{pmatrix}1&amp;1\\1&amp;1+p^a\end{pmatrix},\]</span> the determinant is <span class="math inline">\(p^a\)</span>, so the matrix has rank two over <span class="math inline">\(\mathbb Q\)</span> and <span class="math inline">\(\Phi(U_a)=\log2\)</span>. The integral operations <span class="math inline">\(R_2\leftarrow R_2-R_1\)</span> and then <span class="math inline">\(C_2\leftarrow C_2-C_1\)</span> give <span class="math inline">\(\mathop{\mathrm{diag}}(1,p^a)\)</span>. Both operations have integral inverses, so they preserve the local functional. Its scalar rule and direct-sum rule imply <span class="math display">\[\mathcal P_p(U_a)=\log\bigl(|1|_p+|p^a|_p\bigr)
+                 =\log(1+p^{-a}).\]</span> Consequently <span class="math display">\[v_p(\det U_a)=a\longrightarrow\infty,
+ \qquad
+ \Phi(U_a)-\mathcal P_p(U_a)
+ =\log2-\log(1+p^{-a})\longrightarrow\log2.\]</span> The local structural gap is therefore not the valuation of the determinant or the sum of the elementary-divisor exponents. The product formula for that determinant is a different scalar comparison. There is no conflict: the tensor comparison measures a different quantity, and the real coefficient size of <span class="math inline">\(U_a\)</span> also increases with <span class="math inline">\(a\)</span>.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 10.2.</strong></summary>
+<p class="solution-backlink"><a href="lecture-10.html#ex:l10_coefficients">Read the exercise statement</a></p><p>The base-three expansion of <span class="math inline">\(10\)</span> is <span class="math inline">\(101\)</span>, with digit sum two. Hence <span class="math display">\[v_3(10!)=\lfloor10/3\rfloor+\lfloor10/9\rfloor=3+1=4.\]</span> Since <span class="math inline">\(v_3(\pi)=1/2\)</span>, one gets <span class="math inline">\(v_3(\pi^{10}/10!)=5-4=1\)</span>.</p>
+<p>Through degree three, <span class="math display">\[\begin{aligned}
+ \exp(\pi(T-T^3))
+ &amp;=\exp(\pi T)\exp(-\pi T^3)\\
+ &amp;=1+\pi T+\frac{\pi^2}{2}T^2
+       +\left(\frac{\pi^3}{6}-\pi\right)T^3+O(T^4)\\
+ &amp;=1+\pi T-\frac32T^2-\frac{3\pi}{2}T^3+O(T^4).
+\end{aligned}\]</span> Here <span class="math inline">\(O(T^4)\)</span> means a formal series divisible by <span class="math inline">\(T^4\)</span>, not an analytic limiting assertion. The nonconstant coefficients have valuations <span class="math inline">\(1/2,1,3/2\)</span>. These are at least <span class="math inline">\(2/9,4/9,6/9\)</span>, respectively, as required.</p>
+<p>For the uncorrected exponential, the coefficient at <span class="math inline">\(n=3^a\)</span> has valuation <span class="math inline">\(s_3(3^a)/2=1/2\)</span> for every <span class="math inline">\(a\)</span>. A bound <span class="math inline">\(v_3(c_n)\ge cn\)</span> with a fixed <span class="math inline">\(c&gt;0\)</span> would therefore require <span class="math inline">\(1/2\ge c3^a\)</span> for arbitrarily large <span class="math inline">\(a\)</span>, which is impossible. The same argument works with <span class="math inline">\(n=p^a\)</span> at any prime. The correction by <span class="math inline">\(-T^p\)</span> is essential to the linear slope proved in the lecture.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 10.3.</strong></summary>
+<p class="solution-backlink"><a href="lecture-10.html#ex:l10_binomial">Read the exercise statement</a></p><p>Because <span class="math inline">\(\log t\)</span> is increasing, <span class="math display">\[\log(k!)=\sum_{j=1}^k\log j
+ \ge\int_1^k\log t\,dt
+ =k\log k-k+1\ge k\log k-k.\]</span> Exponentiating gives <span class="math inline">\(k!\ge(k/e)^k\)</span>. For <span class="math inline">\(1\le k\le\ell\)</span>, <span class="math display">\[\binom\ell k
+ =\frac{\ell(\ell-1)\cdots(\ell-k+1)}{k!}
+ \le\frac{\ell^k}{k!}\le(e\ell/k)^k.\]</span> The assumed inequality now gives <span class="math inline">\(kR\le k\log(e\ell/k)\)</span>. Divide by <span class="math inline">\(k&gt;0\)</span> and exponentiate to obtain <span class="math display">\[k/\ell\le e^{1-R}.\]</span> For large <span class="math inline">\(R\)</span>, this makes the fraction small, but need not make the integer <span class="math inline">\(k\)</span> zero. For instance, <span class="math inline">\(k=1\)</span> is compatible with the bound when <span class="math inline">\(\ell\)</span> is sufficiently large. In the degree optimization, <span class="math inline">\(\ell\)</span> is not held fixed as all other parameters change. The actual conclusion needed is a uniform small contribution after normalization and interpolation, which is supplied by the imported comparison theorem.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 10.4.</strong></summary>
+<p class="solution-backlink"><a href="lecture-10.html#ex:l10_isolation">Read the exercise statement</a></p><p>A term in the product is chosen by numbers <span class="math inline">\(\varepsilon_i\in\{0,1,2\}\)</span>. Its exponent pair is <span class="math display">\[\left(\sum_i\varepsilon_i,\ \sum_i\varepsilon_i3^i\right).\]</span> The target <span class="math inline">\(Y\)</span>-exponent is <span class="math display">\[\frac{3^m-1}{2}=1+3+\cdots+3^{m-1},\]</span> whose base-three expansion has all <span class="math inline">\(m\)</span> digits equal to one. Uniqueness of that expansion forces <span class="math inline">\(\varepsilon_i=1\)</span> for every <span class="math inline">\(i\)</span>. This automatically gives <span class="math inline">\(X\)</span>-degree <span class="math inline">\(m\)</span>, and every chosen coefficient is <span class="math inline">\(p\)</span>. The required coefficient is exactly <span class="math inline">\(p^m\)</span>.</p>
+<p>The largest possible <span class="math inline">\(Y\)</span>-degree is <span class="math inline">\(2\sum_{i=0}^{m-1}3^i=3^m-1\)</span>, which grows exponentially in <span class="math inline">\(m\)</span>. Thus an extra degree can enforce the desired splitting, but this construction has not controlled its total degree expense. Moreover the polynomial <span class="math inline">\(F\)</span> itself depends on the counted prime <span class="math inline">\(p\)</span>. The displayed coefficient is not one fixed auxiliary integer carrying simultaneous savings at all counted primes. No bound for the surviving tensor invariant or the independent <span class="math inline">\(q\)</span>-adic digits has been supplied either. These are separate requirements of the ERH construction.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 10.5.</strong></summary>
+<p class="solution-backlink"><a href="lecture-10.html#ex:l10_digits">Read the exercise statement</a></p><p>Here <span class="math inline">\(q^m=27\)</span> and <span class="math inline">\(q^{m+1}=81\)</span>. The condition <span class="math inline">\(v-b\equiv1\pmod3\)</span> gives the following values: <span class="math display">\[\begin{array}{c|r|r|r|r|r}
+ v&amp;b&amp;y=2+27v&amp;z=27b^3&amp;w=y-z&amp;w\bmod81\\ \hline
+ 0&amp;2&amp;2&amp;216&amp;-214&amp;29\\
+ 1&amp;0&amp;29&amp;0&amp;29&amp;29\\
+ 2&amp;1&amp;56&amp;27&amp;29&amp;29
+\end{array}\]</span> In the first row, <span class="math inline">\(-214+3\cdot81=29\)</span>. All three residues of <span class="math inline">\(w\)</span> agree, while <span class="math inline">\(y\)</span> has the three distinct values <span class="math inline">\(2,29,56\)</span>. This explicitly verifies that the prescribed residue does not determine the extra digit <span class="math inline">\(v\)</span>.</p>
+<p>At a prime <span class="math inline">\(p\ne3\)</span>, the coefficient <span class="math inline">\(27\)</span> is a unit. In particular, in the last row <span class="math inline">\(z=27\)</span> is itself a <span class="math inline">\(p\)</span>-adic unit for every such prime. The correction cannot be thrown away as a term divisible by a high power of <span class="math inline">\(p\)</span>. A local multiplicity certificate for the sum must handle it as well as <span class="math inline">\(w\)</span>.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 10.6.</strong></summary>
+<p class="solution-backlink"><a href="lecture-10.html#ex:l10_frobenius">Read the exercise statement</a></p><p>In an unramified Galois extension, the residue degree is the order of Frobenius, and the number of places above <span class="math inline">\(p\)</span> is <span class="math inline">\(d/f\)</span>. Conjugation distributes the Frobenius elements uniformly over their class. With <span class="math inline">\(d=6\)</span> this gives <span class="math display">\[\begin{array}{c|c|c|c|c|c}
+ \text{type}&amp;|C|&amp;f&amp;\#\{v\mid p\}&amp;
+ \#\{v:\operatorname{Frob}_v=\eta\}&amp;
+ \text{weight for fixed }\eta\\ \hline
+ \text{transposition}&amp;3&amp;2&amp;3&amp;1&amp;2/6=1/3\\
+ \text{three-cycle}&amp;2&amp;3&amp;2&amp;1&amp;3/6=1/2\\
+ \text{identity}&amp;1&amp;1&amp;6&amp;6&amp;6/6=1
+\end{array}\]</span> The class densities are <span class="math inline">\(3/6,2/6,1/6\)</span>, respectively. Multiplying each by its last-column weight gives <span class="math inline">\(1/6\)</span>. Thus the normalization selects a specified Frobenius element while keeping the same average contribution for every class.</p>
+<p>Now let <span class="math inline">\(\chi\)</span> be a primitive Dirichlet character of modulus <span class="math inline">\(N\)</span> and suppose <span class="math inline">\(L(s,\chi)\)</span> has a zero <span class="math inline">\(\rho\)</span> in the open strip away from the critical line. It appears as a factor in <span class="math display">\[\zeta_{\mathbb Q(\zeta_N)}(s)=\prod_{\psi\bmod N}L(s,\psi^*).\]</span> Every factor is holomorphic at <span class="math inline">\(\rho\)</span>: even a principal factor can have its pole only at <span class="math inline">\(1\)</span>, outside the open strip. Orders of zeros add in a product, and all other orders are nonnegative. Therefore <span class="math inline">\(\zeta_{\mathbb Q(\zeta_N)}(\rho)=0\)</span>. This contradicts ERH for that number field. Using the primitive inducing characters in the factorization also accounts correctly for the ramified Euler factors.</p>
+</details>
+
+        </article>
+        
+        <footer class="site-footer">
+          <p>Arithmetic Tensor Geometry · Lecture notes<br><span>Updated 16 December 2026</span></p>
+          <div><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source repository</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <dialog class="search-dialog" id="course-search" aria-labelledby="search-title">
+    <div class="search-dialog-heading"><h2 id="search-title">Search the notes</h2><button class="icon-button" type="button" data-search-close aria-label="Close search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <label class="search-label" for="course-search-input">Find a topic, definition, or example</label>
+    <input id="course-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Try Smith normal form or Plücker" aria-describedby="search-status">
+    <p class="search-status" id="search-status" role="status" aria-live="polite" aria-atomic="true">Search all lectures and reference pages.</p>
+    <ol class="search-results" id="search-results"></ol>
+    <p class="search-dialog-footnote"><kbd>Esc</kbd> to close · <kbd>Tab</kbd> to move through results</p>
+  </dialog>
+</body>
+</html>

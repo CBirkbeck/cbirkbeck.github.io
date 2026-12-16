@@ -1,0 +1,139 @@
+\section{From spectral points to Euclidean tensor functionals}
+
+\begin{solution}[Exercise~\ref{ex:l16-three}]
+Discarding the factor at \(b\) produces the identity matrix between
+\(a,c\), so the lower bound is \(5\log q\).
+The two edges of lengths \(3,4\) form a tree. Equating their labels
+at \(b\) produces the shared index on all three sites, giving
+\[
+ 5\log q\le\Phi(D_{\{a,b,c\}}(q))\le7\log q.
+\]
+The other two spanning trees give the weaker upper bounds
+\(8\log q\) and \(9\log q\).
+On a whole Euclidean flat the half-perimeter law gives
+\(\Phi(D_{\{a,b,c\}}(q))=6\log q\).
+Three independent identity matrices have value
+\((3+4+5)\log q=12\log q\).
+Sharing one label and supplying three independent labels are different
+tensors even though their sites are the same.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l16-cuts}]
+The flattening-rank pairs are \((q,1)\) for \(U\) and
+\((1,q)\) for \(V\). On the direct sum, both ranks are \(q+1\).
+Thus
+\[
+ F(U)=F(V)=\sqrt q,\qquad F(U\oplus V)=q+1,
+\]
+and the excess over \(F(U)+F(V)\) is
+\[
+ q+1-2\sqrt q=(\sqrt q-1)^2>0.
+\]
+For a binary shared index, the normalized logarithmic value is
+one for a separating cut and zero for a nonseparating cut.
+Adjacent corners are separated by one of the two cuts, giving
+distance \(1/2\). Opposite corners are separated by both, giving
+distance \(1\).
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l16-exterior}]
+The needed actions are
+\[
+\begin{array}{c|cccc}
+ v&1&e_1&e_2&e_1\wedge e_2\\ \hline
+ D_1L_1(v)&1&0&e_2&0\\
+ L_1D_1(v)&0&e_1&0&e_1\wedge e_2
+\end{array}
+\]
+so their sum is the identity on the displayed basis.
+These are integer coefficient identities, and reducing them
+modulo two preserves equality. The exterior algebra in
+characteristic two still satisfies \(e_i\wedge e_i=0\).
+
+For \(b=\lfloor\sqrt Q\rfloor\), we have \(b/\sqrt Q\to1\).
+Therefore
+\[
+ \frac{R_+}{R}=\frac{Q-b}{b+1}\sim\sqrt Q,\qquad
+ \frac{R_-}{R}=\frac b{Q-b+1}\sim\frac1{\sqrt Q}.
+\]
+Taking logarithms and dividing by \(\log Q\) gives the required
+exponents \(1/2+o(1)\) and \(-1/2+o(1)\).
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l16-quad}]
+Let \(m\) be the midpoint of \(AC\). Apply the midpoint inequality
+with \(z=B\) and with \(z=D\), and add:
+\[
+ 2d(B,m)^2+2d(D,m)^2
+ \le d(B,A)^2+d(B,C)^2+d(D,A)^2+d(D,C)^2-d(A,C)^2.
+\]
+The triangle inequality and \((s+t)^2\le2s^2+2t^2\) give
+\[
+ d(B,D)^2\le2d(B,m)^2+2d(m,D)^2.
+\]
+Combining and rearranging proves the four-point inequality.
+For the averaged-cut square the left side is \(1^2+1^2=2\);
+the right side is \(4(1/2)^2=1\). It violates the inequality.
+If it were a spectral metric, its geodesic spectral extension
+would preserve these distances and satisfy the inequality, which
+is impossible.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l16-gaussian}]
+Write \(G_{\ell i}\) for the entries. Then
+\[
+ (A^*A)_{ij}=\frac1N\sum_{\ell=1}^N G_{\ell i}G_{\ell j}.
+\]
+For \(i=j\), every summand has mean \(1\) and variance
+\(\mathbb EG_{\ell i}^4-(\mathbb EG_{\ell i}^2)^2=3-1=2\).
+Independence across \(\ell\) gives mean \(1\) and variance \(2/N\).
+For \(i\ne j\), independence of the two factors gives mean zero
+and second moment \(1\), hence variance \(1/N\) for the average.
+
+For each of the \(M\) random variables, Chebyshev bounds the
+probability of a deviation at least \(\eps\) by \(C/(N\eps^2)\).
+The probability of at least one failure is at most the sum of
+these probabilities, even if the variables are dependent.
+Its complement has probability at least
+\(1-MC/(N\eps^2)\).
+For fixed \(M,C,\eps\), this tends to one and is eventually positive.
+If \(M\) grows arbitrarily with \(N\), the displayed estimate need
+not tend to one or even give a positive lower bound.
+This is why the construction first solves a fixed finite family.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l16-seminorm}]
+Nonnegativity follows from \(1\le\varphi(T)\); at the collapsed
+placement the value is zero. Positive homogeneity is part of the
+constructed system. Reflection \(x\mapsto-x\) preserves all
+labelled distances, so \(\Phi(T;-x)=\Phi(T;x)\).
+This gives absolute homogeneity. Joint convexity gives
+\[
+ \Phi(T;x+y)=2\Phi\!\left(T;\frac{x+y}{2}\right)
+             \le\Phi(T;x)+\Phi(T;y).
+\]
+Thus it is a seminorm. Translation invariance makes it constant
+on cosets of the subspace of common translations, so it descends
+to the quotient by that subspace.
+
+First suppose \(\|L\|\le1\) on a finite-dimensional Euclidean space.
+By singular-value decomposition write
+\(L=U\operatorname{diag}(s_1,\ldots,s_d)V^*\), where \(U,V\)
+are orthogonal and \(0\le s_i\le1\).
+For \(\epsilon=(\epsilon_1,\ldots,\epsilon_d)\in\{-1,1\}^d\), put
+\[
+ p_\epsilon=\prod_{i=1}^d\frac{1+\epsilon_i s_i}{2}.
+\]
+These numbers are nonnegative and sum to one, and
+\(\sum_\epsilon p_\epsilon\epsilon_i=s_i\).
+Consequently
+\[
+ L=\sum_\epsilon p_\epsilon\,
+            U\operatorname{diag}(\epsilon)V^*
+\]
+is a convex combination of orthogonal maps.
+Joint convexity and isometry invariance imply
+\(\Phi(T;Lx)\le\sum_\epsilon p_\epsilon\Phi(T;x)=\Phi(T;x)\).
+For \(L\ne0\), apply this to \(L/\|L\|\) and use homogeneity.
+For \(L=0\), the conclusion is immediate.
+\end{solution}

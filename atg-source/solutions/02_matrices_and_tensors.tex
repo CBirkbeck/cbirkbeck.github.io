@@ -1,0 +1,59 @@
+\section{Solutions to Lecture 2}
+
+\begin{solution}[Exercise~\ref{ex:l02_normal}]
+A restriction is obtained by left and right multiplication, so its rank cannot exceed the source rank. Mutual restriction therefore forces equality. Conversely, matrices of rank \(s\) are both mutually restricted with \(I_s\), by \cref{prop:l02_matrix_normal}; transitivity supplies the maps between them. The only tensors obtainable from the zero matrix by linear maps are zero matrices. Zero matrices of any dimensions are mutually restricted, and they form the rank-zero case.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l02_diagonal}]
+There are three partitions up to interchanging the two sides. For \(D_{\{1,2,3\}}(d)\), each separates at least one occurrence of the index from another, so every rank is \(d\). For \(D_{\{1,2\}}(d)\), the ranks at \(1\mid23\) and \(2\mid13\) are \(d\), while the rank at \(3\mid12\) is one. To remove the third copy, use the identity maps in the first two factors and the covector \(\lambda(e_j)=1\) in the third:
+\[
+ (\id\otimes\id\otimes\lambda)
+       \sum_{j=1}^d e_j\otimes e_j\otimes e_j
+       =\sum_{j=1}^d e_j\otimes e_j.
+\]
+An inclusion into a one-dimensional factor supplies the convention for the trivial third factor. The reverse restriction would increase the last flattening rank from one to \(d\), which is impossible.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l02_shared}]
+Across \(12\mid34\), all three shared indices cross, so the rank is \(2\cdot3\cdot5=30\). Across \(1\mid234\), the indices supported on \(\{1,2,3\}\) and \(\{1,4\}\) cross, while \(\{2,4\}\) lies on one side. The rank is \(2\cdot5=10\). Across \(13\mid24\), the supports \(\{1,2,3\}\) and \(\{1,4\}\) cross, but \(\{2,4\}\) again lies on one side, giving \(10\). For the \(n\)-th grouped tensor power, the ranks are respectively \(30^n,10^n,10^n\), by multiplicativity of flattening rank.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l02_stacks}]
+The block-diagonal matrix \(M\oplus M\) has rank \(2s\): its two image spaces occupy independent coordinate blocks. The vertical stack has rank \(s\), since it maps a vector \(x\) to \((Mx,Mx)\), whose image is the diagonal copy of \(\im M\).
+
+The stack is obtained from \(M\) by the row-space map \(v\mapsto(v,v)\), with the identity on the column factor. Projection \((v,w)\mapsto v\) recovers \(M\). These maps give mutual restriction. For \(s>0\), the direct sum cannot be a restriction of the stack because that would increase matrix rank.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l02_extension}]
+The rank of a matrix over a field is the largest size of a nonzero minor. A minor with entries in \(F\) is zero in \(E\) exactly when it is zero in \(F\), because \(F\to E\) is injective. Thus every flattening rank is preserved.
+
+A decomposition of \(T\) into \(R_F(T)\) simple tensors over \(F\) is also a decomposition over \(E\), proving \(R_E(T)\le R_F(T)\). A decomposition over \(E\), however, can use vectors with coefficients outside \(F\). The argument gives no way to descend those vectors. Equal flattening ranks give only equal lower bounds, and those lower bounds need not equal tensor rank. The next exercise exhibits this phenomenon.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l02_complex}]
+Write \(z=a+ib\), \(w=c+id\). The three real products
+\[
+ P=ac,\qquad Q=bd,\qquad R=(a+b)(c+d)
+\]
+give
+\[
+ zw=P(1-i)+Q(-1-i)+Ri.
+\]
+This is a sum of three simple tensors, so the real rank is at most three.
+
+Suppose a decomposition with at most two terms existed:
+\[
+ \mu(z,w)=\alpha_1(z)\beta_1(w)c_1+
+          \alpha_2(z)\beta_2(w)c_2
+\]
+for real linear forms and fixed output vectors. Choose a nonzero \(z\) in the kernel of \(\alpha_1\); such a vector exists in the two-dimensional real input space, including when \(\alpha_1=0\). The resulting map \(w\mapsto\mu(z,w)\) has image in the one-dimensional space \(\R c_2\). But multiplication by a nonzero complex number is invertible on \(\R^2\), a contradiction. The real rank is therefore three.
+
+After extending scalars,
+\[
+ \C\otimes_\R\C
+ \cong \C[X]/(X^2+1)
+ \cong \C\times\C.
+\]
+The last map evaluates a polynomial at \(i\) and at \(-i\); it is an isomorphism because the two linear factors are coprime. Multiplication becomes coordinatewise multiplication on \(\C\times\C\), represented by the two-term diagonal tensor. Its output flattening has rank two, so its tensor rank is exactly two.
+\end{solution}
+

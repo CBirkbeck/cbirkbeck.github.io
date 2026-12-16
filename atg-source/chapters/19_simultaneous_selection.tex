@@ -1,0 +1,650 @@
+\chapter{Choosing the local functionals simultaneously}\label{chap:l19}
+
+The previous lecture constructed a compact family of additive
+local functionals at each place. Its maximum \(p_v(T)\) can be
+attained by different members for different tensors. We now make
+one choice of probability distribution at each place that works
+for every tensor. The main tools are the height obstruction,
+a parity construction for diagonal tensors, and a finite-dimensional
+separation argument that we will prove. The result explains both
+the global height bound and the exact local formulas for matrices.
+
+\learningaims{Derive the product inequality from the height
+obstruction; understand the extra archimedean contribution of
+shared diagonal factors; prove simultaneous convex selection;
+derive sharp direct-sum rules; and calculate the resulting local
+values using Smith forms and singular values.}
+
+\section{From the height obstruction to a product inequality}
+
+Keep the fixed \(K,\Phi,\lambda\) of Lecture~\ref{chap:l18}.
+For each place let \(\mathcal A_v\) be its compact family of
+admissible local functionals, so
+\(p_v(T)=\max_{P\in\mathcal A_v}P(T)\).
+The weights \(n_v\) are those of the product formula;
+\(\sum_{v\mid\infty}n_v=1\).
+
+\begin{proposition}\label{prop:l19_product}
+For every nonzero tensor over \(K\),
+\[
+ \sum_v n_v\bigl(p_v(T)-\Phi(T)\bigr)\ge0.
+\]
+The series converges. Outside finitely many places its terms
+are nonpositive.
+\end{proposition}
+
+\begin{proof}
+Write \(d_v=p_v(T)-\Phi(T)\). If \(T\) is integral at a finite
+place, then \(p_v(T)\le\Phi(T)+\lambda\log F_v(T)\le\Phi(T)\).
+Only finitely many terms can be positive. A negative total,
+including negative infinity, would give a finite set \(\Sigma\),
+containing infinity, the places above \(2\), and every place
+of nonintegrality, with \(\sum_{\Sigma}n_vd_v<0\).
+
+At each \(v\in\Sigma\), take a short decomposition of \(T^{\otimes m}\).
+Put terms with structural value below \(m(\Phi(T)-2\delta)\)
+into \(Z_v\); put the rest into \(E_v\). The number of terms
+has logarithm \(o(m)\), so
+\[
+\begin{split}
+ \Phi(Z_v)/m&\le\Phi(T)-2\delta+o(1),\\
+ \lambda\log F_v(E_v)/m&\le d_v+2\delta+o(1).
+\end{split}
+\]
+The first uses the structural sum bound. For the second, each
+term has \(c_v/m\le p_v(T)+o(1)\) and
+\(\Phi/m\ge\Phi(T)-2\delta\); then use the norm triangle inequality.
+Zero parts cause no problem.
+
+Choose \(\delta>0\) with
+\(\sum_{\Sigma}n_v(d_v+3\delta)<0\).
+For all sufficiently large \(m\), these decompositions satisfy
+the height obstruction with structural saving \(\delta\) and
+norm rates \(a_v=(d_v+3\delta)/\lambda\).
+This contradicts \cref{deep:l17_height}.
+The total is therefore nonnegative and finite; its positive
+part was already a finite sum.
+\end{proof}
+
+This is not yet the final comparison: its values are maxima
+whose maximizing functionals may change with \(T\).
+Nor does it yet force the extra coefficient-norm contribution
+of a diagonal tensor at infinity.
+
+\section{Why diagonal factors contribute more at infinity}
+
+For a nonempty finite set \(I\), recall
+\[
+ D_I(d)=\sum_{j=1}^{d}\bigotimes_{x\in I}e_j,\qquad
+ \Phi(D_I(d))=\Delta(I)\log d.
+\]
+Its finite coefficient norm is one, and its infinite norm is
+\(\sqrt d\). A \emph{shared binary label} in the source means
+exactly the factor \(D_I(2)\): one common summation index
+at the specified positions.
+
+\begin{deepinput}[Parity assembly]\label{deep:l19_parity}
+Suppose \(T\ne0\) is a tensor product containing \(k\) factors
+\(D_{I_j}(2)\), on possibly different nonempty sets \(I_j\).
+The construction in \cite[Section A8, proof of the contribution
+of shared bits]{adelic} gives tensors \(U_R\) and integers
+\(M_R\to\infty\) such that
+\[
+\begin{aligned}
+ \Phi(U_R)&=M_R\Phi(T),\\
+ p_v(U_R)&\le M_Rp_v(T) &&(v\text{ finite}),\\
+ p_v(U_R)&\le M_Rp_v(T)
+       -\tfrac12M_Rk\lambda\log2+M_R\eps_R
+           &&(v\mid\infty),
+\end{aligned}
+\]
+where \(\eps_R\to0\). These estimates concern the same \(U_R\)
+at every place.
+\end{deepinput}
+
+The construction puts translated copies in a large lattice box
+and applies even-parity conditions to binary indices meeting
+at a point. Its boundary has a negligible proportion of the
+indices as the box grows. We explain the two mechanisms behind
+the imported estimates.
+
+\subsection*{The structural value survives the parity conditions}
+
+A binary linear code is a vector subspace
+\(C\subseteq\F_2^{A}\oplus\F_2^{B}\).
+Its indicator matrix has entry one at \((a,b)\in C\) and zero
+elsewhere. If its projections have dimensions \(r_A,r_B\)
+and \(\dim C=r\), then
+\[
+ \rank_K(1_C)=2^{r_A+r_B-r}.
+\]
+Indeed, quotient the first projection by
+\(\{a:(a,0)\in C\}\), and the second by
+\(\{b:(0,b)\in C\}\). The code identifies these quotient spaces,
+each of dimension \(r_A+r_B-r\). Rearranging rows and columns
+gives \(2^{r_A+r_B-r}\) disjoint nonzero all-ones blocks.
+Each block has rank one, proving the formula.
+
+The source combines this calculation with a further theorem:
+for unsigned abelian code tensors on a Euclidean flat,
+\[
+ \Phi(C)=\sqrt{\pi/2}\,
+    \mathbb E_g\int_{\R}\log\rank M_{g,t}(C)\,\mathrm dt.
+\]
+Here \(g\) is a standard Gaussian vector in the plane, and
+\(M_{g,t}\) groups positions on the two sides of
+\(\langle x,g\rangle=t\).
+This special formula is imported from \cite[Theorem A.1]{atg};
+it does not define \(\Phi\) for arbitrary tensors.
+In the parity assembly, a directional ordering of the equations
+shows that every original diagonal factor crossing a cut still
+contributes its binary dimension. Integrating gives the lower
+bound \(M_R\Phi(T)\); the tensor restrictions give the reverse
+bound. The lattice counting is part of
+\cref{deep:l19_parity}, not a consequence of dimension alone.
+
+\subsection*{The infinite norm decreases}
+
+For complex numbers \(z_b\), indexed by \(b\in\F_2^m\) with \(m\ge1\), take
+independent uniform vectors \(\epsilon,\eta\in\F_2^m\), and put
+\[
+ L_{\epsilon,\eta}(z)=
+       \sum_{\sum_i(b_i+\epsilon_i)=0\ {\rm in}\ \F_2}
+                 (-1)^{\eta\cdot b}z_b .
+\]
+Distinct \(b,b'\) have zero cross term in the expected square,
+because \(\mathbb E_\eta(-1)^{\eta\cdot(b-b')}=0\).
+Each \(b\) satisfies the randomly shifted parity equation with
+probability \(1/2\). Therefore
+\[
+ \mathbb E_{\epsilon,\eta}|L_{\epsilon,\eta}(z)|^2
+                 =\tfrac12\sum_b|z_b|^2.
+\]
+Every interior check supplies this factor \(1/2\); boundary
+checks account for \(\eps_R\). The full assembly permits
+correction of signs and shifts by local signed permutations on
+external indices. Thus its total remains \(U_R\), while its
+decomposed summands receive the improved norm estimate.
+
+For fixed \(R\), apply the checks to short decompositions of high
+powers, with \(e^{o(n)}\) summands. Markov's inequality and the
+union bound give one choice with the squared-norm estimate,
+up to \(e^{o(n)}\), for every summand: choose a threshold factor
+larger than the number of terms, but still subexponential.
+Taking square roots gives the coefficient \(1/2\) in front of
+\(\lambda\log2\). At finite places the maps are integral,
+so their operator norms are at most one.
+
+Apply \cref{prop:l19_product} to \(U_R\), divide by \(M_R\),
+and let \(R\) tend to infinity. Since the infinite weights sum
+to one, we obtain
+\begin{equation}\label{eq:l19_labels}
+ \sum_v n_v\bigl(p_v(T)-\Phi(T)\bigr)
+                    \ge \tfrac12 k\lambda\log2.
+\end{equation}
+This strengthened inequality must enter the selection itself.
+Choosing distributions from the weaker inequality first would
+not establish the later sharp diagonal values.
+
+\section{A finite-dimensional selection theorem}
+
+A finite probability mixture chooses objects with probabilities
+\(\theta_i\ge0\), \(\sum_i\theta_i=1\); its expected value is
+their weighted average. Thus all attainable expected vectors
+form a convex set.
+
+\begin{lemma}[The separation alternative]\label{lem:l19_separation}
+Let \(D\subset\R^m\) be nonempty, compact and convex.
+There exists \(x\in D\) with every coordinate nonnegative if and
+only if
+\[
+ \max_{x\in D}a\cdot x\ge0
+       \quad\text{for every }a\in\R_{\ge0}^m.
+\]
+\end{lemma}
+
+\begin{proof}
+One direction is immediate. Suppose \(D\) misses the nonnegative
+orthant. Choose \(u\in D\) minimizing its distance from that
+orthant, and let \(z_i=\max(u_i,0)\) be the nearest point there.
+Put \(a=z-u\). Then \(a\ge0\), \(a\ne0\), and
+\(a\cdot u=-\lVert a\rVert^2\).
+For any \(x\in D\), the segment \(u+t(x-u)\) stays in \(D\).
+The squared distance from this segment to the fixed point \(z\)
+cannot decrease at \(t=0\), by minimality of the pair. Hence
+\[
+ (u-z)\cdot(x-u)\ge0,\qquad
+ a\cdot x\le a\cdot u=-\lVert a\rVert^2<0.
+\]
+This contradicts the stated condition.
+Existence of a minimizing pair follows from compactness of \(D\)
+and the explicit continuous distance to the orthant.
+\end{proof}
+
+This is the form of a separating-hyperplane argument we need.
+Its nonnegative coefficients will become multiplicities in a
+tensor product.
+
+\subsection*{Encoding a finite list of tensor tests}
+
+Each test records a nonzero tensor \(T_i\), a displayed factorization
+containing \(k_i\) binary diagonal factors, and a finite set
+\(\Sigma_i\) containing infinity and all places where \(T_i\)
+is nonintegral. The required inequality is
+\[
+ \sum_{v\in\Sigma_i}n_v
+       \bigl(\mathbb E P_v(T_i)-\Phi(T_i)\bigr)\ge b_i,
+       \qquad b_i=\tfrac12 k_i\lambda\log2.
+\]
+The case \(k_i=0\) includes every tensor.
+For finitely many tests use the common union
+\(\Sigma=\bigcup_i\Sigma_i\). Every added term is nonpositive,
+because that tensor is integral at the added place.
+The common-union tests are therefore stronger than the originals.
+
+Let \(D\subset\R^m\) consist of all difference vectors
+\[
+ x_i=\sum_{v\in\Sigma}n_v
+       \bigl(\mathbb E P_v(T_i)-\Phi(T_i)\bigr)-b_i,
+\]
+as the local distributions vary. This set is convex and compact.
+Indeed the evaluation vectors of \(\mathcal A_v\) form a compact
+set in \(\R^m\), and taking expectations gives its convex hull.
+That hull is compact: any convex combination can be reduced
+to at most \(m+1\) points by eliminating an affine dependence
+among a larger list. It is thus the continuous image of a compact
+set of \(m+1\) points and their probability weights.
+Finally, finite weighted sums of these compact convex sets
+remain compact and convex.
+
+Take nonnegative integers \(a_1,\ldots,a_m\), and form
+\[
+ X=\bigotimes_iT_i^{\otimes a_i}.
+\]
+It contains \(\sum_i a_i k_i\) of the recorded binary factors.
+At each \(v\in\Sigma\), choose an admissible \(P_v\) attaining
+\(p_v(X)\), using \cref{thm:l18_envelope}. Product additivity gives
+\[
+ \sum_i a_i x_i
+   =\sum_{v\in\Sigma}n_v\bigl(p_v(X)-\Phi(X)\bigr)
+          -\sum_i a_i b_i
+   \ge0
+\]
+by \cref{eq:l19_labels}. Omitting places outside \(\Sigma\)
+only increases this sum. Thus \(\max_{x\in D}a\cdot x\ge0\)
+for all nonnegative integer \(a\), hence for rational \(a\)
+by scaling. It holds for real \(a\ge0\) by continuity:
+on compact \(D\), the function \(a\mapsto\max_D a\cdot x\)
+is Lipschitz on bounded sets.
+\Cref{lem:l19_separation} supplies one collection of distributions
+passing every test in the finite list.
+
+Notice the order: the temporary maximizers may depend on the
+weighted product \(X\). Their purpose is to rule out a separating
+hyperplane. The final distributions satisfy all the tests
+simultaneously; they are not these tensor-dependent maximizers.
+
+\begin{deepinput}[Compactness for probability distributions]
+\label{deep:l19_probcompact}
+On a compact space, Radon probability distributions form a compact
+space for weak convergence: integrals of continuous functions
+are the quantities required to converge. Products of such compact
+spaces are compact. Consequently, if every finite collection of
+closed conditions on these integrals is consistent, all the
+conditions are consistent together.
+\end{deepinput}
+
+This standard compactness theorem is the measure-theoretic input
+in \cite[Sections A8--A9]{adelic}. Borel sets are the sets generated
+by open sets under complements and countable unions.
+A Radon probability measure assigns a Borel set the supremum of
+the measures of its compact subsets. On our fixed finite-position
+spaces these are ordinary probability measures on compact metric spaces.
+We have proved the substantive finite consistency condition.
+Each tensor evaluation is continuous and bounded on
+\(\mathcal A_v\), so each finite-place-sum test is closed.
+Compactness therefore supplies distributions \(\mu_v\), chosen
+once for this \(\Phi,\lambda,S\), satisfying every test.
+
+For any fixed tensor, the terms outside a finite set are
+nonpositive. As that set grows, its partial sums decrease but
+stay above the required lower bound. They therefore converge,
+and
+\[
+ \sum_v n_v\bigl(\mathbb E_{\mu_v}P_v(T)-\Phi(T)\bigr)
+       \ge\tfrac12 k\lambda\log2
+\]
+whenever the recorded factorization contains \(k\) binary factors.
+
+\section{Forcing the exact diagonal and direct-sum values}
+
+For \(D=D_I(2)\), the pointwise upper bounds are
+\[
+ P_v(D)\le
+ \begin{cases}
+ \Delta(I)\log2,&v\text{ finite},\\
+ (\Delta(I)+\lambda/2)\log2,&v\mid\infty.
+ \end{cases}
+\]
+After subtracting \(\Phi(D)\), their weighted sum is exactly
+\((\lambda/2)\log2\), the lower bound just enforced.
+Thus the nonnegative difference between each upper bound
+and \(P_v(D)\) has expectation zero at every place.
+It vanishes throughout the support of \(\mu_v\): if it were
+positive at a support point, continuity would make it positive
+on a neighborhood of positive probability.
+
+Put
+\[
+ \kappa_v(I)=
+ \begin{cases}
+ \Delta(I),&v\text{ finite},\\
+ \Delta(I)+\lambda/2,&v\mid\infty .
+ \end{cases}
+\]
+We have proved \(P_v(D_I(2))=\kappa_v(I)\log2\).
+For any integer \(d\ge1\), choose
+\(2^{j_n}\le d^n<2^{j_n+1}\).
+Coordinate projections, which are contractions, compare these
+three diagonal tensors. Product additivity gives
+\[
+ j_n\kappa_v(I)\log2
+     \le nP_v(D_I(d))
+     \le(j_n+1)\kappa_v(I)\log2.
+\]
+Dividing by \(n\) proves
+\(P_v(D_I(d))=\kappa_v(I)\log d\), including when
+\(\kappa_v(I)=0\).
+
+\begin{proposition}[Sharp direct-sum rule]\label{prop:l19_directsum}
+For every supported local functional and every direct sum
+on a nonempty set \(S\) containing the nontrivial positions of
+all summands,
+\[
+ P_v\left(\bigoplus_i T_i\right)
+       =\operatorname{soft}_{\kappa_v(S)}\bigl(P_v(T_i)\bigr).
+\]
+Here \(\operatorname{soft}_0=\max\), and zero summands are omitted.
+\end{proposition}
+
+\begin{proof}
+Write \(T=\bigoplus_{i=1}^rT_i\), and group the words of
+\(T^{\otimes n}\) by multiplicities
+\(\nu=(\nu_1,\ldots,\nu_r)\).
+The direct-sum blocks allow separate reordering at each position.
+The block of type \(\nu\) is therefore, up to local permutations,
+\[
+ \left(\bigotimes_iT_i^{\otimes\nu_i}\right)
+       \otimes D_S\left(\frac{n!}{\prod_i\nu_i!}\right).
+\]
+Its value is
+\[
+ B_\nu=\sum_i\nu_iP_v(T_i)
+      +\kappa_v(S)\log\frac{n!}{\prod_i\nu_i!}.
+\]
+Projection onto any type gives a lower bound for \(nP_v(T)\).
+The ordinary-sum inequality gives the matching upper bound
+\[
+ \max_\nu B_\nu\le nP_v(T)
+       \le\max_\nu B_\nu+w\log(n+1)^r.
+\]
+Zero padding and coordinate projections are contractions in
+both directions on the nonzero blocks.
+
+For \(t_i=\nu_i/n\), integration bounds for \(\log(n!)\) give
+\[
+ \frac1n\log\frac{n!}{\prod_i\nu_i!}
+       =-\sum_i t_i\log t_i
+          +O\left(\frac{r\log(n+1)}n\right),
+\]
+uniformly in the multiplicities. The error and the number-of-types
+term vanish. Maximizing over limiting frequencies gives
+\[
+ \max_{\substack{t_i\ge0\\\sum_i t_i=1}}
+       \left\{\sum_i t_iP_v(T_i)
+                  -\kappa_v(S)\sum_i t_i\log t_i\right\}.
+\]
+For positive \(\kappa_v(S)\), the maximum is attained at
+\(t_i\) proportional to \(e^{P_v(T_i)/\kappa_v(S)}\);
+substitution gives the claimed soft sum. For
+\(\kappa_v(S)=0\), the maximum is the largest summand value.
+\end{proof}
+
+The rule belongs to each functional in the support. Expectation
+preserves product additivity, since that rule is a linear equality.
+It generally does not preserve this nonlinear direct-sum formula.
+For example, the soft sum with parameter one is \(\log5\) on
+both numerical pairs \((0,\log4)\) and \((\log4,0)\).
+Their averaged pair is \((\log2,\log2)\), whose soft sum is
+\(\log4\). Thus a distribution cannot silently be replaced
+by its mean while retaining all the individual axioms.
+
+\section{Completing the domains and making the laws invariant}
+
+For a fixed tensor format, the ordinary-sum inequality gives
+\[
+ \left|e^{P_v(T)/w}-e^{P_v(U)/w}\right|
+     \le e^{P_v(T-U)/w}
+     \le C F_v(T-U)^{\lambda/w}.
+\]
+The constant is uniform over the admissible family, because
+\(\Phi\) is bounded on a fixed format.
+\Cref{ex:l18_continuity} proves this estimate and the resulting
+unique continuous extension from \(K\) to \(K_v\).
+Coordinate extraction keeps the exponential positive away from
+zero. Product, scalar, direct-sum and contraction rules extend
+by approximating tensors and maps over \(K_v\) by ones over \(K\).
+
+To pass from finite \(S\) to the whole plane, we need bounds
+depending only on the positions actually used. If that set is
+\(S'\), with \(s=|S'|\), the exact direct-sum rule implies
+an ordinary-sum upper bound with parameter
+\[
+ \Delta(S')\quad(v\text{ finite}),\qquad
+ \Delta(S')+\frac{s+1}{2}\lambda\quad(v\mid\infty).
+\]
+At finite places fold the direct-sum blocks by integral maps.
+At infinity use a folding map with block weights
+\(\sqrt{p_i}\), where \(p_i>0\) and \(\sum_i p_i=1\).
+It is a contraction at every position. Pre-scaling summand \(i\)
+by \(p_i^{-s/2}\) restores its original coefficient after all
+folds. Optimizing the \(p_i\) gives the displayed bound;
+\cref{ex:l19_folding} supplies the calculation.
+For a positive continuity parameter, one may weaken a zero
+finite-place parameter to any positive one.
+
+Now impose the rules and all finite product-sum tests on the
+compact coordinate ranges for tensors at arbitrary positions.
+Every finite collection involves only finitely many positions,
+so the construction already proved supplies it. The compactness
+principle supplies a single family on the plane; the new sum
+bounds preserve continuity on each fixed format.
+We are not assuming that independently chosen finite-set laws
+already agree on their overlaps.
+
+Finally average the \emph{distributions} under translations.
+For finitely many translations \(t_1,\ldots,t_r\), average their
+pushforwards over
+\[
+ j_1t_1+\cdots+j_rt_r,\qquad 0\le j_i<N.
+\]
+Applying one \(t_i\) changes only two boundary faces, a fraction
+at most \(2/N\). Compactness as \(N\to\infty\) gives an invariant
+law for these translations, and another finite-consistency
+argument gives invariance for all translations.
+All constraints persist because translations preserve \(\Phi\)
+and coefficient norms, and the expectation inequalities are
+linear in the distributions.
+
+Section A9 of \cite{adelic} also proves further complex-analytic
+regularity. Its starting identity, for a polynomial tensor
+\(T(z)\) of degree at most \(d\), is
+\[
+ T(0)^{\otimes n}
+   =\frac1{dn+1}\sum_{\zeta^{dn+1}=1}T(\zeta)^{\otimes n}.
+\]
+Ordinary-sum and scalar bounds give a disk maximum principle
+after division by \(n\), since the extra cost is \(O(\log n)\).
+The source then uses approximation and harmonic comparison to
+prove plurisubharmonicity: upper semicontinuity, together with the
+condition that on every complex line the value at a disk centre
+is at most the boundary average whenever the disk lies in the
+domain. Upper semicontinuity means that the value at a point is
+at least the limit superior of nearby values.
+We do not need or prove those further analytic steps here.
+
+\section{The height bound and a complete matrix calculation}
+
+The resulting laws are chosen once for each \(\lambda\), with
+the same \(\Phi\) for all \(\lambda>0\).
+For every nonzero tensor over \(K\),
+\[
+ P_v(T)\le\Phi(T)+\lambda\log F_v(T),\qquad
+ \sum_vn_v\bigl(\mathbb E P_v(T)-\Phi(T)\bigr)\ge0.
+\]
+Subtract the second expression from the sum of the first upper
+bounds. The nonnegative local gaps satisfy
+\[
+ \sum_v n_v\,\mathbb E\bigl[
+      \Phi(T)+\lambda\log F_v(T)-P_v(T)\bigr]
+       \le\lambda h(T),\qquad
+ h(T)=\sum_vn_v\log F_v(T).
+\]
+The norm-height sum has finite support. The comparison series
+converges by the partial-sum argument above, so this subtraction
+and the displayed nonnegative sum are justified.
+
+For a matrix whose two positions are distance \(L>0\) apart,
+\(\Phi(M)=L\log r\), where \(r=\rank M\).
+Over \(\Q_p\), integral invertible row and column operations
+reduce it to \(\diag(p^{a_1},\ldots,p^{a_r},0,\ldots,0)\).
+These operations and their inverses are contractions.
+The scalar and direct-sum rules therefore give
+\[
+ P_p(M)=L\log\left(\sum_{j=1}^{r}p^{-\lambda a_j/L}\right).
+\]
+Over \(\C\), unitary row and column operations give the nonzero
+singular values \(\sigma_j\), the square roots of the nonzero
+eigenvalues of \(M^*M\). They are isometries in both directions, so
+\[
+ P_\infty(M)=\left(L+\frac\lambda2\right)
+       \log\left(\sum_{j=1}^{r}
+           \sigma_j^{\lambda/(L+\lambda/2)}\right).
+\]
+These values are forced for every supported functional.
+For rational matrices, we may work in \(K=\Q(i)\) and group
+the weights above each rational place; they sum to one.
+
+\begin{example}\label{eg:l19_matrix}
+Take \(L=1\), \(\lambda=2\), and
+\[
+ M=\begin{pmatrix}1&1\\1&5\end{pmatrix}.
+\]
+Subtracting row one from row two, and then column one from
+column two, gives \(\diag(1,4)\).
+At \(2\) the Smith exponents are \(0,2\); at every odd prime
+they are \(0,0\), since the determinant is a unit.
+At infinity \(M\) is positive definite, with eigenvalues
+\(3+\sqrt5\) and \(3-\sqrt5\). They are its singular values
+and sum to six. Also \(F_\infty(M)=\sqrt{28}\) and every
+finite coefficient norm is one. Consequently
+\[
+\begin{array}{c|c|c}
+ \text{place}&P_v(M)&\Phi(M)+2\log F_v(M)-P_v(M)\\ \hline
+ 2&\log(17/16)&\log(32/17)\\
+ p\ne2&\log2&0\\
+ \infty&2\log6&\log(14/9)
+\end{array}
+\]
+The total gap is
+\(\log(448/153)\le\log28=2h(M)\).
+The corresponding global excess
+\(\sum_v(P_v(M)-\Phi(M))=\log(153/16)\) is nonnegative.
+Integral row operations determined the finite-place values, but
+they did not preserve the singular values at infinity.
+The local rules retain that arithmetic distinction.
+\end{example}
+
+\sourceboundary{The product inequality, shared-label strengthening,
+selection and direct-sum argument follow \cite[Section A8]{adelic};
+the completion and averaging steps follow Section A9.
+The finite separation proof, label squeeze, multinomial limit,
+matrix formulas and height rearrangement are proved here.
+The full parity lattice assembly and its Euclidean code-evaluation
+input remain imported, as does standard compactness for probability
+measures. Together with the specific height obstruction from
+Lecture~\ref{chap:l17}, these are essential inputs, not consequences
+of rewriting a matrix as a tensor.}
+
+\section*{Exercises}
+
+\begin{exercise}\label{ex:l19_convex}
+Two possible test vectors are \((-1,2)\) and \((2,-1)\).
+Find all probabilities \(\theta\) for the first vector that make
+both expected coordinates nonnegative.
+Repeat with \((-2,1)\) and \((1,-2)\), and exhibit a nonnegative
+separating vector when no mixture works.
+\end{exercise}
+
+\begin{samepage}
+\begin{exercise}\label{ex:l19_boundary}
+Let \(m\ge1\), \(0\le b\le m\), and \(z_x\in\C\) for
+\(x\in\F_2^b\). For independent uniform
+\(\epsilon,\eta\in\F_2^b\), define an output indexed by
+\(y\in\F_2^{m-b}\):
+\[
+ Z_y=\sum_{\sum_i(x_i+\epsilon_i)+\sum_jy_j=0}
+                     (-1)^{\eta\cdot x}z_x .
+\]
+Prove
+\(\mathbb E\sum_y|Z_y|^2=2^{m-1-b}\sum_x|z_x|^2\).
+Explain the difference between an interior check \(b=m\)
+and a boundary check with \(b<m\).
+\end{exercise}
+\end{samepage}
+
+\begin{exercise}\label{ex:l19_code}
+Let \(C=\{(x_1,x_2,x_3,x_4)\in\F_2^4:
+x_1+x_2+x_3+x_4=0\}\).
+Split its coordinates into the first two and last two.
+Calculate the dimensions in the code-cut formula and write
+the \(4\)-by-\(4\) indicator matrix in lexicographic order.
+Verify its rank directly.
+\end{exercise}
+
+\begin{exercise}\label{ex:l19_matrix}
+At unit separation with \(\lambda=2\), compute all nonzero
+local gaps for \(M=\diag(2,3)\), and their total.
+Compute \(h(M)\) and verify the global height bound.
+State which Smith exponents and singular values you used.
+\end{exercise}
+
+\begin{exercise}\label{ex:l19_determinant}
+Let \(M\) be an invertible \(r\)-by-\(r\) rational matrix at
+separation \(L>0\). Use the arithmetic-geometric mean inequality
+on the local diagonal formulas to prove
+\[
+ \sum_v\bigl(P_v(M)-L\log r\bigr)
+                       \ge\frac{\lambda}{2}\log r .
+\]
+Here the places have been grouped over \(\Q\).
+Identify where the determinant product formula enters.
+Why does this calculation not supply the comparison for
+general tensors?
+\end{exercise}
+
+\begin{exercise}\label{ex:l19_folding}
+At a complex place, let all \(T_i\) have the same format on
+\(s\ge1\) positions \(S\), and put
+\(\kappa=\Delta(S)+\lambda/2\).
+Show that the block map
+\((u_1,\ldots,u_r)\mapsto\sum_i\sqrt{p_i}u_i\)
+has operator norm one when \(p_i>0\) and \(\sum_i p_i=1\).
+Use it at every position and pre-scale summand \(i\) by
+\(p_i^{-s/2}\). Choosing the probabilities appropriately, prove
+\[
+ P_v\left(\sum_i T_i\right)
+       \le\operatorname{soft}_{\kappa+s\lambda/2}
+                               \bigl(P_v(T_i)\bigr).
+\]
+\end{exercise}

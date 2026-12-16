@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Solutions to Lecture 15. Undergraduate lecture notes on arithmetic tensor geometry, with examples, proofs and exercises.">
+  <meta name="theme-color" content="#173e52">
+  <meta name="color-scheme" content="light">
+  <title>Solutions to Lecture 15 · Arithmetic Tensor Geometry</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/course.css">
+  <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],tags:"none"},svg:{fontCache:"local"},options:{enableMenu:false}};</script>
+  <script src="assets/mathjax/tex-svg.js" defer></script>
+  <script src="assets/course.js" defer></script>
+</head>
+<body id="top" data-page-kind="solutions">
+  <a class="skip-link" href="#main-content">Skip to the notes</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="course-navigation" aria-expanded="false" aria-label="Open course contents" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="index.html" aria-label="Arithmetic Tensor Geometry, course overview">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true"><rect width="40" height="40" rx="9" fill="currentColor"/><path d="m10 29 10-19 10 19H10Z" stroke="#fff" stroke-width="1.3" opacity=".75"/><path d="m20 10 0 19" stroke="#fff" stroke-width="1.3" opacity=".4"/><circle cx="10" cy="29" r="2.5" fill="#fff"/><circle cx="20" cy="10" r="2.5" fill="#fff"/><circle cx="30" cy="29" r="2.5" fill="#fff"/></svg>
+        <span class="brand-text"><strong>Arithmetic Tensor Geometry</strong><span>Lecture notes</span></span>
+      </a>
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search the notes" aria-haspopup="dialog" aria-controls="course-search" hidden>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <span>Search</span><kbd aria-hidden="true">/</kbd>
+        </button>
+        <details class="download-menu">
+          <summary aria-label="Downloads"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>Downloads</span></summary>
+          <div class="download-popover">
+            <a href="downloads/ATG_Student_Notes.pdf"><strong>Student edition</strong><span>Lectures and exercises · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes.pdf"><strong>Complete edition</strong><span>Includes the guide and solutions · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes_Source.zip"><strong>Editable sources</strong><span>LaTeX files for both editions · ZIP</span></a>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+  </header>
+  <div class="nav-backdrop" data-nav-backdrop hidden></div>
+  <div class="site-layout">
+    <aside class="sidebar" id="course-navigation" aria-label="Course contents">
+      <div class="sidebar-heading"><span>Course contents</span><button class="icon-button sidebar-close" type="button" data-menu-close aria-label="Close course contents" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <nav aria-label="Course contents"><a class="nav-overview" href="index.html">Course overview</a>
+<section class="nav-group"><h2>Part I · Arithmetic and multilinear algebra</h2><ol>
+<li><a href="lecture-01.html"><span class="nav-number">01</span><span>Arithmetic size and the product formula</span></a></li>
+<li><a href="lecture-02.html"><span class="nav-number">02</span><span>Matrices, tensors, and separate linear maps</span></a></li>
+<li><a href="lecture-03.html"><span class="nav-number">03</span><span>A geometric invariant of a placed tensor</span></a></li>
+<li><a href="lecture-04.html"><span class="nav-number">04</span><span>Arithmetic stability: two kinds of error</span></a></li>
+<li><a href="lecture-05.html"><span class="nav-number">05</span><span>Local norms and a global tensor comparison</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part II · Witt coordinates and the abc argument</h2><ol>
+<li><a href="lecture-06.html"><span class="nav-number">06</span><span>Witt vectors, carries, and arithmetic jets</span></a></li>
+<li><a href="lecture-07.html"><span class="nav-number">07</span><span>The arithmetic behind abc</span></a></li>
+<li><a href="lecture-08.html"><span class="nav-number">08</span><span>How the tensor comparison closes the abc argument</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part III · Prime counts and rational points</h2><ol>
+<li><a href="lecture-09.html"><span class="nav-number">09</span><span>Zeros, weighted prime counts, and auxiliary determinants</span></a></li>
+<li><a href="lecture-10.html"><span class="nav-number">10</span><span>How the tensor comparison enters the ERH argument</span></a></li>
+<li><a href="lecture-11.html"><span class="nav-number">11</span><span>From height inequalities to Mordell’s theorem</span></a></li>
+<li><a href="lecture-12.html"><span class="nav-number">12</span><span>Further consequences and a guide to the method</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part IV · Constructing the functionals and transcendence</h2><ol>
+<li><a href="lecture-13.html"><span class="nav-number">13</span><span>How the tensor measurements are constructed</span></a></li>
+<li><a href="lecture-14.html"><span class="nav-number">14</span><span>Schanuel’s conjecture: from periods to algebraic independence</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part V · Building the functionals step by step</h2><ol>
+<li><a href="lecture-15.html"><span class="nav-number">15</span><span>Constructing spectral assignments from tensor operations</span></a></li>
+<li><a href="lecture-16.html"><span class="nav-number">16</span><span>From spectral points to Euclidean tensor functionals</span></a></li>
+<li><a href="lecture-17.html"><span class="nav-number">17</span><span>Constructing the arithmetic comparison</span></a></li>
+<li><a href="lecture-18.html"><span class="nav-number">18</span><span>Constructing the local additive functionals</span></a></li>
+<li><a href="lecture-19.html"><span class="nav-number">19</span><span>Choosing the local functionals simultaneously</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part VI · Cluster connections and tensor pictures</h2><ol>
+<li><a href="lecture-20.html"><span class="nav-number">20</span><span>Cluster mutations, tensor diagrams, and root pictures</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Reference and teaching</h2><ol>
+<li><a href="about.html">How to use the notes</a></li>
+<li><a href="notation.html">Notation</a></li>
+<li><a href="solutions.html">Exercise solutions</a></li>
+<li><a href="teaching.html">Teaching guide</a></li>
+<li><a href="references.html">Bibliography</a></li>
+</ol></section></nav>
+      <div class="sidebar-bottom"><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source on GitHub <span aria-hidden="true">↗</span></a></div>
+    </aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="reading-column">
+        <header class="page-header">
+          <p class="eyebrow"><a href="index.html">Arithmetic Tensor Geometry</a></p>
+          <h1>Solutions to Lecture 15</h1>
+        </header>
+        <article class="content" id="lecture-content">
+          <p>Try the <a href="lecture-15.html">exercises in Lecture 15</a> before opening a solution.</p><details class="solution">
+<summary class="env-heading"><strong>Exercise 15.1.</strong></summary>
+<p class="solution-backlink"><a href="lecture-15.html#ex:l15_diagonals">Read the exercise statement</a></p><p>At each of the three factors, concatenate the basis <span class="math inline">\(e_1,e_2\)</span> of the first summand with the basis <span class="math inline">\(f_1,f_2,f_3\)</span> of the second, and send them respectively to <span class="math inline">\(g_1,g_2,g_3,g_4,g_5\)</span>. The direct-sum tensor becomes <span class="math inline">\(\sum_{a=1}^5g_a\otimes g_a\otimes g_a=D_3(5)\)</span>. These are invertible separate identifications, proving mutual restriction.</p>
+<p>For the product, each factor has basis <span class="math inline">\(e_i\otimes f_j\)</span>, with <span class="math inline">\(1\le i\le2\)</span>, <span class="math inline">\(1\le j\le3\)</span>. Send this basis vector to <span class="math inline">\(g_{3(i-1)+j}\)</span> at every factor. The six product summands become the six diagonal summands of <span class="math inline">\(D_3(6)\)</span>.</p>
+<p>To restrict <span class="math inline">\(D_3(3)\)</span> to <span class="math inline">\(D_3(2)\)</span>, at every factor send the first two basis vectors to themselves and the third to zero. Across the cut <span class="math inline">\(1\mid23\)</span>, <span class="math inline">\(D_3(3)\)</span> has matrix rank three, while <span class="math inline">\(D_3(2)\)</span> has rank two. Since a restriction cannot increase this rank, the reverse direction is impossible.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 15.2.</strong></summary>
+<p class="solution-backlink"><a href="lecture-15.html#ex:l15_cuts">Read the exercise statement</a></p><p>The ranks are <span class="math display">\[\begin{array}{c|rrrr}
+ \text{cut}&amp;A&amp;B&amp;A\oplus B&amp;A\otimes B\\ \hline
+ 12\mid34&amp;1&amp;4&amp;5&amp;4\\
+ 13\mid24&amp;6&amp;1&amp;7&amp;6\\
+ 14\mid23&amp;6&amp;4&amp;10&amp;24
+ \end{array}\]</span> For <span class="math inline">\(A\)</span>, its two independent indices are shared by the pairs <span class="math inline">\(\{1,2\}\)</span> and <span class="math inline">\(\{3,4\}\)</span>, of dimensions two and three. Across <span class="math inline">\(12\mid34\)</span>, its coefficient matrix is an outer product of two nonzero vectors, so has rank one. Across <span class="math inline">\(13\mid24\)</span>, the row and column labels are both <span class="math inline">\((i,j)\)</span>, and the matrix is <span class="math inline">\(I_6\)</span>. Across <span class="math inline">\(14\mid23\)</span>, they are again the same pair <span class="math inline">\((i,j)\)</span>, up to a change of ordering, so the rank is six.</p>
+<p>For <span class="math inline">\(B\)</span>, the independent indices are shared by <span class="math inline">\(\{1,3\}\)</span> and <span class="math inline">\(\{2,4\}\)</span>, both of dimension two. Across <span class="math inline">\(13\mid24\)</span>, the two shared pairs stay on their respective sides, so the matrix is an outer product and has rank one. Across either other cut, both indices cross and the row and column pairs match. The resulting matrix is <span class="math inline">\(I_4\)</span>, possibly after permuting columns, so its rank is four.</p>
+<p>Direct-sum ranks add, and grouped-product ranks multiply, by Proposition <a href="lecture-15.html#prop:l15_flattening">15.5</a>. This proves the last two columns. No claim about additivity of ordinary tensor rank was used.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 15.3.</strong></summary>
+<p class="solution-backlink"><a href="lecture-15.html#ex:l15_averages">Read the exercise statement</a></p><p>The two shared indices give <span class="math display">\[(\varphi(U),\psi(U))=(1,2),\qquad
+ (\varphi(V),\psi(V))=(2,1).\]</span> The first cut keeps the two endpoints of <span class="math inline">\(U\)</span> together but separates those of <span class="math inline">\(V\)</span>; the second cut reverses those roles.</p>
+<p>Let <span class="math inline">\(a=(\varphi+\psi)/2\)</span>. Then <span class="math inline">\(a(U)=a(V)=3/2\)</span>, whereas <span class="math display">\[a(U\otimes V)=\tfrac12(1\cdot2+2\cdot1)=2\ne\tfrac94.\]</span> Thus multiplicativity fails. Normalization, monotonicity, and direct-sum additivity still hold because they are preserved by taking this arithmetic average.</p>
+<p>Let <span class="math inline">\(b=\sqrt{\varphi\psi}\)</span>. Then <span class="math inline">\(b(U)=b(V)=\sqrt2\)</span>, while <span class="math display">\[b(U\oplus V)=\sqrt{(1+2)(2+1)}=3\ne2\sqrt2.\]</span> This assignment is normalized and monotone, and it is multiplicative because <span class="math display">\[\sqrt{\varphi(T\otimes Z)\psi(T\otimes Z)}
+ =\sqrt{\varphi(T)\psi(T)}\sqrt{\varphi(Z)\psi(Z)}.\]</span> Neither average is therefore a spectral point in general, even though both are built from spectral points.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 15.4.</strong></summary>
+<p class="solution-backlink"><a href="lecture-15.html#ex:l15_pointwise">Read the exercise statement</a></p><p>For a fixed <span class="math inline">\(j\)</span>, every <span class="math inline">\(n\ge j\)</span> has <span class="math inline">\(x_j^{(n)}=1\)</span>. Thus the pointwise limit is <span class="math inline">\(x=(1,1,\ldots)\)</span>. Its distance from <span class="math inline">\(x^{(n)}\)</span> in the first metric is <span class="math display">\[d(x^{(n)},x)=\sum_{j=n+1}^{\infty}2^{-j}=2^{-n},\]</span> which tends to zero. In the supremum metric the distance is always one, because there is always a coordinate <span class="math inline">\(j&gt;n\)</span> at which the values differ by one.</p>
+<p>A fixed spectral product identity uses only the three coordinates corresponding to <span class="math inline">\(T,Z,T\otimes Z\)</span>. Convergence at those three coordinates and continuity of multiplication of real numbers pass <span class="math inline">\(\varphi_n(T\otimes Z)=\varphi_n(T)\varphi_n(Z)\)</span> to the limit. Uniform control over the remaining tensor classes is unnecessary for this identity.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 15.5.</strong></summary>
+<p class="solution-backlink"><a href="lecture-15.html#ex:l15_closedness">Read the exercise statement</a></p><p>For a finite list, let <span class="math inline">\(N\)</span> be the largest denominator index that appears. The choice <span class="math inline">\(x=1/(N+1)\)</span> is positive and at most <span class="math inline">\(1/n\)</span> for every listed <span class="math inline">\(n\)</span>. Yet the entire list implies <span class="math inline">\(x\le1/n\)</span> for arbitrarily large <span class="math inline">\(n\)</span>, hence <span class="math inline">\(x\le0\)</span>, contradicting <span class="math inline">\(x&gt;0\)</span>.</p>
+<p>The condition <span class="math inline">\(x&gt;0\)</span> is not closed: positive numbers can tend to zero. Replacing it by <span class="math inline">\(x\ge0\)</span> makes every condition closed, and the full intersection is precisely <span class="math inline">\(\{0\}\)</span>, in agreement with the finite-feasibility principle.</p>
+<p>On <span class="math inline">\(\mathbb R\)</span>, each finite list of conditions <span class="math inline">\(x\ge n\)</span> is satisfied by its largest listed integer. All these conditions are closed, but no real number is at least every positive integer. The candidates no longer lie in a fixed closed bounded interval, and a sequence of finite solutions can escape to infinity rather than have a convergent subsequence. This is why the uniform coordinate bounds in <span class="math inline">\(\mathcal B\)</span> matter.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 15.6.</strong></summary>
+<p class="solution-backlink"><a href="lecture-15.html#ex:l15_incomparable">Read the exercise statement</a></p><p>Apply the flattening <span class="math inline">\(13\mid24\)</span> to a proposed restriction of powers of <span class="math inline">\(A\)</span> from <span class="math inline">\(k_n\)</span> copies of powers of <span class="math inline">\(B\)</span>. The ranks in Exercise <a href="lecture-15.html#ex:l15_cuts">15.2</a> and the product and direct-sum rules give <span class="math display">\[6^n\le k_n\cdot1^n=k_n.\]</span> Consequently <span class="math inline">\(\log k_n/n\ge\log6\)</span>, so these multiplicities cannot be subexponential. Hence <span class="math inline">\(A\not\preceq_{\mathrm{as}}B\)</span>.</p>
+<p>For the reverse direction, use the cut <span class="math inline">\(12\mid34\)</span>. A restriction of <span class="math inline">\(B^{\otimes n}\)</span> from <span class="math inline">\(k'_n\)</span> copies of <span class="math inline">\(A^{\otimes n}\)</span> requires <span class="math display">\[4^n\le k'_n\cdot1^n=k'_n.\]</span> Thus <span class="math inline">\(B\not\preceq_{\mathrm{as}}A\)</span> as well. These obstructions use only the rank inequality for matrices <span class="math inline">\(CMD^{\mathsf T}\)</span>. That inequality holds for all rational matrices <span class="math inline">\(C,D\)</span>, independently of their entry sizes or denominators. Choosing larger coefficients cannot change either conclusion.</p>
+</details>
+
+        </article>
+        
+        <footer class="site-footer">
+          <p>Arithmetic Tensor Geometry · Lecture notes<br><span>Updated 16 December 2026</span></p>
+          <div><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source repository</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <dialog class="search-dialog" id="course-search" aria-labelledby="search-title">
+    <div class="search-dialog-heading"><h2 id="search-title">Search the notes</h2><button class="icon-button" type="button" data-search-close aria-label="Close search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <label class="search-label" for="course-search-input">Find a topic, definition, or example</label>
+    <input id="course-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Try Smith normal form or Plücker" aria-describedby="search-status">
+    <p class="search-status" id="search-status" role="status" aria-live="polite" aria-atomic="true">Search all lectures and reference pages.</p>
+    <ol class="search-results" id="search-results"></ol>
+    <p class="search-dialog-footnote"><kbd>Esc</kbd> to close · <kbd>Tab</kbd> to move through results</p>
+  </dialog>
+</body>
+</html>

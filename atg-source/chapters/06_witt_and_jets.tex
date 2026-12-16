@@ -1,0 +1,198 @@
+\chapter{Witt vectors, carries, and arithmetic jets}\label{chap:witt}
+
+The $abc$ application needs polynomial identities that remember addition and taking powers of integers at finite precision. Truncated Witt vectors provide coordinates for this arithmetic. We will build the length-two case explicitly, explain the general construction, and then define the jet algebras in which the auxiliary identities hold. The final section returns to ordinary Taylor coefficients and integral matrices.
+
+\learningaims{Calculate with length-two Witt vectors; distinguish Witt coordinates from ordinary base-$p$ digits; interpret a weighted jet as an identity in a finite polynomial quotient; understand why Taylor coefficient matrices retain divisibility.}
+
+\section{Finite precision and the ring \texorpdfstring{$\Z_p$}{Zp}}
+
+The rings $\Z/p^s\Z$ form a system under reduction. A $p$-adic integer is a compatible sequence
+\[
+ (a_s)_{s\ge1},\qquad a_s\in\Z/p^s\Z,
+ \qquad a_{s+1}\equiv a_s\pmod{p^s}.
+\]
+Coordinatewise addition and multiplication make their inverse limit into the ring $\Z_p$. Congruence modulo $p^s$ means agreement to precision $s$. A nonzero compatible sequence has a finite order $a$ of divisibility by $p$ and can be written $p^a u$ with $u$ a unit. This extends the valuation from rational integers. The fraction field is $\Q_p$.
+
+There is a reason to look for coordinates on the quotients. Addition of ordinary digits involves carries. For example $1+1=2$ is $(1,0)+(1,0)=(0,1)$ in two binary digits. We would like arithmetic operations given by universal polynomial formulas, valid over any coefficient ring of characteristic $p$. Witt vectors do exactly this.
+
+\section{The first two Witt coordinates}
+
+For variables $X_0,X_1$ define the first two \emph{ghost polynomials}
+\[
+ w_0(X)=X_0,\qquad w_1(X)=X_0^p+pX_1.
+\]
+We seek polynomial formulas for addition and multiplication such that the ghost polynomials add and multiply in the ordinary way.
+
+If $S=X+_W Y$, the first coordinate must be $S_0=X_0+Y_0$. The second is forced to be
+\begin{equation}\label{eq:witt-add-lengthtwo}
+ S_1=X_1+Y_1-C_p(X_0,Y_0),\qquad
+ C_p(X,Y)=\sum_{a=1}^{p-1}\frac{\binom pa}{p}X^aY^{p-a}.
+\end{equation}
+The coefficients are integers because $p$ divides $\binom pa$ for $0<a<p$. We first form these integer coefficients and only then reduce modulo $p$.
+
+Similarly the product has coordinates
+\[
+ P_0=X_0Y_0,\qquad
+ P_1=X_0^pY_1+Y_0^pX_1+pX_1Y_1.
+\]
+Over a ring $R$ of characteristic $p$, the final term vanishes. These formulas make $R^2$ into the ring $W_2(R)$. The underlying set is $R^2$, but its addition is usually not coordinatewise addition.
+
+\begin{example}[The ring $W_2(\F_2)$]
+Here $C_2(X,Y)=XY$, and minus equals plus. Thus
+\[
+ (1,0)+_W(1,0)=(0,1).
+\]
+Adding $(0,1)$ to itself gives $(0,0)$. The four elements correspond to $0,1,2,3$ modulo $4$, respectively as
+\[
+ (0,0),\ (1,0),\ (0,1),\ (1,1).
+\]
+The coordinates lie in characteristic $2$, but the resulting ring has characteristic $4$.
+\end{example}
+
+\begin{remark}[What ghost coordinates do and do not prove]
+Over a ring with no $p$-torsion, the ghost polynomials determine the coordinates recursively. Over a field of characteristic $p$, $w_1=X_0^p$ forgets $X_1$. Thus one cannot define the ring laws merely by equating ghost values in characteristic $p$. The universal integral formulas are constructed first, then specialized. This distinction is essential.
+\end{remark}
+
+\section{Longer Witt vectors and two useful operations}
+
+For length $s$, use
+\[
+ w_j(X)=\sum_{i=0}^j p^iX_i^{p^{j-i}},
+ \qquad 0\le j<s.
+\]
+Recursion yields integral polynomial addition and multiplication laws on $R^s$. Their existence in all lengths is a standard algebraic fact about Witt vectors; the recursion and the integrality argument used in the $abc$ paper are recorded in \cite[Section 2, ``The ring laws'']{abc}. We use the resulting rings $W_s(R)$.
+
+The \emph{Teichmuller representative} is $[a]=(a,0,\ldots,0)$. It is multiplicative: $[a][b]=[ab]$. The \emph{Verschiebung} shifts coordinates:
+\[
+ V(a_0,\ldots,a_{s-2})=(0,a_0,\ldots,a_{s-2}).
+\]
+It is additive for Witt addition, and every vector has the expansion
+\[
+ X=\sum_{i=0}^{s-1}V^i[X_i].
+\]
+In characteristic $p$, the identities needed below include
+\begin{equation}\label{eq:witt-pure-product}
+ V^i[a]V^j[b]=V^{i+j}[a^{p^j}b^{p^i}],
+\end{equation}
+where the result is zero if $i+j\ge s$, and
+\[
+ pX=V(X_0^p,X_1^p,\ldots).
+\]
+These follow from congruences between universal ghost polynomials modulo increasing powers of $p$, using the integral coordinate recursion before reduction. Comparing ghost values only after reduction would not suffice. The ideal of vectors with zero first coordinate is nilpotent. A Witt vector is a unit precisely when its first coordinate is a unit.
+
+\begin{proposition}\label{prop:witt-fp}
+The integer map identifies $W_s(\F_p)$ with $\Z/p^s\Z$.
+\end{proposition}
+\begin{proof}
+There are $p^s$ elements. The identity $pX=V((X_j^p)_j)$, and the fact that Frobenius is the identity on $\F_p$, show that $p^j1=V^j[1]$ for $j<s$, while $p^s1=0$. Thus $1$ has additive order $p^s$, so the integer map is a bijective ring homomorphism from $\Z/p^s\Z$.
+\end{proof}
+
+For $p>2$ the coordinates need not be the ordinary digits. For example the Teichmuller representative of $2\in\F_3$ is $-1$ modulo $9$, namely $8$. The Witt vector $(2,1)=[2]+V[1]$ corresponds to $8+3=2$ modulo $9$. Its coordinates are not the usual base-$3$ digit expansion of $2$.
+
+\section{Degree weights and taking powers}
+
+The scalar coordinate $X_j$ is assigned weight $p^j$. Then $w_j$ is homogeneous of weight $p^j$ if one also regards the integer coefficients as constants. Addition polynomials in coordinate $j$ have this weighted degree; multiplication polynomials have this degree in each input separately.
+
+The $abc$ construction also assigns the auxiliary weight
+\[
+ \operatorname{energy}(X_j)=jp^j.
+\]
+This is a weight on monomials in a polynomial algebra. It is not the $p$-adic valuation of a coordinate. Its purpose is to bound how much a polynomial depends on higher Witt coordinates.
+
+\begin{example}[Powering creates degree in the first coordinate]\label{ex:witt-power-illustration}
+In length two, write $X=[x_0]+V[x_1]$ and let $e\ge1$ be an integer. Formula~\eqref{eq:witt-pure-product} gives $(V[x_1])^2=0$. Therefore
+\[
+ X^e=[x_0^e]+e[x_0]^{e-1}V[x_1]
+ =\bigl(x_0^e,\overline e\,x_0^{p(e-1)}x_1\bigr).
+\]
+When $p\nmid e$, the second coordinate has weighted degree $ep$ but auxiliary weight only $p$. All the extra degree from taking the $e$th power occurs in $x_0$. If $p\mid e$, the second coordinate vanishes, which only improves an upper bound on its weight.
+\end{example}
+
+The full construction exploits this disparity in many coordinates at once. It produces a polynomial with substantial degree in each of the directions $X$, $Y$, and $X+Y$. Under a substitution $X=G^e Z+\Delta$, the degree increase caused by $e$ cannot all be absorbed by higher coordinates of $G$. A large power of the first coordinate $G_0$ must divide the relevant coefficients. This is the origin of the factor $e-1$ in the arithmetic application. The simultaneous vanishing and nonvanishing assertion is a deep auxiliary-polynomial theorem, not a consequence of the single calculation above.
+
+\section{Jets are finite polynomial quotient rings}
+
+First consider ordinary polynomials. For $f\in R[t]$, the jet through order $J$ at $z\in R$ is
+\[
+ f(z+u)\pmod{u^{J+1}}\in R[u]/(u^{J+1}).
+\]
+The coefficients $[u^j]f(z+u)$ are integral expressions in the coefficients of $f$ and in $z$. Over $\Q$ they equal $f^{(j)}(z)/j!$, but coefficient extraction makes sense without dividing by a factorial. These are also called Hasse derivatives.
+
+In several ordinary variables, quotient by all monomials of total degree greater than $J$. In Witt coordinates, use independent increment coordinates $\Delta_{r,j}$, with weight $p^j$, and quotient by all monomials of weight greater than $D$:
+\[
+ \mathcal J_D=\F_p[\Delta_{r,j}]
+ /\bigl(\text{monomials of weight greater than }D\bigr).
+\]
+For a scalar polynomial $F$ on $W_s^f$, its Witt jet at $z$ is
+\[
+ F(z+_W\Delta)\in\mathcal J_D.
+\]
+The addition here must be Witt addition. Also $F$ is an ordinary polynomial in the scalar coordinates of the Witt vectors. It is not necessarily a Witt-ring-valued polynomial or a Witt-linear map.
+
+\begin{example}[A carry enters a low-order jet]
+Take $p=3$, length two, and $z=(1,0)$. Formula~\eqref{eq:witt-add-lengthtwo} gives
+\[
+ (z+_W\Delta)_1=\Delta_1-\Delta_0-\Delta_0^2.
+\]
+Although the coordinate $X_1$ has weight $3$, its expansion at this point contains a term of increment weight $1$. Its jet through weight one is $-\Delta_0$. Replacing Witt addition by coordinatewise addition would give the wrong answer.
+\end{example}
+
+Formal polynomial identities contain more information than their values on the finite set of rational points. For instance $X^p-X$ vanishes at every element of $\F_p$, but at $a\in\F_p$ its ordinary first-order jet is $-u$. It is not the zero polynomial and does not vanish to order two there.
+
+\begin{lemma}[Units in a jet algebra]\label{lem:jet-unit}
+Let $J$ be a polynomial quotient in which all positive-degree monomials of sufficiently large degree vanish. An element whose constant term is a unit is a unit in $J$.
+\end{lemma}
+\begin{proof}
+Write the element as $c(1+n)$ with $c$ a unit and $n$ in the nilpotent ideal of positive-degree terms. If $n^M=0$, its inverse is
+\[
+ c^{-1}(1-n+n^2-\cdots+(-n)^{M-1}).
+\]
+Multiplication telescopes to $1$.
+\end{proof}
+
+This elementary lemma explains the identity normalization in the $abc$ proof. If three polynomial expressions have a common jet $\Omega$ and its constant term at a chosen point is nonzero, multiplication by $\Omega^{-1}$ makes their common value $1$. Doing this for each monomial of a jet-space basis yields an identity matrix.
+
+\section{From polynomial multiples to integer matrices}
+
+Let $h(t)\in\Z[t]$, choose $z\in\Z$, and retain Taylor coefficients through degree $J$. Index rows by monomials $t^I$ with $0\le I\le L$ and columns by $0\le j\le J$. Set
+\begin{equation}\label{eq:jet-probe-basic}
+ S[I,j]=[u^j]\bigl(h(z+u)(z+u)^I\bigr).
+\end{equation}
+For a polynomial $B(t)=\sum_{I=0}^L b_I t^I$, the row vector $(b_I)$ times $S$ is exactly the coefficient vector of the truncated Taylor expansion of $hB$ at $z$. Thus $S^{\mathsf T}$ is the matrix of the multiplication-and-jet map in column-vector convention.
+
+Take $h=t^3$, $z=2$, $L=J=1$. The expansions
+\[
+ (2+u)^3=8+12u+\cdots,\qquad
+ (2+u)^4=16+32u+\cdots
+\]
+give
+\[
+ S=\begin{pmatrix}8&12\\16&32\end{pmatrix},\qquad \det S=64.
+\]
+Every entry is divisible by $4$, but the matrix has full rank over $\Q$. A coefficient of order at most one uses at most one factor to provide a positive power of $u$; at least two of the original three factors still supply their value $2$.
+
+More generally, if $h(t)=g(t)^M$, every coefficient of order at most $J\le M$ in $h(z+u)B(z+u)$ is divisible by $g(z)^{M-J}$. In each product term at most $J$ of the $M$ copies of $g$ can supply positive order in $u$. The other copies contribute $g(z)$. This elementary fact survives in many variables and is the divisibility mechanism for the $abc$ probes.
+
+If $h(z)\ne0$ and $L\ge J$, the rows span the entire ordinary jet space over $\Q$. Indeed translation identifies polynomials of degree at most $J$ with that space, and multiplication by $h(z+u)$ is invertible in the jet ring. Consequently $S$ has full column rank. Divisibility and full rank can coexist.
+
+\sourceboundary{The explicit length-two formulas, the power example, the jet-unit lemma, and the coefficient-matrix assertions have been proved here. The existence of universal Witt laws in all lengths is standard and is reviewed in \cite[Section 2]{abc}. The simultaneous high-order vanishing theorem used for $abc$ is imported from \cite[Section 3]{abc}. Its auxiliary prime can be away from every prime dividing the fixed integer triples: it constructs formal identities, while the probe divisibility is measured at all the actual prime factors.}
+
+\section*{Exercises}
+\begin{exercise}\label{ex:l06_binary}
+Using the displayed addition and multiplication formulas, verify the correspondence $W_2(\F_2)\cong\Z/4\Z$ on the element $(1,1)$ by calculating its square, its additive double, and its multiplicative inverse.
+\end{exercise}
+\begin{exercise}\label{ex:l06_ternary}
+Compute $[1]+[1]$ in $W_2(\F_3)$. Explain why the answer corresponds to $2$ modulo $9$, although the Teichmuller vector $[2]$ corresponds to $8$ modulo $9$.
+\end{exercise}
+\begin{exercise}\label{ex:l06_firstjet}
+For $a\in\F_p$, compute the jet of $X^p-X$ at $a$ through order one. What changes for the polynomial $(X^p-X)^2$? Why is checking values at all elements of $\F_p$ insufficient for the jet conditions in the $abc$ construction?
+\end{exercise}
+\begin{exercise}\label{ex:l06_inverse}
+Find the inverse of $1+2u+u^2$ in $\Q[u]/(u^3)$. Reduce your answer modulo $2$ and check it in $\F_2[u]/(u^3)$. Prove that an element of a jet algebra over a field is a unit if and only if its constant term is nonzero.
+\end{exercise}
+\begin{exercise}\label{ex:l06_power}
+Prove the length-two power formula in Example~\ref{ex:witt-power-illustration}. Check the weighted degree and auxiliary weight of its second coordinate when $p\nmid e$, and explain the case $p\mid e$.
+\end{exercise}
+\begin{exercise}\label{ex:l06_matrix}
+For the displayed matrix $S=\left(\begin{smallmatrix}8&12\\16&32\end{smallmatrix}\right)$, compute $S^{-1}$ over $\Q$. Determine at which primes its reduction has full rank. Explain the answer using both its determinant and the constant term of $h(2+u)$.
+\end{exercise}

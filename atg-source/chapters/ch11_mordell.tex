@@ -1,0 +1,281 @@
+\chapter{From height inequalities to Mordell's theorem}\label{chap:mordell}
+
+We now connect the tensor arguments to a classical theorem about rational points. There are two routes worth understanding. The Vojta preprint supplies a height inequality whose specialization to a curve gives Mordell almost immediately. Independently, the classical argument of Elkies uses a Belyi map to deduce Mordell from \(abc\) over number fields. We give the elementary deductions in full and identify the algebraic geometry and research results they require.
+
+\learningaims{Define the genus and canonical degree of a curve; prove Northcott finiteness from a coefficient bound; deduce Mordell from the stated Vojta inequality; derive the degree deficit in the Belyi argument without incorrectly replacing degree-zero heights by bounded functions.}
+
+\section{Curves, divisors, and positive degree}
+
+A projective point \((x_0:\cdots:x_n)\) is a nonzero tuple modulo common nonzero scaling. A projective curve is a one-dimensional algebraic set in projective space, defined by homogeneous equations. We work with a \emph{smooth projective geometrically integral curve} \(C/K\): after extension to an algebraic closure it is irreducible and reduced, and its local rings at points are regular of dimension one. Smoothness means that at a geometric point there is a local parameter \(u\), with functions having well-defined orders of vanishing in \(u\).
+
+A divisor is a finite formal sum \(D=\sum_P n_P[P]\), with integral coefficients. Over \(K\) this sum must be invariant under the Galois action. Its degree is \(\sum_P n_P\), counting geometric points; equivalently a closed point contributes its residue-field degree. A divisor is effective if all coefficients are nonnegative and reduced if its nonzero coefficients are one.
+
+A meromorphic differential has a local expression \(a(u)\,du\). Its divisor counts the zeros and poles of \(a\), and is a \emph{canonical divisor} \(K_C\). Different nonzero meromorphic differentials differ by a rational function and give linearly equivalent canonical divisors. The genus is
+\[
+ g=\dim_K H^0(C,\Omega^1_{C/K}),
+\]
+the dimension of the space of differentials regular everywhere.
+
+\begin{deepinput}[Basic geometry and heights of curves]\label{deep:curve-height-facts}
+We use the following standard facts, including the canonical-degree consequence of Riemann--Roch and the height machine; see \cite[Chapters~1--2]{BombieriGubler}.
+\begin{enumerate}
+\item A canonical divisor has degree \(2g-2\). A divisor on a projective curve is ample exactly when its degree is positive. Ample means that some positive multiple defines a projective embedding.
+\item A divisor \(D\) has an associated absolute logarithmic height \(h_D\), defined up to a bounded function. Heights add under addition of divisors and satisfy \(h_{f^*D}=h_D\circ f+O(1)\).
+\item An ample height is bounded below and, for an embedding defined by a multiple \(mD\), satisfies \(h_D=m^{-1}h_{\rm projective}+O(1)\). An effective divisor has a height bounded below away from its support.
+\end{enumerate}
+\end{deepinput}
+
+The \(O(1)\) terms depend on the fixed curve, divisors, and presentations, not on the varying point. These facts are the algebraic-geometric input to the height arguments below; we are not proving Riemann--Roch here.
+
+\begin{example}
+On \(\PP^1\), with affine coordinate \(t\), the differential \(dt\) is regular and nonzero at finite points. At infinity use \(u=1/t\):
+\[
+ dt=-u^{-2}\,du.
+\]
+Thus \(K_{\PP^1}\) has degree \(-2\). Adding the three reduced marks \(0,1,\infty\) gives a divisor of degree \(1\), explaining why the three-marked line can yield a positive height inequality.
+\end{example}
+
+\section{Bounded height becomes finiteness}
+
+For \(P=(x_0:\cdots:x_n)\in\PP^n(F)\), the absolute logarithmic projective height is
+\[
+ h(P)=\sum_{v\text{ of }F}
+ \frac{[F_v:\Q_{v_0}]}{[F:\Q]}
+       \log\max_i|x_i|_v.
+\]
+The product formula makes this independent of common scaling; extension of \(F\) does not change it. For primitive integral coordinates over \(\Q\), it equals \(\log\max_i|x_i|\). Consequently bounded height gives only finitely many rational points in projective space.
+
+For use over number fields we need a slightly stronger result, due to Northcott \cite{Northcott}.
+
+\begin{theorem}[Northcott finiteness]\label{thm:northcott-course}
+Fix \(n\), a degree bound \(D\), and a real number \(B\). There are only finitely many \(P\in\PP^n(\overline\Q)\) with
+\[
+ [\Q(P):\Q]\le D,\qquad h(P)\le B.
+\]
+The same is true for a fixed projective variety equipped with an ample height.
+\end{theorem}
+\begin{proof}
+Heights are nonnegative, so \(B<0\) gives no points. Assume \(B\ge0\). First consider an algebraic number \(\alpha\) of degree \(e\le D\), with primitive minimal polynomial
+\[
+ f(X)=a_0\prod_{j=1}^e(X-\alpha_j)\in\Z[X],\qquad a_0>0.
+\]
+The standard expression for its absolute height is
+\[
+ e\,h(\alpha)=\log a_0+\sum_{j=1}^e\log\max(1,|\alpha_j|).
+\]
+It follows either from the local height definition and the product formula, or from the usual Mahler measure formula. A coefficient of \(f\) is \(a_0\) times an elementary symmetric sum of its roots. Therefore every coefficient has absolute value at most
+\[
+ 2^e a_0\prod_j\max(1,|\alpha_j|)
+ \le2^D e^{DB}
+\]
+when \(h(\alpha)\le B\) and \(B\ge0\). Only finitely many integral coefficient tuples satisfy this bound, and each polynomial has finitely many roots.
+
+For projective \(P\), choose \(x_j\ne0\). Each ratio \(\alpha_i=x_i/x_j\) has degree at most \(D\) and height at most \(h(P)\): at every place the maximum over the two coordinates is at most the maximum over all coordinates. The preceding argument leaves finitely many possibilities for every ratio. There are finitely many charts \(x_j\ne0\), proving the projective assertion.
+
+Finally, a multiple of an ample divisor embeds the variety in projective space. Deep Input~\ref{deep:curve-height-facts} converts its height bound to a projective height bound, and an embedding is injective on points.
+\end{proof}
+
+For \(C(K)\), the degree condition is automatic:
+\([\Q(P):\Q]\le[K:\Q]\). Thus an ample height bound on a fixed curve over a fixed number field is enough. A height bound with no degree bound is not enough: all roots of unity have height zero.
+
+\section{The Vojta inequality used in the repository}
+
+Let \(D\) be a reduced divisor on \(C\), and take \(P\notin D\). Put \(F=K(P)\). The logarithmic root discriminant is
+\[
+ d(F)=\frac{\log|\operatorname{Disc}(F)|}{[F:\Q]}.
+\]
+It measures ramification in the point's field of definition. Independently, after fixing an integral model outside finitely many primes \(S_0\), define the truncated contact count
+\[
+ N^{(1)}(D,P)=
+ \frac1{[F:\Q]}
+ \sum_{\substack{\mathfrak p\nmid S_0\\
+                  P\bmod\mathfrak p\in D}}
+       \log N\mathfrak p.
+\]
+Every prime ideal is counted once, however large its order of contact. Changing the fixed model or excluded primes changes this count by \(O(1)\).
+
+For completeness, the field discriminant is the determinant of the trace-pairing matrix \(\bigl(\Tr_{F/\Q}(\omega_i\omega_j)\bigr)\) for an integral basis \(\omega_i\) of \(\OO_F\). Its absolute value is a positive integer independent of that basis. A bound on the degree of \(F\) does not bound its discriminant: for a rational prime \(\ell\), the quadratic field \(\Q(\sqrt\ell)\) has discriminant \(\ell\) or \(4\ell\), according to the usual congruence condition modulo \(4\). This is why the discriminant term must remain when the field of the point varies.
+
+The contact count describes a different phenomenon. A rational point can reduce to a marked point at a prime even though its field has no ramification there. Conversely, a prime can ramify in its point field without the point meeting the boundary. When \(D\) is empty the second phenomenon remains and the first count disappears; when the point field is fixed, its discriminant is a fixed additive constant.
+
+\begin{example}[Recovering the integer \(abc\) expression]
+For a primitive positive triple \(a+b=c\), take \(x=a/c\) on the three-marked line. At a prime dividing \(a\), its reduction is \(0\); at a prime dividing \(b=c-a\), its reduction is \(1\); and at a prime dividing \(c\), its projective reduction is \(\infty\). Coprimality makes these cases disjoint. Thus
+\[
+ h(x)=\log c,\qquad
+ N^{(1)}([0]+[1]+[\infty],x)=\log\rad(abc).
+\]
+For \(x=3/128\), these are the primes \(3,5,2\), respectively. At \(5\), for instance, \(3/128\equiv3/3=1\).
+
+The logarithmic canonical divisor has degree \(1\), and on \(\PP^1\) every degree-one divisor is linearly equivalent to \([\infty]\). Therefore its height is \(h(x)+O(1)\). Choosing \(A=[\infty]\) in the inequality below gives
+\[
+ (1-\eps)\log c\le\log\rad(abc)+O(1)
+\]
+outside a finite set. Absorbing that finite set into the constant gives the exponent \(1/(1-\eps)\). This is the marked genus-zero counterpart of the unmarked positive-genus argument.
+\end{example}
+
+\begin{deepinput}[Vojta inequality on curves]\label{deep:vojta-curves}
+Theorem~A of \cite{vojta}, specialized to a smooth projective geometrically integral curve \(C/K\), states the following. Let \(D\) be a reduced divisor, possibly empty, \(A\) an ample divisor, \(r\ge1\), and \(\eps>0\). There are a proper closed subset \(Z\subset C\), containing \(D\), and a constant \(C_0\) such that
+\[
+ h_{K_C+D}(P)\le d(K(P))+N^{(1)}(D,P)
+                     +\eps h_A(P)+C_0
+\]
+for all \(P\in(C\setminus Z)(\overline K)\) with \([K(P):K]\le r\).
+
+For rational \(\eps>0\), finite presentations of the heights and model as specified in that theorem, and data satisfying its geometric assumptions, the preprint asserts an algorithm computing equations for \(Z\) and such a constant. No running-time bound is asserted. We import both the inequality and this stronger effectivity statement rather than deriving them from the elementary arguments here.
+\end{deepinput}
+
+On a smooth curve a reduced divisor already has normal crossings: distinct marked points do not intersect. The divisor \(K_C+D\) is represented locally by differentials allowed a simple pole at each mark. For example \(du/u\) is permitted near a marked point \(u=0\).
+
+\begin{theorem}[Mordell from the imported inequality]\label{thm:mordell-vojta}
+Assuming Deep Input~\ref{deep:vojta-curves}, every smooth projective geometrically integral curve \(C/K\) of genus \(g\ge2\) has finitely many \(K\)-rational points.
+\end{theorem}
+\begin{proof}
+Set \(D=\varnothing\), \(A=K_C\), \(r=1\), and \(\eps=1/2\). This choice of \(A\) is legitimate because \(\deg K_C=2g-2>0\). Choose the same height for the two occurrences of \(K_C\).
+
+For \(P\in C(K)\setminus Z\), its point field over \(K\) is \(K\), so \(d(K(P))=d(K)\), a fixed constant. The contact count for an empty divisor is zero. Hence
+\[
+ h_{K_C}(P)\le d(K)+\tfrac12 h_{K_C}(P)+C_0,
+ \qquad
+ h_{K_C}(P)\le2(d(K)+C_0).
+\]
+Northcott's theorem makes this set finite.
+
+Finally \(Z\) is finite. Indeed a proper closed subset of an irreducible curve has dimension zero; it has finitely many irreducible components by the Noetherian property, and each is a point. Adding \(Z(K)\) therefore preserves finiteness.
+\end{proof}
+
+The exceptional set cannot simply be ignored. In higher dimension a proper closed set can contain a curve and infinitely many rational points. The dimension-one argument is what makes this particular deduction short.
+
+\section{Where ATG enters before the height inequality}
+
+The proof above contains no tensor calculation because its entire research input is already packaged in the height inequality. The source's route to that input is more specific than a general analogy with heights.
+
+In \cite[Sections~3--5]{vojta}, a single target produces two integer matrices \(S_1,S_2\) with disjoint row supports. One has small archimedean entries and the other has a large common divisor. Auxiliary integer tuples and matrices are constructed so that, at many simulation primes \(\ell\),
+\[
+ z_i\equiv z_*\pmod{\ell^s},\qquad
+ S_1-S_2\equiv\sum_{i\in I_\ell}D_i
+                       \pmod{\ell^{b_{\rm sim}}}.
+\]
+The target is the only point required to violate the desired height inequality. The helpers are obtained by congruences and need not themselves be violations.
+
+After these integer data are fixed, at arbitrarily large certificate primes \(p\equiv1\pmod4\), a single bounded-degree polynomial matrix is required to satisfy
+\[
+ GS_1\equiv I\text{ at }z_*,
+ \qquad GD_i\equiv0\text{ at every helper }z_i
+\]
+on prescribed Witt jets. The obstruction of \cite[Theorem~3.1]{vojta} excludes the full quantitative package. Its proof uses the adelic tensor comparison \cite[Theorem~A.1]{adelic} and the same distinguished-position construction explained in Lecture~\ref{chap:abc-comparison}. The local representations may vary with \(\ell\); the shared characteristic-zero tensor is what permits their comparison.
+
+The passage from marked coordinates to the canonical divisor then uses short logarithmic tangent vectors and a determinant estimate, in \cite[Sections~8--11]{vojta}. The top exterior power of the logarithmic cotangent bundle is \(K_X+D\). At a good prime the permitted denominator lies in one distinguished tangent direction. A determinant term using this direction twice is zero, so the local contribution is charged once rather than once per dimension. The local lengths are bounded by the different of the point field and one truncated contact contribution. This produces
+\[
+ h_{K_X+D}(P)\le d(K(P))+N^{(1)}(D,P)+\eps h_A(P)+O(1)
+\]
+outside an exceptional set. The construction of the vectors, the comparison of local lengths, and the proof-search argument producing effective exceptions are all deep inputs.
+
+There is also a direct reference within the \(abc\) paper: its Theorem~C gives a height inequality on marked curves. For a fixed embedding \(C\subset\PP^m\) of degree \(N\), setting the marks empty gives a positive multiple of \(h(P)\) on the left when \(g\ge2\), and a bound involving the defining equations and \(d(K)\) on the right. The preprint explicitly does not assert effective error constants in that moving-curve theorem \cite[Introduction, Marked curves]{abc}.
+
+\section{The classical route through a Belyi map}
+
+We give a second deduction, due to Elkies \cite{Elkies}. It shows directly why the coefficient one in \(abc\) is decisive.
+
+\begin{deepinput}[Belyi's theorem]\label{deep:belyi-course}
+A smooth projective curve over \(\overline\Q\) admits a nonconstant finite morphism \(f:C\to\PP^1\) branched only over \(0,1,\infty\) \cite{Belyi}. The curve and morphism are defined over a number field. For a given \(C/K\), one may work over a finite extension \(L/K\) containing all needed coefficients.
+\end{deepinput}
+
+We may further enlarge \(L\) to define individually the finitely many points above the three marks. Proving finiteness of \(C(L)\) proves it for \(C(K)\). This route therefore uses \(abc\) over number fields, not only the positive-integer statement over \(\Q\).
+
+Let \(d=\deg f\). At a point of ramification index \(e_P\), a local parameter downstairs pulls back to \(u^{e_P}\) times a unit. In characteristic zero, differentiating this expression gives order \(e_P-1\). Thus, for any nonzero differential \(\omega\) downstairs,
+\[
+ \operatorname{div}(f^*\omega)
+ =f^*\operatorname{div}(\omega)+\sum_P(e_P-1)[P].
+\]
+Taking degrees and using \(\deg K_{\PP^1}=-2\) proves Riemann--Hurwitz in this case:
+\[
+ 2g-2=-2d+\sum_P(e_P-1).
+\]
+
+Put \(D=(f^{-1}\{0,1,\infty\})_{\rm red}\), and let \(s=\deg D\). All ramification lies in these three fibres. Counting with multiplicity gives \(3d\) points, and discarding multiplicities subtracts the ramification:
+\[
+ s=3d-\sum_P(e_P-1)=d+2-2g.
+\]
+For \(g\ge2\), this is strictly smaller than \(d\).
+
+We need to translate this degree comparison into a height comparison carefully.
+
+\begin{lemma}[Degree controls the leading height coefficient]\label{lem:curve-degree-height}
+Let \(A\) have degree \(a>0\), normalize \(h_A\ge1\) by adding a constant, and set \(H=h_A/a\). For any divisor \(E\) of degree \(e\) and any \(\tau>0\),
+\[
+ (e-\tau)H(P)-C_\tau\le h_E(P)
+       \le(e+\tau)H(P)+C_\tau
+\]
+for some constant \(C_\tau\).
+\end{lemma}
+\begin{proof}
+Choose rational numbers \(q_-<e/a<q_+\) so close that
+\(aq_->e-\tau\) and \(aq_+<e+\tau\). After clearing denominators, both \(E-q_-A\) and \(q_+A-E\) have positive degree and are ample. Their heights are bounded below. Additivity of heights therefore gives
+\[
+ q_-h_A-O(1)\le h_E\le q_+h_A+O(1).
+\]
+Since \(h_A\ge1\), these imply the stated inequalities.
+\end{proof}
+
+Equivalently \(h_E=eH+o(H)\) along points of unbounded height. The error need not be \(O(1)\): degree-zero divisors can have unbounded heights. The adjustable \(\tau H\) error is sufficient.
+
+For a fixed number field \(L\), the projective form of \(abc\) says
+\[
+ h(x)\le(1+\eps)N_L^{(1)}([0]+[1]+[\infty],x)+O_{L,\eps}(1)
+ \quad(x\ne0,1,\infty).
+\]
+It follows from the number-field \(abc\) assertion in \cite[Theorem~B]{abc}. Outside finitely many bad model primes, reduction commutes with \(f\). Consequently, for \(P\notin D\),
+\[
+ N_L^{(1)}([0]+[1]+[\infty],f(P))
+ =N_L^{(1)}(D,P)+O(1)\le h_D(P)+O(1).
+\]
+For the last inequality, the local height at a contact prime counts its order of vanishing, at least one; the truncated sum counts only one. The remaining local contributions of this fixed effective divisor are bounded below. This standard local-height interpretation is part of the height machine \cite[Sections~2.2--2.3]{BombieriGubler}.
+
+Since \(\deg f^*[\infty]=d\), functoriality and Lemma~\ref{lem:curve-degree-height} give
+\[
+ (d-\tau)H(P)-O(1)
+ \le h(f(P))
+ \le(1+\eps)(s+\tau)H(P)+O(1).
+\]
+Choose \(\eps>0\) so that \((1+\eps)s<d\), and then choose \(\tau>0\) small enough that
+\[
+ d-\tau-(1+\eps)(s+\tau)>0.
+\]
+The last inequality of heights bounds \(H(P)\). Northcott gives finitely many points off \(D\), and \(D\) is finite. This completes the deduction of Mordell from number-field \(abc\), Belyi's theorem, and the stated height facts.
+
+\section{Finiteness, uniformity, and effectivity}
+
+Mordell's finiteness theorem was proved by Faltings in 1983 \cite{Faltings}; it is not a new consequence whose validity depends on these preprints. The arguments above explain two alternative routes and the role of the stronger imported inequalities.
+
+For a fixed \(C/K\), finiteness asserts that some bound exists. A uniform theorem controls how that bound varies with the curve, field, equations, or genus. An effective theorem supplies an algorithm computing a bound and the exceptional data from finite presentations. These are different assertions. A proof that an exceptional set is finite does not automatically compute its greatest height.
+
+The Vojta preprint's stated algorithm is therefore stronger than the bare Mordell deduction. On a curve its exceptional subset is zero-dimensional, so effective elimination can treat it separately; a computable ample-height bound reduces the remaining points to a finite search. The proof-search and height-comparison algorithms are additional ingredients. The elementary proof of Lemma~\ref{lem:curve-degree-height}, by itself, neither computes its constants nor supplies an explicit list of rational points.
+
+\sourceboundary{Northcott's coefficient argument, the curve specialization of Vojta, the ramification count, and the deduction from the Belyi degree deficit were proved here using the stated classical geometry and height facts. The ATG route follows \cite[Theorem~3.1 and Sections~3--11]{vojta}; its height conclusion is imported as Theorem~A. The independent \(abc\)-to-Mordell route is due to \cite{Elkies} and uses \cite{Belyi}. The established historical finiteness theorem is \cite{Faltings}. This distinction keeps the classical deduction separate from verification of the new research inputs.}
+
+\clearpage
+\section*{Exercises}
+
+\begin{exercise}\label{ex:mordell-empty-boundary}
+Repeat the Vojta specialization with arbitrary \(0<\eps<1\). State the height bound. Explain why choosing \(A=K_C\) is unavailable in genus zero or one, and why the empty-boundary argument does not prove finiteness there.
+\end{exercise}
+
+\begin{exercise}\label{ex:mordell-northcott-hypotheses}
+Prove that a root of unity has height zero. Give an infinite set of points of bounded height but unbounded degree, and an infinite set of bounded degree but unbounded height. Identify where each hypothesis enters the proof of Northcott.
+\end{exercise}
+
+\begin{exercise}\label{ex:mordell-degree-zero}
+Apply Lemma~\ref{lem:curve-degree-height} to a degree-zero divisor. Explain why the conclusion permits an unbounded height function. Verify that the numerical function \(\sqrt H\) satisfies \(\sqrt H\le\tau H+C_\tau\) for every \(\tau>0\), and find an explicit \(C_\tau\).
+\end{exercise}
+
+\begin{exercise}\label{ex:mordell-belyi-numbers}
+Suppose a genus-two curve has a Belyi map of degree \(5\). Calculate the number of geometric points above \(0,1,\infty\). Use \(\eps=\tau=1/4\) in the final height comparison and calculate its positive coefficient. Explain what changes in genus one.
+\end{exercise}
+
+\begin{exercise}\label{ex:mordell-hyperelliptic}
+Let \(C\) be the smooth projective model of \(y^2=x^5-x+1\) over \(\Q\). Show that the polynomial on the right has no repeated root. The degree-two map \(x:C\to\PP^1\) is ramified at its five roots and at infinity. Use Riemann--Hurwitz to compute the genus. Show that \(C\) nevertheless has infinitely many points of degree at most two over \(\Q\), and explain why this does not contradict Mordell.
+\end{exercise}
+
+\begin{exercise}\label{ex:mordell-effective}
+Suppose an algorithm supplies a finite closed exceptional subset \(Z\subset C\) and a computable bound for an ample height on \(C(K)\setminus Z\). Describe the additional finite algebra and height comparison needed to find all of \(C(K)\). Explain why the statement that there are at most \(100\) exceptional points, without equations or height bounds for them, is insufficient.
+\end{exercise}

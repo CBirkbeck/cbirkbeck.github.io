@@ -1,0 +1,98 @@
+\chapter{Teaching guide and proof dependencies}\label{app:teaching}
+
+\section{A realistic aim for the course}
+
+A student completing the course should be able to reconstruct the arithmetic contradiction, calculate the structural invariant on its basic examples, and identify the exact new input in each application. They should also be able to say why a proposed shortcut does not work. Reproducing the proofs of the research comparison theorem and all its application-specific constructions is a substantially longer undertaking than this course.
+
+The imported theorems are therefore milestones. They are stated with the hypotheses needed for the subsequent deductions, and the examples before them explain why those hypotheses appear. This gives a mathematically complete treatment of the deductions without suggesting that a short example proves the imported result.
+
+\section{Suggested board work}
+
+\paragraph{Before introducing a geometric tensor functional.}
+Work through one integer with several prime factors, one determinant with divisible columns, and the local low-rank example from Lecture 1. Then put a rank-two matrix into normal form using separate row and column operations. Ask what changes when a third factor is added. Students should see the obstruction to replacing all restrictions by arbitrary linear maps before meeting the word ``register'' in the source.
+
+\paragraph{When introducing placement.}
+Start with two points at distance one, and compute \(\Phi(M)=\log\rank M\). Move one point and recompute the distance factor. Then draw a triangle and write out the shared-index tensor on its three vertices. The point of the drawing is to specify which operations remain separate and what calibration is assigned to the resulting correlation. It does not assign the vertices to three primes or to \(a,b,c\).
+
+\paragraph{Before the adelic theorem.}
+Have students calculate a \(2\times2\) example in Smith normal form and compare \(\log\rank M\) with the local expression involving its elementary divisors. Next, use the counterexample with different local corrections to show that a negative sum of error norms alone cannot establish a contradiction. The quantitative structural bound and the control of other norms have work to do.
+
+\paragraph{Before the \(abc\) comparison.}
+Give the complete polynomial \(abc\) proof, and isolate the multiplicity-minus-one term. Compute an ordinary Taylor probe by hand. Only then introduce the large simultaneous Witt certificate. In Lecture 8, first show the small decoder model with two possible insertion positions. The full quantitative theorem can then be read as a controlled version of the same operation.
+
+\paragraph{Before the ERH construction.}
+Compute the Vandermonde determinant at \(0,1,2,3\) in the ordinary monomial basis and in a basis adapted to reduction modulo a prime. The determinant is fixed; the basis used to estimate it is allowed to vary with the prime. This is an accessible model for the later shared global tensor. The separate calculation with the Artin--Hasse exponential should come before the discussion of optimized coefficient tensors.
+
+\paragraph{Before the Mordell deduction.}
+Calculate \(\operatorname{div}(dt)\) on \(\PP^1\), and explain why an ample height bound gives a finite search over a fixed number field. The choice \(A=K_C\) then makes the Vojta deduction transparent. The Belyi argument is best presented as a second route, with its own distinct imported input, rather than as an extra step in the Vojta route.
+
+\paragraph{When returning to the existence question.}
+Lecture 13 can follow Lecture 5. Start with direct sums and tensor products of matrices, where rank supplies an additive and multiplicative numerical rule. Ask which rules survive for three-factor tensors. Distinguish writing down desired axioms, proving that at least one compatible assignment exists, and obtaining an explicit formula for a given tensor. The spectral existence theorem addresses the second task. After introducing local regularization, show with two linear functions that taking a pointwise maximum can destroy additivity; this explains why the local supporting functionals and their simultaneous distributions require further work.
+
+\paragraph{Before the Schanuel argument.}
+Define algebraic independence and field differentials by their algebraic relations. Compute \(d\alpha=0\) for algebraic \(\alpha\), and \(w(1)=-de/e\). Ask students why the analytic exponential chain rule has not been imposed. Next parameterize the path from \(1\) to \(e^z\) and calculate \(\int du/u=z\). Only then introduce the imported period estimate. At the final contradiction, write the order of choices on the board: fix \(L>C\), take the degree large, and then take the approximation sufficiently far out. A constant allowed to depend on \(L\) would not give the same conclusion.
+
+\paragraph{For the detailed construction sequence.}
+Treat Lectures 15--19 as a second course through the foundations, after students have seen what the functionals accomplish. In Lecture 15, write down the values of several flattenings of one tensor before describing the space of all assignments. Prove the diagonal-subsequence argument at the board and ask which finite conditions still need to be solved. In Lecture 16, obtain the triangle inequality from an actual contraction; then separate this easy inequality from the hard existence of large Euclidean flats.
+
+For Lecture 17, let students choose a target error rate and calculate how much accuracy an outer map consumes. The alternating pair partitions are a useful warning that bounded block sizes alone do not give a transitive comparison. Work out the common scalar \(12^{-m}\) at all three places before discussing the number-field lattice theorem. For Lecture 18, derive the norm lower bound and the Fekete limit in full. Draw two supporting linear functions whose pointwise maximum is not additive. For Lecture 19, prove finite-dimensional separation first, interpret its nonnegative coefficients as tensor multiplicities, and only then pass to all tensors by compactness.
+
+\paragraph{For the cluster connections.}
+Begin Lecture 20 with four actual columns in $K^2$ and compute all six minors. Prove the Pl\"ucker relation by expansion before drawing a quadrilateral. Next calculate the three pairing tensors on a unit square. The discrepancy between the value on an ordinary sum and the maximum of the two summand values is a useful check on the analogy with valuations. For the arithmetic part, work out $9=1+8$ in $\Q_3$, then draw the clusters of $0,1,3,4$. The determinant-weight argument should come after these examples. Ask students to distinguish a matrix basis, a cluster seed, and a geometric placement before discussing possible research connections.
+
+\section{Course lengths and the construction seminar}
+
+\begin{description}[style=nextline]
+\item[Six meetings: an introduction.]
+Use Lectures 1--3 in detail; combine the elementary parts of 4--5 into one meeting; give the \(abc\) scalar and decoder models in one meeting; use the last for the two application deductions. State the quantitative application theorems as inputs. Omit the long Witt construction and the detailed analytic excess statement.
+\item[Fourteen meetings: a reading course.]
+Follow Lectures 1--14 in order, or move Lecture 13 immediately after Lecture 5. Assign elementary computations in advance and give problem sessions separately. Treat the optional period-ring discussion as further reading, and allow a second meeting for the denser comparison chapters if students have not seen heights before.
+\item[Twenty-two to twenty-eight meetings: a taught course.]
+Use Lectures 1--14, separating definitions, worked examples, and applications into distinct meetings. Prove the elementary results at the board, discuss the quantifiers in the imported theorems, and use the complete solutions to support tutorials.
+\item[Ten to fifteen further meetings: constructing the functionals.]
+After the first five lectures and the overview in Lecture 13, study Lectures 15--19 in order. Each contains a sequence of arguments and deserves more than one short meeting. The main milestones are explicit spectral points, finite feasibility, compatible geometry, arithmetic robustness, regularized local bounds, and a simultaneous choice with sharp normalization. This sequence can stand alone as a reading seminar. A course covering all nineteen chapters should allow roughly 32--43 contact hours, plus problem classes.
+\end{description}
+
+\section{Dependency map}
+
+The following table concerns the arguments developed in these notes. A source may establish a stronger theorem by a longer route.
+
+\begin{longtable}{@{}L{.24\textwidth}L{.32\textwidth}L{.35\textwidth}@{}}
+\toprule
+Conclusion & Elementary deduction here & Principal imported inputs\\
+\midrule
+\endhead
+Height obstruction in Lecture 5 & Deduce the obstruction from the finished adelic theorem by summing local estimates. & Existence and adelic compatibility of the tensor functionals.\\
+Height obstruction in the construction, Lecture 17 & Balance local norms by one scalar; track map errors; explain amplification and field trace. & Arithmetic spectral geometry, the square construction, and controlled integral lifts. This precedes the local functionals.\\
+Construction of the functionals & Construct flattening examples; prove compactness, error bookkeeping, regularization, and finite convex selection; explain the geometry and arithmetic arguments in detail. & Strassen's converse, geometric extension and flat existence, the arithmetic height obstruction, and the strengthened shared-label estimates.\\
+\(abc\) & An unbounded sequence of counterexamples yields a forbidden finite family of probes. & Uniform Witt certificates, controlled transport, and the finite tensor obstruction.\\
+ERH for Dedekind zeta functions & An off-line zero gives a prime excess; the two bounds for the same quantity contradict each other. & Analytic excess theorem, local multiplicity comparison, and construction with quantitative independence.\\
+Mordell via Vojta & Set \(D=0\), \(A=K_C\), and fix the point field; apply Northcott and add the finite exception. & The Vojta inequality and basic height theory of curves.\\
+Mordell via \(abc\) & Compare the degree of a Belyi map with the number of points over three marks. & Number-field \(abc\), Belyi's theorem, and the height machine.\\
+Fixed-exponent generalized Fermat finiteness & Bound the radical by a power of the largest term. & The positive-integer \(abc\) inequality.\\
+Schanuel & Independent field differentials force a lower bound on transcendence degree. & ATG-based period comparisons, arithmetic orbit estimates, and differential independence in the Schanuel paper.\\
+\bottomrule
+\end{longtable}
+
+\section{Questions that reveal understanding}
+
+These can be used as short oral questions or as an ungraded end-of-course discussion.
+\begin{enumerate}
+\item Why must the object used in the product formula be the same at all places? Which local choices are nevertheless allowed to vary?
+\item Why does an arbitrary linear map on the entire coefficient space destroy the intended meaning of tensor restriction?
+\item What does the unit distance between two placed factors do in the formula \(\Phi(M)=\log\rank M\)? Why is this not a statement about the magnitude of the entries?
+\item What hypothesis prevents a large denominator from making a low-rank matrix an excellent real and \(p\)-adic approximation at once?
+\item What does a Witt vector remember that a residue class modulo \(p\) forgets? Why are Witt coordinates not simply ordinary base-\(p\) digits?
+\item In the \(abc\) proof, what is selected when the source selects a target? Why must one polynomial certificate act on the whole finite collection?
+\item In the ERH proof, what is gained by enforcing multiplicity while retaining independent output choices? Why is taking a power alone insufficient?
+\item Where is the genus assumption used in the Vojta-to-Mordell deduction? Where is the fact that the dimension is one used?
+\item Why is an existence theorem for compatible functionals stronger than a list of plausible axioms? What changes between exact geometric comparison and arithmetic comparison?
+\item Why may a function maximizing a local bound for one tensor fail to maximize it for another? Where does the theorem require one choice of distributions to work for every tensor?
+\item In the compactness construction, which hypotheses give a convergent limit, and which separate argument makes the finite requirements feasible?
+\item Why does regularization prove equality on powers of one tensor without automatically proving additivity for products of different tensors?
+\item Where does the extra \(\lambda/2\) in the infinite-place direct-sum rule come from, and why must its shared-label tests be imposed during simultaneous selection?
+\item Why is \(d(e^z)=e^z\,dz\) not an available rule for field differentials? What does the independence of \(w(z_j)\) imply about transcendence degree?
+\item Which parts of the course would remain proved if the imported research comparison theorem were removed? Which deductions would become conditional?
+\end{enumerate}
+
+The last question is especially useful when reading a new research paper: being able to locate the dependence is part of understanding the argument.

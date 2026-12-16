@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lecture 3. A geometric invariant of a placed tensor. Undergraduate lecture notes on arithmetic tensor geometry, with examples, proofs and exercises.">
+  <meta name="theme-color" content="#173e52">
+  <meta name="color-scheme" content="light">
+  <title>Lecture 3. A geometric invariant of a placed tensor · Arithmetic Tensor Geometry</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/course.css">
+  <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],tags:"none"},svg:{fontCache:"local"},options:{enableMenu:false}};</script>
+  <script src="assets/mathjax/tex-svg.js" defer></script>
+  <script src="assets/course.js" defer></script>
+</head>
+<body id="top" data-page-kind="lecture">
+  <a class="skip-link" href="#main-content">Skip to the notes</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="course-navigation" aria-expanded="false" aria-label="Open course contents" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="index.html" aria-label="Arithmetic Tensor Geometry, course overview">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true"><rect width="40" height="40" rx="9" fill="currentColor"/><path d="m10 29 10-19 10 19H10Z" stroke="#fff" stroke-width="1.3" opacity=".75"/><path d="m20 10 0 19" stroke="#fff" stroke-width="1.3" opacity=".4"/><circle cx="10" cy="29" r="2.5" fill="#fff"/><circle cx="20" cy="10" r="2.5" fill="#fff"/><circle cx="30" cy="29" r="2.5" fill="#fff"/></svg>
+        <span class="brand-text"><strong>Arithmetic Tensor Geometry</strong><span>Lecture notes</span></span>
+      </a>
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search the notes" aria-haspopup="dialog" aria-controls="course-search" hidden>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <span>Search</span><kbd aria-hidden="true">/</kbd>
+        </button>
+        <details class="download-menu">
+          <summary aria-label="Downloads"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>Downloads</span></summary>
+          <div class="download-popover">
+            <a href="downloads/ATG_Student_Notes.pdf"><strong>Student edition</strong><span>Lectures and exercises · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes.pdf"><strong>Complete edition</strong><span>Includes the guide and solutions · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes_Source.zip"><strong>Editable sources</strong><span>LaTeX files for both editions · ZIP</span></a>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+  </header>
+  <div class="nav-backdrop" data-nav-backdrop hidden></div>
+  <div class="site-layout">
+    <aside class="sidebar" id="course-navigation" aria-label="Course contents">
+      <div class="sidebar-heading"><span>Course contents</span><button class="icon-button sidebar-close" type="button" data-menu-close aria-label="Close course contents" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <nav aria-label="Course contents"><a class="nav-overview" href="index.html">Course overview</a>
+<section class="nav-group"><h2>Part I · Arithmetic and multilinear algebra</h2><ol>
+<li><a href="lecture-01.html"><span class="nav-number">01</span><span>Arithmetic size and the product formula</span></a></li>
+<li><a href="lecture-02.html"><span class="nav-number">02</span><span>Matrices, tensors, and separate linear maps</span></a></li>
+<li><a href="lecture-03.html" class="current" aria-current="page"><span class="nav-number">03</span><span>A geometric invariant of a placed tensor</span></a></li>
+<li><a href="lecture-04.html"><span class="nav-number">04</span><span>Arithmetic stability: two kinds of error</span></a></li>
+<li><a href="lecture-05.html"><span class="nav-number">05</span><span>Local norms and a global tensor comparison</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part II · Witt coordinates and the abc argument</h2><ol>
+<li><a href="lecture-06.html"><span class="nav-number">06</span><span>Witt vectors, carries, and arithmetic jets</span></a></li>
+<li><a href="lecture-07.html"><span class="nav-number">07</span><span>The arithmetic behind abc</span></a></li>
+<li><a href="lecture-08.html"><span class="nav-number">08</span><span>How the tensor comparison closes the abc argument</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part III · Prime counts and rational points</h2><ol>
+<li><a href="lecture-09.html"><span class="nav-number">09</span><span>Zeros, weighted prime counts, and auxiliary determinants</span></a></li>
+<li><a href="lecture-10.html"><span class="nav-number">10</span><span>How the tensor comparison enters the ERH argument</span></a></li>
+<li><a href="lecture-11.html"><span class="nav-number">11</span><span>From height inequalities to Mordell’s theorem</span></a></li>
+<li><a href="lecture-12.html"><span class="nav-number">12</span><span>Further consequences and a guide to the method</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part IV · Constructing the functionals and transcendence</h2><ol>
+<li><a href="lecture-13.html"><span class="nav-number">13</span><span>How the tensor measurements are constructed</span></a></li>
+<li><a href="lecture-14.html"><span class="nav-number">14</span><span>Schanuel’s conjecture: from periods to algebraic independence</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part V · Building the functionals step by step</h2><ol>
+<li><a href="lecture-15.html"><span class="nav-number">15</span><span>Constructing spectral assignments from tensor operations</span></a></li>
+<li><a href="lecture-16.html"><span class="nav-number">16</span><span>From spectral points to Euclidean tensor functionals</span></a></li>
+<li><a href="lecture-17.html"><span class="nav-number">17</span><span>Constructing the arithmetic comparison</span></a></li>
+<li><a href="lecture-18.html"><span class="nav-number">18</span><span>Constructing the local additive functionals</span></a></li>
+<li><a href="lecture-19.html"><span class="nav-number">19</span><span>Choosing the local functionals simultaneously</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part VI · Cluster connections and tensor pictures</h2><ol>
+<li><a href="lecture-20.html"><span class="nav-number">20</span><span>Cluster mutations, tensor diagrams, and root pictures</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Reference and teaching</h2><ol>
+<li><a href="about.html">How to use the notes</a></li>
+<li><a href="notation.html">Notation</a></li>
+<li><a href="solutions.html">Exercise solutions</a></li>
+<li><a href="teaching.html">Teaching guide</a></li>
+<li><a href="references.html">Bibliography</a></li>
+</ol></section></nav>
+      <div class="sidebar-bottom"><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source on GitHub <span aria-hidden="true">↗</span></a></div>
+    </aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="reading-column">
+        <header class="page-header">
+          <p class="eyebrow"><a href="index.html">Arithmetic Tensor Geometry</a></p>
+          <h1>Lecture 3. A geometric invariant of a placed tensor</h1>
+        </header>
+        <article class="content" id="lecture-content">
+          <span id="chap:l03" class="chapter-anchor"></span>
+<nav class="toc" aria-label="On this page"><p><strong>In this lecture</strong></p><ol><li><a href="#what-a-placement-specifies">3.1 What a placement specifies</a></li><li><a href="#the-structural-rules">3.2 The structural rules</a></li><li><a href="#the-half-perimeter-and-diagonal-examples">3.3 The half-perimeter and diagonal examples</a></li><li><a href="#products-and-ordinary-sums">3.4 Products and ordinary sums</a></li><li><a href="#a-direct-sum-is-different-from-a-stack">3.5 A direct sum is different from a stack</a></li><li><a href="#why-averaging-flattening-ranks-fails">3.6 Why averaging flattening ranks fails</a></li><li><a href="#even-all-cut-ranks-can-agree">3.7 Even all cut ranks can agree</a></li><li><a href="#exercises">Exercises</a></li></ol></nav><p>The matrices <span class="math inline">\(I_2\)</span> and <span class="math inline">\(\mathop{\mathrm{diag}}(1,100)\)</span> both have rank two, although their entries have different sizes. Rank records a property unchanged by invertible row and column operations. We now seek a number with a similar role for tensors with several factors. It will also depend on positions chosen for the factors in a plane.</p>
+<p>We denote this number by <span class="math inline">\(\Phi(T)\)</span>. A <em>functional</em> here means simply a rule assigning a real number to each nonzero placed tensor. It need not be a linear function. We call it <em>structural</em> because its rules concern the separate linear maps of Lecture <a href="lecture-02.html#chap:l02">2</a>; in particular, invertible changes of basis leave its value unchanged. We will state those rules precisely and calculate the number on concrete examples before using it in arithmetic arguments.</p>
+<p id="learning-aims." class="paragraph-heading"><strong>Learning aims.</strong></p>
+<p>Understand the rules required of <span class="math inline">\(\Phi\)</span>; distinguish a direct sum from a choice recorded at one factor; compute <span class="math inline">\(\Phi\)</span> on products of diagonal tensors; and recognize which existence assertion is imported from the paper.</p>
+<h2 id="what-a-placement-specifies">3.1 What a placement specifies</h2>
+<p>We use complex vector spaces in this lecture; tensors with rational coefficients are included by regarding those coefficients as complex numbers. A placed tensor consists of a tensor <span class="math inline">\(T\in V_1\otimes\cdots\otimes V_r\)</span> and a point <span class="math inline">\(x_i\in\mathbb R^2\)</span> for each factor. If several factors have the same point, group them into one tensor factor. A permitted map at that point may act jointly on all of them. Thus the placement determines which indices can be manipulated together.</p>
+<p>For example, place the three factors of <span class="math inline">\(T_{ijk}\)</span> at <span class="math inline">\((0,0),(1,0),(2,0)\)</span>. A permitted operation uses separate matrices on <span class="math inline">\(i,j,k\)</span>. If instead the last two points coincide, an arbitrary linear map on <span class="math inline">\(V_2\otimes V_3\)</span> is allowed there; it may mix the pair <span class="math inline">\((j,k)\)</span> as one index. This is the grouping distinction from the preceding lecture.</p>
+<p>The plane also supplies distances. Its points are chosen as additional data; they are not extracted from the coefficients. Moving two distinct points farther apart leaves the allowed separate maps unchanged, but can change <span class="math inline">\(\Phi\)</span>. In the two-factor case we will obtain distance times logarithm of rank.</p>
+<p>For example, placing a matrix’s factors one unit apart or ten units apart permits exactly the same separate row and column maps. Its value is respectively <span class="math inline">\(\log\mathop{\mathrm{rank}}M\)</span> or <span class="math inline">\(10\log\mathop{\mathrm{rank}}M\)</span>, as proved below. Coincidence changes which factors may be treated jointly; distance weights the comparison. Once a placement is chosen, all tensors and maps in a comparison must use compatible placements.</p>
+<p>For a finite nonempty set <span class="math inline">\(S\subset\mathbb R^2\)</span>, its convex hull <span class="math inline">\(\operatorname{conv}S\)</span> is the set of weighted averages <span class="math inline">\(\sum_i t_ix_i\)</span>, where <span class="math inline">\(x_i\in S\)</span>, <span class="math inline">\(t_i\ge0\)</span>, and <span class="math inline">\(\sum_i t_i=1\)</span>. It is a polygon, a segment, or a point. Define <span class="math display">\[\Delta(S)=\frac12\operatorname{perimeter}(\operatorname{conv}S).\]</span> For a segment, count its boundary as twice its length, so <span class="math inline">\(\Delta(\{x,y\})=\lVert x-y\rVert\)</span>. For a singleton put <span class="math inline">\(\Delta(S)=0\)</span>. These conventions make the formula continuous when a triangle becomes a segment.</p>
+<p>The diagonal <span class="math inline">\(D_I(d)\)</span> from <a href="lecture-02.html#chap:l02">Lecture 2</a> can now be placed at a subset <span class="math inline">\(I\subseteq S\)</span>. At other points its factors are copies of <span class="math inline">\(\mathbb C\)</span> carrying the vector <span class="math inline">\(1\)</span>, so they can be removed using <span class="math inline">\(V\otimes\mathbb C\simeq V\)</span>. These are the trivial factors defined in the preceding lecture. We use natural logarithms throughout these notes. Values in the original ATG paper written with binary logarithms must be multiplied by <span class="math inline">\(\log2\)</span> to obtain our values.</p>
+<h2 id="the-structural-rules">3.2 The structural rules</h2>
+<p>For nonzero matrices at unit separation, the number we want is <span class="math inline">\(\log\mathop{\mathrm{rank}}M\)</span>. Its product rule is familiar: <span class="math inline">\(\log\mathop{\mathrm{rank}}(M\otimes N)=\log\mathop{\mathrm{rank}}M+\log\mathop{\mathrm{rank}}N\)</span>. For a direct sum, ranks add before taking the logarithm. If the two ranks are <span class="math inline">\(2,3\)</span>, the result is <span class="math inline">\(\log5\)</span>, rather than <span class="math inline">\(\log2+\log3\)</span>. This motivates the following notation. For <span class="math inline">\(w&gt;0\)</span>, put <span class="math display">\[\operatorname{soft}_w(a_1,\ldots,a_m)
+       =w\log\left(\sum_{j=1}^m e^{a_j/w}\right),
+ \qquad
+ \operatorname{soft}_0(a_1,\ldots,a_m)=\max_j a_j.\]</span> Allow <span class="math inline">\(a_j=-\infty\)</span>, interpreted by <span class="math inline">\(e^{-\infty}=0\)</span>. Assigning <span class="math inline">\(-\infty\)</span> to a zero tensor will therefore make a zero summand contribute nothing inside this exponential sum. The function is a smooth version of the maximum when <span class="math inline">\(w&gt;0\)</span>: <span class="math display">\[\max_j a_j\le\operatorname{soft}_w(a_1,\ldots,a_m)
+                     \le\max_j a_j+w\log m.\]</span></p>
+<p>We are asking for numerical assignments satisfying the following rules. The rules are requirements, not a recipe for calculating a number for every tensor. The theorem asserts that assignments satisfying all the requirements exist.</p>
+<p>The theorem chooses assignments for all finite placements at once. Such a collection is called a <em>system</em>. <em>Compatible</em> means that these assignments agree when the same tensor is viewed in a larger set of points by inserting trivial factors. For example, a matrix at <span class="math inline">\(x,y\)</span> has the same value if an extra point <span class="math inline">\(z\)</span> is added with factor <span class="math inline">\(\mathbb C\)</span> and vector <span class="math inline">\(1\)</span>. Factors already at the same point are always grouped before evaluating the tensor. Compatibility does not say that moving a nontrivial factor to a different point leaves the value unchanged.</p>
+<div class="deepinput">
+<p class="env-heading"><strong>Imported theorem 3.1 (Compatible structural functionals).</strong></p>
+<p><span id="deep:l03_existence" label="deep:l03_existence"></span> There exist compatible functions <span class="math inline">\(\Phi\)</span> on complex tensors placed at all finite subsets of the plane with the following properties.</p>
+<ol>
+<li><p><span class="math inline">\(\Phi(0)=-\infty\)</span>, and every nonzero simple tensor has value zero.</p></li>
+<li><p>A tensor restriction cannot increase <span class="math inline">\(\Phi\)</span>.</p></li>
+<li><p>For tensor products grouped at each point, <span class="math display">\[\Phi(T\otimes U)=\Phi(T)+\Phi(U).\]</span></p></li>
+<li><p>A direct sum with separate blocks at every point of <span class="math inline">\(S\)</span> satisfies <span class="math display">\[\Phi\left(\bigoplus_{j=1}^m T_j\right)
+   =\operatorname{soft}_{\Delta(S)}\bigl(\Phi(T_1),\ldots,\Phi(T_m)\bigr).\]</span></p></li>
+<li><p>Inserting or deleting trivial factors does not change the value.</p></li>
+</ol>
+<p>In particular, <span class="math display">\[\Phi(D_I(d))=\Delta(I)\log d.\]</span> One can choose systems that are homogeneous under positive dilation of the placement: <span class="math inline">\(\Phi(T;tx_1,\ldots,tx_r)=t\Phi(T;x_1,\ldots,x_r)\)</span>.</p>
+</div>
+<p>The hard assertion is that one can choose such assignments simultaneously, satisfying all these rules. This is imported from <a href="references.html#bib-atg">[2, Theorem 1.1 and Sections 3–4]</a>. The final sentence means that a system can also be chosen so that doubling all positions, and hence all distances, doubles every value. This property is called homogeneity under dilation. No formula for <span class="math inline">\(\Phi\)</span> on an arbitrary tensor is being supplied by the statement.</p>
+<p id="terminology-used-in-the-source." class="paragraph-heading"><strong>Terminology used in the source.</strong></p>
+<p>At a fixed <span class="math inline">\(S\)</span> with <span class="math inline">\(\Delta(S)&gt;0\)</span>, exponentiating gives <span class="math display">\[\varphi_S(T)=e^{\Phi(T)/\Delta(S)}.\]</span> The product rule says that <span class="math inline">\(\varphi_S\)</span> is multiplicative, and the direct sum rule says that it is additive. A function with these rules, which cannot increase under tensor restrictions, is called a <em>spectral point</em>. Here this term names a function of tensors, not a point in the placement. Its values need not be integers. For example, on an equilateral triangle of side one, a size-<span class="math inline">\(d\)</span> diagonal on just two vertices has <span class="math inline">\(\varphi_S\)</span>-value <span class="math inline">\(d^{2/3}\)</span>.</p>
+<p>The theorem does not select a unique function on every tensor. We fix one assignment satisfying all the rules when doing a calculation. Every permitted system agrees on products of diagonal tensors, but we do not assume agreement on arbitrary tensors. In the next lecture we will sometimes take, for each fixed tensor, the least upper bound of its values over all permitted systems. This is the pointwise supremum. Taking that upper bound need not preserve every equality satisfied by an individual system.</p>
+<div class="proposition">
+<p class="env-heading"><strong>Proposition 3.2 (Immediate consequences).</strong></p>
+<p><span id="prop:l03_basic" label="prop:l03_basic"></span> For a nonzero placed tensor <span class="math inline">\(T\)</span> on <span class="math inline">\(S\)</span>, <span class="math display">\[0\le\Phi(T)\le\Delta(S)\log R_\mathbb C(T).\]</span> Multiplication of <span class="math inline">\(T\)</span> by a nonzero scalar leaves <span class="math inline">\(\Phi(T)\)</span> unchanged. For a matrix <span class="math inline">\(M\ne0\)</span> at two points a distance <span class="math inline">\(L\)</span> apart, <span class="math display">\[\Phi(M)=L\log\mathop{\mathrm{rank}}M.\]</span></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Apply a coordinate functional at every factor to select one nonzero coefficient of <span class="math inline">\(T\)</span>. This produces a nonzero scalar, of value zero. Conversely, a decomposition into <span class="math inline">\(R_\mathbb C(T)\)</span> simple tensors makes <span class="math inline">\(T\)</span> a restriction of <span class="math inline">\(D_S(R_\mathbb C(T))\)</span>. These give the lower and upper bounds. Scaling at one point, and scaling back, give mutual restriction for <span class="math inline">\(T\)</span> and <span class="math inline">\(aT\)</span>. Finally, matrix normal form makes <span class="math inline">\(M\)</span> mutually restricted with an identity of size <span class="math inline">\(\mathop{\mathrm{rank}}M\)</span>; apply the diagonal formula. ◻</p>
+</div>
+<p>For example, at unit separation both <span class="math inline">\(I_2\)</span> and <span class="math inline">\(10^{100}I_2\)</span> have value <span class="math inline">\(\log2\)</span>. Enlarging every coefficient has not changed <span class="math inline">\(\Phi\)</span>. In <a href="lecture-05.html#chap:l05">Lecture 5</a> we will introduce different assignments that also see the ordinary size or prime divisibility of coefficients. Keeping these assignments distinct is essential: <span class="math inline">\(\Phi\)</span> alone does not measure coefficient size.</p>
+<h2 id="the-half-perimeter-and-diagonal-examples">3.3 The half-perimeter and diagonal examples</h2>
+<p>Consider one size-<span class="math inline">\(d\)</span> diagonal shared at the vertices of a unit equilateral triangle. The theorem gives <span class="math display">\[\Phi(D_{\{1,2,3\}}(d))
+                                  =\frac32\log d.\]</span> A size-<span class="math inline">\(d\)</span> identity between two vertices has value <span class="math inline">\(\log d\)</span>. Three independent identities, one on each edge, have value <span class="math inline">\(3\log d\)</span>. Sharing one index at three points and sharing three independent pairwise indices are different tensors.</p>
+<figure id="fig:l03_triangle">
+<img src="assets/figures/lecture-03-01.svg" alt="All three vertices carry the same index  \(j\)  in a diagonal tensor. The dashed convex hull has half-perimeter  \(3/2\) ." loading="lazy">
+<figcaption>All three vertices carry the same index <span class="math inline">\(j\)</span> in a diagonal tensor. The dashed convex hull has half-perimeter <span class="math inline">\(3/2\)</span>.</figcaption>
+</figure>
+<p id="optional-an-integral-formula-for-the-same-perimeter." class="paragraph-heading"><strong>Optional: an integral formula for the same perimeter.</strong></p>
+<p>The source also expresses the half-perimeter using an average over directions. This paragraph explains its notation; the half-perimeter definition above suffices for the rest of the lecture.</p>
+<p>Let <span class="math inline">\(g=(g_1,g_2)\)</span> be a standard Gaussian vector. This means that an average <span class="math inline">\(\mathbb E f(g)\)</span> is the weighted integral <span class="math display">\[\mathbb E f(g)=\frac1{2\pi}\int_{\mathbb R^2}
+                  f(u,v)e^{-(u^2+v^2)/2}\,du\,dv.\]</span> The weight has total integral one. It is symmetric under changing signs and rotating the plane. Write <span class="math inline">\(g\cdot x=g_1x_1+g_2x_2\)</span>, and define <span class="math display">\[W(S)=\sqrt{2\pi}\,\mathbb E\max_{x\in S}g\cdot x.\]</span> Adding a fixed vector <span class="math inline">\(a\)</span> to every point of <span class="math inline">\(S\)</span> does not change <span class="math inline">\(W(S)\)</span>, because the added term <span class="math inline">\(g\cdot a\)</span> has average zero by symmetry. The same symmetry under <span class="math inline">\(g\mapsto-g\)</span> gives <span class="math display">\[2\,\mathbb E\max_{x\in S}g\cdot x
+       =\mathbb E\left(\max_{x\in S}g\cdot x-\min_{x\in S}g\cdot x\right).\]</span> For a segment of length <span class="math inline">\(L\)</span>, rotational symmetry makes the range of <span class="math inline">\(g\cdot x\)</span> along the segment have the same average as <span class="math inline">\(L|g_1|\)</span>. Direct integration gives <span class="math display">\[\mathbb E|g_1|=\frac2{\sqrt{2\pi}}\int_0^\infty
+                         t e^{-t^2/2}\,dt=\sqrt{2/\pi},\]</span> so <span class="math inline">\(W(S)=L\)</span>.</p>
+<p>For a convex polygon, the sum of the absolute changes of <span class="math inline">\(g\cdot x\)</span> along its edges is twice its range <span class="math inline">\(\max g\cdot x-\min g\cdot x\)</span>. Along one boundary arc this coordinate rises from its minimum to its maximum; along the other it falls back. Taking averages, an edge of length <span class="math inline">\(L\)</span> contributes <span class="math inline">\(L\sqrt{2/\pi}\)</span>. The displayed formulas therefore give <span class="math inline">\(W(S)\)</span> equal to half the perimeter.</p>
+<p>This calculation explains the geometric number. It does not prove that there is a function <span class="math inline">\(\Phi\)</span> with the stated diagonal values and the exact direct sum rule. In particular, simply averaging logarithmic matrix ranks will not produce the required function, as we will see below.</p>
+<h2 id="products-and-ordinary-sums">3.4 Products and ordinary sums</h2>
+<p>For <span class="math display">\[Y=\bigotimes_\nu D_{I_\nu}(d_\nu),\]</span> the product rule gives the exact value <span class="math display">\[w(Y):=\Phi(Y)=\sum_\nu\Delta(I_\nu)\log d_\nu.\]</span> Here <span class="math inline">\(w(Y)\)</span> is notation for this explicit weighted sum, independent of the choice of <span class="math inline">\(\Phi\)</span>. For a product of pairwise diagonals it is the sum of distance times logarithmic dimension; we call this sum the cost of that particular product.</p>
+<p>This is a lower-bound quantity. If separate maps transform a product <span class="math inline">\(Y\)</span> into <span class="math inline">\(T\)</span>, then <span class="math inline">\(\Phi(T)\le w(Y)\)</span>. It does not automatically describe the minimum cost of a finite construction, and it does not count the number of scalar arithmetic operations used inside a map at one point.</p>
+<div class="example">
+<p class="env-heading"><strong>Example 3.3 (An explicit construction and its structural lower bound).</strong></p>
+<p>At the three vertices of the unit equilateral triangle, begin with two independent pairwise diagonals: <span class="math display">\[D_{\{1,2\}}(d)\otimes D_{\{2,3\}}(d)
+   =\sum_{i,j}e_i\otimes(e_i\otimes e_j)\otimes e_j.\]</span> At point two apply the linear map <span class="math display">\[e_i\otimes e_j\longmapsto
+              \begin{cases}e_i&amp;i=j,\\0&amp;i\ne j.\end{cases}\]</span> Leave the other two factors unchanged. The output is <span class="math inline">\(\sum_i e_i\otimes e_i\otimes e_i=D_{\{1,2,3\}}(d)\)</span>. Thus two independent pairwise indices can be made into one common three-factor index by an entirely explicit separate linear map.</p>
+<p>The input has value <span class="math inline">\(2\log d\)</span>, and the output has value <span class="math inline">\(\tfrac32\log d\)</span>, consistent with monotonicity. We have exhibited a finite construction of cost <span class="math inline">\(2\log d\)</span>, while the invariant gives a lower bound <span class="math inline">\(\tfrac32\log d\)</span> for every construction of this specified kind. These two numbers are different. The existence of the lower bound does not assert that a finite construction attaining it has been found.</p>
+<p>The map at point two is the linear map on <span class="math inline">\(\mathbb C^d\otimes\mathbb C^d\)</span> coming from coordinatewise multiplication: <span class="math inline">\((u_1,\ldots,u_d)(v_1,\ldots,v_d)=(u_1v_1,\ldots,u_dv_d)\)</span>. It combines the two factors already at that point, while it has no access to the factors at the other points.</p>
+</div>
+<div class="proposition">
+<p class="env-heading"><strong>Proposition 3.4 (The sum bound).</strong></p>
+<p><span id="prop:l03_sum" label="prop:l03_sum"></span> For tensors <span class="math inline">\(T_1,\ldots,T_m\)</span> in the same spaces at <span class="math inline">\(S\)</span>, <span class="math display">\[\Phi\left(\sum_{j=1}^mT_j\right)
+ \le \operatorname{soft}_{\Delta(S)}(\Phi(T_1),\ldots,\Phi(T_m))
+ \le \max_j\Phi(T_j)+\Delta(S)\log m.\]</span></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The folding maps of <a href="lecture-02.html#chap:l02">Lecture 2</a> give a restriction from the direct sum to the ordinary sum. Apply monotonicity and then the exact direct sum rule. The last estimate follows by bounding each exponential by the largest exponential. ◻</p>
+</div>
+<p>Suppose each <span class="math inline">\(T_j\)</span> is a restriction of a product <span class="math inline">\(Y_j\)</span> of pairwise diagonals. Then <span class="math display">\[\Phi\left(\sum_jT_j\right)
+                  \le\max_j w(Y_j)+\Delta(S)\log m.\]</span> The largest construction cost controls the whole sum, apart from a logarithmic term. This form, rather than a bound by the sum of all costs, will be essential in arithmetic applications.</p>
+<h2 id="a-direct-sum-is-different-from-a-stack">3.5 A direct sum is different from a stack</h2>
+<p>A choice can be recorded at just one factor: <span class="math display">\[\sum_{j=1}^m e_j\otimes T_j,\]</span> where the new <span class="math inline">\(e_j\)</span> belongs to the space at one point. The source paper calls this a stack at that point. The other points have no new block label, so this is not the direct sum in the axioms.</p>
+<p>For identical tensors <span class="math inline">\(T_j=T\)</span>, the stack is <span class="math inline">\((\sum_j e_j)\otimes T\)</span>, with the first factor attached at the chosen point. It is mutually restricted with <span class="math inline">\(T\)</span>: a map at that point creates the nonzero vector <span class="math inline">\(\sum_j e_j\)</span>, and projection onto one coordinate removes it. Therefore its value is exactly <span class="math inline">\(\Phi(T)\)</span>.</p>
+<p>For a two-factor example, compare <span class="math display">\[I_d\oplus I_d,\qquad
+              \begin{pmatrix}I_d\\I_d\end{pmatrix}.\]</span> At unit separation their values are <span class="math inline">\(\log(2d)\)</span> and <span class="math inline">\(\log d\)</span>. The first construction has a choice visible in both the row and column spaces. The second has repeated row blocks, with the same column space. This distinction is entirely ordinary linear algebra.</p>
+<h2 id="why-averaging-flattening-ranks-fails">3.6 Why averaging flattening ranks fails</h2>
+<p>Place three factors at <span class="math inline">\(0,1,2\)</span> on a line. A threshold <span class="math inline">\(0&lt;t&lt;1\)</span> gives the cut <span class="math inline">\(0\mid\{1,2\}\)</span>; a threshold <span class="math inline">\(1&lt;t&lt;2\)</span> gives <span class="math inline">\(\{0,1\}\mid2\)</span>. Consider integrating the logarithm of the corresponding flattening rank over <span class="math inline">\(0&lt;t&lt;2\)</span>. Here this just adds the values for the two cuts, since each interval has length one.</p>
+<p>Let <span class="math inline">\(A\)</span> be a size-<span class="math inline">\(d\)</span> diagonal between <span class="math inline">\(0,1\)</span>, and <span class="math inline">\(B\)</span> one between <span class="math inline">\(1,2\)</span>, with trivial factors elsewhere. Their integrated logarithmic ranks are both <span class="math inline">\(\log d\)</span>. For <span class="math inline">\(A\oplus B\)</span>, however, the rank is <span class="math inline">\(d+1\)</span> in each of the two intervals. Its integrated value is <span class="math display">\[2\log(d+1).\]</span> A structural functional satisfying the axioms instead gives, since <span class="math inline">\(\Delta(S)=2\)</span>, <span class="math display">\[\Phi(A\oplus B)
+                =2\log\left(e^{(\log d)/2}+e^{(\log d)/2}\right)
+                =\log d+2\log2.\]</span> The discrepancy grows without bound. A different summand dominates in each interval; integrating a pointwise maximum does not give the maximum of the integrals. The exact sum rule is a real extra requirement.</p>
+<h2 id="even-all-cut-ranks-can-agree">3.7 Even all cut ranks can agree</h2>
+<p>For <span class="math inline">\(d\ge2\)</span>, on the unit equilateral triangle set <span class="math display">\[Y_d=\sum_{j=1}^d e_j\otimes e_j\otimes e_j\]</span> and <span class="math display">\[U_d=\sum_{j=2}^d
+ \left(e_1\otimes e_j\otimes e_j+
+       e_j\otimes e_1\otimes e_j+
+       e_j\otimes e_j\otimes e_1\right).\]</span> Both have rank <span class="math inline">\(d\)</span> across every nontrivial partition. For <span class="math inline">\(U_d\)</span>, flatten at the first factor. Row one’s nonzero entries occur at pairs <span class="math inline">\((j,j)\)</span>, <span class="math inline">\(j\ge2\)</span>; row <span class="math inline">\(j\ge2\)</span> has its nonzero entries at <span class="math inline">\((1,j),(j,1)\)</span>. These sets of nonzero positions, called supports, are nonempty and pairwise disjoint, so the <span class="math inline">\(d\)</span> rows are independent. Symmetry handles the other partitions.</p>
+<p>Each of the three displayed groups in <span class="math inline">\(U_d\)</span> is a pairwise diagonal of size <span class="math inline">\(d-1\)</span>, with a fixed vector at the third point. The sum bound therefore gives <span class="math display">\[\Phi(U_d)\le\log(d-1)+\frac32\log3,
+             \qquad
+             \Phi(Y_d)=\frac32\log d.\]</span> For <span class="math inline">\(d=64\)</span>, the right sides are <span class="math inline">\(\log(63\sqrt{27})\)</span> and <span class="math inline">\(\log512\)</span>, and <span class="math inline">\(63\sqrt{27}&lt;378&lt;512\)</span>. Hence the structural values differ although every flattening rank agrees.</p>
+<p>Thus <span class="math inline">\(\Phi\)</span> cannot be recovered from the list of flattening ranks. Nor is it ordinary tensor rank: the same rank-<span class="math inline">\(d\)</span> diagonal has value <span class="math inline">\(L\log d\)</span> at two points a distance <span class="math inline">\(L\)</span> apart, and value <span class="math inline">\(\tfrac32\log d\)</span> at the unit triangle. The invariant is constrained by its product and sum laws across a compatible family of placements. Those conditions retain distinctions that the list of matrix ranks omits.</p>
+<p id="sources-and-proof-boundary." class="paragraph-heading"><strong>Sources and proof boundary.</strong></p>
+<p>The existence of compatible functionals and their values on diagonal tensors are imported from <a href="references.html#bib-atg">[2, Theorem 1.1; Sections 3–4]</a>. The spectral framework originates in earlier tensor theory; the November preprint <a href="references.html#bib-geometry">[1]</a> supplies the compatible Euclidean geometry. The December arithmetic papers establish the simultaneous arithmetic comparisons used later. Lecture 13 explains these distinct construction stages. The optional Gaussian calculation, the consequences of the rules, and the rank calculations above were proved here. The line and triangle counterexamples follow <a href="references.html#bib-atg">[2, Sections 1.2 and 2]</a>. No claim of uniqueness, algorithmic computability, or exact finite construction cost is being made.</p>
+<h2 class="unnumbered" id="exercises">Exercises</h2>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 3.1.</strong></p>
+<p><span id="ex:l03_square" label="ex:l03_square"></span> Place four factors at the vertices of a unit square. Compute <span class="math inline">\(\Phi\)</span> for a size-<span class="math inline">\(d\)</span> diagonal on all four vertices, a diagonal on one edge, and a diagonal on two opposite vertices. Compute the value of the product of the four edge diagonals.</p>
+</div>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 3.2.</strong></p>
+<p><span id="ex:l03_stack" label="ex:l03_stack"></span> At two points a distance <span class="math inline">\(L&gt;0\)</span> apart, take <span class="math inline">\(m\)</span> copies of a rank-<span class="math inline">\(d\)</span> matrix. Compute the structural value of their direct sum and of their vertical stack. Exhibit the mutual restrictions needed for the stack calculation.</p>
+</div>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 3.3.</strong></p>
+<p><span id="ex:l03_sumcost" label="ex:l03_sumcost"></span> Suppose <span class="math inline">\(Z_n\)</span> is a sum of <span class="math inline">\(m_n\)</span> restrictions of pairwise-diagonal products, each of value at most <span class="math inline">\(cn\)</span>, and <span class="math inline">\(\log m_n=o(n)\)</span>, meaning <span class="math inline">\(\log m_n/n\to0\)</span>. Prove that every permitted <span class="math inline">\(\Phi\)</span> satisfies <span class="math inline">\(\limsup_n\Phi(Z_n)/n\le c\)</span>. That is, show that for every <span class="math inline">\(\tau&gt;0\)</span>, eventually <span class="math inline">\(\Phi(Z_n)/n\le c+\tau\)</span>.</p>
+</div>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 3.4.</strong></p>
+<p><span id="ex:l03_triangle" label="ex:l03_triangle"></span> Verify all three flattening ranks of <span class="math inline">\(U_d\)</span>. Show that each flattening contains a <span class="math inline">\(d\)</span>-by-<span class="math inline">\(d\)</span> identity submatrix after permuting rows and columns. The determinantal ideal of order <span class="math inline">\(k\)</span> is the ideal generated by all <span class="math inline">\(k\)</span>-by-<span class="math inline">\(k\)</span> minors. Deduce that over <span class="math inline">\(\mathbb Z\)</span> these ideals are the unit ideal for <span class="math inline">\(1\le k\le d\)</span>.</p>
+</div>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 3.5.</strong></p>
+<p><span id="ex:l03_integral" label="ex:l03_integral"></span> In the line example with <span class="math inline">\(A,B\)</span>, calculate the rank of <span class="math inline">\(A\oplus B\)</span> for a threshold in <span class="math inline">\((0,1)\)</span> and in <span class="math inline">\((1,2)\)</span>. Prove <span class="math inline">\(2\log(d+1)&gt;\log d+2\log2\)</span> for <span class="math inline">\(d&gt;1\)</span>.</p>
+</div>
+<div class="exercise">
+<p class="env-heading"><strong>Exercise 3.6.</strong></p>
+<p><span id="ex:l03_upper" label="ex:l03_upper"></span> Let <span class="math inline">\(\mathcal P(T)=\sup_\Phi\Phi(T)\)</span>, where the supremum runs over all compatible systems above. Prove its monotonicity, its ordinary sum bound, and the inequality <span class="math display">\[\mathcal P(T\otimes U)\le\mathcal P(T)+\mathcal P(U).\]</span> Explain why equality does hold when <span class="math inline">\(T,U\)</span> are products of diagonal tensors.</p>
+</div>
+<p class="lecture-tools"><a href="solutions-03.html">Solutions to Lecture 3</a> · <a href="downloads/ATG_Student_Notes.pdf">Student PDF</a></p>
+        </article>
+        <nav class="page-navigation" aria-label="Previous and next pages">
+          <a class="nav-card prev" rel="prev" href="lecture-02.html"><span class="nav-label">← Previous lecture</span><strong>2. Matrices, tensors, and separate linear maps</strong></a>
+<a class="nav-card next" rel="next" href="lecture-04.html"><span class="nav-label">Next lecture →</span><strong>4. Arithmetic stability: two kinds of error</strong></a>
+        </nav>
+        <footer class="site-footer">
+          <p>Arithmetic Tensor Geometry · Lecture notes<br><span>Updated 16 December 2026</span></p>
+          <div><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source repository</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <dialog class="search-dialog" id="course-search" aria-labelledby="search-title">
+    <div class="search-dialog-heading"><h2 id="search-title">Search the notes</h2><button class="icon-button" type="button" data-search-close aria-label="Close search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <label class="search-label" for="course-search-input">Find a topic, definition, or example</label>
+    <input id="course-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Try Smith normal form or Plücker" aria-describedby="search-status">
+    <p class="search-status" id="search-status" role="status" aria-live="polite" aria-atomic="true">Search all lectures and reference pages.</p>
+    <ol class="search-results" id="search-results"></ol>
+    <p class="search-dialog-footnote"><kbd>Esc</kbd> to close · <kbd>Tab</kbd> to move through results</p>
+  </dialog>
+</body>
+</html>

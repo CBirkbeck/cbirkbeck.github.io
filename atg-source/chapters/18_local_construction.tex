@@ -1,0 +1,551 @@
+\chapter{Constructing the local additive functionals}\label{chap:l18}
+
+The height obstruction from the previous lecture concerns one specially
+chosen structural functional \(\Phi\). We now turn it into local
+measurements. There are two distinct operations. First, we allow a
+tensor to be written as a sum and minimize the cost of that description.
+Second, we pass to large powers. This produces a useful bound \(p_v\),
+but does not by itself make that bound additive on products.
+Exact additivity will come from differentiating a function of several
+tensor exponents. We will prove the algebraic estimates and explain
+precisely the real-analysis input to that last step.
+
+\learningaims{Construct the decomposition cost and its regularization;
+prove their norm and product bounds; use short decompositions to
+transfer linear-map estimates; and derive additive local assignments
+from mixed exponents, including their ordinary-sum inequality.}
+
+\section{Fixing the data and the first upper bound}
+
+Fix the totally imaginary number field \(K\) and the particular
+\(\Phi\) of Lecture~\ref{chap:l17}. Thus \(\Phi\) has the geometric
+rules and satisfies \cref{deep:l17_height}; we are not choosing an
+arbitrary spectral functional. Fix a place \(v\) and a real number
+\(\lambda>0\). Initially all tensor coefficients and maps lie in \(K\).
+Extension to the completion \(K_v\) comes in the next lecture.
+
+Let \(S\) be a finite nonempty set of factor positions, and write
+\[
+ W=\Delta(S),\qquad w=W+\lambda>0.
+\]
+Here \(\Delta(S)\) is half the perimeter of its convex hull, with
+a segment counted twice. In particular \(W=0\) for a singleton.
+Recall that \(F_v\) is the Euclidean coefficient norm at an infinite
+place and the maximum coefficient norm at a finite place. For both,
+\[
+ F_v(T\otimes U)=F_v(T)F_v(U),\qquad
+ F_v(T+U)\le F_v(T)+F_v(U).
+\]
+At a finite place the stronger maximum bound also holds.
+
+For a nonzero tensor define
+\[
+ c_v(T)=\Phi(T)+\lambda\log F_v(T).
+\]
+This is a definition of an upper bound, not yet a construction of
+the desired additive local functional. It is additive on tensor
+products, since both terms are. On an ordinary sum it can increase
+for two reasons: \(\Phi\) can pay \(W\log M\) for \(M\) equal-value
+terms, and the triangle inequality can pay another
+\(\lambda\log M\). This explains the safe parameter \(w=W+\lambda\).
+It is not the sharper direct-sum parameter that will eventually be
+proved at infinity.
+
+For real \(a_1,\ldots,a_m\), abbreviate
+\[
+ \operatorname{soft}_w(a_1,\ldots,a_m)
+       =w\log\left(\sum_{i=1}^m e^{a_i/w}\right).
+\]
+It lies between \(\max_i a_i\) and \(\max_i a_i+w\log m\).
+Its useful feature is that exponentiating turns it into an ordinary
+sum of positive numbers.
+
+\section{Minimizing over decompositions}
+
+\begin{definition}\label{def:l18_cost}
+For \(T\ne0\), set
+\[
+ r_v(T)=\inf_{T=\sum_{i=1}^m T_i}
+       \operatorname{soft}_w\bigl(c_v(T_1),\ldots,c_v(T_m)\bigr).
+\]
+The infimum is over finite decompositions over \(K\), in the same
+tensor spaces and bases as \(T\). Zero summands are omitted.
+Set \(r_v(0)=-\infty\). We suppress \(v\) when no confusion is possible.
+\end{definition}
+
+These are ordinary sums of coefficient arrays. They are different
+from direct sums, which put the terms into separate blocks at every
+position. A decomposition need not consist of simple tensors.
+
+\begin{proposition}\label{prop:l18_rbounds}
+For nonzero tensors, and for \(a\in K^\times\),
+\[
+\begin{gathered}
+ \lambda\log F_v(T)\le r(T)\le c_v(T),\\
+ r(T\otimes U)\le r(T)+r(U),\qquad
+ r(aT)=r(T)+\lambda\log|a|_v,\\
+ r(T+U)\le\operatorname{soft}_w(r(T),r(U)).
+\end{gathered}
+\]
+In the last line zero tensors are interpreted by
+\(e^{-\infty}=0\).
+\end{proposition}
+
+\begin{proof}
+The one-term decomposition proves the upper bound. For the lower
+bound, put \(\alpha=\lambda/w\), so \(0<\alpha\le1\).
+For every decomposition, \(\Phi(T_i)\ge0\), and hence
+\[
+ \sum_i e^{c_v(T_i)/w}
+ \ge\sum_i F_v(T_i)^\alpha
+ \ge\left(\sum_i F_v(T_i)\right)^\alpha
+ \ge F_v(T)^\alpha .
+\]
+The middle inequality follows from
+\((x+y)^\alpha\le x^\alpha+y^\alpha\) for \(x,y\ge0\);
+iteration gives the finite-sum version. Taking \(w\log\) proves
+the claim. Thus the infimum is finite for \(T\ne0\).
+
+If \(T=\sum_i A_i\) and \(U=\sum_j B_j\), then
+\(T\otimes U=\sum_{i,j}A_i\otimes B_j\). Additivity of \(c_v\) gives
+\[
+ \sum_{i,j}e^{c_v(A_i\otimes B_j)/w}
+ =\left(\sum_i e^{c_v(A_i)/w}\right)
+  \left(\sum_j e^{c_v(B_j)/w}\right).
+\]
+Taking near-minimizing decompositions proves product subadditivity.
+Multiplication by \(a\) gives a bijection between decompositions
+of \(T\) and of \(aT\), shifting every cost by
+\(\lambda\log|a|_v\); this proves the scalar rule.
+Finally, concatenate near-minimizing decompositions of \(T\) and \(U\).
+Their exponential costs add, giving the ordinary-sum bound.
+\end{proof}
+
+\begin{example}[A rank decomposition need not be economical]
+Put the two indices of \(I_2\) one unit apart and take \(\lambda=2\).
+At infinity,
+\[
+ c_\infty(I_2)=\log2+2\log\sqrt2=2\log2.
+\]
+Its two rank-one diagonal summands each have \(c_\infty=0\).
+Using that decomposition costs \(w\log2=3\log2\), more than the
+one-term description. Minimizing over decompositions is therefore
+not the instruction to choose as many rank-one terms as possible.
+This comparison of two descriptions does not yet determine the infimum.
+\end{example}
+
+\section{Regularization: the value per copy}
+
+\begin{proposition}\label{prop:l18_regularization}
+For \(T\ne0\), the limit
+\[
+ p_v(T)=\lim_{n\to\infty}\frac{r_v(T^{\otimes n})}{n}
+       =\inf_{n\ge1}\frac{r_v(T^{\otimes n})}{n}
+\]
+exists and is finite. It satisfies
+\[
+\begin{gathered}
+ \lambda\log F_v(T)\le p_v(T)\le c_v(T),\\
+ p_v(T\otimes U)\le p_v(T)+p_v(U),\\
+ p_v(T^{\otimes m})=m p_v(T),\qquad
+ p_v(aT)=p_v(T)+\lambda\log|a|_v .
+\end{gathered}
+\]
+In particular \(p_v(a)=\lambda\log|a|_v\) on scalars.
+\end{proposition}
+
+We also set \(p_v(0)=-\infty\), so estimates with zero output
+are automatic.
+
+\begin{proof}
+Write \(a_n=r_v(T^{\otimes n})\) and \(a_0=0\).
+Product subadditivity gives \(a_{n+m}\le a_n+a_m\), while
+\(a_n\ge n\lambda\log F_v(T)\). For fixed \(k\), write \(n=qk+t\),
+where \(0\le t<k\). Then
+\[
+ \frac{a_n}{n}\le\frac{q a_k+a_t}{n}.
+\]
+The finitely many possible \(a_t\) are bounded. Therefore the limit
+superior is at most \(a_k/k\); taking the infimum over \(k\)
+proves convergence to the stated infimum. The two-sided bounds
+follow from those for \(r_v\).
+
+Apply product subadditivity to \(T^{\otimes n}\) and \(U^{\otimes n}\)
+and divide by \(n\). Passing along the subsequence \(mn\) gives
+exact homogeneity on powers. The scalar rule follows by applying
+the rule for \(r_v\) to \(a^nT^{\otimes n}\).
+For a scalar, \(\Phi(a)=0\), so the two bounds already agree.
+\end{proof}
+
+This procedure is called \emph{regularization}. It discards costs
+whose ratio to \(n\) tends to zero. It has proved exact additivity
+for repeated copies of one tensor, but only an inequality for two
+different tensors. We must not replace that inequality by equality.
+
+\section{Why short decompositions matter}
+
+\begin{lemma}[Short decompositions]\label{lem:l18_short}
+Every nonzero \(T\) has decompositions
+\[
+ T^{\otimes n}=\sum_{j=1}^{N_n} A_{n,j},\qquad
+ \log N_n=o(n),\qquad
+ \max_j c_v(A_{n,j})\le n p_v(T)+o(n).
+\]
+Here \(o(n)\) means a quantity whose ratio to \(n\) tends to zero.
+Conversely, decompositions with these bounds and \(p_v(T)\)
+replaced by a number \(b\), even along an unbounded subsequence
+of powers, imply \(p_v(T)\le b\).
+\end{lemma}
+
+\begin{proof}
+Fix \(\eps>0\). Choose a power \(k\) and a finite decomposition
+\(T^{\otimes k}=\sum_{i=1}^{l}B_i\) whose logarithmic soft cost
+\(b_0\) satisfies \(b_0\le k(p_v(T)+2\eps)\).
+Raise the decomposition to the \(q\)th power. Group its words by
+their multiplicities \(\nu_1,\ldots,\nu_l\), with
+\(\sum_i\nu_i=q\). There are at most \((q+1)^l\) types.
+
+A type contains \(M_\nu=q!/\prod_i\nu_i!\) words. They have the
+same structural value and norm, since permuting copies separately
+at each position identifies them. If \(B_\nu\) is their sum, the
+structural ordinary-sum bound and the norm triangle inequality give
+\[
+ c_v(B_\nu)\le
+       \sum_i\nu_i c_v(B_i)+w\log M_\nu
+       \le q b_0.
+\]
+For the last inequality, its exponential is one term of the
+multinomial expansion
+\[
+ \left(\sum_i e^{c_v(B_i)/w}\right)^q
+     =\sum_{\nu}M_\nu e^{\sum_i\nu_i c_v(B_i)/w}.
+\]
+For \(n=qk+t\), tensor the type sums with \(T^{\otimes t}\);
+the bounded remainder adds a bounded cost.
+
+For this fixed \(\eps\) the number of terms is polynomial in \(n\),
+and their costs are at most \(n(p_v(T)+2\eps)+O(1)\).
+Now let \(\eps\) decrease to zero sufficiently slowly with \(n\).
+Explicitly, for \(\eps=1/j\) choose a threshold beyond which the
+logarithm of the number of terms and the remainder cost are both
+at most \(n/j\), and use this construction until the next threshold.
+This gives the stated \(o(n)\) bounds.
+
+Conversely,
+\[
+ r_v(T^{\otimes n})
+ \le \max_j c_v(A_{n,j})+w\log N_n.
+\]
+Divide by \(n\) and use the infimum formula for \(p_v\).
+\end{proof}
+
+This lemma also removes the apparent dependence on the ambient
+set \(S\). Adding unused positions changes \(w\), but does not
+change decompositions, \(c_v\), or the condition \(\log N_n=o(n)\).
+The characterization therefore gives the same \(p_v(T)\).
+
+\begin{proposition}[Inheritance of map bounds]\label{prop:l18_inherit}
+Suppose a nonzero \(K\)-linear operation \(L\) has a uniform
+structural increase at most \(a\):
+\[
+ \Phi((L\otimes\id)A)\le\Phi(A)+a
+\]
+whenever the output is nonzero, allowing arbitrary extra factors
+on which \(L\) acts as the identity. Then
+\[
+ p_v((L\otimes\id)T)
+ \le p_v(T)+a+\lambda\log\lVert L\rVert_v.
+\]
+\end{proposition}
+
+\begin{proof}
+Apply \(L\) to every copy in a short decomposition of
+\(T^{\otimes n}\). The structural increase is at most \(na\);
+the coefficient norm increases by at most
+\(\lVert L\rVert_v^n\). These operator-norm bounds remain valid
+with extra identity factors for our Euclidean and maximum norms.
+Discard any zero outputs and use the converse of
+\cref{lem:l18_short}.
+\end{proof}
+
+In particular, a map at one point has \(a=0\), and a contraction
+there cannot increase \(p_v\). Movement of a factor inherits its
+structural distance bound. The phrase \emph{uniform increase}
+is important: the estimate must still hold after other tensors
+have been multiplied onto the input.
+
+\section{Which local assignments are permitted?}
+
+\begin{definition}\label{def:l18_admissible}
+On tensors placed in \(S\), an \emph{admissible local functional}
+is a finite real-valued assignment \(P\) on nonzero tensors, with
+\(P(0)=-\infty\), satisfying:
+\begin{enumerate}
+\item \(P(T\otimes U)=P(T)+P(U)\), and
+      \(P(aT)=P(T)+\lambda\log|a|_v\).
+\item Every uniform map estimate in \cref{prop:l18_inherit}
+      holds with \(P\) in place of \(p_v\).
+\item \(P(T)\le p_v(T)\).
+\item For an ordinary sum in fixed tensor spaces,
+\[
+ P\left(\sum_i T_i\right)
+       \le\operatorname{soft}_w\bigl(P(T_i)\bigr).
+\]
+\end{enumerate}
+\end{definition}
+
+These conditions specify the assignments we seek; they do not
+prove that any exist. Product additivity forces \(P(1)=0\).
+Extracting a nonzero coefficient \(a\) by coordinate projections
+of norm one gives
+\[
+ \lambda\log|a|_v\le P(T)\le p_v(T).
+\]
+Thus every coordinate \(P(T)\) belongs to a fixed compact interval.
+Every listed condition is closed under pointwise limits: it
+involves finitely many evaluations and continuous functions of
+their values. The permitted assignments therefore form a closed
+subset of the product of these intervals.
+
+On fixed finite \(S\), tensors over the countable field \(K\)
+form a countable collection, up to their based formats.
+Compactness here can be understood by the diagonal subsequence
+argument: first make the value on tensor one converge, then tensor
+two, and continue; the diagonal subsequence converges on every
+tensor. Existence still requires consistency of all the constraints.
+
+\section{Varying several tensor exponents}
+
+Take a finite list of nonzero tensors \(A_1,\ldots,A_l\).
+For a vector of nonnegative integers \(m=(m_1,\ldots,m_l)\), put
+\[
+ q(m)=p_v\left(\bigotimes_{i=1}^{l}A_i^{\otimes m_i}\right).
+\]
+Homogeneity on powers gives a well-defined extension to rational
+exponents: clear a common denominator, evaluate, then divide by
+that denominator. These exponents describe numerical values;
+we are not defining fractional tensor powers.
+
+Choose a nonzero coefficient \(a_i\) of each \(A_i\), and let
+\(e_i\) be the \(i\)th coordinate vector. Product subadditivity
+and coordinate extraction give, for \(u\ge0\),
+\begin{equation}\label{eq:l18_lipschitz}
+ u\lambda\log|a_i|_v
+ \le q(x+ue_i)-q(x)\le u p_v(A_i).
+\end{equation}
+First prove this for integer exponents; clearing denominators
+gives rational exponents. The lower bound extracts \(a_i\) in
+every added copy, leaving a scalar multiple of the original
+product. These bounds make \(q\) Lipschitz: changing the exponents
+by a small amount changes its value by at most a fixed constant
+times that amount. It therefore extends continuously to
+\(\R_{\ge0}^{l}\).
+
+It is positively homogeneous and subadditive:
+\[
+ q(tx)=tq(x),\qquad q(x+y)\le q(x)+q(y).
+\]
+These imply convexity, since
+\(q(tx+(1-t)y)\le tq(x)+(1-t)q(y)\) for \(0\le t\le1\).
+Such a function is called \emph{sublinear}.
+
+\begin{deepinput}[The real-analysis fact used here]\label{deep:l18_diff}
+A finite convex Lipschitz function on an open convex subset of
+\(\R^l\) is differentiable on a dense set of points.
+At a differentiability point \(x\), its gradient \(g\) satisfies
+\[
+ q(y)\ge q(x)+g\cdot(y-x).
+\]
+For a positively homogeneous convex function on the positive
+orthant, \(g\cdot x=q(x)\), so \(g\cdot y\le q(y)\).
+\end{deepinput}
+
+Dense differentiability is a standard theorem of real analysis,
+used in \cite[Section A7]{adelic}; its proof is outside these notes.
+The supporting inequality follows by applying convexity along the
+segment from \(x\) to \(y\) and taking its one-sided derivative.
+Differentiating \(q(tx)=tq(x)\) at \(t=1\) gives \(g\cdot x=q(x)\).
+
+Assign \(g_i\) as the tentative value of \(A_i\). Include in the
+list every tensor occurring in each rule we want to enforce.
+If \(C=A\otimes B\) is also listed, the identity
+\[
+ q(x+u e_C)=q(x+u e_A+u e_B)
+\]
+gives \(g_C=g_A+g_B\) on differentiation at \(u=0\).
+Likewise, a uniform map estimate from \(A\) to \(B\) with cost
+\(b\) gives
+\[
+ q(x+u e_B)\le q(x+u e_A)+ub,\qquad g_B\le g_A+b.
+\]
+Uniformity with extra factors is what permits the background
+product represented by \(x\).
+
+\subsection*{The derivative for an ordinary sum}
+
+The remaining condition is nonlinear. Suppose \(C=A+B\ne0\).
+Let
+\[
+ H(t)=-t\log t-(1-t)\log(1-t),\qquad 0\log0=0 .
+\]
+This explicit function appears because binomial coefficients count
+the words in an expansion. Expanding a large power of \(A+B\),
+grouping by the number of \(A\)'s, and applying the ordinary-sum
+bound for \(r_v\) gives
+\begin{equation}\label{eq:l18_mixedsum}
+ q(x+u e_C)\le
+ \max_{0\le t\le1}
+ \left\{q(x+ut e_A+u(1-t)e_B)+wuH(t)\right\}.
+\end{equation}
+Here is the limiting argument. At scale \(N\), there are \(Nu+1\)
+types, and type \(j\) has multiplicity \(\binom{Nu}{j}\).
+Its logarithm is at most \(NuH(j/(Nu))\): the corresponding term
+in \((t+(1-t))^{Nu}=1\), with \(t=j/(Nu)\), proves this.
+The extra cost for taking the maximum over types is
+\(w\log(Nu+1)\), which vanishes after division by \(N\).
+For fixed rational exponents, \(r_v/N\) converges to \(q\).
+The extraction and product bounds also hold for \(r_v\), with
+\(r_v(A_i)\) as the upper increment bound. They allow approximation
+of varying exponents by rational rays. A convergent subsequence of
+the maximizing frequencies therefore proves
+\cref{eq:l18_mixedsum}. Continuity handles real \(x,u\).
+
+At an interior differentiability point, subtract \(q(x)\), divide
+by \(u\), and let \(u\) decrease to zero. The differentiation error
+is uniform over the compact set of directions indexed by \(t\).
+Thus
+\[
+ g_C\le\max_{0\le t\le1}
+       \{t g_A+(1-t)g_B+wH(t)\}
+       =w\log(e^{g_A/w}+e^{g_B/w}).
+\]
+The last equality follows by differentiation: the maximizer is
+\[
+ t=\frac{e^{g_A/w}}{e^{g_A/w}+e^{g_B/w}}.
+\]
+Substituting gives the stated value. Iteration proves the finite-sum
+bound after including intermediate nonzero sums in the list;
+zero partial sums can be omitted.
+
+\section{From finite lists to a functional on every tensor}
+
+\begin{theorem}[The local envelope]\label{thm:l18_envelope}
+For every nonzero tensor \(T\) on \(S\),
+\[
+ p_v(T)=\max_{P\text{ admissible}}P(T).
+\]
+The admissible \(P\)'s form one compact family used for all tensors.
+The member attaining the maximum may depend on \(T\).
+\end{theorem}
+
+\begin{proof}
+Fix a target \(T\) and any finite collection of the desired conditions.
+Put every tensor occurring in these conditions, and \(T\), into
+the exponent list. Gradients at interior differentiability points
+satisfy all its product identities, map inequalities and ordinary-sum
+inequalities, as just proved. Their coordinates lie in the fixed
+intervals supplied by \cref{eq:l18_lipschitz}.
+
+Let differentiability points approach \(e_T\) from the interior.
+Since \(q(e_T)=p_v(T)\) and \(g\cdot x=q(x)\), boundedness of the
+other gradient coordinates implies \(g_T\to p_v(T)\).
+Take a convergent subsequence of these finite gradient vectors.
+The closed constraints persist, and the target value is attained.
+Every finite set of constraints, together with
+\(P(T)=p_v(T)\), is therefore consistent.
+
+Compactness of the product of coordinate intervals now imposes
+all constraints at once. Equivalently, enumerate the constraints,
+choose coordinate assignments satisfying the first \(n\), and
+take a diagonal limit. Bounds with arbitrary real constants can
+be imposed using rational upper approximations. This constructs
+an admissible \(P\) attaining the target value.
+The reverse inequality \(P(T)\le p_v(T)\) is part of admissibility.
+\end{proof}
+
+\begin{example}[A maximum need not be additive]
+The elementary sublinear function
+\[
+ q(x,y)=\max(2x+y,\;x+3y)
+\]
+has \(q(1,0)=2\), \(q(0,1)=3\), and \(q(1,1)=4\).
+Its two linear functions maximize different tests.
+Their maximum fails to add although each linear function adds.
+This is an example about convex functions, not a claim that these
+numbers occur for particular tensors. It explains why replacing
+the family by its envelope can lose the exact product rule.
+\end{example}
+
+We have constructed local additive assignments, but have not yet
+linked their choices at different places. Maximizing at one tensor
+separately at every place does not give a family usable for all
+tensors. The next lecture makes that simultaneous choice and
+proves the sharper direct-sum rule.
+
+\sourceboundary{The construction and mixed-exponent argument are
+from \cite[Section A7, especially the paragraphs on short decompositions
+and additive local functionals for mixed products]{adelic},
+which adapts \cite[Section 5.2, proof of Theorem 5.1]{matrixexponent}.
+The algebraic and limiting steps are proved here, conditional on
+the structural system from Lecture~\ref{chap:l17}.
+Dense differentiability of convex functions is the imported
+real-analysis input. The arithmetic height obstruction has not
+been reproved or replaced by this local construction.}
+
+\section*{Exercises}
+
+\begin{exercise}\label{ex:l18_soft}
+Prove
+\(\max_i a_i\le\operatorname{soft}_w(a_i)\le\max_i a_i+w\log m\).
+Show that adding a constant to every \(a_i\) adds that constant
+to the result. Prove \((x+y)^\alpha\le x^\alpha+y^\alpha\)
+for \(0<\alpha\le1\), as used in \cref{prop:l18_rbounds}.
+\end{exercise}
+
+\begin{exercise}\label{ex:l18_vector}
+If all positions coincide, then \(\Phi(T)=0\) for \(T\ne0\).
+Determine \(r_v(T)\) and \(p_v(T)\) from their two-sided bounds.
+For \(T=(3,4)\), compute them at infinity, at \(2\), and at \(3\),
+with \(\lambda=2\).
+\end{exercise}
+
+\begin{exercise}\label{ex:l18_types}
+Suppose \(T=A+B\ne0\), with \(c_v(A)=0\) and
+\(c_v(B)=w\log3\). In the expansion of \(T^{\otimes n}\),
+bound the cost of the sum of words containing exactly \(j\)
+copies of \(B\). Show that every such type has cost at most
+\(nw\log4\) and that there are only \(n+1\) types.
+What upper bound for \(p_v(T)\) follows?
+\end{exercise}
+
+\begin{exercise}\label{ex:l18_sublinear}
+For \(q(x,y)=\max(2x+y,x+3y)\) on the nonnegative quadrant,
+prove positive homogeneity, subadditivity and convexity.
+Find its gradients where they exist. Show that no single linear
+function below \(q\) attains both \(q(1,0)\) and \(q(0,1)\).
+\end{exercise}
+
+\begin{exercise}\label{ex:l18_variational}
+For \(w>0\), find
+\[
+ \max_{0\le t\le1}\{t a+(1-t)b+wH(t)\}
+\]
+by differentiation, including verification that it is a maximum.
+Evaluate the maximizing \(t\) and the value when
+\(w=2\), \(a=2\log2\), and \(b=2\log3\).
+Explain which tensor inequality this supplies.
+\end{exercise}
+
+\begin{exercise}\label{ex:l18_continuity}
+Let an admissible \(P\) be defined on a fixed tensor format,
+and suppose \(\Phi(A)\le B\) for every nonzero tensor in that format.
+Prove
+\[
+ \left|e^{P(T)/w}-e^{P(U)/w}\right|
+   \le e^{B/w}F_v(T-U)^{\lambda/w}.
+\]
+Use it to explain why the exponentiated assignment extends
+uniquely from \(K\) to \(K_v\). Why do we extend the exponential
+first, rather than demand that \(P\) be finite at zero?
+\end{exercise}
+

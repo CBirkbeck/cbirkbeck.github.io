@@ -1,0 +1,110 @@
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\vspace*{20mm}
+{\Huge\bfseries Arithmetic Tensor Geometry\par}
+\vspace{7mm}
+{\Large An undergraduate route from the product formula\par
+to Diophantine applications\par}
+\vspace{13mm}
+{\large Twenty lectures with worked examples and exercises\par}
+\vspace{5mm}
+\ifdefined\studentedition
+{\large Student edition\par}
+\else
+{\large Complete edition with solutions\par}
+\fi
+\vfill
+\begin{minipage}{0.79\textwidth}
+\large
+Prerequisites: linear algebra, tensor products, and introductory commutative algebra. The additional number theory is introduced when it is needed, beginning with prime factorization and the sizes of numerators and denominators.
+\end{minipage}
+\vfill
+{\large Teaching edition, 16 December 2026\par}
+{\small With detailed constructions and a lecture on cluster connections\par}
+\vspace{5mm}
+{\small Based on the cited OpenAI mathematics preprints and classical sources.\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\chapter*{How to use these notes}
+\addcontentsline{toc}{chapter}{How to use these notes}
+\markboth{How to use these notes}{How to use these notes}
+
+These notes are written for a student who can work with matrices, form a tensor product, and calculate in polynomial rings. Words such as \emph{height}, \emph{Witt vector}, and \emph{adelic comparison} are topics to be explained in the course; they are not additional prerequisites.
+
+Here is the first question. Suppose a nonzero integer $N$ is divisible by both $32$ and $27$. Since these integers are coprime, $864$ divides $N$, so $|N|\ge864$. We therefore cannot also have $|N|<864$. Many arguments in number theory have this shape: construct a nonzero integer, prove it has many prime factors, and give an incompatible upper bound for its size.
+
+We will see how determinants let us ask the same question about matrices. We will then compare two features of a matrix: the sizes of its entries and the number of independent rows. Reduction modulo a prime adds another possibility: two rows independent over the rationals can become dependent modulo that prime. The first five lectures develop ways of measuring these features and explain why tensors become useful when several groups of indices must be kept separate.
+
+A matrix is already a tensor with two factors. In the applications, the route is often from arithmetic data to matrices of polynomial coefficients, and then to tensors that also retain which matrix, coefficient, or position is being used. The proof must establish useful relations among these objects. Writing down a larger array is only the beginning.
+
+The applications concern number-theoretic questions: how the prime factors of $a,b,c$ constrain an equation $a+b=c$; how zeros of zeta functions govern the distribution of primes; why certain curves have only finitely many rational points; and how algebraic relations among complex numbers constrain their exponentials. The aim is to understand how the constructions in the cited papers connect these questions to the tensor calculations developed here.
+
+Two distinctions will recur. Coincident placement points allow factors to be grouped for a joint linear operation, while distances between distinct points determine the calibration of the structural functional. Arithmetic conclusions then require control of coefficient norms as well as structure. Lecture 13 explains why constructing a compatible family of functionals with all the required properties is a substantial theorem. Lecture 14 follows their use in the Schanuel paper through estimates for periods.
+
+Lectures 15--19 return to the construction in detail. They begin with explicit spectral points obtained by flattening a tensor, prove the compactness principle used to combine finite constructions, and explain the successive geometric, arithmetic, and convex arguments. The aim is to replace an appeal to a mysterious measurement by a sequence of mathematical tasks. Some tasks are proved completely; the deeper research inputs are stated where they are needed.
+
+Lecture 20 explores the connections with cluster algebras and $p$-adic cluster pictures. Its starting point is a determinant identity that can also be read as a tensor identity. We calculate what the structural functional does to that identity, then explain the valuated matroids that occur explicitly in the simultaneous comparison paper. This lecture distinguishes an established connection from a possible direction for further research.
+
+\section*{What is proved, and what is imported}
+
+Some results are proved in full; others require more mathematics than this course assumes. The text distinguishes the following three situations.
+\begin{itemize}
+\item \textbf{Complete elementary arguments.} We prove the result using material developed in the notes and the stated prerequisites. Examples include the product formula, determinant estimates, and several finiteness arguments.
+\item \textbf{Imported theorems.} We quote a theorem from a cited source without proving it here. Its hypotheses are stated, and we explain what it allows us to deduce. This label does not mean that the reader is expected to know the theorem already.
+\item \textbf{Examples and proof outlines.} A calculation with a small matrix can explain one step in a much larger argument. We identify what the example proves and what additional theorem the application needs.
+\end{itemize}
+The notes explain deductions from the cited research theorems; they do not independently verify all the preprint proofs or associated Lean code. Mordell's theorem is the classical theorem of Faltings. Lecture 11 explains routes to its finiteness conclusion through the other stated inputs.
+
+\section*{Suggested teaching schedule}
+
+Each numbered chapter is a teaching unit rather than a promise of one fifty-minute meeting. The original application course, Lectures 1--14, can use 22--28 contact hours plus problem classes. The construction sequence, Lectures 15--19, adds roughly 10--15 hours, depending on how many proofs are developed at the board. It can also form a separate reading seminar after Lectures 1--5 and the overview in Lecture 13.
+
+{\small
+\begin{longtable}{@{}L{.09\textwidth}L{.33\textwidth}L{.49\textwidth}@{}}
+\toprule
+Lecture & Topic & Main mathematical task\\
+\midrule
+\endhead
+1 & Integers and fractions & How does divisibility force a large size? How do we measure the size of a fraction?\\
+2 & Matrices and tensors & What changes when operations must act separately on rows, columns, and further indices?\\
+3 & Extending matrix rank & What properties should a useful numerical measurement of a tensor satisfy?\\
+4 & Divisibility and approximation & How much rank can remain when a matrix has both a divisible error and a small error?\\
+5 & Combining comparisons & How can information from different primes be compared with ordinary size?\\
+6 & Calculating carries & How can polynomials encode calculations modulo a power of a prime?\\
+7 & The arithmetic of $abc$ & How do repeated prime factors provide useful divisibility?\\
+8 & The tensor step in $abc$ & How does one construction organize a family of triples and matrices?\\
+9 & Prime counts & How do zeros of zeta functions affect the distribution of primes?\\
+10 & The ERH argument & How does the tensor comparison use an excess of primes?\\
+11 & Mordell & How can a bound on coordinates give finitely many rational points?\\
+12 & Further consequences & What else follows, and which additional inputs are needed?\\
+13 & Constructing the functionals & How do asymptotic comparison, convexity, and arithmetic estimates produce compatible numerical rules?\\
+14 & Schanuel's conjecture & How do period estimates force enough independent field differentials?\\
+15 & Building spectral points & How do flattenings, algebraic rules, finite feasibility, and compactness produce assignments?\\
+16 & Building Euclidean geometry & How are distances, compatible extensions, Euclidean flats, and symmetry obtained?\\
+17 & Making comparison arithmetic & How do controlled errors, minimality, amplification, and field traces enter?\\
+18 & Building local functionals & How do decompositions, tensor powers, and supporting linear functions produce additive local measurements?\\
+19 & Choosing all places together & How do convex separation and shared-index tests give one global comparison with the sharp direct-sum rule?\\
+20 & Cluster connections and tensor pictures & How do Pl\"ucker identities, determinant valuations, and root clusters connect these subjects, and where do the analogies stop?\\
+\bottomrule
+\end{longtable}
+}
+
+For a first pass focused on Diophantine equations, read Lectures 1--5, the elementary parts of Lecture 6, Lectures 7--8, and Lecture 11. For a first pass focused on RH, read Lectures 1--5 and 9--10. The construction route is Lectures 1--5, then the roadmap in Lecture 13, then Lectures 15--19. The transcendence route is Lectures 1--5 and 13--14; it does not require the detailed $abc$ construction. Lecture 20 can be read after Lectures 1--3, with its final discussion returning to Lecture 19. Allow two or three additional meetings for its calculations and exercises. The advanced outlook in Lecture 12 is optional. The original lecture numbers are retained so that references to the earlier edition still locate the same topics.
+
+\section*{Notation is introduced when it is needed}
+
+The only convention needed before starting is that $\log$ means the natural logarithm.
+
+Each new measurement is introduced alongside the objects it measures and an example. Lecture 1 starts with an explicit formula involving the numerator and denominator of a fraction. Lecture 2 starts with rows and columns of matrices. Lecture 3 asks how to extend familiar properties of matrix rank to tensors.
+
+The notation appendix is a reference for use after these definitions have been introduced. There is no list of new symbols to memorize before beginning the course. Where the research papers use different letters or logarithm conventions, the relevant lecture explains the translation.
+
+\section*{Exercises and source reading}
+
+Exercises mix calculations, short proofs, counterexamples, and deductions from imported theorems. They are part of the exposition: several explain why a tempting shortcut fails. The complete edition contains solutions to all exercises. Students should try the problems before consulting them.
+
+The main research sources are \cite{geometry,atg,adelic,abc,erh,vojta,schanuel,monodromy}. The bibliography gives links, and the closing paragraph of each lecture identifies its source material and its proof boundary. The formulations here are teaching versions; a stated quantitative specialization is not a replacement for stronger general statements in the sources.
+
+\tableofcontents

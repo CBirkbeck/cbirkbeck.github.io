@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Solutions to Lecture 8. Undergraduate lecture notes on arithmetic tensor geometry, with examples, proofs and exercises.">
+  <meta name="theme-color" content="#173e52">
+  <meta name="color-scheme" content="light">
+  <title>Solutions to Lecture 8 · Arithmetic Tensor Geometry</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/course.css">
+  <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],tags:"none"},svg:{fontCache:"local"},options:{enableMenu:false}};</script>
+  <script src="assets/mathjax/tex-svg.js" defer></script>
+  <script src="assets/course.js" defer></script>
+</head>
+<body id="top" data-page-kind="solutions">
+  <a class="skip-link" href="#main-content">Skip to the notes</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="course-navigation" aria-expanded="false" aria-label="Open course contents" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="index.html" aria-label="Arithmetic Tensor Geometry, course overview">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true"><rect width="40" height="40" rx="9" fill="currentColor"/><path d="m10 29 10-19 10 19H10Z" stroke="#fff" stroke-width="1.3" opacity=".75"/><path d="m20 10 0 19" stroke="#fff" stroke-width="1.3" opacity=".4"/><circle cx="10" cy="29" r="2.5" fill="#fff"/><circle cx="20" cy="10" r="2.5" fill="#fff"/><circle cx="30" cy="29" r="2.5" fill="#fff"/></svg>
+        <span class="brand-text"><strong>Arithmetic Tensor Geometry</strong><span>Lecture notes</span></span>
+      </a>
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search the notes" aria-haspopup="dialog" aria-controls="course-search" hidden>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <span>Search</span><kbd aria-hidden="true">/</kbd>
+        </button>
+        <details class="download-menu">
+          <summary aria-label="Downloads"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>Downloads</span></summary>
+          <div class="download-popover">
+            <a href="downloads/ATG_Student_Notes.pdf"><strong>Student edition</strong><span>Lectures and exercises · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes.pdf"><strong>Complete edition</strong><span>Includes the guide and solutions · PDF</span></a>
+            <a href="downloads/ATG_Lecture_Notes_Source.zip"><strong>Editable sources</strong><span>LaTeX files for both editions · ZIP</span></a>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+  </header>
+  <div class="nav-backdrop" data-nav-backdrop hidden></div>
+  <div class="site-layout">
+    <aside class="sidebar" id="course-navigation" aria-label="Course contents">
+      <div class="sidebar-heading"><span>Course contents</span><button class="icon-button sidebar-close" type="button" data-menu-close aria-label="Close course contents" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <nav aria-label="Course contents"><a class="nav-overview" href="index.html">Course overview</a>
+<section class="nav-group"><h2>Part I · Arithmetic and multilinear algebra</h2><ol>
+<li><a href="lecture-01.html"><span class="nav-number">01</span><span>Arithmetic size and the product formula</span></a></li>
+<li><a href="lecture-02.html"><span class="nav-number">02</span><span>Matrices, tensors, and separate linear maps</span></a></li>
+<li><a href="lecture-03.html"><span class="nav-number">03</span><span>A geometric invariant of a placed tensor</span></a></li>
+<li><a href="lecture-04.html"><span class="nav-number">04</span><span>Arithmetic stability: two kinds of error</span></a></li>
+<li><a href="lecture-05.html"><span class="nav-number">05</span><span>Local norms and a global tensor comparison</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part II · Witt coordinates and the abc argument</h2><ol>
+<li><a href="lecture-06.html"><span class="nav-number">06</span><span>Witt vectors, carries, and arithmetic jets</span></a></li>
+<li><a href="lecture-07.html"><span class="nav-number">07</span><span>The arithmetic behind abc</span></a></li>
+<li><a href="lecture-08.html"><span class="nav-number">08</span><span>How the tensor comparison closes the abc argument</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part III · Prime counts and rational points</h2><ol>
+<li><a href="lecture-09.html"><span class="nav-number">09</span><span>Zeros, weighted prime counts, and auxiliary determinants</span></a></li>
+<li><a href="lecture-10.html"><span class="nav-number">10</span><span>How the tensor comparison enters the ERH argument</span></a></li>
+<li><a href="lecture-11.html"><span class="nav-number">11</span><span>From height inequalities to Mordell’s theorem</span></a></li>
+<li><a href="lecture-12.html"><span class="nav-number">12</span><span>Further consequences and a guide to the method</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part IV · Constructing the functionals and transcendence</h2><ol>
+<li><a href="lecture-13.html"><span class="nav-number">13</span><span>How the tensor measurements are constructed</span></a></li>
+<li><a href="lecture-14.html"><span class="nav-number">14</span><span>Schanuel’s conjecture: from periods to algebraic independence</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part V · Building the functionals step by step</h2><ol>
+<li><a href="lecture-15.html"><span class="nav-number">15</span><span>Constructing spectral assignments from tensor operations</span></a></li>
+<li><a href="lecture-16.html"><span class="nav-number">16</span><span>From spectral points to Euclidean tensor functionals</span></a></li>
+<li><a href="lecture-17.html"><span class="nav-number">17</span><span>Constructing the arithmetic comparison</span></a></li>
+<li><a href="lecture-18.html"><span class="nav-number">18</span><span>Constructing the local additive functionals</span></a></li>
+<li><a href="lecture-19.html"><span class="nav-number">19</span><span>Choosing the local functionals simultaneously</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Part VI · Cluster connections and tensor pictures</h2><ol>
+<li><a href="lecture-20.html"><span class="nav-number">20</span><span>Cluster mutations, tensor diagrams, and root pictures</span></a></li>
+</ol></section>
+<section class="nav-group"><h2>Reference and teaching</h2><ol>
+<li><a href="about.html">How to use the notes</a></li>
+<li><a href="notation.html">Notation</a></li>
+<li><a href="solutions.html">Exercise solutions</a></li>
+<li><a href="teaching.html">Teaching guide</a></li>
+<li><a href="references.html">Bibliography</a></li>
+</ol></section></nav>
+      <div class="sidebar-bottom"><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source on GitHub <span aria-hidden="true">↗</span></a></div>
+    </aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="reading-column">
+        <header class="page-header">
+          <p class="eyebrow"><a href="index.html">Arithmetic Tensor Geometry</a></p>
+          <h1>Solutions to Lecture 8</h1>
+        </header>
+        <article class="content" id="lecture-content">
+          <p>Try the <a href="lecture-08.html">exercises in Lecture 8</a> before opening a solution.</p><details class="solution">
+<summary class="env-heading"><strong>Exercise 8.1.</strong></summary>
+<p class="solution-backlink"><a href="lecture-08.html#ex:abc8-two-labels">Read the exercise statement</a></p><p>Write a constant row as <span class="math inline">\((x,y)\)</span>. Agreement of products at the first label gives <span class="math inline">\(x=2y\)</span>, and agreement at the second gives <span class="math inline">\(x=3y\)</span>. Subtracting gives <span class="math inline">\(y=0\)</span> and hence <span class="math inline">\(x=0\)</span>. Normalization at the first label requires <span class="math inline">\(x=1\)</span>, a contradiction.</p>
+<p>For the polynomial row in the question, the first component is always <span class="math inline">\(1\)</span>. At <span class="math inline">\(t=0\)</span> the second component is <span class="math inline">\(1/2\)</span>, so its product with <span class="math inline">\(S_{1,2}\)</span> is <span class="math inline">\(1\)</span>. At <span class="math inline">\(t=1\)</span> it is <span class="math inline">\(1/3\)</span>, so its product with <span class="math inline">\(S_{2,2}\)</span> is also <span class="math inline">\(1\)</span>. The assumption on the characteristic makes these fractions meaningful. The equations concern values only: higher-order jets would impose additional coefficients. This is why the example illustrates the degree restriction rather than proving the full finite obstruction.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 8.2.</strong></summary>
+<p class="solution-backlink"><a href="lecture-08.html#ex:abc8-unit-jets">Read the exercise statement</a></p><p>Let <span class="math inline">\(n=u+v^2\)</span>. The ideal <span class="math inline">\((u,v)\)</span> has cube zero, so <span class="math display">\[(2+n)^{-1}=\frac12-\frac n4+\frac{n^2}{8}.\]</span> Modulo <span class="math inline">\((u,v)^3\)</span>, <span class="math inline">\(n^2=u^2\)</span>, since <span class="math inline">\(2uv^2\)</span> and <span class="math inline">\(v^4\)</span> have degree at least three. Thus <span class="math display">\[\Omega^{-1}=\frac12-\frac u4-\frac{v^2}{4}+\frac{u^2}{8}.\]</span> Direct multiplication leaves <span class="math inline">\(1\)</span> plus terms of degree at least three.</p>
+<p>The ordered basis <span class="math inline">\(1,u,v,u^2,uv,v^2\)</span> identifies <span class="math inline">\(A\)</span> with a six-dimensional coefficient space. Multiplication by the unit <span class="math inline">\(\Omega\)</span> is an invertible linear operator. For each basis monomial <span class="math inline">\(m_J\)</span>, form <span class="math inline">\(V_J=m_J\Omega^{-1}\)</span>. Then the coefficient of the basis monomial <span class="math inline">\(m_K\)</span> in <span class="math inline">\(V_J\Omega\)</span> is <span class="math inline">\(\mathbf1_{J=K}\)</span>. These coefficient rows give the identity matrix. If several probe blocks produce the same <span class="math inline">\(\Omega\)</span>, using the same <span class="math inline">\(V_J\)</span> in every block preserves their agreement while normalizing the target.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 8.3.</strong></summary>
+<p class="solution-backlink"><a href="lecture-08.html#ex:abc8-increments">Read the exercise statement</a></p><p>The <span class="math inline">\(N-1\)</span> nonnegative differences telescope: <span class="math display">\[\sum_{j=2}^N(a_j-a_{j-1})=a_N-a_1\le B_0.\]</span> At least one is no greater than the average <span class="math inline">\(B_0/(N-1)\le1/m_*\)</span>. If <span class="math inline">\(B_0=0\)</span>, all increments are zero.</p>
+<p>The target is selected by the characteristic-zero values of the geometric functional on the assembled tensors. Its identity may therefore be unknown when the polynomial-existence theorem is proved. A theorem asserting a certificate for every target lets us select the small increment first and then use the certificate corresponding to that target. Having a certificate at only one previously designated label would not guarantee that label has a small increment.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 8.4.</strong></summary>
+<p class="solution-backlink"><a href="lecture-08.html#ex:abc8-position">Read the exercise statement</a></p><p>Let <span class="math display">\[w_k=u^{\otimes(k-1)}\otimes c\otimes u^{\otimes(m-k)}.\]</span> Apply <span class="math inline">\(\delta\)</span> to factor <span class="math inline">\(j\)</span>, leaving all other factors in their original order. If <span class="math inline">\(j\ne k\)</span>, that factor is <span class="math inline">\(u\)</span>, so the result is zero. If <span class="math inline">\(j=k\)</span>, it is <span class="math inline">\(c\)</span>, and the result is <span class="math inline">\(u^{\otimes(m-1)}\)</span>. Thus the joint tensor with a tag <span class="math inline">\(k\)</span> at one location and a shared test tag <span class="math inline">\(j\)</span> at two other locations becomes <span class="math display">\[\sum_{j=1}^m e_j\otimes e_j\otimes e_j
+        \otimes u^{\otimes(m-1)}.\]</span></p>
+<p>For <span class="math inline">\(m=4,j=2\)</span>, the words with <span class="math inline">\(k=1,3,4\)</span> are <span class="math display">\[c u u u,\qquad u u c u,\qquad u u u c.\]</span> Deleting the second factor gives <span class="math inline">\(c u u,\ u c u,\ u u c\)</span>, in that order. With their distinguished-position labels relabelled increasingly, these are precisely the three summands of <span class="math inline">\(X_3\)</span>. This identity is why an error shared by all mismatches at one tested position can be estimated using <span class="math inline">\(X_{m-1}\)</span>, rather than bounding the <span class="math inline">\(m-1\)</span> words separately.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 8.5.</strong></summary>
+<p class="solution-backlink"><a href="lecture-08.html#ex:abc8-separation">Read the exercise statement</a></p><p>For every <span class="math inline">\(r\ge1\)</span> with <span class="math inline">\(j-r\ge1\)</span>, repeated application of the separation inequality gives <span class="math inline">\(H_{j-r}\le H_j\Lambda^{-r}\)</span>. Summing and extending the finite sum to a geometric series yields <span class="math display">\[\sum_{i&lt;j}H_i\le H_j\sum_{r=1}^\infty\Lambda^{-r}
+ =\frac{H_j}{\Lambda-1}.\]</span> An upper bound for <span class="math inline">\(m_*-1\)</span> copies of all possible earlier contributions is <span class="math display">\[C(m_*-1)\sum_{i&lt;j}H_i
+ \le\frac{C(m_*-1)}{\Lambda-1}H_j.\]</span> It is therefore sufficient to choose <span class="math display">\[\Lambda\ge1+\frac{8C(m_*-1)}{\zeta}.\]</span> The estimate is deliberately generous: an actual word uses only <span class="math inline">\(m_*-1\)</span> factors, but the sum over all earlier labels bounds any choices of those factors. The separation makes the target’s saving dominate this bound.</p>
+</details>
+<details class="solution">
+<summary class="env-heading"><strong>Exercise 8.6.</strong></summary>
+<p class="solution-backlink"><a href="lecture-08.html#ex:abc8-geometric-gain">Read the exercise statement</a></p><p>The elementary identity <span class="math display">\[\sqrt{a^2+t^2}-a=\frac{t^2}{\sqrt{a^2+t^2}+a}\]</span> shows, for <span class="math inline">\(a=1\)</span> and <span class="math inline">\(0&lt;t\le1\)</span>, that the first excess is at least <span class="math inline">\(t^2/3\)</span>. Since the second excess, with <span class="math inline">\(a=2\)</span>, is positive, <span class="math display">\[e=\frac12\left(\sqrt{1+t^2}-1+\sqrt{4+t^2}-2\right)\ge\frac{t^2}{6}.\]</span> For the detour <span class="math inline">\(d_{\rm copy}\)</span>, the fundamental theorem of calculus gives <span class="math display">\[d_{\rm copy}
+ =\int_1^{1+\ell}\left(1-\frac{x}{\sqrt{x^2+t^2}}\right)\,dx.\]</span> For <span class="math inline">\(x\ge1\)</span>, <span class="math display">\[1-\frac{x}{\sqrt{x^2+t^2}}
+ =\frac{t^2}{\sqrt{x^2+t^2}
+                    (\sqrt{x^2+t^2}+x)}
+ \le\frac{t^2}{2}.\]</span> Hence <span class="math inline">\(d_{\rm copy}\le\ell t^2/2=t^2/200\)</span>. Since <span class="math inline">\(e\ge t^2/6\)</span>, this is at most <span class="math inline">\(3e/100&lt;e/10\)</span>.</p>
+<p>When <span class="math inline">\(t=0\)</span>, all four points are collinear, <span class="math inline">\(w=s_A\)</span>, and <span class="math inline">\(e=0\)</span>. Supplying the shared test index then costs the entire diagonal contribution. The positive geometric margin used in the contradiction disappears.</p>
+</details>
+
+        </article>
+        
+        <footer class="site-footer">
+          <p>Arithmetic Tensor Geometry · Lecture notes<br><span>Updated 16 December 2026</span></p>
+          <div><a href="https://github.com/CBirkbeck/cbirkbeck.github.io/tree/main/atg-source">Source repository</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <dialog class="search-dialog" id="course-search" aria-labelledby="search-title">
+    <div class="search-dialog-heading"><h2 id="search-title">Search the notes</h2><button class="icon-button" type="button" data-search-close aria-label="Close search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <label class="search-label" for="course-search-input">Find a topic, definition, or example</label>
+    <input id="course-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Try Smith normal form or Plücker" aria-describedby="search-status">
+    <p class="search-status" id="search-status" role="status" aria-live="polite" aria-atomic="true">Search all lectures and reference pages.</p>
+    <ol class="search-results" id="search-results"></ol>
+    <p class="search-dialog-footnote"><kbd>Esc</kbd> to close · <kbd>Tab</kbd> to move through results</p>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,314 @@
+\chapter{Matrices, tensors, and separate linear maps}\label{chap:l02}
+Start with an ordinary matrix \(M=(m_{ij})\). We can change its rows and columns separately, obtaining \(AMB^{\mathsf T}\). For an array \(T_{ijk}\) with three indices, the corresponding operation uses one matrix on each of \(i,j,k\). This lecture makes that rule precise and asks which tensors can be obtained from which others by those operations. Matrix rank completely answers this question for two indices. We will see what it still tells us, and what it misses, when there are three or more.
+
+\learningaims{Interpret tensors as coefficient arrays and multilinear maps; distinguish a change of basis from a restriction; compute flattening ranks; and understand tensor products, diagonal tensors, and direct sums.}
+
+\section{A matrix is already a tensor}
+
+Let \(F\) be a field, and let \(V,W\) be finite-dimensional \(F\)-vector spaces with bases \(e_1,\ldots,e_a\) and \(f_1,\ldots,f_b\). The tensor
+\[
+ T=\sum_{i=1}^a\sum_{j=1}^b m_{ij}e_i\otimes f_j
+\]
+has coefficient matrix \(M=(m_{ij})\). Let \(W^\vee=\Hom_F(W,F)\), the vector space of linear maps from \(W\) to \(F\). Such a map is called a linear functional, or covector. The tensor \(T\) defines the linear map
+\[
+ W^\vee\longrightarrow V,\qquad
+ \ell\longmapsto\sum_{i,j}m_{ij}\ell(f_j)e_i.
+\]
+Applying \(\ell\) in this way is called contraction of the second factor. For example, the coordinate functional that is \(1\) on \(f_j\) and \(0\) on the other basis vectors extracts the \(j\)th column of \(M\). Matrix rank is the dimension of the image of this map.
+
+If \(A:V\to V'\) and \(B:W\to W'\), then \((A\otimes B)T\) has matrix
+\[
+                         A M B^{\mathsf T}.
+\]
+The transpose appears because we are applying \(B\) to the second tensor factor. This formula is not a similarity transformation: the two maps can have different dimensions and need not be invertible.
+
+\begin{definition}[Restriction]\label{def:l02_restriction}
+For tensors \(S\in\bigotimes_{i=1}^r U_i\) and \(T\in\bigotimes_{i=1}^r V_i\), write \(S\preccurlyeq T\) if there are linear maps \(A_i:V_i\to U_i\) with
+\[
+                       S=(A_1\otimes\cdots\otimes A_r)T.
+\]
+We call this a tensor restriction. Two tensors are mutually restricted if each is a restriction of the other.
+\end{definition}
+
+Here \emph{restriction} is the name for applying separate linear maps; it does not mean only restricting a function to a smaller domain. The direction matters: \(S\preccurlyeq T\) means that the maps take \(T\) to \(S\). A projection can discard coordinates, while an inclusion can add zero coordinates. An invertible change of basis can be undone, so it gives mutual restriction. The relation is reflexive and transitive by the identity maps and composition.
+
+For a three-index array the definition reads
+\[
+ S_{abc}=\sum_{i,j,k} A_{ai}B_{bj}C_{ck}T_{ijk}.
+\]
+Each matrix acts on its own index. An arbitrary linear map on the vector space \(V_1\otimes V_2\otimes V_3\) is much more general. Indeed, an arbitrary linear map could send any one nonzero tensor to any other. The requirement of separate maps is what makes the theory substantial.
+
+\section{The complete answer for two factors}
+
+\begin{proposition}[Matrix normal form]\label{prop:l02_matrix_normal}
+A matrix \(M\) of rank \(s\) is mutually restricted with the \(s\)-by-\(s\) identity matrix \(I_s\). Consequently, \(N\preccurlyeq M\) as two-factor tensors if and only if \(\rank N\le \rank M\).
+\end{proposition}
+
+\begin{proof}
+Choose a basis of the domain beginning with vectors whose images form a basis of the image, and complete these vectors by a basis of the kernel. Choose a basis of the codomain beginning with those images. In these bases the matrix is
+\[
+              \begin{pmatrix}I_s&0\\0&0\end{pmatrix}.
+\]
+Coordinate projections recover \(I_s\); coordinate inclusions recover the displayed matrix from \(I_s\). Undoing the changes of basis proves mutual restriction.
+
+Any matrix \(AMB^{\mathsf T}\) has rank at most \(\rank M\). Conversely, if \(\rank N=t\le s\), projecting \(I_s\) onto its first \(t\) coordinates gives \(I_t\), from which the normal form construction produces \(N\).
+\end{proof}
+
+Thus ordinary rank completely answers the restriction question for matrices. It does not record the size of entries or their prime divisibility. For example, over \(\Q\), the matrices \(I_2\) and \(\diag(1,10^{100})\) are mutually restricted: multiply the second row by \(10^{100}\), or by \(10^{-100}\) to reverse the operation. Later we will also keep track of the sizes and denominators of the entries of such maps.
+
+\begin{example}[A rank increase that separate maps cannot produce]
+Over \(\Q\), the matrices
+\[
+       \begin{pmatrix}1&0\\1&0\end{pmatrix},
+       \qquad
+       \begin{pmatrix}1&0\\1&7\end{pmatrix}
+\]
+have ranks one and two. The first is a restriction of the second by setting its second column to zero. No separate row and column maps can reverse this operation. The obstruction is rank, even though only one displayed entry changed.
+\end{example}
+
+\section{Tensor rank and diagonal tensors}
+
+A nonzero tensor of the form \(v_1\otimes\cdots\otimes v_r\) is called simple. The tensor rank \(R_F(T)\) is the least number of simple tensors whose sum is \(T\); put \(R_F(0)=0\). Expanding in a tensor-product basis shows that this number is finite.
+
+For \(r\ge2\), define
+\[
+ D_r(d)=\sum_{j=1}^d e_j\otimes\cdots\otimes e_j
+                 \in (F^d)^{\otimes r}.
+\]
+It is a diagonal tensor: its coefficient is one when all indices agree and zero otherwise. For example,
+\[
+ D_3(2)=e_1\otimes e_1\otimes e_1+e_2\otimes e_2\otimes e_2
+\]
+has only two nonzero coefficients, at \((1,1,1)\) and \((2,2,2)\). The same summation index is used in all three factors. With two factors \(D_2(d)=I_d\). Contracting the three factors of \(D_3(d)\) with covectors \(x,y,z\) gives the trilinear expression \(\sum_jx(e_j)y(e_j)z(e_j)\).
+
+\begin{proposition}[Rank as a restriction from a diagonal]\label{prop:l02_rank_diagonal}
+For \(r\ge2\), \(R_F(T)\le d\) if and only if \(T\preccurlyeq D_r(d)\).
+\end{proposition}
+
+\begin{proof}
+If \(T=\sum_{j=1}^d v_{1j}\otimes\cdots\otimes v_{rj}\), allowing zero summands, define \(A_i(e_j)=v_{ij}\). Their tensor product sends \(D_r(d)\) to \(T\). Conversely, applying separate maps to the displayed \(d\) simple summands of \(D_r(d)\) gives a decomposition with at most \(d\) simple summands.
+\end{proof}
+
+It follows that restrictions cannot increase tensor rank. The later arguments need more: a number assigned to each tensor that adds exactly under tensor products and obeys a specified rule for direct sums. Ordinary tensor rank does not come with those rules. The next lecture introduces an assignment that does.
+
+Sometimes only a nonempty subset \(I\) of the factors shares an index. Write
+\[
+ D_I(d)=\sum_{j=1}^d\bigotimes_{i\in I}e_j
+\]
+and put a one-dimensional factor \(F\), carrying the vector \(1\), at every remaining position. We call such a factor \emph{trivial}: the identification \(V\otimes F\to V\), \(v\otimes a\mapsto av\), sends \(v\otimes1\) back to \(v\). If \(I\) is a singleton, \(D_I(d)\) is just a nonzero vector, so its tensor rank is one. If \(|I|\ge2\), its tensor rank is \(d\), as the next section proves.
+
+\section{Flattening: a controlled return to matrices}
+
+Choose a partition of the factor positions into nonempty sets \(A\) and \(B\). Associativity of tensor products gives
+\[
+ T\in V_A\otimes V_B,\qquad
+ V_A=\bigotimes_{i\in A}V_i,\quad
+ V_B=\bigotimes_{i\in B}V_i.
+\]
+The resulting matrix is the flattening across \(A\mid B\). For a three-index array \(T_{ijk}\), flattening across \(1\mid23\) means using \(i\) as the row index and the pair \((j,k)\) as the column index. No coefficients change; only their arrangement as a matrix changes. We also call the partition a \emph{cut}, and denote its matrix rank by \(r_{A\mid B}(T)\).
+
+\begin{proposition}[Flattening bounds]\label{prop:l02_flattening}
+For every nontrivial partition,
+\[
+ r_{A\mid B}(S)\le r_{A\mid B}(T)\quad\hbox{if }S\preccurlyeq T,
+ \qquad
+ r_{A\mid B}(T)\le R_F(T).
+\]
+If \(A\) and \(B\) both meet \(I\), then \(r_{A\mid B}(D_I(d))=d\). Otherwise that rank is one.
+\end{proposition}
+
+\begin{proof}
+Separate maps on the factors induce one map on \(V_A\) and one on \(V_B\), so the first assertion is matrix-rank monotonicity. A simple tensor becomes a matrix of rank at most one, and the rank of a sum of \(d\) such matrices is at most \(d\).
+
+For the diagonal, if both groups meet \(I\), the vectors
+\(\bigotimes_{i\in A\cap I}e_j\), as \(j\) varies, are distinct basis vectors, as are their counterparts on the other side. The corresponding submatrix is \(I_d\), and all other entries are zero. If \(I\) lies entirely on one side, the other side has a fixed vector, so the flattening is simple.
+\end{proof}
+
+Taking a partition that separates two members of \(I\) proves \(R_F(D_I(d))\ge d\); the displayed sum gives the reverse inequality.
+
+Flattening permits more operations than the original tensor problem. A map on \(V_2\otimes V_3\) need not be a tensor product of a map on \(V_2\) and a map on \(V_3\). Thus a flattening-rank inequality is a necessary condition for restriction, not a reason to identify the two problems.
+
+\begin{example}[Adding a third copy]
+The tensor \(D_{\{1,2\}}(d)\) can be obtained from \(D_{\{1,2,3\}}(d)\) by applying the covector \(e_j\mapsto1\) at position three. For \(d>1\), the reverse restriction is impossible. Across the partition \(3\mid\{1,2\}\), the first tensor has rank one and the second has rank \(d\).
+\end{example}
+
+\begin{example}[The first difference from matrix classification]\label{exm:l02_rank_three}
+In three copies of \(F^2\), with basis \(e_0,e_1\), consider
+\[
+ W=e_1\otimes e_0\otimes e_0+
+   e_0\otimes e_1\otimes e_0+
+   e_0\otimes e_0\otimes e_1.
+\]
+Every flattening has rank two. For the first flattening, one row is supported on the column \((0,0)\), and the other on \((1,0),(0,1)\); they are independent. Symmetry gives the other cases. Nevertheless \(R_F(W)=3\), over every field.
+
+Here is an elementary proof of the lower bound. Regard a three-factor tensor as a list of matrices, one for each basis vector at its first factor. The two matrices for \(W\) are
+\[
+ A=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ B=\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+\]
+Every matrix in their two-dimensional span has determinant
+\[
+                         \det(\lambda A+\mu B)=-\lambda^2.
+\]
+Its nonzero rank-one matrices therefore all lie on the single line \(F B\).
+
+Suppose \(W\) were a sum of two simple tensors. Since the first flattening has rank two, the two first-factor vectors would be independent. Changing the basis at that factor would then make its two matrix slices the two rank-one matrices supplied by the decomposition. They would be independent, since the slice space has dimension two. This contradicts the calculation that its rank-one matrices span only one line. Thus rank two is impossible, and the displayed three summands prove rank three.
+
+Compare \(W\) with \(D_3(2)\), whose three cut ranks are also two but whose tensor rank is two. They cannot be mutually restricted. Matrix ranks extracted from a tensor do not completely classify its separate-map behavior, already in dimension two at each factor.
+\end{example}
+
+\section{Tensor products and independent indices}
+
+For tensors \(T\in\bigotimes_i V_i\) and \(U\in\bigotimes_i W_i\), we always regroup their tensor product by position:
+\[
+ T\otimes U\in\bigotimes_i(V_i\otimes W_i).
+\]
+At each position, a new linear map may act jointly on \(V_i\otimes W_i\). It need not split into separate maps on \(V_i\) and \(W_i\). The tensor power \(T^{\otimes n}\) repeats this operation \(n\) times, grouping the \(n\) copies at each original position.
+
+The Kronecker product of matrices is the two-factor case: its row index is a pair \((i,k)\), its column index is a pair \((j,\ell)\), and its entry there is \(M_{ij}N_{k\ell}\). If \(M\) and \(N\) have ranks \(s,t\), their normal forms show
+\[
+                         \rank(M\otimes N)=st.
+\]
+Indeed, tensoring their identity blocks gives \(I_{st}\), with zeros elsewhere. The same argument proves the next assertion.
+
+\begin{proposition}\label{prop:l02_flat_product}
+For a fixed partition,
+\[
+ r_{A\mid B}(T\otimes U)=r_{A\mid B}(T)r_{A\mid B}(U).
+\]
+In contrast, from decompositions into simple tensors we obtain only the general upper bound
+\[
+                         R_F(T\otimes U)\le R_F(T)R_F(U).
+\]
+\end{proposition}
+
+\begin{proof}
+The flattening of the grouped tensor product is the Kronecker product of the two flattenings, up to reordering basis vectors. For the tensor-rank bound, tensor every summand in a rank decomposition of \(T\) with every summand in one of \(U\).
+\end{proof}
+
+Consider a product of independent diagonal tensors,
+\[
+                         Y=\bigotimes_{\nu=1}^h D_{I_\nu}(d_\nu).
+\]
+Each factor introduces an independent index. Applying the proposition to every factor gives the exact formula
+\[
+ r_{A\mid B}(Y)=
+ \prod_{\substack{\nu:\ I_\nu\cap A\ne\varnothing\\
+                         I_\nu\cap B\ne\varnothing}}d_\nu.
+\]
+An index contributes precisely when it occurs on both sides of the partition. Taking natural logarithms turns the product into a sum. This calculation will be the elementary prototype for the geometric value of \(Y\).
+
+\section{Direct sums and ordinary sums}
+
+Suppose \(T\in\bigotimes_i V_i\) and \(U\in\bigotimes_i W_i\). Their tensor direct sum is
+\[
+                     T\oplus U\in\bigotimes_i(V_i\oplus W_i),
+\]
+obtained by placing \(T\) in the all-\(V\) block and \(U\) in the all-\(W\) block. Every mixed block is zero. With two factors this is the usual block-diagonal matrix.
+
+This operation differs from adding two tensors already in the same spaces. If \(T,U\in\bigotimes_i V_i\), the ordinary sum \(T+U\) is a restriction of \(T\oplus U\): at every position apply
+\[
+                    V_i\oplus V_i\longrightarrow V_i,\qquad
+                    (v,w)\longmapsto v+w.
+\]
+The mixed blocks were already zero, so folding the two blocks produces exactly \(T+U\).
+
+We must also distinguish a direct sum from recording a choice at only one position. For matrices, the direct sum of \(M,N\) puts them on the diagonal; placing them in two row blocks gives \(\begin{pmatrix}M\\N\end{pmatrix}\). These matrices can have very different ranks. The distinction will become crucial when an arithmetic argument needs a new label in the row space while retaining the same column space.
+
+\section{Keeping a family of matrices in one tensor}\label{sec:l02_matrix_family}
+
+Suppose we have matrices \(M_1,\ldots,M_h\), all with the same row and column spaces \(V,W\). A single tensor can retain their entries and their labels:
+\[
+ \mathcal M=\sum_{\alpha=1}^h e_\alpha\otimes M_\alpha
+ =\sum_{\alpha,i,j}(M_\alpha)_{ij}
+                e_\alpha\otimes v_i\otimes w_j
+ \in F^h\otimes V\otimes W.
+\]
+The three indices now mean ``which matrix'', ``which row'', and ``which column''. This is one elementary reason tensors appear when studying matrices: the collection has an additional index worth preserving.
+
+A common row map \(A:V\to V'\) acts by
+\[
+ (\id\otimes A\otimes\id)\mathcal M
+       =\sum_\alpha e_\alpha\otimes(AM_\alpha).
+\]
+It performs the same operation on every matrix. Choosing a different row map \(A_\alpha\) for each label requires the map
+\[
+                 e_\alpha\otimes v\longmapsto
+                        e_\alpha\otimes A_\alpha(v).
+\]
+This acts jointly on the label and row spaces. It is permitted if \(F^h\otimes V\) is treated as one factor, but need not be a product of separate maps on \(F^h\) and \(V\). The grouping therefore specifies whether one common row operation is required for the whole collection.
+
+\begin{example}[A label preserves an independent direction]
+Over \(\Q\), take
+\[
+ M_1=\begin{pmatrix}1&0\\0&1\end{pmatrix},\qquad
+ M_2=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Apply the row map \((1\ \ 0)\) to \(\mathcal M\), and remove the resulting trivial factor. The tensor left in the label and column spaces is
+\[
+                         e_1\otimes w_1+e_2\otimes w_2,
+\]
+a rank-two identity. If we had first discarded the label by adding the matrices, we would instead have
+\[
+                    M_1+M_2=\begin{pmatrix}1&1\\1&1\end{pmatrix},
+\]
+which has rank one. Remembering which matrix supplied a coefficient can therefore preserve a distinction that addition loses.
+\end{example}
+
+The application chapters use more elaborate versions of this construction. Their further indices record Taylor coefficients, degrees, or positions in a tensor power. The arithmetic estimates still concern the original matrix entries. The extra indices make it possible to impose and detect simultaneous relations among those entries. A tensor is thus an organized multilinear object built from the arithmetic data; simply rewriting a matrix as an array does not by itself prove a new estimate.
+
+\section{A multiplication tensor from commutative algebra}
+
+Let \(V=F[t]_{\le1}\) and \(W=F[t]_{\le2}\). Polynomial multiplication is a bilinear map \(V\times V\to W\), hence a tensor in \(V^\vee\otimes V^\vee\otimes W\). On coefficients it sends
+\[
+ (a_0,a_1),(b_0,b_1)
+ \longmapsto (a_0b_0,\ a_0b_1+a_1b_0,\ a_1b_1).
+\]
+The output flattening has rank three because the products \(1\cdot1\), \(1\cdot t\), and \(t\cdot t\) span \(W\). Consequently its tensor rank is at least three.
+
+There is a decomposition using three products:
+\[
+ P_0=a_0b_0,\quad P_1=a_1b_1,\quad
+ P_2=(a_0+a_1)(b_0+b_1),
+\]
+followed by
+\[
+ ab=P_0(1-t)+P_1(t^2-t)+P_2t.
+\]
+Each \(P_i\) is the product of one linear form in the first input and one in the second, multiplied by a fixed output vector. Thus the tensor rank is exactly three, over every field. No division by two was used.
+
+This example explains why tensors arise naturally from familiar algebra. A polynomial multiplication law, a coefficient-extraction map, or a bilinear pairing already has several independent indices. Arithmetic tensor geometry studies invariants that respect the separate operations on those indices.
+
+\sourceboundary{All rank, restriction, and normal-form results in this lecture were proved directly. The use of restrictions in tensor lower bounds is standard in Strassen's theory \cite{Strassen}; the conventions used in ATG are recalled in \cite[Section 3, \emph{Restrictions and spectral points}]{atg}. We have not asserted that flattening ranks classify higher-order tensors, or that ordinary tensor rank is multiplicative. The next lecture introduces a real-valued assignment to tensors with stronger product and sum rules.}
+
+\section*{Exercises}
+
+\begin{exercise}\label{ex:l02_normal}
+Let \(M,N\) be matrices, possibly of different dimensions, over \(F\). Prove that they are mutually restricted exactly when they have the same rank. Explain separately what happens for the zero matrix.
+\end{exercise}
+
+\begin{exercise}\label{ex:l02_diagonal}
+Let \(d\ge2\). Compute every flattening rank of \(D_{\{1,2,3\}}(d)\), and compare it with those of \(D_{\{1,2\}}(d)\) with a trivial third factor. Give explicit maps for the restriction in the possible direction.
+\end{exercise}
+
+\begin{exercise}\label{ex:l02_shared}
+At four positions consider
+\[
+ Y=D_{\{1,2,3\}}(2)\otimes D_{\{2,4\}}(3)
+                         \otimes D_{\{1,4\}}(5).
+\]
+Compute the ranks across \(12\mid34\), \(1\mid234\), and \(13\mid24\). Compute the corresponding ranks for \(Y^{\otimes n}\).
+\end{exercise}
+
+\begin{exercise}\label{ex:l02_stacks}
+For an \(a\)-by-\(b\) matrix \(M\) of rank \(s\), compare the ranks of \(M\oplus M\) and \(\begin{pmatrix}M\\M\end{pmatrix}\). Construct restrictions in both directions between the second matrix and \(M\).
+\end{exercise}
+
+\begin{exercise}\label{ex:l02_extension}
+Let \(E/F\) be a field extension and \(T\) a tensor over \(F\). Scalar extension means regarding its coefficients as elements of \(E\), and allowing linear maps and decompositions with coefficients in \(E\). Prove that this preserves every flattening rank and that \(R_E(T)\le R_F(T)\). Explain why these two facts do not prove equality of tensor ranks over the two fields.
+\end{exercise}
+
+\begin{exercise}[A change of field can change tensor rank]\label{ex:l02_complex}
+Regard multiplication in \(\C\) as an \(\R\)-bilinear map on \(\R^2\). Show that its tensor rank is three over \(\R\), and two after scalar extension to \(\C\). For the real lower bound, observe that multiplication by every nonzero complex number is an invertible real linear map.
+\end{exercise}
+

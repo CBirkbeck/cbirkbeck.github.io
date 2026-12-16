@@ -1,0 +1,334 @@
+\chapter{Constructing spectral assignments from tensor operations}\label{chap:l15}
+The construction of the functionals begins before any points are placed in a Euclidean plane. We first fix a number of labelled tensor factors and ask which numerical assignments respect the operations on them. This lecture constructs explicit examples and proves the compactness argument used to obtain further assignments by limits. Its main conclusion is precise: if every finite list of the required closed conditions can be satisfied, then all of them can be satisfied simultaneously. Establishing that finite feasibility is a separate mathematical task.
+
+We work over \(\Q\) throughout. This allows us to enumerate all tensors under consideration and prove the limiting argument with ordinary sequences. The algebraic calculations work over any field. The later geometric construction adds requirements that the examples in this lecture do not automatically meet.
+
+\learningaims{Build the semiring of tensors up to mutual restriction; verify spectral rules on flattening ranks; prove compactness and a finite-feasibility principle over \(\Q\); and distinguish exact restriction from the asymptotic comparison supplied by Strassen's theorem.}
+
+\section{The objects and the allowed maps}
+
+Fix an integer \(r\ge2\). A tensor has the form
+\[
+ T\in V_1\otimes\cdots\otimes V_r,
+\]
+where each \(V_i\) is a finite-dimensional rational vector space. The labels \(1,\ldots,r\) specify which factors must remain separate. They do not yet specify geometric positions. With bases chosen, \(T\) is a finite array \(T_{j_1,\ldots,j_r}\) of rational coefficients.
+
+If \(U\in W_1\otimes\cdots\otimes W_r\), write \(T\preceq U\) when there are linear maps \(A_i:W_i\to V_i\) such that
+\[
+ T=(A_1\otimes\cdots\otimes A_r)U.
+\]
+In coordinates, each output coefficient is a sum of input coefficients multiplied by one matrix entry from each \(A_i\). The maps may have kernels, their dimensions may differ, and their entries are unrestricted rational numbers.
+
+The relation is reflexive because we can take identity maps. It is transitive because
+\(\bigotimes_i A_i\) composed with \(\bigotimes_i B_i\) equals
+\(\bigotimes_i(A_iB_i)\). It need not be antisymmetric on tensors in specified spaces: adding zero coordinates and then projecting them away gives restrictions in both directions.
+
+\begin{definition}\label{def:l15_mutual}
+Two tensors are \emph{mutually restricted}, written \(T\sim U\), if
+\(T\preceq U\) and \(U\preceq T\). We write \([T]\) for the resulting equivalence class and \(\mathcal S_r\) for the set of these classes.
+\end{definition}
+
+Reflexivity, symmetry, and transitivity of \(\sim\) follow immediately. Restriction becomes an order on the classes. Nonzero scalar multiplication leaves a class unchanged: multiply the map at one factor by the scalar, and use its inverse for the reverse direction. In particular, this order does not record coefficient heights or denominators.
+
+\section{Addition and multiplication of classes}
+
+The direct sum \(T\oplus U\) belongs to
+\(\bigotimes_{i=1}^r(V_i\oplus W_i)\). Its coefficients equal those of \(T\) in the block using \(V_i\) at every factor, and those of \(U\) in the block using \(W_i\) at every factor. Every mixed block has coefficient zero. For example, a three-factor direct sum uses the all-\(V\) and all-\(W\) blocks among the eight possible choices.
+
+The grouped tensor product belongs to
+\[
+ T\otimes U\in\bigotimes_{i=1}^r(V_i\otimes W_i).
+\]
+The coefficient at the list of pairs \(((j_1,k_1),\ldots,(j_r,k_r))\) is
+\(T_{j_1,\ldots,j_r}U_{k_1,\ldots,k_r}\). Grouping at each labelled factor is part of this operation.
+
+\begin{proposition}\label{prop:l15_semiring}
+The operations
+\([T]+[U]=[T\oplus U]\) and \([T][U]=[T\otimes U]\)
+are well-defined and make \(\mathcal S_r\) a commutative semiring. Its zero is the class of zero tensors, and its unit is the tensor \(\mathbf1\) with all factors \(\Q\) and coefficient \(1\). The order is preserved by both operations.
+\end{proposition}
+\begin{proof}
+If maps \(A_i\) send \(T'\) to \(T\) and maps \(B_i\) send \(U'\) to \(U\), the maps \(A_i\oplus B_i\) send \(T'\oplus U'\) to \(T\oplus U\). The maps \(A_i\otimes B_i\) send \(T'\otimes U'\) to \(T\otimes U\). Applying this in both directions proves that the operations are independent of representatives, and in one direction proves preservation of order.
+
+Associativity and commutativity follow by regrouping or permuting the summands, or the two factors within each \(V_i\otimes W_i\). These are separate invertible maps at the labelled positions. The canonical maps \(V_i\otimes\Q\simeq V_i\) prove the unit rule. Projection and inclusion remove and restore the unused coordinates of a zero summand.
+
+For distributivity, apply at each position the linear isomorphism
+\[
+ V_i\otimes(W_i\oplus Z_i)
+ \simeq (V_i\otimes W_i)\oplus(V_i\otimes Z_i).
+\]
+Under these maps, \(T\otimes(U\oplus Z)\) has exactly the two blocks \(T\otimes U\) and \(T\otimes Z\). The mixed blocks vanish. Thus it equals their direct sum after separate identifications.
+\end{proof}
+
+A semiring has the familiar addition and multiplication laws of a commutative ring, without a requirement of additive inverses. The addition here is the operation \(\oplus\). It is not ordinary addition of coefficient arrays in a fixed space. For instance, \(I_2\oplus I_2\) has rank four, whereas \(I_2+I_2=2I_2\) has rank two.
+
+The analogue of a nonnegative integer \(d\) is
+\[
+ D_r(d)=\sum_{j=1}^d e_j\otimes\cdots\otimes e_j,
+ \qquad D_r(0)=0.
+\]
+It is a direct sum of \(d\) units. Reindexing by pairs gives
+\(D_r(a)\otimes D_r(b)\sim D_r(ab)\), while concatenating bases gives
+\(D_r(a)\oplus D_r(b)\sim D_r(a+b)\).
+
+\section{What a spectral assignment must satisfy}
+
+\begin{definition}\label{def:l15_spectral}
+A \emph{spectral point} is a function \(\varphi:\mathcal S_r\to\R_{\ge0}\) preserving zero, the unit, addition, multiplication, and order. Equivalently,
+\[
+ \begin{aligned}
+ \varphi(0)&=0,&\qquad \varphi(\mathbf1)&=1,\\
+ \varphi(T\oplus U)&=\varphi(T)+\varphi(U),&
+ \varphi(T\otimes U)&=\varphi(T)\varphi(U),
+ \end{aligned}
+\]
+and \(T\preceq U\) implies \(\varphi(T)\le\varphi(U)\). We suppress equivalence-class brackets when evaluating \(\varphi\).
+\end{definition}
+
+Calling \(\varphi\) a point means that it is one element of a space of possible assignments. It is not a tensor factor's position. The normalization forces \(\varphi(D_r(d))=d\).
+
+Write \(R(T)\) for ordinary tensor rank over \(\Q\). This is the least number of simple tensors in a sum representing \(T\). It cannot increase under restriction, since separate maps take a simple tensor to a simple tensor or zero. Therefore it is well-defined on \(\mathcal S_r\).
+
+\begin{proposition}[Bounds for every assignment]\label{prop:l15_bounds}
+For every nonzero tensor \(T\) and every spectral point,
+\[
+ 1\le\varphi(T)\le R(T).
+\]
+\end{proposition}
+\begin{proof}
+Select a nonzero coefficient of \(T\) by applying coordinate linear functionals at the separate positions, then rescale at one position. This proves \(\mathbf1\preceq T\).
+If \(T=\sum_{j=1}^d v_{1j}\otimes\cdots\otimes v_{rj}\), the maps
+\(e_j\mapsto v_{ij}\) send \(D_r(d)\) to \(T\). Take \(d=R(T)\) and apply monotonicity.
+\end{proof}
+
+These bounds will provide closed, bounded intervals in which to take limits. Defining these intervals and the axioms has not yet produced a spectral point. We next give an explicit construction.
+
+\section{Constructing assignments by flattening}
+
+Partition the labels into two nonempty sets \(A,B\). Regroup a tensor as
+\[
+ T\in V_A\otimes V_B,
+ \qquad V_A=\bigotimes_{i\in A}V_i,
+ \qquad V_B=\bigotimes_{i\in B}V_i.
+\]
+It now has a matrix of coefficients, with the indices in \(A\) forming the row and those in \(B\) the column. Define
+\(\varphi_{A\mid B}(T)\) to be this matrix's rank.
+
+\begin{proposition}\label{prop:l15_flattening}
+Every nontrivial flattening rank \(\varphi_{A\mid B}\) is a spectral point.
+\end{proposition}
+\begin{proof}
+A separate map at each original position induces a map on \(V_A\) and a map on \(V_B\). If the input coefficient matrix is \(M\), the output has the form \(CMD^{\mathsf T}\). Its rank is at most that of \(M\). This proves monotonicity and invariance under mutual restriction.
+
+For \(T\oplus U\), the row index space contains the two separate subspaces
+\(\bigotimes_{i\in A}V_i\) and \(\bigotimes_{i\in A}W_i\); the column index space contains their counterparts for \(B\). All mixed choices carry zero coefficients. Thus the matrix consists of the two diagonal blocks for \(T,U\), with possible extra zero rows and columns. Its rank is the sum of their ranks.
+
+The matrix for \(T\otimes U\) is, after ordering row and column pairs, the Kronecker product of the two matrices. If their ranks are \(a,b\), separate invertible row and column operations reduce them to identity blocks \(I_a,I_b\), with zeros elsewhere. The same operations on the Kronecker product leave an identity block \(I_{ab}\), with zeros elsewhere. Its rank is \(ab\). Finally the zero matrix has rank zero and the unit has rank one.
+\end{proof}
+
+This proves that the spectrum is nonempty for every fixed \(r\ge2\), independently of compactness or Strassen's theorem.
+
+\begin{example}[Different assignments on one tensor]\label{eg:l15_four}
+Consider the four-factor tensor
+\[
+ A=\sum_{i=1}^2\sum_{j=1}^3 e_i\otimes e_i\otimes f_j\otimes f_j.
+\]
+Across \(12\mid34\), the coefficient matrix is the outer product of the nonzero coefficient vectors of \(I_2\) and \(I_3\), so it has rank one. Across \(13\mid24\), use \((i,j)\) for both row and column indices: the matrix is \(I_6\). The other two indicated flattenings give
+\[
+ \begin{array}{c|cccc}
+ \text{cut}&12\mid34&13\mid24&1\mid234&3\mid124\\ \hline
+ \text{rank}&1&6&2&3
+ \end{array}
+\]
+For \(1\mid234\), the two rows have disjoint nonempty supports, hence are independent. The same argument gives three independent rows for \(3\mid124\). These are four distinct spectral assignments, witnessed by their values on the same tensor.
+\end{example}
+
+There is a complete answer when \(r=2\). A matrix \(M\) of rank \(a\) is mutually restricted with \(I_a=D_2(a)\): row and column operations give its rank normal form, and projections and inclusions remove and restore the zero coordinates. Consequently every spectral point has \(\varphi(M)=a\). Thus matrix rank is the unique normalized spectral point for two factors. Uniqueness does not extend to four factors, as the example shows.
+
+\section{Countability and the space of candidate values}
+
+We now prove the compactness assertion recalled in \cite[Proposition 3.1]{atg}. For rational tensors it has an elementary sequential proof.
+
+For each format \((d_1,\ldots,d_r)\), there are only countably many coefficient arrays: they form a finite Cartesian power of \(\Q\). There are countably many formats, so there are countably many tensors in total. Taking equivalence classes preserves countability. Choose representatives
+\(T_1,T_2,\ldots\) of the nonzero classes and put \(R_j=R(T_j)\). The choice of representatives is for this existence argument; it is not an algorithm deciding mutual restriction.
+
+By Proposition~\ref{prop:l15_bounds}, a possible assignment is a sequence of real numbers in
+\[
+ \mathcal B=\prod_{j\ge1}[1,R_j].
+\]
+Zero always has value zero. Every interval is nonempty and bounded. A \emph{candidate} in \(\mathcal B\) need not satisfy the spectral rules. It simply chooses a bounded value for each tensor class.
+
+\begin{lemma}[A simultaneous subsequence]\label{lem:l15_diagonal}
+Every sequence of candidates has a subsequence converging at every tensor class to another candidate.
+\end{lemma}
+\begin{proof}
+Recall first why a sequence in a closed bounded real interval has a convergent subsequence. Bisect the interval and retain a closed half containing infinitely many terms. Repeat. The retained intervals have lengths tending to zero and a common point by completeness of \(\R\). Choosing increasing indices with a term in each successive interval gives convergence to that point. A singleton interval is immediate.
+
+Write the candidates as \(x^{(n)}=(x^{(n)}_1,x^{(n)}_2,\ldots)\). Apply this argument to the first coordinates in \([1,R_1]\), and let \(I_1\) be the infinite index set of a convergent subsequence. Among those indices choose an infinite subset \(I_2\subseteq I_1\) on which the second coordinates converge. Continue, obtaining nested infinite sets \(I_1\supseteq I_2\supseteq\cdots\).
+
+Choose increasing indices \(n_k\in I_k\). For any fixed \(j\), all indices \(n_k\) with \(k\ge j\) belong to \(I_j\). Therefore \(x_j^{(n_k)}\) converges. Call its limit \(x_j\). Since \([1,R_j]\) is closed, \(x_j\) belongs to that interval. This produces one candidate \(x\) and one subsequence working for every coordinate.
+\end{proof}
+
+The word \emph{pointwise} describes this convergence: for each fixed tensor the numbers converge. There is no assertion that convergence is uniform over all tensors. One may express this notion with the metric
+\[
+ d(x,y)=\sum_{j=1}^{\infty}2^{-j}\frac{|x_j-y_j|}{R_j}.
+\]
+Its summands are bounded by \(2^{-j}\). If \(d(x^{(n)},x)\to0\), each coordinate converges because its summand tends to zero. Conversely, if every coordinate converges, first choose a large finite initial list so the remaining geometric-series tail is small, then make the finitely many initial differences small. This proves convergence in \(d\).
+
+\begin{proposition}[Limits preserve the spectral rules]\label{prop:l15_closed}
+If spectral points \(\varphi_n\) converge at every tensor class, their limit \(\varphi\) is again a spectral point. In particular, every sequence of spectral points has a pointwise convergent subsequence whose limit is a spectral point.
+\end{proposition}
+\begin{proof}
+Normalization passes to the limit. For any fixed \(T,U\), convergence holds at each of the finitely many tensors \(T,U,T\oplus U,T\otimes U\). Continuity of addition and multiplication of real numbers gives
+\[
+ \begin{split}
+ \varphi(T\oplus U)&=\lim_n\bigl(\varphi_n(T)+\varphi_n(U)\bigr)
+                  =\varphi(T)+\varphi(U),\\
+ \varphi(T\otimes U)&=\lim_n\varphi_n(T)\varphi_n(U)
+                  =\varphi(T)\varphi(U).
+ \end{split}
+\]
+If \(T\preceq U\), every \(n\) satisfies
+\(\varphi_n(T)\le\varphi_n(U)\), so the same weak inequality holds in the limit. These arguments apply to every pair. The subsequence assertion follows from Lemma~\ref{lem:l15_diagonal}.
+\end{proof}
+
+The crucial feature is that each rule involves only finitely many evaluations and is preserved under limits. For example, \(x_c=x_ax_b\) and \(x_a\le x_b\) are closed conditions on the candidates. Strict inequalities need not survive a limit.
+
+\section{What compactness actually lets us construct}
+
+Call a condition on \(\mathcal B\) \emph{closed} if a pointwise limit of candidates satisfying it also satisfies it. All conditions used below are equalities or weak inequalities of continuous expressions in finitely many coordinates, so this property can be checked directly.
+
+\begin{theorem}[Countable finite-feasibility principle]\label{thm:l15_fip}
+Let \(C_1,C_2,\ldots\) be closed conditions on the candidates. Suppose every finite initial list \(C_1,\ldots,C_N\) has a simultaneous solution in \(\mathcal B\). Then all the conditions have a simultaneous solution in \(\mathcal B\).
+\end{theorem}
+\begin{proof}
+For each \(N\), choose a candidate \(x^{(N)}\) satisfying the first \(N\) conditions. Extract a pointwise convergent subsequence \(x^{(N_k)}\), with \(N_k\to\infty\), by Lemma~\ref{lem:l15_diagonal}. Fix \(j\). For all sufficiently large \(k\), we have \(N_k\ge j\), so \(x^{(N_k)}\) satisfies \(C_j\). Closedness implies that its limit satisfies \(C_j\). Since \(j\) was arbitrary, the same limit satisfies every condition.
+\end{proof}
+
+Equivalently, if \(F_j\subseteq\mathcal B\) is the solution set of \(C_j\), the hypothesis says that every finite intersection of the \(F_j\)'s is nonempty, and the conclusion says their full intersection is nonempty. This is the \emph{finite-intersection property}. The preceding proof establishes it here without an uncountable product theorem.
+
+\paragraph{Why this is compactness in the usual sense.}
+A basic neighborhood specifies open intervals for finitely many coordinates and leaves the others unrestricted. Neighborhoods with rational endpoints form a countable family, and every open neighborhood contains one of them around each of its points. Given any open cover of \(\mathcal B\), for each such basic neighborhood contained in a member of the cover choose one containing member. These choices form a countable subcover, since every point has an appropriate basic neighborhood. If no finite part of that subcover covered \(\mathcal B\), the complements of its successive finite unions would be nonempty closed sets with the finite-intersection property. Theorem~\ref{thm:l15_fip} would give a point outside the entire subcover, a contradiction. Thus every open cover has a finite subcover. This also proves the finite-intersection statement for arbitrary families of closed sets, by taking complements. The spectrum is a closed subset by Proposition~\ref{prop:l15_closed}, so it too is compact.
+
+There are countably many spectral rules: one for each pair of tensor classes in the sum and product rules, and one for each ordered pair satisfying a restriction. We can list these rules together with any countable family of further closed requirements. The theorem constructs a spectral point satisfying the extra requirements \emph{provided} their finite lists together with the spectral rules are feasible. Alternatively, if each finite list of extra requirements is already met by a spectral point, Proposition~\ref{prop:l15_closed} applies directly.
+
+There is a useful version with errors tending to zero. Suppose the requirements are
+\(f_j(x)=0\) and \(g_j(x)\le0\), with each expression continuous in finitely many coordinates. If for every \(N\) there is a bounded candidate on which the first \(N\) equalities have absolute error at most \(1/N\), and the first \(N\) inequalities are violated by at most \(1/N\), extract a pointwise convergent subsequence. For any fixed \(j\), continuity and the error tending to zero give the exact equality or inequality in the limit. The same proof therefore permits approximate finite constructions of arbitrarily increasing accuracy.
+
+\begin{example}[A requirement that cannot be added]\label{eg:l15_impossible}
+Suppose we ask for the spectral rules and additionally require
+\(\varphi(D_r(2))=3/2\). This value lies in the coordinate interval \([1,2]\), so the bounds alone allow it. Nevertheless the finite list
+\[
+ \varphi(\mathbf1)=1,\qquad
+ \varphi(\mathbf1\oplus\mathbf1)=2\varphi(\mathbf1),\qquad
+ \varphi(D_r(2))=3/2
+\]
+is inconsistent, because \(D_r(2)=\mathbf1\oplus\mathbf1\). There is no sequence of increasingly accurate solutions to these three conditions. Compactness cannot supply one.
+\end{example}
+
+For a fixed tensor \(T\), compactness also proves that the largest and smallest possible spectral values are attained. To obtain the largest, let
+\(M=\sup_\varphi\varphi(T)\), which lies in \([1,R(T)]\). Choose spectral points with values tending to \(M\), extract a pointwise convergent subsequence, and use Proposition~\ref{prop:l15_closed}. The limiting spectral point has value \(M\). The proof for the smallest value is identical.
+
+These are existence arguments. They do not identify a preferred subsequence, provide a rate of convergence, or give a formula for a selected value. Flattening ranks remain explicitly computable examples. Constructing assignments with additional geometric properties requires new finite-feasibility arguments, which the following lectures examine.
+
+\section{Where Strassen's comparison theorem enters}
+
+For a nonzero tensor, define its asymptotic rank by
+\[
+ \widetilde R(T)=\lim_{n\to\infty}R(T^{\otimes n})^{1/n}.
+\]
+The limit exists because \(\log R(T^{\otimes(n+m)})\) is at most
+\(\log R(T^{\otimes n})+\log R(T^{\otimes m})\); the complete limit argument is Proposition~\ref{prop:l13_ranklimit}. Spectral multiplicativity and Proposition~\ref{prop:l15_bounds} show
+\[
+ \varphi(T)^n\le R(T^{\otimes n}),
+ \qquad \varphi(T)\le\widetilde R(T).
+\]
+Regularization gives \(\widetilde R(T^{\otimes m})=\widetilde R(T)^m\), by taking a subsequence of the defining limit. It does not by itself give multiplicativity for two different tensors.
+
+Write \(T\preceq_{\mathrm{as}}U\) if there are positive integers \(k_n\), with \(\log k_n/n\to0\), such that
+\[
+ T^{\otimes n}\preceq\bigoplus_{j=1}^{k_n}U^{\otimes n}
+ \quad\hbox{for every }n\ge1.
+\]
+This comparison uses exact linear maps on each power. The extra allowance is a subexponential number of direct copies, not an error in the tensor coefficients.
+
+\begin{deepinput}[Strassen's converse]\label{deep:l15_strassen}
+For nonzero rational tensors with the same labelled factors,
+\[
+ T\preceq_{\mathrm{as}}U
+ \quad\Longleftrightarrow\quad
+ \varphi(T)\le\varphi(U)\text{ for every spectral point }\varphi.
+\]
+\end{deepinput}
+
+The forward implication is elementary: applying \(\varphi\) gives
+\(\varphi(T)^n\le k_n\varphi(U)^n\), and taking \(n\)th roots proves the inequality. The converse is the imported part of Strassen's theorem; see \cite{Strassen} and \cite[Theorem 3.22]{WigdersonZuiddam}. Neither compactness nor the existence of flattening examples proves it.
+
+\begin{corollary}[Asymptotic rank as a maximum]\label{cor:l15_rankdual}
+For every nonzero rational tensor,
+\[
+ \widetilde R(T)=\max_\varphi\varphi(T).
+\]
+\end{corollary}
+\begin{proof}
+Let \(M\) be the attained maximum just constructed. We already know
+\(M\le\widetilde R(T)\). For an integer \(m\ge1\), put
+\(a_m=\lceil M^m\rceil\). Every spectral point satisfies
+\(\varphi(T^{\otimes m})\le a_m=\varphi(D_r(a_m))\).
+Strassen's converse gives integers \(k_n\) of subexponential growth with
+\[
+ R(T^{\otimes mn})\le k_n a_m^n.
+\]
+Indeed the supply is a direct sum of diagonal tensors, hence a diagonal of dimension \(k_na_m^n\). Take \(n\)th roots and let \(n\to\infty\), obtaining
+\(\widetilde R(T)^m\le a_m\). Now let \(m\to\infty\); since \(M\ge1\), we have \(\lceil M^m\rceil^{1/m}\to M\). Thus \(\widetilde R(T)\le M\).
+\end{proof}
+
+The maximum formula is also \cite[Theorem 3.25]{WigdersonZuiddam}. A maximizing spectral point can depend on \(T\). Taking separate maxima on two tensors therefore does not turn their asymptotic ranks into an automatically multiplicative assignment.
+
+The distinction between exact and asymptotic comparison is concrete. Example~\ref{eg:l13_w} gives a three-factor tensor \(W\) with rank three and asymptotic rank two. Every spectral point satisfies
+\(\varphi(W)\le2=\varphi(D_3(2))\), so \(W\preceq_{\mathrm{as}}D_3(2)\). Yet \(W\not\preceq D_3(2)\), since a restriction of that diagonal has rank at most two.
+
+ATG also uses a stronger strict-comparison result: if
+\(\varphi(T)<\varphi(U)\) for every spectral point, a fixed number \(C\) of direct copies of \(U^{\otimes n}\) suffices for all \(n\); see \cite[Proposition 3.1]{atg} and \cite[Lemma 2.2]{geometry}. That result is also imported. Compactness gives a uniform positive numerical gap between the logarithmic evaluations, while spectral comparison supplies the actual maps.
+
+\sourceboundary{The tensor operations, flattening constructions, matrix uniqueness, rational countability, diagonal subsequence, closure, and finite-intersection arguments have been proved here. They expand the compactness statement in \cite[Section 3.1]{atg} and the spectral framework in \cite[Section 2]{geometry}. The reverse direction of asymptotic comparison and the stated strict strengthening are imported results. The maximum formula was deduced from that imported converse and our compactness proof. No geometric calibration or arithmetic comparison has been obtained merely by listing axioms: those impose additional conditions whose finite feasibility requires further theorems.}
+
+\section*{Exercises}
+
+\begin{exercise}\label{ex:l15_diagonals}
+Write explicit basis identifications showing
+\(D_3(2)\oplus D_3(3)\sim D_3(5)\) and
+\(D_3(2)\otimes D_3(3)\sim D_3(6)\).
+Give separate maps proving \(D_3(2)\preceq D_3(3)\), and use a flattening to exclude the reverse restriction.
+\end{exercise}
+
+\begin{exercise}\label{ex:l15_cuts}
+Let \(A\) be the tensor in Example~\ref{eg:l15_four}, and let
+\[
+ B=\sum_{i,j=1}^2 e_i\otimes e_j\otimes e_i\otimes e_j.
+\]
+Compute the ranks of \(A,B,A\oplus B,A\otimes B\) across each of
+\(12\mid34\), \(13\mid24\), and \(14\mid23\). Justify the ranks of \(A,B\) directly from their coefficients before using the spectral rules for the other two columns.
+\end{exercise}
+
+\begin{exercise}\label{ex:l15_averages}
+On four factors let \(\varphi\) be rank across \(12\mid34\), and \(\psi\) rank across \(13\mid24\). Let \(U=D_{\{1,2\}}(2)\) and \(V=D_{\{1,3\}}(2)\), with trivial factors at unused labels. Show that \((\varphi+\psi)/2\) fails multiplicativity, while \(\sqrt{\varphi\psi}\) fails direct-sum additivity. Which spectral rules does each candidate still satisfy?
+\end{exercise}
+
+\begin{exercise}\label{ex:l15_pointwise}
+In \([0,1]^{\N}\), define \(x_j^{(n)}=1\) for \(j\le n\) and
+\(x_j^{(n)}=0\) otherwise. Find its pointwise limit. Compute its distance from the limit for the metrics
+\(d(x,y)=\sum_{j\ge1}2^{-j}|x_j-y_j|\) and
+\(d_\infty(x,y)=\sup_j|x_j-y_j|\).
+Explain why pointwise convergence suffices to pass a fixed spectral product identity to the limit.
+\end{exercise}
+
+\begin{exercise}\label{ex:l15_closedness}
+On \([0,1]\), consider the requirements \(x>0\) and \(x\le1/n\) for every positive integer \(n\). Show that every finite list is feasible but the full list is not. Which hypothesis of Theorem~\ref{thm:l15_fip} fails? What changes if \(x>0\) is replaced by \(x\ge0\)? Finally explain why the closed requirements \(x\ge n\) on the ambient space \(\R\) also show that some boundedness hypothesis is necessary.
+\end{exercise}
+
+\begin{exercise}\label{ex:l15_incomparable}
+For the tensors \(A,B\) of Exercise~\ref{ex:l15_cuts}, prove that neither
+\(A\preceq_{\mathrm{as}}B\) nor \(B\preceq_{\mathrm{as}}A\).
+More precisely, if \(A^{\otimes n}\preceq\bigoplus_{j=1}^{k_n}B^{\otimes n}\), prove \(k_n\ge6^n\). Obtain an analogous bound for a restriction in the reverse direction. Explain why increasing the sizes of the rational entries in the maps cannot evade these bounds.
+\end{exercise}

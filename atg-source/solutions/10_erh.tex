@@ -1,0 +1,111 @@
+\section{Solutions to Lecture~\ref{chap:erh}}
+
+\begin{solution}[Exercise~\ref{ex:l10_matrix}]
+For
+\[
+ U_a=\begin{pmatrix}1&1\\1&1+p^a\end{pmatrix},
+\]
+the determinant is $p^a$, so the matrix has rank two over $\Q$ and $\Phi(U_a)=\log2$. The integral operations $R_2\leftarrow R_2-R_1$ and then $C_2\leftarrow C_2-C_1$ give $\diag(1,p^a)$. Both operations have integral inverses, so they preserve the local functional. Its scalar rule and direct-sum rule imply
+\[
+ \mathcal P_p(U_a)=\log\bigl(|1|_p+|p^a|_p\bigr)
+                 =\log(1+p^{-a}).
+\]
+Consequently
+\[
+ v_p(\det U_a)=a\longrightarrow\infty,
+ \qquad
+ \Phi(U_a)-\mathcal P_p(U_a)
+ =\log2-\log(1+p^{-a})\longrightarrow\log2.
+\]
+The local structural gap is therefore not the valuation of the determinant or the sum of the elementary-divisor exponents. The product formula for that determinant is a different scalar comparison. There is no conflict: the tensor comparison measures a different quantity, and the real coefficient size of $U_a$ also increases with $a$.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l10_coefficients}]
+The base-three expansion of $10$ is $101$, with digit sum two. Hence
+\[
+ v_3(10!)=\lfloor10/3\rfloor+\lfloor10/9\rfloor=3+1=4.
+\]
+Since $v_3(\pi)=1/2$, one gets $v_3(\pi^{10}/10!)=5-4=1$.
+
+Through degree three,
+\begin{align*}
+ \exp(\pi(T-T^3))
+ &=\exp(\pi T)\exp(-\pi T^3)\\
+ &=1+\pi T+\frac{\pi^2}{2}T^2
+       +\left(\frac{\pi^3}{6}-\pi\right)T^3+O(T^4)\\
+ &=1+\pi T-\frac32T^2-\frac{3\pi}{2}T^3+O(T^4).
+\end{align*}
+Here $O(T^4)$ means a formal series divisible by $T^4$, not an analytic limiting assertion. The nonconstant coefficients have valuations $1/2,1,3/2$. These are at least $2/9,4/9,6/9$, respectively, as required.
+
+For the uncorrected exponential, the coefficient at $n=3^a$ has valuation $s_3(3^a)/2=1/2$ for every $a$. A bound $v_3(c_n)\ge cn$ with a fixed $c>0$ would therefore require $1/2\ge c3^a$ for arbitrarily large $a$, which is impossible. The same argument works with $n=p^a$ at any prime. The correction by $-T^p$ is essential to the linear slope proved in the lecture.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l10_binomial}]
+Because $\log t$ is increasing,
+\[
+ \log(k!)=\sum_{j=1}^k\log j
+ \ge\int_1^k\log t\,dt
+ =k\log k-k+1\ge k\log k-k.
+\]
+Exponentiating gives $k!\ge(k/e)^k$. For $1\le k\le\ell$,
+\[
+ \binom\ell k
+ =\frac{\ell(\ell-1)\cdots(\ell-k+1)}{k!}
+ \le\frac{\ell^k}{k!}\le(e\ell/k)^k.
+\]
+The assumed inequality now gives $kR\le k\log(e\ell/k)$. Divide by $k>0$ and exponentiate to obtain
+\[
+ k/\ell\le e^{1-R}.
+\]
+For large $R$, this makes the fraction small, but need not make the integer $k$ zero. For instance, $k=1$ is compatible with the bound when $\ell$ is sufficiently large. In the degree optimization, $\ell$ is not held fixed as all other parameters change. The actual conclusion needed is a uniform small contribution after normalization and interpolation, which is supplied by the imported comparison theorem.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l10_isolation}]
+A term in the product is chosen by numbers $\eps_i\in\{0,1,2\}$. Its exponent pair is
+\[
+ \left(\sum_i\eps_i,\ \sum_i\eps_i3^i\right).
+\]
+The target $Y$-exponent is
+\[
+ \frac{3^m-1}{2}=1+3+\cdots+3^{m-1},
+\]
+whose base-three expansion has all $m$ digits equal to one. Uniqueness of that expansion forces $\eps_i=1$ for every $i$. This automatically gives $X$-degree $m$, and every chosen coefficient is $p$. The required coefficient is exactly $p^m$.
+
+The largest possible $Y$-degree is $2\sum_{i=0}^{m-1}3^i=3^m-1$, which grows exponentially in $m$. Thus an extra degree can enforce the desired splitting, but this construction has not controlled its total degree expense. Moreover the polynomial $F$ itself depends on the counted prime $p$. The displayed coefficient is not one fixed auxiliary integer carrying simultaneous savings at all counted primes. No bound for the surviving tensor invariant or the independent $q$-adic digits has been supplied either. These are separate requirements of the ERH construction.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l10_digits}]
+Here $q^m=27$ and $q^{m+1}=81$. The condition $v-b\equiv1\pmod3$ gives the following values:
+\[
+\begin{array}{c|r|r|r|r|r}
+ v&b&y=2+27v&z=27b^3&w=y-z&w\bmod81\\ \hline
+ 0&2&2&216&-214&29\\
+ 1&0&29&0&29&29\\
+ 2&1&56&27&29&29
+\end{array}
+\]
+In the first row, $-214+3\cdot81=29$. All three residues of $w$ agree, while $y$ has the three distinct values $2,29,56$. This explicitly verifies that the prescribed residue does not determine the extra digit $v$.
+
+At a prime $p\ne3$, the coefficient $27$ is a unit. In particular, in the last row $z=27$ is itself a $p$-adic unit for every such prime. The correction cannot be thrown away as a term divisible by a high power of $p$. A local multiplicity certificate for the sum must handle it as well as $w$.
+\end{solution}
+
+\begin{solution}[Exercise~\ref{ex:l10_frobenius}]
+In an unramified Galois extension, the residue degree is the order of Frobenius, and the number of places above $p$ is $d/f$. Conjugation distributes the Frobenius elements uniformly over their class. With $d=6$ this gives
+\[
+\begin{array}{c|c|c|c|c|c}
+ \text{type}&|C|&f&\#\{v\mid p\}&
+ \#\{v:\operatorname{Frob}_v=\eta\}&
+ \text{weight for fixed }\eta\\ \hline
+ \text{transposition}&3&2&3&1&2/6=1/3\\
+ \text{three-cycle}&2&3&2&1&3/6=1/2\\
+ \text{identity}&1&1&6&6&6/6=1
+\end{array}
+\]
+The class densities are $3/6,2/6,1/6$, respectively. Multiplying each by its last-column weight gives $1/6$. Thus the normalization selects a specified Frobenius element while keeping the same average contribution for every class.
+
+Now let $\chi$ be a primitive Dirichlet character of modulus $N$ and suppose $L(s,\chi)$ has a zero $\rho$ in the open strip away from the critical line. It appears as a factor in
+\[
+ \zeta_{\Q(\zeta_N)}(s)=\prod_{\psi\bmod N}L(s,\psi^*).
+\]
+Every factor is holomorphic at $\rho$: even a principal factor can have its pole only at $1$, outside the open strip. Orders of zeros add in a product, and all other orders are nonnegative. Therefore $\zeta_{\Q(\zeta_N)}(\rho)=0$. This contradicts ERH for that number field. Using the primitive inducing characters in the factorization also accounts correctly for the ramified Euler factors.
+\end{solution}
